@@ -1,11 +1,11 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
 - Construção progressiva de perfil.
-- Preferências.
+- Preferências. Uma [escolha diferente no pedido atual](../adr/ADR-077.md) preserva a preferência salva, salvo solicitação explícita de mudança.
 - Hábitos.
 - Prioridades.
 - Objetivos.

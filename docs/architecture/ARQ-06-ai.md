@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.21 aprovadas · ARQ-06.22 pendente** · v1.21 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.22 aprovadas · ARQ-06.23 pendente** · v1.22 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -391,18 +391,33 @@ Preservar os [bloqueios por falha crítica](../adr/ADR-059.md) mesmo que as outr
 
 ## ARQ-06.22 — Como agir quando o pedido atual diverge de uma preferência salva?
 
-**Pendente de aprovação.** A [FEATURE 26](../features/FEATURE-26.md) prevê personalização e aprendizado com correções. A decisão trata de como o [assistente](../features/FEATURE-22.md) usa uma preferência autorizada ao interpretar o pedido atual. A gestão das memórias será detalhada na ARQ-07.
+A [FEATURE 26](../features/FEATURE-26.md) prevê personalização e aprendizado com correções. A decisão trata de como o [assistente](../features/FEATURE-22.md) usa uma preferência autorizada ao interpretar o pedido atual. A gestão das memórias será detalhada na ARQ-07.
 
 | Opção | Tratamento da divergência | Consequência |
 |---|---|---|
 | A · Perguntar sempre | Pedir esclarecimento sempre que a escolha atual divergir da preferência salva. | Pode detectar enganos, mas acrescenta uma pergunta mesmo quando a escolha está clara. |
 | B · Priorizar a escolha explícita | Usar a escolha atual quando for clara, válida e autorizada. Pedir esclarecimento se houver dúvida. | Evita perguntas repetidas. Uma escolha equivocada, mas válida, pode chegar à prévia. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-077](../adr/ADR-077.md)
 
-**Opção B.** Se o usuário costuma preferir o Nubank, mas informa que usou o Itaú nesta compra, validar o cartão indicado e exibi-lo na prévia. Preservar a preferência para pedidos futuros, salvo solicitação explícita de mudança. Se houver dois cartões Itaú possíveis, aplicar o [esclarecimento guiado](../adr/ADR-066.md). Se a escolha for inválida ou perder autorização, solicitar outra sem revelar recursos restritos nem substituir o cartão automaticamente.
+**Opção B.** Priorizar a escolha explícita, válida e autorizada do pedido atual. Se o usuário costuma preferir o Nubank, mas informa que usou o Itaú nesta compra, validar o cartão indicado e exibi-lo na prévia. Preservar a preferência para pedidos futuros, salvo solicitação explícita de mudança. Se houver dois cartões Itaú possíveis, aplicar o [esclarecimento guiado](../adr/ADR-066.md). Se a escolha for inválida ou perder autorização, solicitar outra sem revelar recursos restritos nem substituir o cartão automaticamente.
 
 Manter a autorização por workspace e recurso conforme a [REV-04](REVIEW.md) e a [confirmação explícita da prévia](../adr/ADR-046.md). Uma preferência não altera fatos financeiros registrados.
+
+## ARQ-06.23 — Como usar uma preferência quando o pedido omite o cartão?
+
+**Pendente de aprovação.** O [ADR-077](../adr/ADR-077.md) trata de escolhas explícitas. Quando o usuário informa que pagou no crédito e há vários cartões possíveis, o [ADR-066](../adr/ADR-066.md) exige esclarecer a escolha. A decisão é se uma preferência salva pode orientar a pergunta.
+
+| Opção | Esclarecimento | Consequência |
+|---|---|---|
+| A · Lista sem destaque | Apresentar as opções autorizadas sem indicar preferência. | Reduz a influência da sugestão. Exige localizar o cartão preferido a cada compra. |
+| B · Destacar o preferido | Identificar como sugestão o cartão que o usuário definiu como preferido, sem pré-seleção. | Facilita a escolha habitual, mas pode induzir a aceitação por distração. |
+
+### Recomendação para validação
+
+**Opção B.** Se o usuário disser “Gastei R$ 180 no crédito”, perguntar qual cartão usou. Mostrar o preferido como sugestão junto às demais opções autorizadas e aceitar texto livre. Exigir uma escolha ativa. A frequência de uso sozinha não basta para destacar uma opção.
+
+Verificar se a preferência é aplicável e se o usuário continua autorizado a acessar a memória e o cartão no workspace atual. Se a preferência estiver indisponível, apresentar as opções sem destaque. Preservar a [prévia e a confirmação financeira](../adr/ADR-046.md). A gestão de memórias permanece na ARQ-07.
 
 ## Pauta proposta para as próximas decisões
 
