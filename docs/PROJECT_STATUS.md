@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.29 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.30 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.24 · Exclusão lógica e imutabilidade financeira](architecture/ARQ-05-financial.md). Vinte e três das 29 questões estão concluídas. A ARQ-05.23 define o [fechamento opcional por conta](adr/ADR-042.md). Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
+**Próxima validação** — [ARQ-05.25 · Idempotência e concorrência](architecture/ARQ-05-financial.md). Vinte e quatro das 29 questões estão concluídas. A ARQ-05.24 define a [exclusão conforme a natureza e o estado do registro](adr/ADR-043.md). Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -71,3 +71,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.21 aprovada com a opção B e as invariantes RES-01 a RES-15. Questão funcional 2 da FEATURE 02 resolvida. ARQ-05.22 em análise.
 - 26/12/2026 — ARQ-05.22 aprovada com a opção B. ARQ-05.23 em análise.
 - 26/12/2026 — ARQ-05.23 aprovada com a opção B. ARQ-05.24 em análise.
+- 26/12/2026 — ARQ-05.24 aprovada com a opção B. ARQ-05.25 em análise.

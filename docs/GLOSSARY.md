@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.27 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.28 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -44,6 +44,9 @@
 | Residual de liquidação | Parte do valor movimentado que ainda requer destinação. Pode existir mesmo com o movimento bancário integralmente conciliado. |
 | [Fechamento de período](adr/ADR-042.md) | Proteção opcional por conta até uma data de efeito inclusiva. Mantém consultas autorizadas e exige reabertura justificada para alterações financeiras no período. |
 | Estado financeiro | Composição do ciclo de vida, liquidação, vencimento, conciliação e reversão na granularidade aplicável a cada dimensão. |
+| [Exclusão lógica](adr/ADR-043.md) | Retirada de um rascunho sem efeitos nem vínculos das consultas operacionais usuais, preservando o registro. |
+| Arquivamento | Retirada de uso de um cadastro com preservação de seus vínculos históricos. |
+| Cancelamento de compromisso | Retirada do valor que deixou de ser devido do total em aberto, sem gerar pagamento ou apagar liquidações anteriores. |
 | Reversão técnica | Lançamento vinculado que neutraliza efeitos contábeis incorretos sem representar fluxo externo real. |
 | Lançamento substituto | Registro dos efeitos corretos após a reversão de um erro. |
 | Estorno real | Devolução total ou parcial vinculada à operação de origem e reconhecida na data efetiva da devolução. |

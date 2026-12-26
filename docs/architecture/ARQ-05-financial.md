@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.23 aprovadas · ARQ-05.24 pendente** · v1.29 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.24 aprovadas · ARQ-05.25 pendente** · v1.30 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -290,7 +290,7 @@ Nos dois casos, o caixa acumulado varia em −R$ 450. A consulta com conheciment
 
 **Opção B.** Vincular original, reversão e eventual substituição com motivo, autor e instante de conhecimento. Registrar a correção, os saldos afetados e o evento de outbox atomicamente, aplicando o [ADR-023](../adr/ADR-023.md). Uma duplicata confirmada pode exigir apenas reversão. Não gerar receita fictícia pela compensação técnica.
 
-Suportar estornos totais, parciais e múltiplos. Validar o valor ainda reversível e a idempotência. Reavaliar baixas e conciliações afetadas sem duplicar fluxos externos. Preservar a consulta detalhada para auditoria e apresentar a operação corrigida de forma agrupada. Bloqueio de períodos e política geral de exclusão permanecem nas questões 05.23 e 05.24.
+Suportar estornos totais, parciais e múltiplos. Validar o valor ainda reversível e a idempotência. Reavaliar baixas e conciliações afetadas sem duplicar fluxos externos. Preservar a consulta detalhada para auditoria e apresentar a operação corrigida de forma agrupada. Aplicar o [fechamento por conta](../adr/ADR-042.md) e a [política de exclusão](../adr/ADR-043.md).
 
 ## ARQ-05.12 — Como conciliar evidências externas com movimentos internos?
 
@@ -706,18 +706,35 @@ Uma tarifa de janeiro importada em fevereiro após o fechamento de janeiro fica 
 
 ## ARQ-05.24 — O que significa excluir um registro financeiro?
 
-**Pendente de aprovação.** O [ADR-024](../adr/ADR-024.md) já exige preservar partidas contabilizadas e corrigir seus efeitos por reversão vinculada. A questão é como representar a retirada de registros da operação cotidiana sem perder a trilha de auditoria.
+O [ADR-024](../adr/ADR-024.md) já exige preservar partidas contabilizadas e corrigir seus efeitos por reversão vinculada. A questão é como representar a retirada de registros da operação cotidiana sem perder a trilha de auditoria.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Exclusão lógica uniforme | Marcar o registro de negócio como excluído após resolver seus efeitos e preservar as partidas. | Simplifica a interface, mas exige que cada consulta diferencie visibilidade e validade financeira. |
 | B · Ação conforme o estado | Descartar rascunhos sem vínculos, cancelar compromissos em aberto, arquivar cadastros usados e reverter lançamentos indevidos. | Explicita o efeito de cada ação. Exige validar estados e dependências. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-043](../adr/ADR-043.md)
 
-**Opção B.** Reservar a exclusão lógica para rascunhos sem efeitos nem vínculos. Manter cadastros arquivados nas consultas históricas. No cancelamento de um compromisso parcialmente pago, preservar as baixas e cancelar apenas o residual quando a obrigação deixar de existir. Para corrigir uma duplicata contabilizada, reverter somente o lançamento indevido, respeitando o [fechamento por conta](../adr/ADR-042.md).
+**Opção B.** Reservar a exclusão lógica para rascunhos sem efeitos nem vínculos. Arquivar contas, categorias e cartões já utilizados, preservando as referências históricas. Cancelar compromissos em aberto quando a obrigação deixar de existir. Em compromissos parcialmente pagos, preservar as baixas e cancelar apenas o residual. Para corrigir uma duplicata contabilizada, reverter somente o lançamento indevido, respeitando o [fechamento por conta](../adr/ADR-042.md).
 
 Por exemplo, se R$ 400 de uma obrigação de R$ 1.000 já foram pagos e o credor dispensou o restante, cancelar os R$ 600 pendentes. O extrato mantém a saída de R$ 400. Uma devolução efetiva seria registrada separadamente na data em que ocorreu.
+
+## ARQ-05.25 — Como evitar efeitos duplicados e conflitos simultâneos?
+
+**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) já exige controle de versão e chave de idempotência por usuário, workspace e operação. A [REV-08](REVIEW.md) estende a proteção a reentregas, automações e confirmações de IA. A escolha aqui é como proteger recursos financeiros compartilhados entre intenções distintas.
+
+Em ambas as opções, verificar conteúdo e autorização. Gravar chave, resultado, efeitos financeiros e [outbox](../adr/ADR-009.md) na mesma transação. Após perda de conexão, repetir a mesma intenção com a mesma chave deve recuperar o resultado autorizado sem repetir a operação. Rejeitar a reutilização da chave com conteúdo diferente. Para eventos e recorrências, preservar também a identidade de origem entre tentativas.
+
+| Opção | Controle de concorrência | Consequência |
+|---|---|---|
+| A · Otimista | Validar as versões de todos os recursos que protegem a regra e rejeitar gravações desatualizadas. | Evita bloqueios explícitos antecipados. Disputas frequentes podem exigir várias tentativas. |
+| B · Híbrido | Manter versões e, para recursos disputados, bloquear por pouco tempo as linhas relevantes no PostgreSQL em ordem estável. | Permite revalidar limites compartilhados antes da gravação. Exige controlar esperas e tratar impasses. |
+
+### Recomendação para validação
+
+**Opção B.** Usar versões para detectar edições desatualizadas. Ao disputar saldos, reservas ou baixas, proteger os recursos envolvidos, reler valores e conferir o [fechamento](../adr/ADR-042.md) na transação. Não manter bloqueios enquanto se aguarda confirmação humana ou serviço externo. Usar restrições de unicidade para impedir que duas transações registrem a mesma chave no mesmo escopo. Limitar novas tentativas automáticas a falhas transitórias, preservando a intenção original.
+
+Por exemplo, duas pessoas tentam alocar R$ 400 cada ao mesmo compromisso com R$ 600 em aberto. Após a primeira baixa, restam R$ 200. A segunda alocação de R$ 400 deve ser recusada para revisão, sem redução automática. Se ambos os pagamentos já ocorreram no banco, preservar os dois fatos e tratar o valor sem destinação segundo o [ADR-029](../adr/ADR-029.md).
 
 ## Diretrizes de entrada
 
