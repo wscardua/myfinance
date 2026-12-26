@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.14 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.15 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -29,7 +29,9 @@
 | Plano de parcelamento | Condições e cronograma de uma operação de origem, com histórico das alterações. |
 | Parcela | Parte identificável do valor contratado, com vencimento e vínculos próprios. Sua cobrança e sua liquidação podem ocorrer em datas diferentes. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
-| Liquidação | Efetivação total ou parcial do pagamento ou recebimento. |
+| Liquidação | Movimento efetivo de pagamento ou recebimento com identidade própria. Pode atender a vários compromissos. |
+| Alocação de liquidação | Parte de uma liquidação destinada a reduzir o saldo ajustado de um compromisso. |
+| Residual de liquidação | Parte do valor movimentado que ainda requer destinação. Pode existir mesmo com o movimento bancário integralmente conciliado. |
 | Estado financeiro | Composição do ciclo de vida, liquidação, vencimento, conciliação e reversão na granularidade aplicável a cada dimensão. |
 | Reversão técnica | Lançamento vinculado que neutraliza efeitos contábeis incorretos sem representar fluxo externo real. |
 | Lançamento substituto | Registro dos efeitos corretos após a reversão de um erro. |

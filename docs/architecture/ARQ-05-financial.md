@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.15 aprovadas · ARQ-05.16 pendente** · v1.16 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.16 aprovadas · ARQ-05.17 pendente** · v1.17 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -392,7 +392,7 @@ A alocação de pagamentos parciais, o câmbio e os encargos seguem para 05.16, 
 
 ## ARQ-05.16 — Como alocar pagamentos e recebimentos parciais?
 
-**Pendente de aprovação.** A [FEATURE 08](../features/FEATURE-08.md) exige baixas totais e parciais. Uma liquidação registra a movimentação efetiva de caixa. A alocação informa quais compromissos ela reduz. A [conciliação](../adr/ADR-025.md) identifica qual evidência externa corresponde ao movimento.
+A [FEATURE 08](../features/FEATURE-08.md) exige baixas totais e parciais. Uma liquidação registra a movimentação efetiva de caixa. A alocação informa quais compromissos ela reduz. A [conciliação](../adr/ADR-025.md) identifica qual evidência externa corresponde ao movimento.
 
 | Alternativa | Representação | Consequência |
 |---|---|---|
@@ -403,7 +403,7 @@ A alocação de pagamentos parciais, o câmbio e os encargos seguem para 05.16, 
 
 O usuário confirma que um débito de R$ 750 paga R$ 500 da obrigação A e R$ 250 da obrigação B, inicialmente de R$ 400. A fica quitada, B permanece com R$ 150 em aberto e o débito pode estar 100% conciliado. Uma nova baixa de R$ 150 quita B. Não há nova despesa se o fato já foi reconhecido.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-029](../adr/ADR-029.md)
 
 **Opção B.** Preservar a identidade do movimento. Em uma mesma moeda, o valor liquidado deve igualar a soma alocada mais o valor ainda sem destinação. Limitar cada alocação ao saldo ajustado do compromisso. Registrar descontos, juros e multas separadamente. Uma dívida de R$ 500 com desconto confirmado de R$ 20 pode ser quitada com R$ 480 de caixa.
 
@@ -411,6 +411,37 @@ O usuário confirma que um débito de R$ 750 paga R$ 500 da obrigação A e R$ 2
 - Para um pagamento real de R$ 520 diante de R$ 500 devidos, preservar a saída integral. Tratar os R$ 20 como crédito quando comprovado ou como diferença a esclarecer. Não quitar outro compromisso automaticamente.
 - Validar alocações atomicamente e impedir duplicidade e sobrealocação concorrente. Corrigir a destinação sem repetir o movimento de caixa. Se o próprio pagamento for revertido, reavaliar alocações e conciliações conforme o [ADR-024](../adr/ADR-024.md).
 - Aplicar a mesma estrutura aos recebimentos. As regras cambiais e de encargos permanecem nas questões 05.17 e 05.19.
+
+## ARQ-05.17 — Como balancear o ledger multimoedas?
+
+**Pendente de aprovação.** A [FEATURE 29](../features/FEATURE-29.md) distingue as moedas da conta, operação, liquidação e referência do workspace. A questão inicial é qual igualdade o motor deve validar em cada [lançamento](../adr/ADR-015.md). Nas duas opções, preservar valores nativos e impedir que cotações posteriores alterem liquidações históricas.
+
+| Alternativa | Invariante | Consequência |
+|---|---|---|
+| A · Base monetária comum | Comparar débitos e créditos avaliados em uma base contábil comum, preservando os valores originais. | Menos partidas de conversão. Exige critérios históricos de avaliação e regras para diferenças de conversão e arredondamento. |
+| B · Balanceamento por moeda | Exigir igualdade de débitos e créditos em cada moeda usando contas técnicas de conversão vinculadas à mesma operação. | Permite conferir os saldos nativos sem cotação de referência. Exige validar também a relação econômica entre as duas pontas e separar as contas técnicas dos recursos próprios. |
+
+### Exemplo · Transferência entre contas próprias
+
+Hipótese de liquidação simultânea a 5,00 BRL por USD, com tarifa adicional de R$ 10. Na opção B, um lançamento contém as seguintes partidas.
+
+| Conta | Moeda | Débito | Crédito |
+|---|---|---:|---:|
+| Conversão interna em reais | BRL | 5.000 | — |
+| Despesa com tarifa | BRL | 10 | — |
+| Conta de origem | BRL | — | 5.010 |
+| Conta de destino | USD | 1.000 | — |
+| Conversão interna em dólares | USD | — | 1.000 |
+
+O principal de R$ 5.000 corresponde a US$ 1.000. A tarifa permanece separada da taxa. Mesmo que ambas as partidas em USD fossem alteradas para US$ 900, o lançamento continuaria balanceado por moeda. Validar também os valores liquidados contra a taxa informada, quando conhecida, e a evidência de cada ponta.
+
+### Recomendação para validação
+
+**Opção B.** Vincular as partidas de conversão, preservar valores, direção da taxa, origem e data de efeito. Excluir as contas técnicas dos recursos próprios, das receitas e das despesas de consumo. Não apresentar o principal de uma transferência própria como receita ou despesa.
+
+Em uma [liquidação](../adr/ADR-029.md) de uma obrigação em USD paga em BRL, preservar o valor que saiu da conta em BRL e o montante baixado em USD. Controlar cada residual na moeda correspondente.
+
+A primeira validação trata apenas do balanceamento. A ARQ-05.17 ainda deve detalhar diferenças cambiais, taxas de consolidação, cotações ausentes e conversões entre datas distintas. Precisão, encargos e transferências seguem nas questões 05.18 a 05.20.
 
 ## Diretrizes de entrada
 
