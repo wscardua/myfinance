@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.14 aprovadas · ARQ-05.15 pendente** · v1.15 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.15 aprovadas · ARQ-05.16 pendente** · v1.16 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -366,7 +366,7 @@ As questões 05.15, 05.16, 05.18 e 05.19 detalharão faturas, baixas parciais, a
 
 ## ARQ-05.15 — Como organizar cartões, limites e faturas?
 
-**Pendente de aprovação.** A [FEATURE 09](../features/FEATURE-09.md) requer cartões físicos e virtuais, limites individuais ou compartilhados e faturas por ciclo. A escolha define a unidade de cobrança e a relação com os instrumentos de compra.
+A [FEATURE 09](../features/FEATURE-09.md) requer cartões físicos e virtuais, limites individuais ou compartilhados e faturas por ciclo. A escolha define a unidade de cobrança e a relação com os instrumentos de compra.
 
 | Alternativa | Estrutura | Consequência |
 |---|---|---|
@@ -379,7 +379,7 @@ Considere um limite compartilhado de R$ 5.000, sem saldo anterior. O físico reg
 
 Um pagamento parcial de R$ 500 reduz a obrigação total para R$ 1.000. Restam R$ 200 da fatura e R$ 800 futuros, sem novos encargos. A recomposição do limite depende da informação ou regra do emissor. O limite disponível não compõe o saldo bancário.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-028](../adr/ADR-028.md)
 
 **Opção B.** Separar a conta de crédito da conta bancária usada para pagar a fatura. Preservar a identidade dos instrumentos e os vínculos históricos. Consolidar o limite compartilhado uma única vez e aplicar as permissões por recurso da [REV-04](REVIEW.md).
 
@@ -389,6 +389,28 @@ Um pagamento parcial de R$ 500 reduz a obrigação total para R$ 1.000. Restam R
 - Em compras internacionais, preservar valor e moeda originais, valor faturado, taxa e encargos quando conhecidos. Identificar estimativas até a confirmação do emissor.
 
 A alocação de pagamentos parciais, o câmbio e os encargos seguem para 05.16, 05.17 e 05.19. As regras específicas por emissor serão refinadas na FEATURE 09.
+
+## ARQ-05.16 — Como alocar pagamentos e recebimentos parciais?
+
+**Pendente de aprovação.** A [FEATURE 08](../features/FEATURE-08.md) exige baixas totais e parciais. Uma liquidação registra a movimentação efetiva de caixa. A alocação informa quais compromissos ela reduz. A [conciliação](../adr/ADR-025.md) identifica qual evidência externa corresponde ao movimento.
+
+| Alternativa | Representação | Consequência |
+|---|---|---|
+| A · Baixa por compromisso | Cada baixa pertence a um compromisso. Um pagamento agrupado exige várias baixas internas conciliadas com a mesma linha bancária. | Menos entidades, mas exige agrupar as baixas para reconstruir ou reverter o pagamento original. |
+| B · Liquidação com alocações | Uma liquidação distribui seu valor entre um ou mais compromissos. Cada compromisso aceita várias liquidações. | Preserva o movimento original. Exige controlar os resíduos e a concorrência nos dois lados. |
+
+### Exemplo · Um débito para duas obrigações
+
+O usuário confirma que um débito de R$ 750 paga R$ 500 da obrigação A e R$ 250 da obrigação B, inicialmente de R$ 400. A fica quitada, B permanece com R$ 150 em aberto e o débito pode estar 100% conciliado. Uma nova baixa de R$ 150 quita B. Não há nova despesa se o fato já foi reconhecido.
+
+### Recomendação para validação
+
+**Opção B.** Preservar a identidade do movimento. Em uma mesma moeda, o valor liquidado deve igualar a soma alocada mais o valor ainda sem destinação. Limitar cada alocação ao saldo ajustado do compromisso. Registrar descontos, juros e multas separadamente. Uma dívida de R$ 500 com desconto confirmado de R$ 20 pode ser quitada com R$ 480 de caixa.
+
+- Usar a destinação comprovada ou confirmada pelo usuário. Em uma fatura de cartão, alocar à fatura sem presumir a ordem de quitação de cada compra.
+- Para um pagamento real de R$ 520 diante de R$ 500 devidos, preservar a saída integral. Tratar os R$ 20 como crédito quando comprovado ou como diferença a esclarecer. Não quitar outro compromisso automaticamente.
+- Validar alocações atomicamente e impedir duplicidade e sobrealocação concorrente. Corrigir a destinação sem repetir o movimento de caixa. Se o próprio pagamento for revertido, reavaliar alocações e conciliações conforme o [ADR-024](../adr/ADR-024.md).
+- Aplicar a mesma estrutura aos recebimentos. As regras cambiais e de encargos permanecem nas questões 05.17 e 05.19.
 
 ## Diretrizes de entrada
 

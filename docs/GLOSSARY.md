@@ -1,11 +1,15 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.13 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.14 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
 | Workspace | Espaço financeiro individual ou compartilhado e unidade principal de isolamento. |
 | Conta financeira | Conta ou carteira apresentada ao usuário. |
+| Conta de crédito | Relação com o emissor que reúne obrigações e faturas de um ou mais cartões. |
+| Cartão | Instrumento físico ou virtual que identifica a origem de uma compra e pode ser substituído sem encerrar a conta de crédito. |
+| Limite compartilhado | Capacidade de crédito comum a vários instrumentos ou contas. Tetos individuais restringem o uso e não ampliam o total. |
+| Fatura | Conjunto de cobranças, ajustes e créditos de uma conta de crédito em um ciclo. |
 | Conta contábil | Classificador interno de débitos e créditos no modelo de partidas dobradas. Pode representar despesa ou obrigação. |
 | Operação financeira (`FinancialOperation`) | Referência de negócio que agrupa zero ou mais lançamentos contábeis. |
 | Lançamento contábil (`JournalEntry`) | Registro balanceado de um fato reconhecido, persistido atomicamente com duas ou mais partidas. |
