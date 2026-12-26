@@ -1,8 +1,8 @@
 # Catálogo funcional
 
-**Escopo selecionado** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Escopo selecionado** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
-A V1.0 inclui 28 das 31 funcionalidades, sendo 17 fundamentais e 11 diferenciais inteligentes. A profundidade será definida no refinamento. Os itens adiados preservam o escopo futuro. Consulte as [quatro questões abertas](PENDING.md).
+A V1.0 inclui 28 das 31 funcionalidades, sendo 17 fundamentais e 11 diferenciais inteligentes. A profundidade será definida no refinamento. Os itens adiados preservam o escopo futuro. Consulte as [três questões abertas](PENDING.md).
 
 ## GRUPO 1 — VISÃO FINANCEIRA
 

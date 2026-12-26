@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**30 ADRs consolidados** · v1.18 · 26/12/2026 · [Índice](../INDEX.md)
+**31 ADRs consolidados** · v1.19 · 26/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e nas questões ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e nas questões ARQ-05.01 a ARQ-05.16, ARQ-05.17.1 e ARQ-05.17.2. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -34,3 +34,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e nas questõe
 - [ADR-028 — Contas de crédito, cartões, limites e faturas](ADR-028.md) · ARQ-05.15
 - [ADR-029 — Liquidações independentes e alocações N:M](ADR-029.md) · ARQ-05.16
 - [ADR-030 — Balanceamento independente por moeda](ADR-030.md) · ARQ-05.17.1
+- [ADR-031 — Gestão cambial global e por workspace](ADR-031.md) · ARQ-05.17.2

@@ -1,10 +1,10 @@
 # FEATURE 02 e FEATURE 29 — Questões para refinamento
 
-**Pendentes** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**3 pendentes · 1 aprovada** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
-A REV-10 aprova a separação dos escopos de cadastro. A política de cada entidade continua em aberto.
+A REV-10 aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
-As perguntas abaixo ainda não foram respondidas formalmente.
+As questões 1, 2 e 4 permanecem em aberto.
 
 1. Uma conta poderá possuir subcontas para organização dos
    recursos, inclusive na mesma moeda?
@@ -19,7 +19,7 @@ As perguntas abaixo ainda não foram respondidas formalmente.
 3. As taxas cambiais deverão ser atualizadas automaticamente
    e também aceitar informação manual?
 
-   Recomendação anterior: sim.
+   **Sim, aprovada em 26/12/2026.** Coleta automática e entrada manual autorizada conforme o [ADR-031](../adr/ADR-031.md).
 
 4. O catálogo de instituições deverá possuir instituições
    globais e cadastros personalizados pelo usuário?

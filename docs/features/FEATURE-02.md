@@ -1,6 +1,6 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
 - Cadastro de instituições financeiras.
 - Cadastro e alteração de contas.
@@ -27,6 +27,6 @@
 - Personalização de nome, ícone e cor.
 - Análise inteligente de movimentações.
 
-[Questões em aberto](PENDING.md) prevalecem sobre a lista preliminar.
+[Gestão cambial aprovada](../adr/ADR-031.md) · [Questões de refinamento](PENDING.md)
 
 [Catálogo](INDEX.md)

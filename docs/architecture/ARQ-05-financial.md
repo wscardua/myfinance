@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1 aprovadas · ARQ-05.17.2 pendente** · v1.18 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.16, ARQ-05.17.1 e ARQ-05.17.2 aprovadas · ARQ-05.17.3 pendente** · v1.19 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -447,14 +447,14 @@ A primeira validação trata apenas do balanceamento. A ARQ-05.17 ainda deve det
 
 ### ARQ-05.17.2 — Como administrar moedas e taxas de câmbio?
 
-**Pendente de aprovação.** A proposta inclui a [questão funcional 3](../features/PENDING.md) sobre atualização automática e entrada manual. A [FEATURE 31](../features/FEATURE-31.md) reúne as configurações de moedas e fontes. O motor Financial valida e aplica os valores.
+A decisão resolve a [questão funcional 3](../features/PENDING.md) sobre atualização automática e entrada manual. A [FEATURE 31](../features/FEATURE-31.md) reúne as configurações de moedas e fontes. O motor Financial valida e aplica os valores.
 
 | Opção | Política de referência | Consequência |
 |---|---|---|
 | A · Referência centralizada | Uma política global seleciona cotações automáticas. A informação manual fica restrita à operação específica. | Simplifica a administração. O workspace depende da cobertura da política global para avaliações próprias. |
 | B · Referências globais e locais | Combinar coleta automática global com cotações manuais de referência por workspace e taxas próprias de cada operação. | Permite cobrir necessidades locais. Exige escopo, vigência, prioridade e histórico explícitos. |
 
-#### Recomendação para validação
+#### Decisão aprovada · [ADR-031](../adr/ADR-031.md)
 
 **Opção B.** Administrar globalmente o catálogo ISO 4217, a ativação de moedas e as fontes habilitadas. Preservar consultas históricas após a desativação. Coletar por par e periodicidade configurada, com deduplicação e monitoramento. A escolha de provedores permanece aberta.
 
@@ -465,9 +465,34 @@ A primeira validação trata apenas do balanceamento. A ARQ-05.17 ainda deve det
 
 Exemplo hipotético para USD → BRL. Uma compra de US$ 100 liquidada a 5,12 sem encargos debita R$ 512. A referência automática de 5,00 ou uma referência local de 5,08 podem valorar um saldo de US$ 100 em R$ 500 ou R$ 508. Nenhuma altera o débito de R$ 512.
 
+### ARQ-05.17.3 — Como alocar liquidações entre moedas?
+
+**Pendente de aprovação.** O [ADR-029](../adr/ADR-029.md) permite distribuir uma movimentação entre vários compromissos. O [ADR-030](../adr/ADR-030.md) exige conferir as duas pontas. Resta escolher a granularidade do vínculo cambial.
+
+| Alternativa | Representação | Consequência |
+|---|---|---|
+| A · Uma conversão por liquidação | Todas as alocações compartilham um par e uma taxa. | Simples para pagamentos homogêneos. Um débito com vários pares ou taxas exige subdivisões internas para preservar sua relação com o extrato. |
+| B · Conversão vinculada às alocações | Cada alocação entre moedas preserva o principal na moeda de caixa e o valor baixado na moeda do compromisso. Alocações com as mesmas condições podem compartilhar uma conversão. | Mantém um único movimento bancário e comporta taxas distintas. Exige validar os totais de cada conversão e impedir dupla contagem de encargos. |
+
+#### Exemplo · Duas baixas de uma obrigação de US$ 1.000
+
+Valores hipotéticos com tarifa adicional discriminada em reais. Cada linha representa uma liquidação confirmada.
+
+| Baixa | Taxa em BRL por USD | Principal em BRL | Tarifa em BRL | Débito em BRL | Baixa em USD | Em aberto em USD |
+|---|---:|---:|---:|---:|---:|---:|
+| Primeira | 5,00 | 2.000 | 10 | 2.010 | 400 | 600 |
+| Segunda | 5,20 | 3.120 | 15 | 3.135 | 600 | 0 |
+
+As duas opções cobrem o exemplo. A diferença aparece quando um único débito de R$ 2.100, sem encargos, paga US$ 300 a R$ 5 por dólar e EUR 100 a R$ 6 por euro. Com B, uma liquidação possui duas alocações de R$ 1.500 e R$ 600. O extrato continua apresentando um único débito.
+
+#### Recomendação para validação
+
+**Opção B.** Na moeda de caixa, conferir a soma do principal alocado, dos encargos incluídos no movimento e de eventual residual sem destinação. Na moeda de cada compromisso, controlar a baixa e o saldo pendente. Ligar a conversão a taxas e evidências confirmadas conforme o [ADR-031](../adr/ADR-031.md). Não presumir quitação por uma referência estimada.
+
+Se as pontas ocorrerem em dias diferentes, propor lançamentos balanceados por data, vinculados pela conversão e por uma conta transitória até a confirmação da outra ponta. Preservar as datas de efeito e de conhecimento. Uma reentrega da confirmação não pode gerar nova baixa.
+
 #### Próximas subdecisões
 
-- ARQ-05.17.3 — Conversões e liquidações entre moedas.
 - ARQ-05.17.4 — Variações e diferenças cambiais.
 - ARQ-05.17.5 — Consolidação financeira multimoedas.
 - ARQ-05.17.6 — Histórico e indisponibilidade de cotações.
