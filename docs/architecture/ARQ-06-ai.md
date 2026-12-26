@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.24 aprovadas · ARQ-06.25 pendente** · v1.24 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.25 aprovadas · ARQ-06.26 pendente** · v1.25 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -436,18 +436,33 @@ Por exemplo, em um contrato fictício, indicar a página 2 junto à data de venc
 
 ## ARQ-06.25 — Como responder quando fontes autorizadas divergem?
 
-**Pendente de aprovação.** O [ADR-079](../adr/ADR-079.md) vincula cada informação à sua fonte. A questão surge quando dois trechos autorizados indicam dados diferentes sobre o mesmo fato e as evidências disponíveis não permitem determinar qual se aplica.
+O [ADR-079](../adr/ADR-079.md) vincula cada informação à sua fonte. A questão surge quando dois trechos autorizados indicam dados diferentes sobre o mesmo fato e as evidências disponíveis não permitem determinar qual se aplica.
 
 | Opção | Resposta | Consequência |
 |---|---|---|
 | A · Pedir esclarecimento primeiro | Informar que há divergência, identificar as fontes e perguntar qual documento o usuário pretende consultar antes de apresentar os dados conflitantes. | Reduz o risco de leitura apressada, mas exige outra interação para comparar os dados. |
 | B · Apresentar a divergência | Mostrar os dados lado a lado com as respectivas referências e explicar o que falta para resolver a dúvida. | Facilita a conferência imediata. Exige distinguir claramente os dados encontrados da conclusão ainda incerta. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-080](../adr/ADR-080.md)
 
-**Opção B.** Conferir se os trechos se referem ao mesmo objeto e período. Se a divergência persistir, apresentar cada informação com sua origem autorizada e explicitar a incerteza. Evitar escolher uma versão pela data de upload. Solicitar esclarecimento quando a tarefa exigir um único dado. Preservar os demais resultados fundamentados.
+**Opção B.** Conferir se os trechos se referem ao mesmo objeto e período. Se a divergência persistir, apresentar os dados lado a lado com as respectivas fontes autorizadas e explicitar a incerteza. Evitar escolher uma versão pela data de upload. Solicitar esclarecimento quando a tarefa exigir um único dado. Preservar os demais resultados fundamentados.
 
 Por exemplo, se duas cópias de um contrato indicarem vencimentos nos dias 5 e 10 e não houver evidência de qual versão está vigente, mostrar as duas datas com suas páginas. Antes de preparar um agendamento, perguntar qual data utilizar. Manter a [prévia e a confirmação explícita](../adr/ADR-046.md).
+
+## ARQ-06.26 — Como ajudar quando o comprovante diverge do lançamento contabilizado?
+
+**Pendente de aprovação.** O [ADR-080](../adr/ADR-080.md) trata das diferenças entre documentos. Aqui, uma fonte é o registro de Financial e a outra é um comprovante autorizado. As duas opções preservam o [histórico contabilizado](../adr/ADR-024.md) e identificam a origem de cada valor.
+
+| Opção | Assistência | Consequência |
+|---|---|---|
+| A · Exibir a diferença | Mostrar os dois valores e permitir abrir o lançamento e o comprovante. | Simplifica o fluxo. O usuário investiga a causa por conta própria. |
+| B · Oferecer conferência guiada | Além de exibir os valores, oferecer ajuda para verificar o vínculo e a composição do pagamento. | Ajuda a distinguir erro de registro de pagamento parcial ou agrupado. Exige consultar dados autorizados e lidar com vínculos incertos. |
+
+### Recomendação para validação
+
+**Opção B.** Por exemplo, se o comprovante indicar R$ 980 e o lançamento registrar R$ 1.000, mostrar os dois valores e oferecer a conferência. Se o usuário aceitar, verificar se os registros se referem à mesma operação, moeda e período. Consultar os vínculos de [conciliação](../adr/ADR-025.md) e solicitar ao motor financeiro os cálculos aplicáveis. Se faltar evidência, indicar o que permanece em aberto.
+
+Evitar presumir que o lançamento está errado. Só preparar uma correção se o usuário solicitar e os dados forem suficientes. Exigir a [prévia e a confirmação explícita](../adr/ADR-046.md) e preservar o original conforme o ADR-024.
 
 ## Pauta proposta para as próximas decisões
 
