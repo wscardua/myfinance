@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.12 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.13 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -22,6 +22,8 @@
 | Ocorrência | Instância identificável de uma série. Reagendar o vencimento preserva sua identidade. |
 | Exceção de recorrência | Alteração específica de uma ocorrência que preserva a regra das demais. |
 | Janela móvel | Horizonte configurável em que as ocorrências futuras ficam persistidas. O sistema projeta as mais distantes sob demanda. |
+| Plano de parcelamento | Condições e cronograma de uma operação de origem, com histórico das alterações. |
+| Parcela | Parte identificável do valor contratado, com vencimento e vínculos próprios. Sua cobrança e sua liquidação podem ocorrer em datas diferentes. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
 | Liquidação | Efetivação total ou parcial do pagamento ou recebimento. |
 | Estado financeiro | Composição do ciclo de vida, liquidação, vencimento, conciliação e reversão na granularidade aplicável a cada dimensão. |

@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.13 aprovadas · ARQ-05.14 pendente** · v1.14 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.14 aprovadas · ARQ-05.15 pendente** · v1.15 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -336,7 +336,7 @@ Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro te
 
 ## ARQ-05.14 — Como representar um parcelamento?
 
-**Pendente de aprovação.** Uma compra parcelada origina um compromisso com prazo definido. A [recorrência](../adr/ADR-026.md) gera compromissos sucessivos. A decisão trata do cronograma de compras com total e quantidade de parcelas conhecidos, inclusive na [FEATURE 09](../features/FEATURE-09.md).
+Uma compra parcelada origina um compromisso com prazo definido. A [recorrência](../adr/ADR-026.md) gera compromissos sucessivos. A decisão trata do cronograma de compras com total e quantidade de parcelas conhecidos, inclusive na [FEATURE 09](../features/FEATURE-09.md).
 
 | Alternativa | Representação | Consequência |
 |---|---|---|
@@ -353,7 +353,7 @@ Suponha um serviço integralmente consumido em janeiro, com faturas pagas de fev
 | 2/3 | R$ 333,33 | R$ 333,33 |
 | 3/3 | R$ 333,33 | R$ 0,00 |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-027](../adr/ADR-027.md)
 
 **Opção B.** Preservar o cronograma confirmado pelo fornecedor ou emissor. Na ausência de valores individuais, distribuir as unidades monetárias mínimas restantes pelas primeiras parcelas, uma por parcela, e identificar os valores como previstos. Conferir se a soma corresponde ao total parcelado na mesma moeda. Tratar divergências explicitamente.
 
@@ -363,6 +363,32 @@ Suponha um serviço integralmente consumido em janeiro, com faturas pagas de fev
 - O período de consumo determina a competência. Serviços prestados ao longo de vários meses podem ter reconhecimento distribuído independentemente do cronograma de cobrança.
 
 As questões 05.15, 05.16, 05.18 e 05.19 detalharão faturas, baixas parciais, arredondamento e encargos. Financiamentos da FEATURE 10 continuam adiados.
+
+## ARQ-05.15 — Como organizar cartões, limites e faturas?
+
+**Pendente de aprovação.** A [FEATURE 09](../features/FEATURE-09.md) requer cartões físicos e virtuais, limites individuais ou compartilhados e faturas por ciclo. A escolha define a unidade de cobrança e a relação com os instrumentos de compra.
+
+| Alternativa | Estrutura | Consequência |
+|---|---|---|
+| A · Cartão como unidade de cobrança | Vincular ciclo, limite e fatura ao cartão principal. Vincular cartões dependentes a ele. | Menos conceitos iniciais. Trocar o cartão principal ou compartilhar limite entre faturas distintas exige regras adicionais. |
+| B · Conta de crédito, instrumentos e limite separados | A conta de crédito reúne obrigações e faturas. Os cartões identificam a origem das compras. Um limite pode atender uma ou várias contas de crédito, com tetos individuais opcionais. | Preserva a continuidade da fatura quando um cartão é substituído. Exige validar vínculos e contabilizar cada comprometimento uma única vez. |
+
+### Exemplo · Uma fatura e dois cartões
+
+Considere um limite compartilhado de R$ 5.000, sem saldo anterior. O físico registra R$ 300 à vista e o virtual R$ 1.200 em três parcelas iguais, com a primeira neste ciclo. Supondo que o emissor comprometa o valor integral na compra, o limite comprometido é R$ 1.500, o disponível estimado é R$ 3.500, a fatura atual soma R$ 700 e as duas parcelas futuras somam R$ 800.
+
+Um pagamento parcial de R$ 500 reduz a obrigação total para R$ 1.000. Restam R$ 200 da fatura e R$ 800 futuros, sem novos encargos. A recomposição do limite depende da informação ou regra do emissor. O limite disponível não compõe o saldo bancário.
+
+### Recomendação para validação
+
+**Opção B.** Separar a conta de crédito da conta bancária usada para pagar a fatura. Preservar a identidade dos instrumentos e os vínculos históricos. Consolidar o limite compartilhado uma única vez e aplicar as permissões por recurso da [REV-04](REVIEW.md).
+
+- Projetar o ciclo por fechamento e vencimento. Manter a data da compra separada da data de processamento. Conciliar a fatura prevista com a efetiva e revisar divergências, especialmente perto do fechamento.
+- Vincular os itens às compras, [parcelas](../adr/ADR-027.md), encargos e créditos. Fechar a fatura não reconhece novamente despesas. Registrar pagamentos como liquidações da obrigação, com conciliação independente dos itens.
+- Distinguir total fechado, pagamentos, créditos aplicados, saldo em aberto e parcelas futuras. Evitar duplicação na projeção de caixa. Preservar a evidência de estornos e a destinação dos créditos.
+- Em compras internacionais, preservar valor e moeda originais, valor faturado, taxa e encargos quando conhecidos. Identificar estimativas até a confirmação do emissor.
+
+A alocação de pagamentos parciais, o câmbio e os encargos seguem para 05.16, 05.17 e 05.19. As regras específicas por emissor serão refinadas na FEATURE 09.
 
 ## Diretrizes de entrada
 
