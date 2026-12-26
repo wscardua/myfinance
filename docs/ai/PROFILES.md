@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -114,7 +114,7 @@ os documentos.
 
 - Quantidade de trechos.
 - Limite de tokens.
-- Preservação de fontes.
+- Preservação de fontes. Manter o vínculo de cada trecho com o documento e a página quando disponível, conforme o [ADR-079](../adr/ADR-079.md).
 
 **Inteligência**
 

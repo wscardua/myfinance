@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.23 aprovadas · ARQ-06.24 pendente** · v1.23 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.24 aprovadas · ARQ-06.25 pendente** · v1.24 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -421,18 +421,33 @@ Verificar se a preferência é aplicável e se o usuário continua autorizado a 
 
 ## ARQ-06.24 — Como relacionar as afirmações da resposta às fontes documentais?
 
-**Pendente de aprovação.** A [FEATURE 28](../features/FEATURE-28.md) exige referências às fontes e páginas. As duas opções usam trechos autorizados conforme o [perfil documental](../ai/PROFILES.md) e indicam quando faltam evidências. A decisão trata de como mostrar ao usuário qual trecho sustenta cada informação.
+A [FEATURE 28](../features/FEATURE-28.md) exige referências às fontes e páginas. As duas opções usam trechos autorizados conforme o [perfil documental](../ai/PROFILES.md) e indicam quando faltam evidências. A decisão trata de como mostrar ao usuário qual trecho sustenta cada informação.
 
 | Opção | Referências | Consequência |
 |---|---|---|
 | A · Lista ao final | Reunir os documentos e as páginas consultadas ao fim da resposta. | Simplifica a leitura de respostas curtas. Exige localizar a origem de cada informação quando há várias fontes. |
 | B · Referências junto às afirmações | Vincular cada informação relevante ao documento e à página que a sustentam. | Facilita a conferência. Exige manter a associação com os trechos durante a geração e validar as referências no servidor. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-079](../adr/ADR-079.md)
 
-**Opção B.** O servidor verifica se cada referência corresponde a um trecho recuperado e ainda autorizado e obtém o documento e a página dos metadados disponíveis. Revalidar o acesso ao abrir a fonte. Se faltar suporte para uma parte da resposta, explicitar a lacuna e apresentar apenas as informações fundamentadas. A existência da referência, por si só, não garante que a interpretação esteja correta.
+**Opção B.** Exibir as fontes junto a cada informação relevante. O servidor verifica se cada referência corresponde a um trecho recuperado e ainda autorizado e obtém o documento e a página dos metadados disponíveis. Rejeitar referências inventadas. Permitir abrir a fonte na página indicada quando disponível, revalidando o acesso. Se faltar suporte para uma parte da resposta, explicitar a lacuna e apresentar apenas as informações fundamentadas. A existência da referência, por si só, não garante que a interpretação esteja correta.
 
 Por exemplo, em um contrato fictício, indicar a página 2 junto à data de vencimento e a página 5 junto à multa. Se os trechos disponíveis só comprovarem o vencimento, informar que não foi possível verificar a multa. O detalhamento da recuperação por tipo documental permanece na ARQ-08.
+
+## ARQ-06.25 — Como responder quando fontes autorizadas divergem?
+
+**Pendente de aprovação.** O [ADR-079](../adr/ADR-079.md) vincula cada informação à sua fonte. A questão surge quando dois trechos autorizados indicam dados diferentes sobre o mesmo fato e as evidências disponíveis não permitem determinar qual se aplica.
+
+| Opção | Resposta | Consequência |
+|---|---|---|
+| A · Pedir esclarecimento primeiro | Informar que há divergência, identificar as fontes e perguntar qual documento o usuário pretende consultar antes de apresentar os dados conflitantes. | Reduz o risco de leitura apressada, mas exige outra interação para comparar os dados. |
+| B · Apresentar a divergência | Mostrar os dados lado a lado com as respectivas referências e explicar o que falta para resolver a dúvida. | Facilita a conferência imediata. Exige distinguir claramente os dados encontrados da conclusão ainda incerta. |
+
+### Recomendação para validação
+
+**Opção B.** Conferir se os trechos se referem ao mesmo objeto e período. Se a divergência persistir, apresentar cada informação com sua origem autorizada e explicitar a incerteza. Evitar escolher uma versão pela data de upload. Solicitar esclarecimento quando a tarefa exigir um único dado. Preservar os demais resultados fundamentados.
+
+Por exemplo, se duas cópias de um contrato indicarem vencimentos nos dias 5 e 10 e não houver evidência de qual versão está vigente, mostrar as duas datas com suas páginas. Antes de preparar um agendamento, perguntar qual data utilizar. Manter a [prévia e a confirmação explícita](../adr/ADR-046.md).
 
 ## Pauta proposta para as próximas decisões
 
