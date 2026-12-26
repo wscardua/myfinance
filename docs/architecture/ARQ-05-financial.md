@@ -1,12 +1,12 @@
 # ARQ-05 — Motor financeiro
 
-**ARQ-05.01 a ARQ-05.35 aprovadas · ARQ-05.36 pendente** · v1.43 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.36 aprovadas · encerramento em validação** · v1.44 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
-As 29 questões originais têm decisões individuais aprovadas nos [ADRs 013 a 048](../adr/INDEX.md). A questão 05.06 reúne duas decisões e a 05.17 reúne sete. As alternativas e pendências descritas durante a análise registram o contexto de cada escolha. As decisões posteriores complementam as anteriores.
+A [revisão das 36 questões](ARQ-05-review.md) reúne 43 ADRs. As 29 questões originais têm decisões individuais aprovadas nos [ADRs 013 a 048](../adr/INDEX.md). A questão 05.06 reúne duas decisões e a 05.17 reúne sete. As alternativas e pendências descritas durante a análise registram o contexto de cada escolha. As decisões posteriores complementam as anteriores.
 
-- **Integridade financeira.** Cada fato usa partidas balanceadas por moeda. Uma baixa reduz o compromisso sem repetir a despesa. O saldo atual deve ser reconstruível a partir do livro, inclusive após correções e mudanças de fuso.
+- **Integridade financeira.** Cada efeito monetário é balanceado por moeda e cada efeito de quantidade por ativo. Uma baixa reduz o compromisso sem repetir a despesa. O saldo atual deve ser reconstruível a partir do livro, inclusive após correções e mudanças de fuso.
 - **Planejamento e IA.** A cobertura explícita evita deduzir duas vezes um compromisso reservado. Projeções e prévias não alteram o caixa. A confirmação de uma proposta exige autorização atual e execução idempotente.
 - **Escopo.** As [questões funcionais 1 e 4](../features/PENDING.md) seguem abertas. As FEATURES 10 e 11 continuam adiadas. Os critérios da [L07](GAPS.md) ainda precisam de verificação no produto.
 
@@ -14,7 +14,7 @@ O encerramento conceitual do conjunto aguarda validação do proprietário antes
 
 ### Extensão de escopo aprovada · FEATURE 32
 
-A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. O [ADR-052](../adr/ADR-052.md) reúne os efeitos de cada negociação. O [ADR-053](../adr/ADR-053.md) trata das transferências e taxas. O [ADR-054](../adr/ADR-054.md) define as cotações manuais e a avaliação. A ARQ-05.36 discute a integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
+A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. O [ADR-052](../adr/ADR-052.md) reúne os efeitos de cada negociação. O [ADR-053](../adr/ADR-053.md) trata das transferências e taxas. O [ADR-054](../adr/ADR-054.md) define as cotações manuais e a avaliação. O [ADR-055](../adr/ADR-055.md) vincula partidas auxiliares de quantidade aos efeitos monetários e define a consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -841,7 +841,7 @@ A [FEATURE 32](../features/FEATURE-32.md) exige distinguir o ativo do local onde
 
 Por exemplo, 0,03 BTC na corretora e 0,02 BTC na carteira pessoal somam 0,05 BTC quando ambos representam o mesmo ativo confirmado e as duas carteiras estão autorizadas. Dois tokens com símbolo igual e contratos diferentes mantêm posições independentes.
 
-O vínculo entre quantidades e [partidas monetárias](../adr/ADR-030.md), a precisão por ativo, as taxas e os preços manuais ainda requerem detalhamento. A decisão de identidade não define esses mecanismos.
+As questões 05.32 a 05.36 complementam a identidade com precisão, negociações, taxas, avaliação e partidas de quantidade.
 
 ## ARQ-05.31 — Como organizar carteiras, redes e locais de armazenamento?
 
@@ -890,7 +890,7 @@ A [FEATURE 32](../features/FEATURE-32.md) registra manualmente operações reali
 
 **Opção B.** Reutilizar a [operação financeira](../adr/ADR-015.md) com quantidades, unidades, contas ou carteiras, datas e referências de origem por ponta. Preservar a [precisão de cada ativo](../adr/ADR-051.md) e discriminar [taxas](../adr/ADR-038.md) sem descontá-las duas vezes. Vincular movimentos já importados em vez de repetir o efeito. Manter as datas de liquidação efetivas quando forem distintas. Registrar o preço unitário quando conhecido. Se a taxa for paga em um terceiro ativo, atualizar também essa posição. Aplicar [idempotência](../adr/ADR-044.md) e [reversões vinculadas](../adr/ADR-024.md).
 
-Na compra, associar a saída monetária à entrada do ativo. Na venda, associar a saída do ativo ao recebimento líquido. Em uma troca direta, registrar os dois ativos sem criar uma movimentação bancária pela avaliação em reais. A representação das partidas no livro permanece para a ARQ-05.36.
+Na compra, associar a saída monetária à entrada do ativo. Na venda, associar a saída do ativo ao recebimento líquido. Em uma troca direta, registrar os dois ativos sem criar uma movimentação bancária pela avaliação em reais. O [ADR-055](../adr/ADR-055.md) define a representação das partidas no livro.
 
 ### Exemplo hipotético · Taxa retida na troca
 
@@ -936,14 +936,14 @@ Com 0,05 BTC, preço manual de US$ 80.000 por BTC e câmbio elegível de R$ 5,00
 
 ## ARQ-05.36 — Como integrar quantidades de criptoativos ao livro financeiro?
 
-**Pendente de aprovação.** As duas alternativas preservam o [livro lógico por workspace](../adr/ADR-014.md), a [reconstrução por partidas](../adr/ADR-016.md) e o [balanceamento por moeda](../adr/ADR-030.md). A decisão define onde representar as unidades dos ativos da [FEATURE 32](../features/FEATURE-32.md).
+As duas alternativas preservam o [livro lógico por workspace](../adr/ADR-014.md), a [reconstrução por partidas](../adr/ADR-016.md) e o [balanceamento por moeda](../adr/ADR-030.md). A decisão define onde representar as unidades dos ativos da [FEATURE 32](../features/FEATURE-32.md).
 
 | Opção | Representação | Consequência |
 |---|---|---|
 | A · Partidas generalizadas | Estender a estrutura comum para aceitar unidades monetárias e criptoativos, com balanceamento independente por unidade. | Uniformiza a consulta, mas exige revisar as regras e os contratos que hoje pressupõem uma moeda em cada partida. |
 | B · Partidas auxiliares de quantidade | Manter as partidas monetárias e vincular partidas de quantidade por ativo à mesma operação no domínio Financial. | Preserva os contratos monetários. Exige validar a correspondência entre os efeitos monetários e as quantidades. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-055](../adr/ADR-055.md)
 
 **Opção B.** Dentro do mesmo livro lógico, reconstruir a posição de cada carteira pelas partidas de quantidade válidas. Balancear por identidade de ativo com contrapartidas identificadas. Manter os saldos bancários nas partidas monetárias. Registrar atomicamente os efeitos de cada fato confirmado com [idempotência](../adr/ADR-044.md), preservando datas distintas de liquidação. Vincular movimentos importados sem repetir seus efeitos.
 

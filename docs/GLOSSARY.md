@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.40 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.41 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -13,6 +13,7 @@
 | Conta contábil | Classificador interno de débitos e créditos no modelo de partidas dobradas. Pode representar despesa ou obrigação. |
 | Operação financeira (`FinancialOperation`) | Referência de negócio que agrupa zero ou mais lançamentos contábeis. |
 | Lançamento contábil (`JournalEntry`) | Registro balanceado de um fato reconhecido, persistido atomicamente com duas ou mais partidas. |
+| [Partida auxiliar de quantidade](adr/ADR-055.md) | Registro de unidades de um ativo com contrapartida no mesmo ativo. Permite reconstruir a posição da carteira separadamente da avaliação monetária. |
 | Partida (`Posting`) | Débito ou crédito individual com conta contábil, valor e moeda. |
 | Disponível agora | Recursos próprios de uso imediato após bloqueios, sem crédito ou valores em trânsito. |
 | Comprometido até o corte | Valor confirmado ainda a pagar, incluindo vencidos e vencimentos até a data escolhida, inclusive. |
