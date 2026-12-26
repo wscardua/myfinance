@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.3 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.4 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.04 · Fonte oficial dos saldos](architecture/ARQ-05-financial.md). Três das 29 questões estão aprovadas conforme [ADR-013](adr/ADR-013.md), [ADR-014](adr/ADR-014.md) e [ADR-015](adr/ADR-015.md).
+**Próxima validação** — [ARQ-05.05 · Consulta do saldo atual](architecture/ARQ-05-financial.md). Quatro das 29 questões estão aprovadas conforme [ADR-013](adr/ADR-013.md), [ADR-014](adr/ADR-014.md), [ADR-015](adr/ADR-015.md) e [ADR-016](adr/ADR-016.md).
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -45,3 +45,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.01 aprovada com a opção B, partidas dobradas internas. ARQ-05.02 aberta para validação.
 - 26/12/2026 — ARQ-05.02 aprovada com a opção B, ledger lógico unificado por workspace. ARQ-05.03 aberta para validação.
 - 26/12/2026 — ARQ-05.03 aprovada com a opção B, estrutura de três níveis. ARQ-05.04 aberta para validação.
+- 26/12/2026 — ARQ-05.04 aprovada com a opção B, ledger como fonte oficial dos saldos registrados. ARQ-05.05 aberta para validação.

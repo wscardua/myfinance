@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.03 aprovadas · ARQ-05.04 pendente** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.04 aprovadas · ARQ-05.05 pendente** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -98,7 +98,7 @@ A operação financeira referencia os dados específicos de origem sem replicar 
 
 ## ARQ-05.04 — Qual é a fonte oficial do saldo registrado de uma conta?
 
-**Pendente de aprovação.** A decisão define qual registro interno prevalece diante de uma divergência para o mesmo workspace, conta, moeda e instante de corte. A forma de servir consultas pertence à ARQ-05.05.
+A decisão define qual registro interno prevalece diante de uma divergência para o mesmo workspace, conta, moeda e instante de corte. A forma de servir consultas pertence à ARQ-05.05.
 
 | Opção | Autoridade | Consequência |
 |---|---|---|
@@ -112,11 +112,31 @@ Uma conta bancária de ativo em BRL tem abertura de R$ 1.000, entrada de R$ 500 
 - Se uma visão interna indicar R$ 1.500, conferir primeiro o corte e os filtros. Confirmada a inconsistência da visão, reconstruí-la a partir das partidas. Criar outra saída de R$ 120 duplicaria o efeito.
 - Se o banco informar R$ 1.370, investigar a diferença de R$ 10 na [conciliação](../features/FEATURE-18.md). Uma tarifa ausente é uma hipótese. Só registrar um novo fato após validar sua origem e descartar duplicidade.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-016](../adr/ADR-016.md)
 
 **Opção B.** Usar o ledger como referência interna do saldo registrado. A aplicação pode manter visões derivadas para consulta. Um valor importado é evidência para conciliação. A existência de uma operação sem partidas, de uma previsão ou de uma simulação não altera o saldo registrado.
 
 Ficam abertas a materialização (05.05), a consulta histórica (05.06), as datas e estados elegíveis (05.07 a 05.09), as correções (05.11), o câmbio (05.17) e a distinção entre saldo livre e comprometido (05.22).
+
+## ARQ-05.05 — Como consultar o saldo atual?
+
+**Pendente de aprovação.** O [ADR-016](../adr/ADR-016.md) define a autoridade das partidas. Esta questão define o caminho de leitura para contas e dashboard.
+
+| Opção | Leitura e atualização | Custo ou risco |
+|---|---|---|
+| A · Cálculo sob demanda | Agregar as partidas elegíveis no PostgreSQL, agrupadas por conta autorizada e moeda. | Simplifica a escrita. O trabalho de leitura cresce com as partidas abrangidas pelo corte. |
+| B · Saldo materializado síncrono | Atualizar o saldo derivado de cada conta afetada na mesma transação das partidas. | Leitura direta. Exige controlar concorrência, reprocessamento e reconstrução, especialmente em importações e transferências. |
+| C · Saldo materializado assíncrono | Consumir eventos após o commit e identificar o corte processado. | Pode exibir valor anterior após uma operação. Exige deduplicação, detecção de atraso e leitura direta do ledger quando a atualização imediata for necessária. |
+
+### Recomendação para validação
+
+**Opção A inicialmente.** Centralizar no domínio Financial a consulta dos saldos registrados. Consultar em lote as contas autorizadas e preservar os totais separados por moeda. Uma conta sem partidas elegíveis deve aparecer com saldo zero. A consolidação cambial pertence à questão 05.17.
+
+Como critério proposto, após confirmar uma transferência, uma nova consulta ao banco primário deve refletir origem e destino no mesmo corte. Para uma transferência de R$ 500 com tarifa de R$ 5, a variação da origem é de −R$ 505 e a do destino é de +R$ 500. A opção C precisaria verificar se ambos os efeitos já estão disponíveis antes de servir essa leitura.
+
+Antes de adotar B, comparar latência P95 das consultas, CPU, leituras de páginas, tempo de gravação e espera por bloqueios com históricos representativos e importações concorrentes. Reavaliar se A exceder o orçamento de latência ou de recursos após otimização das consultas. Os limites serão definidos na ARQ-12. Nenhum benchmark foi executado.
+
+A consulta histórica continua na questão 05.06. A estratégia de leitura não substitui o controle transacional de concorrência da questão 05.25.
 
 ## Diretrizes de entrada
 
