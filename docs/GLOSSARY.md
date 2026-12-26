@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.11 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.12 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -18,6 +18,10 @@
 | Fluxo de caixa realizado | Entradas e saídas efetivas das contas incluídas no escopo da consulta. |
 | Resultado por competência | Receitas menos despesas atribuídas ao período econômico, independentemente da liquidação. |
 | Competência | Período ao qual se atribui o fato econômico. |
+| Regra de recorrência | Definição versionada da frequência, vigência e valor fixo ou estimado de uma série. |
+| Ocorrência | Instância identificável de uma série. Reagendar o vencimento preserva sua identidade. |
+| Exceção de recorrência | Alteração específica de uma ocorrência que preserva a regra das demais. |
+| Janela móvel | Horizonte configurável em que as ocorrências futuras ficam persistidas. O sistema projeta as mais distantes sob demanda. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
 | Liquidação | Efetivação total ou parcial do pagamento ou recebimento. |
 | Estado financeiro | Composição do ciclo de vida, liquidação, vencimento, conciliação e reversão na granularidade aplicável a cada dimensão. |

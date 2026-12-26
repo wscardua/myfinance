@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.12 aprovadas · ARQ-05.13 pendente** · v1.13 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.13 aprovadas · ARQ-05.14 pendente** · v1.14 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -313,7 +313,7 @@ Tratar separadamente reimportação, conciliação e lançamento ausente. Reproc
 
 ## ARQ-05.13 — Quando gerar os compromissos recorrentes?
 
-**Pendente de aprovação.** A [FEATURE 07](../features/FEATURE-07.md) abrange receitas e despesas fixas ou estimadas. A regra define frequência e vigência. Cada ocorrência representa um compromisso previsto. Somente fatos reconhecidos produzem partidas no ledger.
+A [FEATURE 07](../features/FEATURE-07.md) abrange receitas e despesas fixas ou estimadas. A regra define frequência e vigência. Cada ocorrência representa um compromisso previsto. Somente fatos reconhecidos produzem partidas no ledger.
 
 | Alternativa | Funcionamento | Consequência |
 |---|---|---|
@@ -322,9 +322,9 @@ Tratar separadamente reimportação, conciliação e lançamento ausente. Reproc
 
 ### Exemplo · Mudança de mensalidade
 
-Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro tem desconto individual confirmado para R$ 80. A mensalidade padrão aumenta para R$ 120 a partir de fevereiro. Na proposta B, a prévia mantém janeiro em R$ 100, destaca a exceção de fevereiro em R$ 80 e aplica R$ 120 a março e aos meses seguintes. Substituir a exceção exige escolha explícita.
+Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro tem desconto individual confirmado para R$ 80. A mensalidade padrão aumenta para R$ 120 a partir de fevereiro. Na opção B, a prévia mantém janeiro em R$ 100, destaca a exceção de fevereiro em R$ 80 e aplica R$ 120 a março e aos meses seguintes. Substituir a exceção exige escolha explícita.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-026](../adr/ADR-026.md)
 
 **Opção B.** O domínio Financial versiona a regra a partir da ocorrência escolhida. Automation agenda a reposição da janela. Planning usa a mesma regra e as exceções para projetar períodos além dela. A extensão da janela permanece configurável, sem prazo fixado nesta etapa.
 
@@ -333,6 +333,36 @@ Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro te
 - Suspender a geração no intervalo indicado ou encerrar a série a partir do corte escolhido. Excluir da projeção as previsões simples atingidas, preservando o histórico e submetendo compromissos já assumidos a revisão.
 - Para cada posição, priorizar a ocorrência existente sobre a projeção virtual. Considerar apenas o residual previsto após uma baixa parcial. Aplicar a [conciliação aprovada](../adr/ADR-025.md) para evitar registrar novamente pagamentos importados.
 - Usar padrões históricos para sugerir assinaturas e recorrências. Solicitar confirmação antes de ativar a série. Vencimento e geração de previsões não comprovam pagamento.
+
+## ARQ-05.14 — Como representar um parcelamento?
+
+**Pendente de aprovação.** Uma compra parcelada origina um compromisso com prazo definido. A [recorrência](../adr/ADR-026.md) gera compromissos sucessivos. A decisão trata do cronograma de compras com total e quantidade de parcelas conhecidos, inclusive na [FEATURE 09](../features/FEATURE-09.md).
+
+| Alternativa | Representação | Consequência |
+|---|---|---|
+| A · Cronograma calculado | Persistir as condições e calcular as parcelas futuras sob demanda. Registrar exceções, vínculos e parcelas movimentadas. | Menos registros iniciais. Antecipação, importação e conciliação exigem reconstruir a posição de cada parcela. |
+| B · Cronograma completo | Vincular à operação original um plano com todas as parcelas identificadas desde a confirmação. | Mais gravações iniciais. Cada parcela pode ser vinculada a uma fatura, antecipada ou ajustada com histórico. |
+
+### Exemplo · Compra de R$ 1.000 em três vezes sem juros
+
+Suponha um serviço integralmente consumido em janeiro, com faturas pagas de fevereiro a abril. Pelo [ADR-020](../adr/ADR-020.md), a despesa de janeiro é R$ 1.000. A obrigação é reconhecida uma vez. O cronograma distribui os vencimentos. A saída de caixa ocorre no pagamento das faturas.
+
+| Parcela | Valor previsto | Obrigação restante após o pagamento integral correspondente |
+|---|---:|---:|
+| 1/3 | R$ 333,34 | R$ 666,66 |
+| 2/3 | R$ 333,33 | R$ 333,33 |
+| 3/3 | R$ 333,33 | R$ 0,00 |
+
+### Recomendação para validação
+
+**Opção B.** Preservar o cronograma confirmado pelo fornecedor ou emissor. Na ausência de valores individuais, distribuir as unidades monetárias mínimas restantes pelas primeiras parcelas, uma por parcela, e identificar os valores como previstos. Conferir se a soma corresponde ao total parcelado na mesma moeda. Tratar divergências explicitamente.
+
+- Manter identidade estável por parcela. Reimportar uma parcela já vinculada deve preservar o registro existente. A inclusão na fatura não cria nova despesa. Na projeção de caixa, contar uma única vez as parcelas já incluídas em faturas.
+- Distinguir antecipação de vencimento de pagamento efetivo. Registrar descontos separadamente e preservar o cronograma anterior e as liquidações realizadas.
+- Vincular estornos à compra e alocar créditos conforme a evidência do emissor. Não presumir que um crédito de fatura cancela as parcelas futuras. Aplicar o [ADR-024](../adr/ADR-024.md).
+- O período de consumo determina a competência. Serviços prestados ao longo de vários meses podem ter reconhecimento distribuído independentemente do cronograma de cobrança.
+
+As questões 05.15, 05.16, 05.18 e 05.19 detalharão faturas, baixas parciais, arredondamento e encargos. Financiamentos da FEATURE 10 continuam adiados.
 
 ## Diretrizes de entrada
 
