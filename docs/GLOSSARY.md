@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.54 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.55 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -21,6 +21,7 @@
 | Reserva virtual | Destinação de recursos existentes a uma finalidade, com histórico próprio e sem movimentação bancária. |
 | Alocação de reserva | Valor destinado a uma reserva em uma conta e na moeda nativa desse saldo. |
 | Cobertura de compromisso | Valor explicitamente vinculado entre uma reserva e um compromisso para impedir a dupla dedução. |
+| [Instante de referência da análise](adr/ADR-083.md) | Data e hora de início que delimitam os dados conhecidos pela execução, independentemente do período analisado. As permissões são revalidadas a cada acesso. |
 | Saldo registrado | Resultado das partidas válidas do ledger para um workspace, uma conta, uma moeda e um corte definidos, incluindo a abertura. |
 | Saldo materializado | Resultado derivado mantido para leitura e reconstruível a partir do ledger. Na V1.0, o saldo atual é atualizado na mesma transação PostgreSQL que registra as partidas elegíveis. |
 | Ledger | Livro lógico único por workspace que reúne as partidas dos produtos financeiros. Cada recurso preserva suas permissões de acesso. |

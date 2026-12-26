@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.27 aprovadas · ARQ-06.28 pendente** · v1.27 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.28 aprovadas · ARQ-06.29 pendente** · v1.28 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -481,18 +481,33 @@ Revalidar permissões do workspace e dos recursos durante a execução e ao exib
 
 ## ARQ-06.28 — Como tratar dados alterados durante uma análise em segundo plano?
 
-**Pendente de aprovação.** Uma [análise extensa](../adr/ADR-082.md) pode atravessar uma importação de lançamentos ou a chegada de um comprovante. O período analisado pode ser o mesmo, embora as informações conhecidas pelo sistema mudem durante a execução.
+Uma [análise extensa](../adr/ADR-082.md) pode atravessar uma importação de lançamentos ou a chegada de um comprovante. O período analisado pode ser o mesmo, embora as informações conhecidas pelo sistema mudem durante a execução.
 
 | Opção | Dados considerados | Consequência |
 |---|---|---|
 | A · Atualizar durante a análise | Incorporar mudanças detectadas e recalcular as partes afetadas antes de concluir, dentro dos limites da tarefa. | Pode incluir dados mais recentes. Mudanças frequentes podem consumir o orçamento antes da conclusão. |
 | B · Fixar um instante de referência | Usar os dados conhecidos no início e identificar esse instante no resultado. Oferecer nova análise para incorporar mudanças posteriores. | Facilita conferir o resultado. Exige identificar versões das fontes e avisar sobre dados posteriores. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-083](../adr/ADR-083.md)
 
-**Opção B.** Distinguir o período analisado do instante de referência, seguindo a [visão temporal dos saldos](../adr/ADR-019.md). Usar versões identificáveis das fontes. Se uma versão necessária não puder ser consultada, sinalizar a limitação e omitir conclusões sem suporte. Revalidar sempre as permissões atuais, inclusive sobre versões anteriores.
+**Opção B.** Fixar o instante de referência no início da execução, mantê-lo nas retomadas e exibi-lo no resultado. Distinguir o período analisado do instante de referência, seguindo a [visão temporal dos saldos](../adr/ADR-019.md). Usar versões identificáveis das fontes. Se uma versão necessária não puder ser consultada, sinalizar a limitação e omitir conclusões sem suporte. Revalidar sempre as permissões atuais, inclusive sobre versões anteriores.
 
 Por exemplo, uma análise iniciada às 10h pode encontrar um lançamento sem comprovante. Se o comprovante for enviado às 10h15, indicar que a conclusão vale para os dados disponíveis às 10h e oferecer uma nova análise mediante aceite. Evitar afirmar que o comprovante continua ausente.
+
+## ARQ-06.29 — Como atualizar uma análise concluída?
+
+**Pendente de aprovação.** O [ADR-083](../adr/ADR-083.md) exige nova execução autorizada para incorporar mudanças posteriores. A questão é quais etapas precisam ser refeitas para produzir o resultado do novo instante.
+
+| Opção | Processamento | Consequência |
+|---|---|---|
+| A · Reprocessamento integral | Executar novamente todas as etapas do escopo solicitado. | Simplifica a verificação, mas repete trabalho mesmo quando poucos dados mudaram. |
+| B · Reaproveitamento seletivo | Reutilizar resultados intermediários verificáveis e refazer as etapas afetadas. | Pode reduzir tempo e custo. Exige rastrear versões, dependências e permissões para evitar resultados desatualizados. |
+
+### Recomendação para validação
+
+**Opção B.** Restringir o reaproveitamento a etapas cujas entradas, dependências e configurações relevantes permaneçam comprovadamente iguais, com autorização atual para todos os recursos. Se não for possível delimitar o impacto de uma mudança, reprocessar integralmente o escopo autorizado. Omitir dados sem permissão e sinalizar limitações de cobertura sem expor recursos restritos.
+
+Por exemplo, em uma conferência anual, a chegada de um comprovante pode permitir reutilizar extrações de documentos inalterados. Reavaliar correspondências que possam envolver o novo comprovante, inclusive em outros meses. Solicitar ao motor financeiro os cálculos afetados e gerar a conclusão para o novo instante. Validar o resultado contra uma execução integral em casos de teste antes de habilitar o reaproveitamento.
 
 ## Pauta proposta para as próximas decisões
 
