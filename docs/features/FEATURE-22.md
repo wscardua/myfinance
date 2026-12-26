@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.10 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.11 · 26/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -9,6 +9,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Auxílio ao planejamento.
 - Explicação de indicadores.
 - Comparação de alternativas.
+- [Análises extensas em segundo plano](../adr/ADR-082.md) após aceite, com acompanhamento, cancelamento, aviso de conclusão e consulta posterior dos resultados autorizados.
 - [Conferência guiada de comprovantes e lançamentos](../adr/ADR-081.md) com consentimento para investigar e confirmação separada para corrigir.
 - Recomendações personalizadas. A [escolha explícita no pedido atual](../adr/ADR-077.md) prevalece sobre uma preferência salva quando for clara, válida e autorizada.
 - Preparação de ações com [prévia versionada e confirmação explícita](../adr/ADR-046.md).

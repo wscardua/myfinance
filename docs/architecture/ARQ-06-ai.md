@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.26 aprovadas · ARQ-06.27 pendente** · v1.26 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.27 aprovadas · ARQ-06.28 pendente** · v1.27 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -466,18 +466,33 @@ Evitar presumir que o lançamento está errado. Só preparar uma correção se o
 
 ## ARQ-06.27 — Como atender pedidos de análise extensa no assistente?
 
-**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) prevê tarefas assíncronas persistentes. A questão é como o assistente deve oferecer uma análise de leitura que, pelo volume previsto, dificilmente caberia no prazo de uma interação. Os [limites de execução](../adr/ADR-063.md) continuam valendo.
+A [ARQ-03](ARQ-03-grpc.md) prevê tarefas assíncronas persistentes. A questão é como o assistente deve oferecer uma análise de leitura que, pelo volume previsto, dificilmente caberia no prazo de uma interação. Os [limites de execução](../adr/ADR-063.md) continuam valendo.
 
 | Opção | Atendimento | Consequência |
 |---|---|---|
 | A · Dividir o pedido | Propor um período ou conjunto menor para cada interação. | Simplifica o acompanhamento. O usuário precisa reunir os resultados parciais. |
 | B · Oferecer análise em segundo plano | Apresentar o escopo e pedir aceite antes de iniciar uma tarefa persistente. Manter a opção de reduzir o pedido. | Permite consultar o resultado depois. Exige acompanhar progresso, cancelamento, consumo e mudanças de acesso. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-082](../adr/ADR-082.md)
 
-**Opção B.** Por exemplo, para comparar um ano de comprovantes com lançamentos, oferecer a análise em segundo plano antes de iniciar o processamento extenso. Reutilizar a infraestrutura prevista e definir o orçamento e o prazo da tarefa na admissão. Impedir duplicação ou reinício de limites por reconexão. Permitir acompanhar e cancelar a tarefa.
+**Opção B.** Apresentar o escopo, permitir reduzi-lo e exigir aceite antes de iniciar a tarefa persistente. Por exemplo, para comparar um ano de comprovantes com lançamentos, oferecer a análise em segundo plano antes de iniciar o processamento extenso. Reutilizar a infraestrutura prevista e definir o orçamento e o prazo da tarefa na admissão. Impedir duplicação ou reinício de limites por reconexão. Manter a execução após o fechamento do aplicativo. Permitir acompanhar o progresso, cancelar a tarefa e consultar o resultado depois.
 
 Revalidar permissões do workspace e dos recursos durante a execução e ao exibir resultados. Notificar a conclusão sem expor dados financeiros. Restringir a análise à leitura e manter qualquer correção sujeita ao [ADR-081](../adr/ADR-081.md). A ARQ-09 detalhará o processamento assíncrono.
+
+## ARQ-06.28 — Como tratar dados alterados durante uma análise em segundo plano?
+
+**Pendente de aprovação.** Uma [análise extensa](../adr/ADR-082.md) pode atravessar uma importação de lançamentos ou a chegada de um comprovante. O período analisado pode ser o mesmo, embora as informações conhecidas pelo sistema mudem durante a execução.
+
+| Opção | Dados considerados | Consequência |
+|---|---|---|
+| A · Atualizar durante a análise | Incorporar mudanças detectadas e recalcular as partes afetadas antes de concluir, dentro dos limites da tarefa. | Pode incluir dados mais recentes. Mudanças frequentes podem consumir o orçamento antes da conclusão. |
+| B · Fixar um instante de referência | Usar os dados conhecidos no início e identificar esse instante no resultado. Oferecer nova análise para incorporar mudanças posteriores. | Facilita conferir o resultado. Exige identificar versões das fontes e avisar sobre dados posteriores. |
+
+### Recomendação para validação
+
+**Opção B.** Distinguir o período analisado do instante de referência, seguindo a [visão temporal dos saldos](../adr/ADR-019.md). Usar versões identificáveis das fontes. Se uma versão necessária não puder ser consultada, sinalizar a limitação e omitir conclusões sem suporte. Revalidar sempre as permissões atuais, inclusive sobre versões anteriores.
+
+Por exemplo, uma análise iniciada às 10h pode encontrar um lançamento sem comprovante. Se o comprovante for enviado às 10h15, indicar que a conclusão vale para os dados disponíveis às 10h e oferecer uma nova análise mediante aceite. Evitar afirmar que o comprovante continua ausente.
 
 ## Pauta proposta para as próximas decisões
 
