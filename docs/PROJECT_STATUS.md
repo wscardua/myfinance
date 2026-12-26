@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.50 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.51 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-06.06 · Controle do orçamento de inferência em chamadas simultâneas](architecture/ARQ-06-ai.md). A [ativação administrativa por tarefa e ambiente](adr/ADR-060.md) foi aprovada. A [avaliação com casos versionados](adr/ADR-058.md) exige [mínimos independentes por tarefa](adr/ADR-059.md). A [orquestração híbrida](adr/ADR-056.md) e o [roteamento por tarefa](adr/ADR-057.md) estão aprovados. O proprietário aprovou o [encerramento conceitual da ARQ-05](architecture/ARQ-05-review.md) com as 36 questões. A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
+**Próxima validação** — [ARQ-06.07 · Conciliação de consumo de IA pendente](architecture/ARQ-06-ai.md). A ARQ-06.06 aprovou a [reserva prévia por tentativa](adr/ADR-061.md). A [ativação administrativa por tarefa e ambiente](adr/ADR-060.md) foi aprovada. A [avaliação com casos versionados](adr/ADR-058.md) exige [mínimos independentes por tarefa](adr/ADR-059.md). A [orquestração híbrida](adr/ADR-056.md) e o [roteamento por tarefa](adr/ADR-057.md) estão aprovados. O proprietário aprovou o [encerramento conceitual da ARQ-05](architecture/ARQ-05-review.md) com as 36 questões. A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
 
 O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão selecionadas para a V1.0. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -15,7 +15,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
 | [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Aprovada conceitualmente · 36 de 36 |
-| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Em análise · ARQ-06.01 a ARQ-06.05 aprovadas · ARQ-06.06 pendente |
+| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Em análise · ARQ-06.01 a ARQ-06.06 aprovadas · ARQ-06.07 pendente |
 | ARQ-07 — Memória e personalização | Pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
 | ARQ-09 — Eventos e processamento assíncrono | Pendente |
@@ -92,3 +92,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-06.03 aprovada com a opção B. ARQ-06.04 em análise.
 - 26/12/2026 — ARQ-06.04 aprovada com a opção B. ARQ-06.05 em análise.
 - 26/12/2026 — ARQ-06.05 aprovada com a opção B. ARQ-06.06 em análise.
+- 26/12/2026 — ARQ-06.06 aprovada com a opção B. ARQ-06.07 em análise.

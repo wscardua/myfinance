@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.05 aprovadas · ARQ-06.06 pendente** · v1.5 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.06 aprovadas · ARQ-06.07 pendente** · v1.6 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -117,14 +117,14 @@ Uma nova versão foi aprovada para classificar despesas, mas a avaliação de ex
 
 ## ARQ-06.06 — Como controlar o orçamento de inferência em chamadas simultâneas?
 
-**Pendente de aprovação.** O [ADR-057](../adr/ADR-057.md) exige verificar o orçamento a cada tentativa. O [ADR-060](../adr/ADR-060.md) exige uma rota ativa. A questão é como considerar chamadas em andamento quando várias solicitações disputam o mesmo limite de processamento.
+O [ADR-057](../adr/ADR-057.md) exige verificar o orçamento a cada tentativa. O [ADR-060](../adr/ADR-060.md) exige uma rota ativa. A questão é como considerar chamadas em andamento quando várias solicitações disputam o mesmo limite de processamento.
 
 | Opção | Controle | Consequência |
 |---|---|---|
 | A · Conferência antes e registro depois | Conferir a estimativa contra o consumo registrado e contabilizar o uso após a resposta. | Menos escritas. Solicitações simultâneas podem considerar disponível a mesma parcela de orçamento. |
 | B · Reserva prévia e acerto pelo uso | Comprometer atomicamente uma estimativa por tentativa antes do envio e ajustar após conhecer o consumo. | Evita autorizar duas vezes o mesmo saldo estimado. Exige tratar falhas, respostas tardias e consumo desconhecido. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-061](../adr/ADR-061.md)
 
 **Opção B.** Conferir os limites aplicáveis à execução e ao workspace, incluindo consumo confirmado e reservas pendentes. Estimar o custo com a entrada, a saída máxima permitida e a política de preços aplicável. Usar uma transação curta no PostgreSQL e encerrá-la antes da chamada externa. Este controle operacional é independente das reservas financeiras do usuário.
 
@@ -135,6 +135,29 @@ Identificar cada tentativa. Registrar seu consumo uma única vez, liberar a sobr
 Com 10 unidades de orçamento restantes, dois pedidos simultâneos estimados em 7 unidades cada passariam na opção A se ambos consultassem o saldo antes da primeira resposta. Na opção B, o primeiro reserva 7 e restam 3. Se o consumo confirmado for 3, a liberação de 4 deixa 7 disponíveis para uma nova verificação do segundo pedido.
 
 A reserva controla a admissão de chamadas com base em estimativas. A cobrança final pode divergir. Valores, períodos de renovação e tratamento de pendências prolongadas continuam em aberto.
+
+## ARQ-06.07 — Como conciliar tentativas cujo consumo permanece desconhecido?
+
+**Pendente de aprovação.** O [ADR-061](../adr/ADR-061.md) mantém a reserva quando uma tentativa pode ter sido processada. A questão é como verificar o resultado sem repetir a inferência. Em ambas as opções, o simples decurso de prazo não comprova ausência de cobrança.
+
+| Opção | Conciliação | Consequência |
+|---|---|---|
+| A · Revisão manual | Uma pessoa autorizada compara a tentativa pendente com os registros disponíveis e documenta a resolução. | Exige menos automação. Pode acumular pendências e indisponibilizar orçamento por mais tempo. |
+| B · Conciliação automática com revisão de exceções | Associar evidências inequívocas à tentativa e encaminhar casos ambíguos ou prolongados para revisão administrativa. | Reduz trabalho repetitivo quando há evidência individual. Exige limitar consultas e tratar respostas tardias e divergentes. |
+
+### Recomendação para validação
+
+**Opção B.** Usar primeiro os registros locais e as respostas tardias. Consultar o provedor apenas quando houver mecanismo compatível, autorizado e com custo justificado. Limitar tentativas de consulta e nunca reenviar o pedido generativo para descobrir se foi cobrado. Usar os workers existentes com autorização por workspace e recurso.
+
+- Diante de consumo individual confirmado, ajustar a reserva uma única vez. Liberá-la integralmente diante de comprovação de custo zero.
+- Se a evidência for agregada, conflitante ou insuficiente, manter a pendência e sinalizar o impacto no disponível. Encaminhar para a [FEATURE 31](../features/FEATURE-31.md) após o limite de consultas ou o prazo de revisão. Registrar responsável, motivo e evidências de cada ajuste.
+- Se chegar evidência após uma resolução, ignorar duplicatas e encaminhar divergências para revisão. Aplicar apenas a diferença validada, preservando o histórico.
+
+### Exemplo hipotético
+
+Uma chamada com reserva de US$ 0,50 termina em timeout. Se uma resposta tardia confirmar US$ 0,32 de consumo, a conciliação devolve US$ 0,18 ao disponível. Receber o mesmo resultado novamente não libera outra parcela. Uma fatura com apenas o total mensal não comprova o custo dessa tentativa.
+
+Prazos e limites de consulta permanecem por definir. A disponibilidade de evidências por provedor precisará ser verificada antes de configurar cada integração.
 
 ## Pauta proposta para as próximas decisões
 
