@@ -1,8 +1,8 @@
 # IA e personalização
 
-**Diretrizes preliminares · ARQ-06 em análise e ARQ-07 pendente** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
+**Diretrizes preliminares · ARQ-06 em análise e ARQ-07 pendente** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
 
-A [orquestração híbrida](../adr/ADR-056.md) foi aprovada. A [ARQ-06.02](../architecture/ARQ-06-ai.md) discute o roteamento de modelos generativos. A ARQ-07 detalhará memória e personalização. As diretrizes a seguir orientam a análise.
+A [orquestração híbrida](../adr/ADR-056.md) foi aprovada. O [roteamento por tarefa](../adr/ADR-057.md) foi aprovado. A [ARQ-06.03](../architecture/ARQ-06-ai.md) discute critérios de avaliação e habilitação. A ARQ-07 detalhará memória e personalização. As diretrizes a seguir orientam a análise.
 
 ## 11.1. Provedores
 
@@ -79,7 +79,7 @@ O custo total self-hosted deverá ser comparado com APIs externas.
 - AI Governance.
 - Evaluation Engine.
 
-Esses componentes não precisam ser microsserviços. A coordenação em Intelligence foi aprovada. A lista de componentes e seus nomes permanecem propostas.
+Esses componentes não precisam ser microsserviços. A coordenação e o roteamento em Intelligence foram aprovados. A lista de componentes e seus nomes permanecem propostas.
 
 ## 11.4. Uso inteligente de recursos
 

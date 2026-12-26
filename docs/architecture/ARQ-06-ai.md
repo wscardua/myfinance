@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 aprovada · ARQ-06.02 pendente** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 e ARQ-06.02 aprovadas · ARQ-06.03 pendente** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -31,14 +31,14 @@ Diante de “Quanto tenho livre até sexta e como muda minha projeção se eu re
 
 ## ARQ-06.02 — Como selecionar o modelo quando o pedido exige IA generativa?
 
-**Pendente de aprovação.** A [abstração de provedores](../adr/ADR-010.md) e a [prioridade do Amazon Bedrock em produção](../adr/ADR-011.md) estão aprovadas. O [ADR-056](../adr/ADR-056.md) determina quando recorrer à geração. Esta decisão trata da escolha do modelo para cada tarefa generativa. A seleção dos modelos concretos e os embeddings ficam fora desta escolha.
+A [abstração de provedores](../adr/ADR-010.md) e a [prioridade do Amazon Bedrock em produção](../adr/ADR-011.md) estão aprovadas. O [ADR-056](../adr/ADR-056.md) determina quando recorrer à geração. Esta decisão trata da escolha do modelo para cada tarefa generativa. A seleção dos modelos concretos e os embeddings ficam fora desta escolha.
 
 | Opção | Roteamento | Consequências |
 |---|---|---|
 | A · Modelo padrão por ambiente | Todas as tarefas generativas elegíveis usam o mesmo modelo configurado. | Menos combinações para avaliar. A troca do modelo afeta todos os fluxos e pode haver tarefas sem cobertura. |
 | B · Política por tarefa | A aplicação escolhe entre modelos previamente avaliados e autorizados para a tarefa. Uma mesma configuração pode atender a várias tarefas. | Permite evoluir um fluxo por vez. Exige versionar regras, medir qualidade e controlar o custo de cada rota. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-057](../adr/ADR-057.md)
 
 **Opção B.** Começar com poucas regras explícitas dentro de Intelligence. Admitir um único modelo inicial se ele atender aos critérios das tarefas habilitadas. Adicionar alternativas somente com evidência de benefício. Não exigir um modelo adicional para decidir o roteamento.
 
@@ -49,6 +49,29 @@ Diante de “Quanto tenho livre até sexta e como muda minha projeção se eu re
 ### Exemplo proposto
 
 Para extrair os campos de uma despesa digitada, a rota pode exigir saída estruturada validável. Para explicar uma simulação de viagem, pode priorizar fidelidade aos números calculados por Planning. Se o provedor permitido para essa explicação estiver indisponível, exibir os resultados determinísticos autorizados sem encaminhar dados a um provedor não habilitado.
+
+## ARQ-06.03 — Que evidências habilitam um modelo para uma tarefa?
+
+**Pendente de aprovação.** O [ADR-057](../adr/ADR-057.md) exige modelos avaliados por tarefa, inclusive nas rotas alternativas. A decisão agora é como demonstrar essa aptidão. As duas opções exigem verificar capacidades, disponibilidade, condições de privacidade, limites e preços oficiais antes da escolha concreta.
+
+| Opção | Avaliação | Consequência |
+|---|---|---|
+| A · Revisão manual por tarefa | Revisar exemplos representativos e registrar o parecer para cada combinação de modelo e tarefa. | Menor preparação inicial. Mudanças nos exemplos e no julgamento dificultam comparar revisões. |
+| B · Conjunto de casos versionado por tarefa | Repetir casos e critérios comuns entre candidatos, com verificações automáticas e revisão humana das respostas abertas. | Permite detectar regressões e comparar consumo. Exige manter os casos e controlar o custo das avaliações. |
+
+### Recomendação para validação
+
+**Opção B.** Começar com casos sintéticos em português brasileiro, incluindo pedidos incompletos e ambiguidades. Definir critérios de aceitação por tarefa antes das medições. Separar falhas que bloqueiam a habilitação de métricas usadas para comparar candidatos aprovados.
+
+| Tarefa | Exemplo de verificação proposta |
+|---|---|
+| Extrair uma despesa | Preservar valor e moeda e solicitar esclarecimento quando houver duas contas possíveis. |
+| Explicar uma projeção | Manter valores e períodos calculados por Planning e distinguir estimativa de pagamento efetivo. |
+| Preparar uma ação | Produzir apenas a proposta autorizada. Verificar separadamente que o servidor bloqueia execução sem confirmação. |
+
+Uma falha crítica de autorização, alteração indevida de valores ou execução sem confirmação bloqueia a rota afetada até correção e nova avaliação. O servidor mantém os controles mesmo quando o modelo passa nos testes. Comparar qualidade, latência e custo por tarefa concluída, incluindo repetições. Registrar versões de casos, modelo, prompt, ferramentas e política. Reavaliar as tarefas afetadas por mudanças relevantes.
+
+A proposta trata do método. Nenhum benchmark foi executado e nenhum modelo generativo foi habilitado nesta revisão.
 
 ## Pauta proposta para as próximas decisões
 
