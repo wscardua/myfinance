@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.10 aprovadas · ARQ-06.11 pendente** · v1.10 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.11 aprovadas · ARQ-06.12 pendente** · v1.11 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -220,16 +220,16 @@ Ao preparar uma despesa de R$ 187,53, validar o valor decimal e a moeda. Se duas
 
 ## ARQ-06.11 — Como esclarecer pedidos ambíguos?
 
-**Pendente de aprovação.** O [ADR-065](../adr/ADR-065.md) exige esclarecimento quando faltar um dado essencial ou houver mais de uma interpretação possível. As duas opções preservam os dados válidos do pedido e a [confirmação financeira](../adr/ADR-046.md) em etapa separada.
+O [ADR-065](../adr/ADR-065.md) exige esclarecimento quando faltar um dado essencial ou houver mais de uma interpretação possível. As duas opções preservam os dados válidos do pedido e a [confirmação financeira](../adr/ADR-046.md) em etapa separada.
 
 | Opção | Interação | Consequência |
 |---|---|---|
 | A · Pergunta aberta | Pedir que o usuário informe o dado que falta em texto livre. | Simplifica a interface. Uma resposta genérica pode exigir outra pergunta. |
 | B · Escolha guiada com texto livre | Quando houver poucas opções autorizadas e distinguíveis, oferecer uma lista curta e aceitar uma resposta escrita. | Reduz a necessidade de lembrar nomes exatos. Exige limitar os dados exibidos e revalidar a escolha. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-066](../adr/ADR-066.md)
 
-**Opção B.** Perguntar apenas pelo que falta. Para recursos, apresentar nomes ou apelidos suficientes para distingui-los, sem números completos, saldos ou indicação de recursos privados. Se houver candidatos demais ou não for possível distingui-los com segurança, pedir um detalhe adicional em texto livre. Permitir corrigir o pedido ou cancelar. Não escolher automaticamente com base na frequência de uso.
+**Opção B.** Perguntar apenas pelo que falta. Quando houver poucas alternativas distinguíveis, oferecer uma lista curta e aceitar também texto livre. Para recursos, apresentar nomes ou apelidos suficientes para distingui-los, sem números completos, saldos ou indicação de recursos privados. Se houver candidatos demais ou não for possível distingui-los com segurança, pedir um detalhe adicional em texto livre. Permitir corrigir o pedido ou cancelar. Não escolher automaticamente com base na frequência de uso.
 
 Associar a escolha ao pedido, usuário e workspace atuais. Validar novamente a permissão e a disponibilidade do recurso antes de usá-lo. Se o contexto mudar, descartar a seleção inválida e solicitar esclarecimento sem revelar dados restritos. Uma falha no contrato de saída do serviço exige tratamento pelo servidor.
 
@@ -237,10 +237,31 @@ Associar a escolha ao pedido, usuário e workspace atuais. Validar novamente a p
 
 Para “Registre R$ 187,53 no supermercado no cartão do Itaú”, com dois cartões autorizados, perguntar “Qual cartão você usou?” e oferecer os apelidos Platinum e Black. A escolha de Black completa o dado pendente. O servidor calcula e apresenta a prévia para confirmação, sem lançar a despesa nessa etapa.
 
+## ARQ-06.12 — Quais dados podem ser enviados ao modelo em cada tarefa?
+
+**Pendente de aprovação.** O [ADR-057](../adr/ADR-057.md) já exige autorização para o destino e minimização por finalidade. O [ADR-065](../adr/ADR-065.md) exige validar e filtrar resultados de ferramentas. A escolha é como aplicar essas regras a todo o contexto enviado, inclusive mensagens, histórico, memórias e trechos documentais.
+
+| Opção | Política | Consequência |
+|---|---|---|
+| A · Regras por integração | Cada fluxo define os dados necessários e aplica as restrições do provedor antes do envio. | Menor esforço inicial. Exige revisar cada fluxo para detectar divergências entre integrações. |
+| B · Matriz versionada por tarefa e provedor | Uma política comum identifica dados permitidos, transformações e proibições por finalidade e destino. | Facilita auditoria e revisão de rotas alternativas. Exige manter a matriz e verificar o conteúdo efetivamente enviado. |
+
+### Recomendação para validação
+
+**Opção B.** Antes de cada envio, cruzar as permissões atuais do usuário e do workspace, o acesso ao recurso, a finalidade da etapa e a política do provedor. Usar somente o subconjunto necessário. Omitir campos sem permissão explícita e impedir o envio se faltar uma política aplicável ou se a filtragem inviabilizar a tarefa. Reavaliar o contexto ao mudar de rota. Preservar resultados determinísticos autorizados quando a geração ficar indisponível.
+
+| Exemplo de tarefa | Dados candidatos ao envio, se autorizados | Dados que podem permanecer no servidor |
+|---|---|---|
+| Explicar gastos por categoria | Período e totais por categoria calculados pelo domínio | Extrato completo, números de conta e identificadores pessoais |
+| Escolher entre cartões | A interface pode apresentar os apelidos diretamente conforme o [ADR-066](../adr/ADR-066.md) | Lista de cartões e identificação interna da escolha |
+| Responder sobre um documento | Trechos relevantes autorizados conforme o [perfil documental](../ai/PROFILES.md) | Arquivo integral e trechos sem relação com a pergunta |
+
+Registrar versão da política, tarefa, destino e categorias de dados usadas, evitando copiar conteúdo privado para os registros de auditoria. A tabela é ilustrativa. A [L06](GAPS.md) permanece aberta para especificação e verificação da matriz com a ARQ-10.
+
 ## Pauta proposta para as próximas decisões
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
-- Dados mínimos por finalidade e proteção de informações privadas.
+- Verificação das políticas de privacidade nas integrações.
 - Continuidade sem serviços generativos, rastreabilidade, avaliação da qualidade e controle de versões.
 - Fronteiras com memória e personalização (ARQ-07), recuperação documental (ARQ-08), processamento assíncrono (ARQ-09) e segurança (ARQ-10).
 
