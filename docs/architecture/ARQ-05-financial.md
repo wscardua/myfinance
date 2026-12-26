@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.05 aprovadas · ARQ-05.06.1 aprovada · ARQ-05.06.2 pendente** · v1.6 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.06 aprovadas · ARQ-05.07 pendente** · v1.7 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -164,12 +164,37 @@ Em 10/12, uma conta apresentava R$ 1.000. Em 12/12, uma tarifa de R$ 20 é regis
 
 ### ARQ-05.06.2 — Rastreabilidade temporal
 
-**Pendente de aprovação.**
+**Opção B aprovada** · [ADR-019](../adr/ADR-019.md)
 
 - **A** — Reconstruir somente o saldo histórico com os fatos válidos conhecidos hoje. No exemplo, a consulta de 10/12 retorna R$ 980 após a correção.
 - **B** — Preservar também a capacidade de reproduzir o saldo conhecido em um instante passado. No exemplo, consultar 10/12 com o conhecimento de 10/12 retorna R$ 1.000.
 
-Recomenda-se B para investigar os valores que fundamentaram análises anteriores. Isso exige preservar a sequência temporal de inclusões e correções. Snapshots recalculáveis, por si sós, não preservam versões anteriores. As questões 05.08, 05.10, 05.11 e 05.24 detalharão datas, retroatividade, correções e imutabilidade. A política de fechamento continua na 05.23.
+A opção B permite investigar os valores que fundamentaram análises anteriores. Isso exige preservar a sequência temporal de inclusões e correções. Snapshots recalculáveis, por si sós, não preservam versões anteriores. As questões 05.08, 05.10, 05.11 e 05.24 detalharão datas, retroatividade, correções e imutabilidade. A política de fechamento continua na 05.23.
+
+## ARQ-05.07 — Como apresentar caixa e competência?
+
+**Pendente de aprovação.** O fluxo de caixa realizado acompanha entradas e saídas efetivas. O resultado por competência atribui receitas e despesas ao período do fato econômico. A data de vencimento orienta compromissos e previsões.
+
+| Opção | Critério | Consequência |
+|---|---|---|
+| A · Caixa como único critério de resultado | Atribuir receitas e despesas às liquidações correspondentes. | Facilita comparar com pagamentos, mas desloca o consumo para os períodos de pagamento. |
+| B · Competência e caixa sobre o mesmo ledger | Reconhecer o fato econômico por competência e acompanhar as liquidações no fluxo de caixa. | Explica diferenças entre consumo e desembolso. Exige identificar o critério de cada indicador e vincular baixas aos fatos de origem. |
+
+### Exemplo ilustrativo · Serviço prestado ao usuário em dezembro
+
+Um serviço integralmente consumido em dezembro custa R$ 900. O usuário paga R$ 300 em janeiro e R$ 600 em fevereiro, sem encargos. Na opção B, os efeitos incrementais são os seguintes.
+
+| Período | Despesa por competência | Saída de caixa | Obrigação ao final |
+|---|---:|---:|---:|
+| Dezembro | R$ 900 | R$ 0 | R$ 900 |
+| Janeiro | R$ 0 | R$ 300 | R$ 600 |
+| Fevereiro | R$ 0 | R$ 600 | R$ 0 |
+
+### Recomendação para validação
+
+**Opção B.** Reconhecer uma única despesa e vincular as duas baixas à obrigação. O dashboard deve distinguir resultado e caixa. O pagamento de uma fatura reduz a obrigação e o caixa sem duplicar despesas já reconhecidas nas compras. Transferências entre contas próprias incluídas no mesmo consolidado têm efeito líquido zero sobre o caixa pelo principal.
+
+A proposta mantém o [ledger unificado](../adr/ADR-014.md) e a [estrutura de três níveis](../adr/ADR-015.md). A definição de datas, parcelamentos, cartões, pagamentos parciais e integração com orçamentos permanece nas questões 05.08, 05.14 a 05.16 e 05.26.
 
 ## Diretrizes de entrada
 
