@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.14 aprovadas · ARQ-06.15 pendente** · v1.14 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.15 aprovadas · ARQ-06.16 pendente** · v1.15 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -290,16 +290,31 @@ Por exemplo, para uma compra de R$ 3.000 com cartão já validado, pedir apenas 
 
 ## ARQ-06.15 — O que fazer se a resposta da IA chegar após a transição manual?
 
-**Pendente de aprovação.** Depois que o usuário aceita [continuar manualmente](../adr/ADR-069.md), uma chamada anterior pode retornar. Em ambas as alternativas, preservar as edições do usuário e tratar o consumo da tentativa conforme o [ADR-062](../adr/ADR-062.md).
+Depois que o usuário aceita [continuar manualmente](../adr/ADR-069.md), uma chamada anterior pode retornar. Em ambas as alternativas, preservar as edições do usuário e tratar o consumo da tentativa conforme o [ADR-062](../adr/ADR-062.md).
 
 | Opção | Tratamento da resposta | Consequência |
 |---|---|---|
 | A · Oferecer sugestão | Enquanto o formulário estiver aberto, permitir importar mediante escolha explícita apenas sugestões revalidadas para campos ainda vazios. | Pode poupar digitação. Exige controlar conflitos com edições e mudanças de contexto. |
 | B · Ignorar o conteúdo tardio | Ao aceitar a continuação manual, encerrar a participação da chamada anterior no pedido. | Evita sugestões desatualizadas. O usuário completa os campos pendentes mesmo se a resposta chegar logo depois. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-070](../adr/ADR-070.md)
 
 **Opção B.** Marcar a transição no servidor e impedir que a resposta anterior preencha campos, acione ferramentas, gere outra prévia ou reabra o pedido. Manter a conciliação do consumo e a auditoria sem registrar conteúdo privado bruto. Se o usuário informar dez parcelas e a IA retornar doze, preservar as dez parcelas para validação pelo domínio.
+
+## ARQ-06.16 — Quando aceitar um modelo cuja revisão exata o provedor não informa?
+
+**Pendente de aprovação.** O [ADR-057](../adr/ADR-057.md) exige registrar a revisão quando identificável e explicitar a ausência dessa informação. A [REV-07](REVIEW.md) exige rastrear as versões efetivas das configurações. Se apenas o identificador comercial do modelo estiver disponível, uma mudança interna pode passar despercebida. Falta definir a elegibilidade dessas rotas em produção.
+
+| Opção | Política | Consequência |
+|---|---|---|
+| A · Exigir revisão identificável | Bloquear em produção toda rota sem revisão exata. | Facilita investigar mudanças de comportamento. Pode reduzir as alternativas disponíveis. |
+| B · Permitir exceções por tarefa | Bloquear por padrão e admitir exceção explícita para tarefas de baixo impacto com resultados verificáveis. | Amplia as opções. Exige monitorar regressões e aceitar a limitação de rastreabilidade. |
+
+### Recomendação para validação
+
+**Opção B.** Limitar a exceção a tarefas como reformular texto informativo sem dados privados, sem acionar ferramentas nem preparar alterações financeiras. Exigir [avaliação](../adr/ADR-058.md) e [ativação administrativa](../adr/ADR-060.md) específicas por tarefa e ambiente, inclusive em rotas alternativas. Registrar o identificador disponível, a revisão desconhecida e as versões das configurações por tentativa. Reavaliar periodicamente com casos versionados e suspender a rota diante de regressão crítica.
+
+Se uma rota aprovada com revisão conhecida perder essa identificação, bloquear seu uso nessa condição até nova avaliação e decisão administrativa. A [L11](GAPS.md) permanece aberta para verificação.
 
 ## Pauta proposta para as próximas decisões
 

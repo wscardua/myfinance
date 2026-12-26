@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**69 ADRs consolidados** · v1.59 · 26/12/2026 · [Índice](../INDEX.md)
+**70 ADRs consolidados** · v1.60 · 26/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questões ARQ-06.01 a ARQ-06.14. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questões ARQ-06.01 a ARQ-06.15. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -73,3 +73,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questõe
 - [ADR-067 — Matriz de privacidade por tarefa, ferramenta e provedor](ADR-067.md) · ARQ-06.12
 - [ADR-068 — Referências temporárias por pedido](ADR-068.md) · ARQ-06.13
 - [ADR-069 — Continuidade manual de pedidos incompletos](ADR-069.md) · ARQ-06.14
+- [ADR-070 — Descarte de respostas tardias após a transição manual](ADR-070.md) · ARQ-06.15
