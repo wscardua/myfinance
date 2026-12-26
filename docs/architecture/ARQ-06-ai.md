@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.18 aprovadas · ARQ-06.19 pendente** · v1.18 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.19 aprovadas · ARQ-06.20 pendente** · v1.19 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -346,18 +346,33 @@ Preservar a [abstração de provedores](../adr/ADR-010.md). Aplicar os mesmos cr
 
 ## ARQ-06.19 — Como distribuir os casos de avaliação entre os candidatos?
 
-**Pendente de aprovação.** O [ADR-073](../adr/ADR-073.md) define por qual provedor começar. O [ADR-059](../adr/ADR-059.md) exige evidências suficientes por tarefa. Falta decidir quando executar a bateria completa de casos.
+O [ADR-073](../adr/ADR-073.md) define por qual provedor começar. O [ADR-059](../adr/ADR-059.md) exige evidências suficientes por tarefa.
 
 | Opção | Execução | Consequência |
 |---|---|---|
 | A · Avaliação completa desde o início | Aplicar a bateria completa a cada candidato elegível por tarefa, respeitando os bloqueios críticos. | Simplifica a comparação, mas pode consumir mais orçamento com candidatos que falham em requisitos básicos. |
 | B · Triagem seguida de avaliação completa | Começar com o mesmo subconjunto de casos essenciais por tarefa e completar a avaliação dos candidatos que avançarem. | Pode evitar chamadas desnecessárias. Exige uma triagem representativa e critérios de interrupção definidos antes dos testes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-074](../adr/ADR-074.md)
 
-**Opção B.** Versionar os casos e as regras de avanço antes da rodada. Incluir pedidos completos, ambíguos e incompletos, além dos controles críticos aplicáveis. Uma falha crítica bloqueia o candidato para a tarefa. Uma falha comum isolada com amostra insuficiente exige mais evidências. Se a avaliação parar sem evidência suficiente, registrar resultado inconclusivo.
+**Opção B.** Aplicar a mesma triagem aos candidatos de cada tarefa e a bateria completa aos que avançarem. Versionar os casos e as regras de avanço e interrupção antes da rodada. Incluir pedidos completos, ambíguos e incompletos, além dos controles críticos aplicáveis. Uma falha crítica bloqueia o candidato para a tarefa. Uma falha comum isolada com amostra insuficiente exige mais evidências. Se a avaliação parar sem evidência suficiente, registrar resultado inconclusivo.
 
 Por exemplo, na interpretação de uma compra, verificar se o modelo preserva valor e moeda e solicita esclarecimento quando o cartão é ambíguo. Passar pela triagem apenas permite continuar a avaliação. Exigir a mesma bateria completa e todos os mínimos para aprovação, seguida de ativação administrativa para uso em produção.
+
+## ARQ-06.20 — Reservar casos para a validação final?
+
+**Pendente de aprovação.** O [ADR-074](../adr/ADR-074.md) define duas etapas. Resta decidir se todos os casos podem orientar ajustes nos prompts ou se uma parte da bateria completa deve permanecer inédita até a validação final.
+
+| Opção | Uso dos casos | Consequência |
+|---|---|---|
+| A · Conjunto compartilhado | Permitir que todos os casos sejam usados para ajustar e avaliar a configuração. | Simplifica a manutenção. Ajustes específicos para exemplos conhecidos podem inflar os resultados. |
+| B · Casos reservados | Separar os exemplos usados nos ajustes e na triagem de um subconjunto exclusivo da avaliação completa. | Permite medir o desempenho em situações inéditas. Exige criar, proteger e renovar exemplos. |
+
+### Recomendação para validação
+
+**Opção B.** Reservar casos sintéticos por tarefa antes dos ajustes. Manter variações quase idênticas no mesmo grupo para evitar que uma simples troca de valor pareça uma situação inédita. Fixar a configuração antes de aplicar os mesmos casos reservados a todos os finalistas da tarefa. Essa validação integra a segunda etapa.
+
+Por exemplo, usar compras com cartão ambíguo nos ajustes e reservar um pedido em que o usuário corrige o cartão no meio da conversa. Se um caso reservado orientar uma correção, preservá-lo para testes de regressão e substituí-lo por um caso inédito na próxima validação independente. A quantidade e a proporção dos casos ficam para especificação.
 
 ## Pauta proposta para as próximas decisões
 
