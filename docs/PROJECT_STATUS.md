@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.20 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.21 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.17.4 · Variações e diferenças cambiais](architecture/ARQ-05-financial.md). Dezesseis das 29 questões estão concluídas. Três das seis subdecisões da ARQ-05.17 foram aprovadas, [balanceamento por moeda](adr/ADR-030.md), [gestão cambial](adr/ADR-031.md) e [conversões por alocação](adr/ADR-032.md).
+**Próxima validação** — [ARQ-05.17.5 · Consolidação financeira multimoedas](architecture/ARQ-05-financial.md). Dezesseis das 29 questões estão concluídas. Quatro das seis subdecisões da ARQ-05.17 foram aprovadas. A ARQ-05.17.4 reúne [indicadores cambiais derivados](adr/ADR-033.md) e [custo médio ponderado móvel](adr/ADR-034.md).
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -62,3 +62,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.17.1 aprovada com a opção B. ARQ-05.17.2 aberta para validação, incluindo a questão 3 das pendências funcionais.
 - 26/12/2026 — ARQ-05.17.2 aprovada com a opção B. Questão funcional 3 das FEATURES 02 e 29 resolvida. ARQ-05.17.3 em análise.
 - 26/12/2026 — ARQ-05.17.3 aprovada com a opção B e as invariantes FX-01 a FX-12. ARQ-05.17.4 em análise.
+- 26/12/2026 — ARQ-05.17.4.1 e ARQ-05.17.4.2 aprovadas com a opção A em ambas. ARQ-05.17.5 em análise.

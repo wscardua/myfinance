@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1 a ARQ-05.17.3 aprovadas · ARQ-05.17.4 pendente** · v1.20 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1 a ARQ-05.17.4 aprovadas · ARQ-05.17.5 pendente** · v1.21 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -493,7 +493,9 @@ Se as pontas ocorrerem em dias diferentes, registrar lançamentos balanceados po
 
 ### ARQ-05.17.4 — Como representar diferenças cambiais nos indicadores?
 
-**Pendente de aprovação.** Para a gestão pessoal, distinguir a diferença realizada sobre a parte liquidada da variação de avaliação da posição ainda aberta. A decisão trata de indicadores gerenciais. O ledger preserva as partidas nativas e os encargos efetivos.
+#### ARQ-05.17.4.1 — Representação das variações cambiais
+
+Para a gestão pessoal, distinguir a diferença realizada sobre a parte liquidada da variação de avaliação da posição ainda aberta. A decisão trata de indicadores gerenciais. O ledger preserva as partidas nativas e os encargos efetivos.
 
 | Alternativa | Tratamento | Consequência |
 |---|---|---|
@@ -513,15 +515,41 @@ Exemplo independente em BRL. Uma obrigação de US$ 1.000 foi inicialmente avali
 
 A tarifa é um encargo separado. Não somar R$ 80 ao desembolso já registrado. Se os US$ 600 forem depois quitados a R$ 5,15, a perda realizada dessa parcela será R$ 90. A variação em aberto cairá de R$ 60 para zero. O impacto adicional desde o corte anterior será R$ 30, sem encargos novos.
 
-#### Recomendação para validação
+#### Decisão aprovada · [ADR-033](../adr/ADR-033.md)
 
 **Opção A.** Identificar moeda e base histórica da avaliação, corte de conhecimento, fonte e versão das taxas. Para obrigações, a valorização da moeda devida aumenta o custo. Para direitos a receber, aumenta o valor esperado. No período, combinar o resultado realizado no intervalo com a mudança do resultado não realizado entre os cortes, usando a mesma base e sinais consistentes.
 
-Preservar esses componentes separados de consumo, receitas operacionais e fluxo de caixa. Sinalizar base histórica insuficiente em vez de assumir diferença zero. Para saldos em moeda estrangeira adquiridos em múltiplas datas, definir o critério de custo antes de atribuir ganho realizado. Essa escolha permanece aberta dentro da ARQ-05.17.4.
+Preservar esses componentes separados de consumo, receitas operacionais e fluxo de caixa. Sinalizar base histórica insuficiente em vez de assumir diferença zero. O tratamento fiscal está fora desta decisão.
 
-#### Próximas subdecisões
+#### ARQ-05.17.4.2 — Base de custo histórica
 
-- ARQ-05.17.5 — Consolidação financeira multimoedas.
+**Opção A aprovada** · [ADR-034](../adr/ADR-034.md). Usar custo médio ponderado móvel para fins gerenciais e preservar cada aquisição. Foram consideradas as alternativas FIFO, identificação específica e múltiplos métodos configuráveis.
+
+Três compras de US$ 1.000 a R$ 5,00, R$ 5,20 e R$ 5,40 resultam em custo médio de R$ 5,20 por dólar. Converter US$ 1.000 a R$ 5,60 sem encargos realiza ganho de R$ 400 e deixa custo remanescente de R$ 10.400.
+
+O agrupamento das posições, a movimentação da base entre contas próprias e o histórico incompleto ainda exigem refinamento.
+
+### ARQ-05.17.5 — Como consolidar posições e fluxos em uma moeda de referência?
+
+**Pendente de aprovação.** A [FEATURE 29](../features/FEATURE-29.md) prevê uma referência por workspace. A decisão trata da taxa de apresentação de cada indicador, preservando saldos nativos e valores liquidados. As duas opções respeitam o escopo de contas autorizadas e selecionadas.
+
+| Alternativa | Critério | Consequência |
+|---|---|---|
+| A · Cotação única do corte | Converter posições e fluxos do período pela mesma cotação de encerramento. | Facilita comparações a câmbio constante. O equivalente atribuído a um fluxo passado varia com o corte escolhido. |
+| B · Critério por indicador | Avaliar posições pela cotação de cada corte e fluxos pela conversão efetiva ou referência histórica da data de efeito. | Preserva a leitura histórica. Exige explicar a diferença entre a variação do saldo consolidado e o fluxo do período. |
+
+#### Exemplo · Saldo em USD apresentado em BRL
+
+A abertura de US$ 1.000 a R$ 5,00 equivale a R$ 5.000. Uma entrada externa de US$ 200, mantida em dólares, equivale a R$ 1.020 pela referência de R$ 5,10 do dia. Ao fim do período, US$ 1.200 a R$ 5,30 equivalem a R$ 6.360. Sem outras mudanças, o aumento de R$ 1.360 se decompõe em R$ 1.020 de fluxo e R$ 340 de efeito cambial. Na opção A, a entrada apareceria como R$ 1.060.
+
+#### Recomendação para validação
+
+**Opção B.** Separar posição de encerramento, fluxos históricos e efeito cambial. Quando houver liquidação comprovada na moeda de apresentação, usar o valor efetivo no fluxo de caixa. Para competência, respeitar a data de reconhecimento. Avaliar períodos históricos com o corte de conhecimento pertinente. Identificar escopo, moeda, fonte, data e versão das taxas.
+
+Eliminar o principal de transferências internas quando as duas contas integrarem o consolidado. Preservar encargos e evidenciar diferenças de avaliação. Destacar mudanças de escopo separadamente. Não classificar resíduos inexplicados como variação cambial. Se faltar cotação, sinalizar a cobertura parcial sem atribuir valor zero à posição.
+
+#### Próxima subdecisão
+
 - ARQ-05.17.6 — Histórico e indisponibilidade de cotações.
 
 ## Diretrizes de entrada

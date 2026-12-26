@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.18 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.19 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -47,6 +47,9 @@
 | Taxa implícita | Relação calculada entre os valores observados. Pode incorporar encargos quando o principal não está discriminado. |
 | Recursos em trânsito | Valores já enviados e ainda sem crédito confirmado no destino. Ficam separados do saldo disponível para uso imediato. |
 | Alocação entre moedas | Vínculo que identifica quanto de uma liquidação em uma moeda reduz um compromisso em outra moeda e qual conversão sustenta essa relação. |
+| Resultado cambial realizado | Ganho ou perda gerencial atribuído à parcela convertida ou liquidada em relação à sua base histórica. |
+| Resultado cambial não realizado | Diferença de avaliação acumulada da posição ainda aberta em relação à base histórica. Para medir o efeito do período, usa-se a mudança dessa diferença entre cortes. |
+| Custo médio ponderado móvel | Custo histórico remanescente dividido pelas unidades da posição. É recalculado a cada aquisição e serve de base para as saídas seguintes. |
 | Direção da taxa | Um par orientado de origem para destino indica quantas unidades de destino equivalem a uma unidade de origem. Por exemplo, USD → BRL a 5,00 significa R$ 5,00 por US$ 1. |
 | Moedas | A conta tem uma moeda própria. A operação tem a moeda negociada, a liquidação usa a efetivamente movimentada e a referência permite consolidar o workspace. |
 | Idempotência | Repetir a mesma intenção identificada preserva o efeito original. |
