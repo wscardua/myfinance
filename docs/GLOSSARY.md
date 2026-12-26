@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.37 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.38 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -65,6 +65,7 @@
 | Triangulação cambial | Derivação de uma taxa por meio de duas referências compatíveis ligadas por uma moeda intermediária autorizada. |
 | Cotação defasada | Referência anterior ainda permitida por uma política de contingência específica para a finalidade, o par e o calendário. |
 | Cobertura cambial | Grau de conversão das posições autorizadas no escopo. Uma cobertura completa pode incluir referências defasadas. |
+| [Negociação composta de criptoativos](adr/ADR-052.md) | Compra, venda ou troca que vincula a saída, a entrada e as taxas sob uma identidade comum, preservando a unidade e a data de cada efeito. |
 | [Escala do criptoativo](adr/ADR-051.md) | Número de casas decimais que define a menor fração admitida para a quantidade do ativo. A cotação e a exibição têm precisão própria. |
 | Escala monetária | Número de casas decimais aplicável ao valor de uma moeda em uma operação. |
 | ROUND_HALF_EVEN | Arredondamento ao valor mais próximo. Em empate exato, escolhe o resultado cuja última casa mantida é par. |
