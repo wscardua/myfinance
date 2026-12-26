@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.15 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.16 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -39,6 +39,9 @@
 | Conciliação | Associação auditável entre movimentos internos e evidências externas por alocação de valores. |
 | Alocação de conciliação | Parcela do valor de uma linha externa vinculada a um movimento interno. |
 | Residual de conciliação | Montante ainda disponível para alocação em cada lado do vínculo. É distinto do valor pendente de pagamento. |
+| Moeda nativa | Unidade em que cada saldo individual é mantido, independentemente da moeda usada na apresentação. |
+| Conta técnica de conversão | Contrapartida interna de uma ponta cambial para balancear as partidas daquela moeda. Fica fora dos recursos próprios e do consumo. |
+| Direção da taxa | Um par orientado de origem para destino indica quantas unidades de destino equivalem a uma unidade de origem. Por exemplo, USD → BRL a 5,00 significa R$ 5,00 por US$ 1. |
 | Moedas | A conta tem uma moeda própria. A operação tem a moeda negociada, a liquidação usa a efetivamente movimentada e a referência permite consolidar o workspace. |
 | Idempotência | Repetir a mesma intenção identificada preserva o efeito original. |
 | RLS | Políticas do PostgreSQL que restringem leitura e escrita de linhas conforme o contexto autorizado. |

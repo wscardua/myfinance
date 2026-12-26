@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.17 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.18 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.17 · Balanceamento multimoedas](architecture/ARQ-05-financial.md). Dezesseis das 29 questões estão aprovadas. A ARQ-05.16 estabelece [liquidações independentes com alocações N:M](adr/ADR-029.md). Consulte o [registro de decisões](adr/INDEX.md) para as anteriores.
+**Próxima validação** — [ARQ-05.17.2 · Gestão de moedas e taxas de câmbio](architecture/ARQ-05-financial.md). Dezesseis das 29 questões estão concluídas. A primeira das seis subdecisões da ARQ-05.17 aprovou o [balanceamento independente por moeda](adr/ADR-030.md). Consulte o [registro de decisões](adr/INDEX.md) para as anteriores.
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -59,3 +59,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.14 aprovada com a opção B. ARQ-05.15 aberta para validação.
 - 26/12/2026 — ARQ-05.15 aprovada com a opção B. ARQ-05.16 aberta para validação.
 - 26/12/2026 — ARQ-05.16 aprovada com a opção B. ARQ-05.17 aberta para validação do balanceamento multimoedas.
+- 26/12/2026 — ARQ-05.17.1 aprovada com a opção B. ARQ-05.17.2 aberta para validação, incluindo a questão 3 das pendências funcionais.

@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.16 aprovadas · ARQ-05.17 pendente** · v1.17 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1 aprovadas · ARQ-05.17.2 pendente** · v1.18 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -412,16 +412,18 @@ O usuário confirma que um débito de R$ 750 paga R$ 500 da obrigação A e R$ 2
 - Validar alocações atomicamente e impedir duplicidade e sobrealocação concorrente. Corrigir a destinação sem repetir o movimento de caixa. Se o próprio pagamento for revertido, reavaliar alocações e conciliações conforme o [ADR-024](../adr/ADR-024.md).
 - Aplicar a mesma estrutura aos recebimentos. As regras cambiais e de encargos permanecem nas questões 05.17 e 05.19.
 
-## ARQ-05.17 — Como balancear o ledger multimoedas?
+## ARQ-05.17 — Arquitetura financeira multimoedas
 
-**Pendente de aprovação.** A [FEATURE 29](../features/FEATURE-29.md) distingue as moedas da conta, operação, liquidação e referência do workspace. A questão inicial é qual igualdade o motor deve validar em cada [lançamento](../adr/ADR-015.md). Nas duas opções, preservar valores nativos e impedir que cotações posteriores alterem liquidações históricas.
+### ARQ-05.17.1 — Como balancear o ledger multimoedas?
+
+A [FEATURE 29](../features/FEATURE-29.md) distingue as moedas da conta, operação, liquidação e referência do workspace. A questão inicial é qual igualdade o motor deve validar em cada [lançamento](../adr/ADR-015.md). Nas duas opções, preservar valores nativos e impedir que cotações posteriores alterem liquidações históricas.
 
 | Alternativa | Invariante | Consequência |
 |---|---|---|
 | A · Base monetária comum | Comparar débitos e créditos avaliados em uma base contábil comum, preservando os valores originais. | Menos partidas de conversão. Exige critérios históricos de avaliação e regras para diferenças de conversão e arredondamento. |
 | B · Balanceamento por moeda | Exigir igualdade de débitos e créditos em cada moeda usando contas técnicas de conversão vinculadas à mesma operação. | Permite conferir os saldos nativos sem cotação de referência. Exige validar também a relação econômica entre as duas pontas e separar as contas técnicas dos recursos próprios. |
 
-### Exemplo · Transferência entre contas próprias
+#### Exemplo · Transferência entre contas próprias
 
 Hipótese de liquidação simultânea a 5,00 BRL por USD, com tarifa adicional de R$ 10. Na opção B, um lançamento contém as seguintes partidas.
 
@@ -435,13 +437,40 @@ Hipótese de liquidação simultânea a 5,00 BRL por USD, com tarifa adicional d
 
 O principal de R$ 5.000 corresponde a US$ 1.000. A tarifa permanece separada da taxa. Mesmo que ambas as partidas em USD fossem alteradas para US$ 900, o lançamento continuaria balanceado por moeda. Validar também os valores liquidados contra a taxa informada, quando conhecida, e a evidência de cada ponta.
 
-### Recomendação para validação
+#### Decisão aprovada · [ADR-030](../adr/ADR-030.md)
 
 **Opção B.** Vincular as partidas de conversão, preservar valores, direção da taxa, origem e data de efeito. Excluir as contas técnicas dos recursos próprios, das receitas e das despesas de consumo. Não apresentar o principal de uma transferência própria como receita ou despesa.
 
 Em uma [liquidação](../adr/ADR-029.md) de uma obrigação em USD paga em BRL, preservar o valor que saiu da conta em BRL e o montante baixado em USD. Controlar cada residual na moeda correspondente.
 
 A primeira validação trata apenas do balanceamento. A ARQ-05.17 ainda deve detalhar diferenças cambiais, taxas de consolidação, cotações ausentes e conversões entre datas distintas. Precisão, encargos e transferências seguem nas questões 05.18 a 05.20.
+
+### ARQ-05.17.2 — Como administrar moedas e taxas de câmbio?
+
+**Pendente de aprovação.** A proposta inclui a [questão funcional 3](../features/PENDING.md) sobre atualização automática e entrada manual. A [FEATURE 31](../features/FEATURE-31.md) reúne as configurações de moedas e fontes. O motor Financial valida e aplica os valores.
+
+| Opção | Política de referência | Consequência |
+|---|---|---|
+| A · Referência centralizada | Uma política global seleciona cotações automáticas. A informação manual fica restrita à operação específica. | Simplifica a administração. O workspace depende da cobertura da política global para avaliações próprias. |
+| B · Referências globais e locais | Combinar coleta automática global com cotações manuais de referência por workspace e taxas próprias de cada operação. | Permite cobrir necessidades locais. Exige escopo, vigência, prioridade e histórico explícitos. |
+
+#### Recomendação para validação
+
+**Opção B.** Administrar globalmente o catálogo ISO 4217, a ativação de moedas e as fontes habilitadas. Preservar consultas históricas após a desativação. Coletar por par e periodicidade configurada, com deduplicação e monitoramento. A escolha de provedores permanece aberta.
+
+- Separar finalidade de origem. Uma taxa aplicada pode ser informada pelo usuário ou importada. Uma cotação de referência pode vir de coleta automática ou de entrada manual autorizada.
+- Para liquidações, preservar as evidências e a taxa aplicada quando conhecida. Se apenas os valores das pontas forem conhecidos, identificar a taxa calculada como implícita e registrar se incorpora encargos. Sinalizar divergências entre condições contratadas e liquidação observada.
+- Para uma avaliação, priorizar a referência manual local explicitamente ativada para o par, finalidade e intervalo. Em seguida, usar a política automática vigente. Impedir sobreposição ambígua. Respeitar permissões e isolamento por workspace.
+- Preservar direção, valor, finalidade, fonte, escopo, instante de referência, instante de conhecimento, revisão e autoria quando aplicável. Identificar a versão usada em cada análise. Correções preservam o histórico conforme [ADR-019](../adr/ADR-019.md) e [REV-07](REVIEW.md).
+
+Exemplo hipotético para USD → BRL. Uma compra de US$ 100 liquidada a 5,12 sem encargos debita R$ 512. A referência automática de 5,00 ou uma referência local de 5,08 podem valorar um saldo de US$ 100 em R$ 500 ou R$ 508. Nenhuma altera o débito de R$ 512.
+
+#### Próximas subdecisões
+
+- ARQ-05.17.3 — Conversões e liquidações entre moedas.
+- ARQ-05.17.4 — Variações e diferenças cambiais.
+- ARQ-05.17.5 — Consolidação financeira multimoedas.
+- ARQ-05.17.6 — Histórico e indisponibilidade de cotações.
 
 ## Diretrizes de entrada
 
