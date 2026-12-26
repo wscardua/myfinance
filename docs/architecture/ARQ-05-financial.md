@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.24 aprovadas · ARQ-05.25 pendente** · v1.30 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.25 aprovadas · ARQ-05.26 pendente** · v1.31 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -721,7 +721,7 @@ Por exemplo, se R$ 400 de uma obrigação de R$ 1.000 já foram pagos e o credor
 
 ## ARQ-05.25 — Como evitar efeitos duplicados e conflitos simultâneos?
 
-**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) já exige controle de versão e chave de idempotência por usuário, workspace e operação. A [REV-08](REVIEW.md) estende a proteção a reentregas, automações e confirmações de IA. A escolha aqui é como proteger recursos financeiros compartilhados entre intenções distintas.
+A [ARQ-03](ARQ-03-grpc.md) já exige controle de versão e chave de idempotência por usuário, workspace e operação. A [REV-08](REVIEW.md) estende a proteção a reentregas, automações e confirmações de IA. A escolha aqui é como proteger recursos financeiros compartilhados entre intenções distintas.
 
 Em ambas as opções, verificar conteúdo e autorização. Gravar chave, resultado, efeitos financeiros e [outbox](../adr/ADR-009.md) na mesma transação. Após perda de conexão, repetir a mesma intenção com a mesma chave deve recuperar o resultado autorizado sem repetir a operação. Rejeitar a reutilização da chave com conteúdo diferente. Para eventos e recorrências, preservar também a identidade de origem entre tentativas.
 
@@ -730,11 +730,30 @@ Em ambas as opções, verificar conteúdo e autorização. Gravar chave, resulta
 | A · Otimista | Validar as versões de todos os recursos que protegem a regra e rejeitar gravações desatualizadas. | Evita bloqueios explícitos antecipados. Disputas frequentes podem exigir várias tentativas. |
 | B · Híbrido | Manter versões e, para recursos disputados, bloquear por pouco tempo as linhas relevantes no PostgreSQL em ordem estável. | Permite revalidar limites compartilhados antes da gravação. Exige controlar esperas e tratar impasses. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-044](../adr/ADR-044.md)
 
-**Opção B.** Usar versões para detectar edições desatualizadas. Ao disputar saldos, reservas ou baixas, proteger os recursos envolvidos, reler valores e conferir o [fechamento](../adr/ADR-042.md) na transação. Não manter bloqueios enquanto se aguarda confirmação humana ou serviço externo. Usar restrições de unicidade para impedir que duas transações registrem a mesma chave no mesmo escopo. Limitar novas tentativas automáticas a falhas transitórias, preservando a intenção original.
+**Opção B.** Usar versões para detectar edições desatualizadas. Adquirir bloqueios curtos em ordem estável no PostgreSQL, inclusive nas transferências e conciliações. Ao disputar saldos, reservas ou baixas, proteger os recursos envolvidos, reler valores e conferir o [fechamento](../adr/ADR-042.md) na transação. Não manter bloqueios enquanto se aguarda confirmação humana ou serviço externo. Usar restrições de unicidade para impedir que duas transações registrem a mesma chave no mesmo escopo. Limitar novas tentativas automáticas a falhas transitórias, preservando a intenção original.
 
 Por exemplo, duas pessoas tentam alocar R$ 400 cada ao mesmo compromisso com R$ 600 em aberto. Após a primeira baixa, restam R$ 200. A segunda alocação de R$ 400 deve ser recusada para revisão, sem redução automática. Se ambos os pagamentos já ocorreram no banco, preservar os dois fatos e tratar o valor sem destinação segundo o [ADR-029](../adr/ADR-029.md).
+
+## ARQ-05.26 — Como relacionar orçamento, projeções, metas e projetos aos fatos financeiros?
+
+**Pendente de aprovação.** Conforme as [REV-03 e REV-04](REVIEW.md), Financial fornece fatos, saldos e baixas por contratos públicos autorizados. Planning mantém planos, projeções e simulações. As duas opções preservam [competência e caixa](../adr/ADR-020.md) e mantêm estimativas fora do livro financeiro.
+
+| Opção | Integração | Consequência |
+|---|---|---|
+| A · Apuração por filtros | Cada plano consulta os fatos por categoria, período e projeto, sem vínculo entre item previsto e fato. | Exige menos cadastro, mas dificulta identificar qual previsão foi atendida parcialmente. |
+| B · Vínculos por valor | Combinar filtros com vínculos explícitos entre itens planejados e fatos, inclusive parciais. | Permite explicar diferenças e atualizar o restante previsto. Exige controlar os valores atribuídos e rever vínculos após correções. |
+
+### Recomendação para validação
+
+**Opção B.** Usar a competência para comparar despesas com o [orçamento](../features/FEATURE-12.md) e os custos do [projeto](../features/FEATURE-15.md). No [fluxo de caixa](../features/FEATURE-13.md), separar pagamentos realizados, obrigações abertas e estimativas ainda aplicáveis. Substituir apenas a parcela prevista já coberta por um compromisso. Manter as [metas](../features/FEATURE-14.md) vinculadas às [reservas](../adr/ADR-040.md) sem tratá-las como despesas.
+
+Limitar atribuições dentro de cada plano ao valor do fato. Um mesmo fato pode aparecer em visões diferentes e entra uma única vez no consolidado. Respeitar permissões de conta e projeto também nos totais derivados. Reavaliar os vínculos após cancelamentos e reversões, sinalizando recálculos pendentes conforme o [ADR-023](../adr/ADR-023.md).
+
+### Exemplo · Hospedagem de uma viagem
+
+Para um limite de R$ 1.200, a hospedagem concluída custou R$ 1.000. Foram pagos R$ 400 e faltam R$ 600. A categoria e o projeto mostram a mesma despesa de R$ 1.000. O consolidado reconhece R$ 1.000 uma vez. Os R$ 200 de folga no orçamento não geram uma saída prevista automática.
 
 ## Diretrizes de entrada
 

@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.28 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.29 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -76,7 +76,8 @@
 | Custo médio ponderado móvel | Custo histórico remanescente dividido pelas unidades da posição. É recalculado a cada aquisição e serve de base para as saídas seguintes. |
 | Direção da taxa | Um par orientado de origem para destino indica quantas unidades de destino equivalem a uma unidade de origem. Por exemplo, USD → BRL a 5,00 significa R$ 5,00 por US$ 1. |
 | Moedas | A conta tem uma moeda própria. A operação tem a moeda negociada, a liquidação usa a efetivamente movimentada e a referência permite consolidar o workspace. |
-| Idempotência | Repetir a mesma intenção identificada preserva o efeito original. |
+| [Idempotência](adr/ADR-044.md) | Repetir a mesma intenção identificada preserva o efeito original. |
+| Controle híbrido de concorrência | Combinação de versões para detectar edições desatualizadas e bloqueios transacionais curtos para proteger recursos financeiros compartilhados. |
 | RLS | Políticas do PostgreSQL que restringem leitura e escrita de linhas conforme o contexto autorizado. |
 | Outbox | Registro transacional de eventos para entrega posterior. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
