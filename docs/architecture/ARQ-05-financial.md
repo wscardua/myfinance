@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.04 aprovadas · ARQ-05.05 pendente** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.05 aprovadas · ARQ-05.06 pendente** · v1.5 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -120,7 +120,7 @@ Ficam abertas a materialização (05.05), a consulta histórica (05.06), as data
 
 ## ARQ-05.05 — Como consultar o saldo atual?
 
-**Pendente de aprovação.** O [ADR-016](../adr/ADR-016.md) define a autoridade das partidas. Esta questão define o caminho de leitura para contas e dashboard.
+O [ADR-016](../adr/ADR-016.md) define a autoridade das partidas. Esta questão define o caminho de leitura para contas e dashboard.
 
 | Opção | Leitura e atualização | Custo ou risco |
 |---|---|---|
@@ -128,15 +128,39 @@ Ficam abertas a materialização (05.05), a consulta histórica (05.06), as data
 | B · Saldo materializado síncrono | Atualizar o saldo derivado de cada conta afetada na mesma transação das partidas. | Leitura direta. Exige controlar concorrência, reprocessamento e reconstrução, especialmente em importações e transferências. |
 | C · Saldo materializado assíncrono | Consumir eventos após o commit e identificar o corte processado. | Pode exibir valor anterior após uma operação. Exige deduplicação, detecção de atraso e leitura direta do ledger quando a atualização imediata for necessária. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-017](../adr/ADR-017.md)
 
-**Opção A inicialmente.** Centralizar no domínio Financial a consulta dos saldos registrados. Consultar em lote as contas autorizadas e preservar os totais separados por moeda. Uma conta sem partidas elegíveis deve aparecer com saldo zero. A consolidação cambial pertence à questão 05.17.
+**Opção B desde a V1.0.** Atualizar os saldos atuais afetados na mesma transação PostgreSQL das partidas. Aguardar o commit para confirmar a operação. Se uma atualização falhar, reverter o conjunto. O ledger continua sendo a fonte oficial para conferência e reconstrução.
+
+### Critérios propostos
+
+Centralizar no domínio Financial a consulta dos saldos registrados. Consultar em lote as contas autorizadas e preservar os totais separados por moeda. Uma conta sem partidas elegíveis deve aparecer com saldo zero. A consolidação cambial pertence à questão 05.17.
 
 Como critério proposto, após confirmar uma transferência, uma nova consulta ao banco primário deve refletir origem e destino no mesmo corte. Para uma transferência de R$ 500 com tarifa de R$ 5, a variação da origem é de −R$ 505 e a do destino é de +R$ 500. A opção C precisaria verificar se ambos os efeitos já estão disponíveis antes de servir essa leitura.
 
-Antes de adotar B, comparar latência P95 das consultas, CPU, leituras de páginas, tempo de gravação e espera por bloqueios com históricos representativos e importações concorrentes. Reavaliar se A exceder o orçamento de latência ou de recursos após otimização das consultas. Os limites serão definidos na ARQ-12. Nenhum benchmark foi executado.
+Monitorar latência P95 de leitura e escrita, CPU, vazão de importações e espera por bloqueios. Reavaliar as alternativas caso sejam identificados gargalos. Os limites serão definidos na ARQ-12. Nenhum benchmark foi executado.
 
 A consulta histórica continua na questão 05.06. A estratégia de leitura não substitui o controle transacional de concorrência da questão 05.25.
+
+## ARQ-05.06 — Como consultar o saldo histórico?
+
+**Pendente de aprovação.** O [ADR-017](../adr/ADR-017.md) cobre o saldo atual. Para uma data passada, distinguir o saldo reconstituído com os fatos válidos conhecidos hoje do saldo que era conhecido pelo sistema naquela data.
+
+### Exemplo de lançamento retroativo
+
+Em 10/12, uma conta apresentava R$ 1.000. Em 12/12, uma tarifa de R$ 20 é registrada com efeito em 09/12, supondo que a política de retroatividade permita. O saldo de 10/12 recalculado passa a R$ 980. O valor conhecido em 10/12 continua sendo R$ 1.000. Reproduzir essa segunda perspectiva exige preservar o histórico de registros e correções com seus instantes de conhecimento.
+
+| Opção | Estratégia para reconstituir o saldo | Consequência |
+|---|---|---|
+| A · Ledger sob demanda | Agregar partidas válidas até o corte. Para gráficos, calcular o saldo de abertura e acumular as variações por dia em lote. | Dispensa manutenção de cópias históricas. O custo cresce com o histórico consultado. |
+| B · Snapshots periódicos | Partir do último saldo de referência válido até o corte e aplicar as partidas posteriores até a data consultada. | Reduz o intervalo de cálculo quando há referência válida. Correções retroativas exigem invalidar ou reconstruir os snapshots afetados. |
+| C · Saldos diários persistidos | Manter o saldo de cada dia por conta e moeda. | Facilita a leitura de séries longas. Uma alteração retroativa pode exigir atualizar muitos dias. |
+
+### Recomendação para validação
+
+**Opção A para o histórico inicial.** Servir o saldo reconstituído por data de efeito. Manter a leitura síncrona materializada do saldo atual. Para o mesmo corte, escopo e conjunto de partidas, as duas consultas devem concordar. Avaliar B se consultas históricas apresentarem gargalos.
+
+A capacidade de reproduzir o saldo conhecido em um instante passado é uma decisão separada. Snapshots recalculáveis, por si sós, não preservam versões anteriores. As questões 05.08, 05.10, 05.11 e 05.24 detalharão datas, retroatividade, correções e imutabilidade. A política de fechamento continua na 05.23.
 
 ## Diretrizes de entrada
 

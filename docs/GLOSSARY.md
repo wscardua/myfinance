@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.4 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.5 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -11,7 +11,7 @@
 | Lançamento contábil (`JournalEntry`) | Registro balanceado de um fato reconhecido, persistido atomicamente com duas ou mais partidas. |
 | Partida (`Posting`) | Débito ou crédito individual com conta contábil, valor e moeda. |
 | Saldo registrado | Resultado das partidas válidas do ledger para um workspace, uma conta, uma moeda e um corte definidos, incluindo a abertura. |
-| Saldo materializado | Resultado derivado mantido para leitura e reconstruível a partir do ledger. Sua adoção está em análise. |
+| Saldo materializado | Resultado derivado mantido para leitura e reconstruível a partir do ledger. Na V1.0, o saldo atual é atualizado na mesma transação PostgreSQL que registra as partidas elegíveis. |
 | Ledger | Livro lógico único por workspace que reúne as partidas dos produtos financeiros. Cada recurso preserva suas permissões de acesso. |
 | Competência | Período ao qual se atribui o fato econômico. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
