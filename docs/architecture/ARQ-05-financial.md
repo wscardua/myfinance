@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.18 aprovadas · ARQ-05.19 pendente** · v1.24 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.19 aprovadas · ARQ-05.20 pendente** · v1.25 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -592,7 +592,7 @@ Dimensionar a precisão intermediária e os limites físicos de NUMERIC após de
 
 ## ARQ-05.19 — Como registrar tarifas, impostos, descontos, juros e multas?
 
-**Pendente de aprovação.** O [ADR-029](../adr/ADR-029.md) preserva o principal e os ajustes separadamente. A decisão trata de como associar cada componente aos [lançamentos contábeis](../adr/ADR-015.md) e apropriar baixas parciais.
+O [ADR-029](../adr/ADR-029.md) preserva o principal e os ajustes separadamente. A decisão trata de como associar cada componente aos [lançamentos contábeis](../adr/ADR-015.md) e apropriar baixas parciais.
 
 | Opção | Representação | Consequência |
 |---|---|---|
@@ -605,13 +605,42 @@ Uma transferência própria de R$ 500 com tarifa simultânea de R$ 5 gera, em B,
 
 Em uma obrigação original de R$ 1.000, juros de R$ 25 e multa de R$ 20 elevam o devido a R$ 1.045. Um desconto confirmado de R$ 15 reduz o devido a R$ 1.030. Após pagamento de R$ 600, restam R$ 430 em aberto. O extrato comprova o pagamento, mas pode não indicar a distribuição entre principal e encargos.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-038 e invariantes COMP-01 a COMP-12](../adr/ADR-038.md)
 
 **Opção B.** Registrar tipo, valor, moeda, sinal, origem, vínculo, data de efeito e condição de reconhecimento por componente. Preservar a distinção entre valor estimado e confirmado. Identificar se o valor já integra o total informado antes de somá-lo. Um imposto de R$ 20 incluído em uma cobrança total de R$ 120 não eleva a cobrança a R$ 140.
 
 Priorizar a destinação comprovada pelo credor ou a regra contratual aplicável. Se faltar evidência, reconhecer a baixa confirmada no compromisso e sinalizar a composição pendente. Distinguir encargos reconhecidos dos efetivamente pagos. Não presumir uma ordem universal de apropriação.
 
 Aplicar o mesmo critério a itens de cartões, parcelamentos, importações e conversões cambiais. Preservar idempotência e vínculos de conciliação. Corrigir componentes contabilizados conforme o [ADR-024](../adr/ADR-024.md). A classificação detalhada dos descontos e as regras específicas de cada produto serão refinadas posteriormente.
+
+## ARQ-05.20 — Como registrar transferências entre contas próprias?
+
+**Pendente de aprovação.** A [FEATURE 04](../features/FEATURE-04.md) abrange o registro de transferências previstas ou efetivadas. A aplicação não executa a transferência bancária. O [ADR-032](../adr/ADR-032.md) já prevê trânsito quando as pontas cambiais ocorrem em datas distintas. A questão é quando usar o trânsito também nas demais transferências.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Trânsito obrigatório | Separar envio e recebimento em lançamentos vinculados, mesmo quando confirmados juntos. | Fluxo uniforme, com mais partidas e vínculos a conferir nas transferências imediatas. |
+| B · Trânsito conforme a efetivação | Quando ambos os efeitos estiverem confirmados juntos e tiverem a mesma data de efeito, registrar diretamente. Se o crédito ainda estiver pendente ou ocorrer em outra data, usar trânsito. | Reduz partidas no caso simples. Exige distinguir efetivação financeira de conciliação documental. |
+
+### Exemplo · R$ 1.000 enviados com tarifa de R$ 10
+
+Na opção B, com ambas as pontas confirmadas simultaneamente, debitar R$ 1.000 no destino e R$ 10 em despesa de tarifa, creditando R$ 1.010 na origem. Com envio confirmado em 10/01 e recebimento em 12/01, usar dois lançamentos.
+
+| Data | Débitos | Créditos |
+|---|---|---|
+| 10/01 | R$ 1.000 em trânsito e R$ 10 em tarifa | R$ 1.010 na origem |
+| 12/01 | R$ 1.000 no destino | R$ 1.000 em trânsito |
+
+Até o crédito, o disponível nas contas diminui R$ 1.010 e há R$ 1.000 em trânsito. Após a conclusão, a redução líquida das duas contas é R$ 10. Se os extratos chegarem em dias diferentes, mas ambos os efeitos já tiverem sido confirmados, a importação apenas concilia as pontas.
+
+### Recomendação para validação
+
+**Opção B.** Uma operação reúne origem, destino, valores, datas, evidências e lançamentos. Previsão isolada não movimenta o ledger. Confirmar o recebimento posterior uma única vez e manter o vínculo com a saída. Não presumir a ponta ausente quando uma evidência chega primeiro.
+
+- Aplicar o [ADR-025](../adr/ADR-025.md) à conciliação independente das pontas. Reimportar evidências não pode repetir a transferência.
+- Preservar moedas, [conversões](../adr/ADR-032.md) e [encargos](../adr/ADR-038.md). Investigar diferenças antes de classificar tarifas ou dar baixa no saldo em trânsito.
+- Respeitar o [escopo de consolidação](../adr/ADR-035.md) e as permissões. O principal não constitui receita ou despesa.
+- Tratar devolução real na data efetiva e corrigir erros conforme o [ADR-024](../adr/ADR-024.md). Se o valor voltar à origem antes de chegar ao destino, baixar o trânsito contra o crédito comprovado na origem. Reverter tarifas somente quando houver evidência.
 
 ## Diretrizes de entrada
 

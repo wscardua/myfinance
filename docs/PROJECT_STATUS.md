@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.24 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.25 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.19 · Tarifas, impostos, descontos, juros e multas](architecture/ARQ-05-financial.md). Dezoito das 29 questões estão concluídas. A ARQ-05.18 define a [política de precisão e arredondamento](adr/ADR-037.md).
+**Próxima validação** — [ARQ-05.20 · Transferências financeiras](architecture/ARQ-05-financial.md). Dezenove das 29 questões estão concluídas. A ARQ-05.19 define [componentes individualizados e agrupamento por fato financeiro](adr/ADR-038.md).
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -66,3 +66,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.17.5 aprovada com a opção B. ARQ-05.17.6 em análise.
 - 26/12/2026 — ARQ-05.17.6 aprovada com a opção B. ARQ-05.17 concluída. ARQ-05.18 em análise.
 - 26/12/2026 — ARQ-05.18 aprovada com a opção B. ARQ-05.19 em análise.
+- 26/12/2026 — ARQ-05.19 aprovada com a opção B e as invariantes COMP-01 a COMP-12. ARQ-05.20 em análise.
