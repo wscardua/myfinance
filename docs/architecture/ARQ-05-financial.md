@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.19 aprovadas · ARQ-05.20 pendente** · v1.25 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.20 aprovadas · ARQ-05.21 pendente** · v1.26 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -615,7 +615,7 @@ Aplicar o mesmo critério a itens de cartões, parcelamentos, importações e co
 
 ## ARQ-05.20 — Como registrar transferências entre contas próprias?
 
-**Pendente de aprovação.** A [FEATURE 04](../features/FEATURE-04.md) abrange o registro de transferências previstas ou efetivadas. A aplicação não executa a transferência bancária. O [ADR-032](../adr/ADR-032.md) já prevê trânsito quando as pontas cambiais ocorrem em datas distintas. A questão é quando usar o trânsito também nas demais transferências.
+A [FEATURE 04](../features/FEATURE-04.md) abrange o registro de transferências previstas ou efetivadas. A aplicação não executa a transferência bancária. O [ADR-032](../adr/ADR-032.md) já prevê trânsito quando as pontas cambiais ocorrem em datas distintas. A questão é quando usar o trânsito também nas demais transferências.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
@@ -633,7 +633,7 @@ Na opção B, com ambas as pontas confirmadas simultaneamente, debitar R$ 1.000 
 
 Até o crédito, o disponível nas contas diminui R$ 1.010 e há R$ 1.000 em trânsito. Após a conclusão, a redução líquida das duas contas é R$ 10. Se os extratos chegarem em dias diferentes, mas ambos os efeitos já tiverem sido confirmados, a importação apenas concilia as pontas.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-039](../adr/ADR-039.md)
 
 **Opção B.** Uma operação reúne origem, destino, valores, datas, evidências e lançamentos. Previsão isolada não movimenta o ledger. Confirmar o recebimento posterior uma única vez e manter o vínculo com a saída. Não presumir a ponta ausente quando uma evidência chega primeiro.
 
@@ -641,6 +641,28 @@ Até o crédito, o disponível nas contas diminui R$ 1.010 e há R$ 1.000 em tr�
 - Preservar moedas, [conversões](../adr/ADR-032.md) e [encargos](../adr/ADR-038.md). Investigar diferenças antes de classificar tarifas ou dar baixa no saldo em trânsito.
 - Respeitar o [escopo de consolidação](../adr/ADR-035.md) e as permissões. O principal não constitui receita ou despesa.
 - Tratar devolução real na data efetiva e corrigir erros conforme o [ADR-024](../adr/ADR-024.md). Se o valor voltar à origem antes de chegar ao destino, baixar o trânsito contra o crédito comprovado na origem. Reverter tarifas somente quando houver evidência.
+
+## ARQ-05.21 — Como separar recursos para finalidades específicas?
+
+**Pendente de aprovação.** A [questão funcional 2](../features/PENDING.md) propõe reservas virtuais vinculadas às contas da [FEATURE 02](../features/FEATURE-02.md). Uma reserva indica a destinação de recursos existentes. Uma meta define o objetivo e um compromisso registra uma obrigação. A decisão sobre subcontas continua independente.
+
+| Opção | Representação | Consequência |
+|---|---|---|
+| A · Valor informativo | Manter um valor desejado por finalidade, sem alocar frações dos saldos. | Simples, mas o mesmo recurso pode parecer destinado a vários objetivos. |
+| B · Alocações por conta e moeda | Associar uma reserva a valores específicos em uma ou mais contas autorizadas. | Permite verificar a cobertura. Exige controlar concorrência, liberações e insuficiências posteriores. |
+
+### Exemplo · Reserva e compromisso vinculados
+
+Uma conta com R$ 10.000 tem R$ 3.000 destinados a emergências e R$ 2.000 a uma viagem. Restam R$ 5.000 sem destinação. Se R$ 800 da viagem já cobrem uma hospedagem a pagar, o compromisso e a reserva se sobrepõem nesse valor. Quando a hospedagem for paga pela mesma conta e o uso da reserva for confirmado, o saldo registrado cai para R$ 9.200 e a reserva da viagem para R$ 1.200. Permanecem R$ 5.000 sem destinação, na ausência de outros compromissos.
+
+### Recomendação para validação
+
+**Opção B.** Permitir criar, reforçar, liberar, realocar e consumir reservas com histórico auditável. A alocação virtual não altera o ledger financeiro, o extrato bancário ou o saldo registrado. A movimentação efetiva segue as regras financeiras existentes.
+
+- Validar novas alocações de forma atômica contra recursos próprios elegíveis por conta e moeda. Excluir crédito e recursos em trânsito. Cada unidade monetária só pode integrar uma reserva por vez.
+- Se uma movimentação real reduzir a cobertura, preservar o fato financeiro e sinalizar o déficit. Não reduzir reservas silenciosamente nem impedir a importação do movimento.
+- Permitir vínculos com [metas](../features/FEATURE-14.md), [projetos](../features/FEATURE-15.md) e compromissos sem duplicar os valores. Controlar a sobreposição por valor vinculado, inclusive em usos parciais.
+- Financial controla as alocações. Planning consome os dados autorizados para acompanhar objetivos. A ARQ-05.22 detalhará os saldos livre e comprometido.
 
 ## Diretrizes de entrada
 

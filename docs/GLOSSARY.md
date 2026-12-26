@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.23 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.24 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -58,6 +58,7 @@
 | Taxa contratada | Condição cambial acordada para a operação. |
 | Taxa aplicada | Taxa utilizada na liquidação quando identificada na evidência financeira. |
 | Taxa implícita | Relação calculada entre os valores observados. Pode incorporar encargos quando o principal não está discriminado. |
+| Ponta de transferência | Efeito na conta de origem ou de destino, com valor, moeda, data de efeito e conciliação próprios. |
 | Recursos em trânsito | Valores já enviados e ainda sem crédito confirmado no destino. Ficam separados do saldo disponível para uso imediato. |
 | Alocação entre moedas | Vínculo que identifica quanto de uma liquidação em uma moeda reduz um compromisso em outra moeda e qual conversão sustenta essa relação. |
 | Resultado cambial realizado | Ganho ou perda gerencial atribuído à parcela convertida ou liquidada em relação à sua base histórica. |
