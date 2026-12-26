@@ -1,10 +1,8 @@
 # IA e personalização
 
-**Diretrizes preliminares · ARQ-06 e ARQ-07 pendentes** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**Diretrizes preliminares · ARQ-06 em análise e ARQ-07 pendente** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
 
-A ARQ-06 e a ARQ-07 ainda precisam ser detalhadas e aprovadas.
-
-Entretanto, já foram estabelecidas as seguintes diretrizes.
+A [ARQ-06](../architecture/ARQ-06-ai.md) começa pela orquestração dos pedidos. A ARQ-07 detalhará memória e personalização. As diretrizes a seguir orientam a análise.
 
 ## 11.1. Provedores
 
