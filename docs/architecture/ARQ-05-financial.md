@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.06 aprovadas · ARQ-05.07 pendente** · v1.7 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.07 aprovadas · ARQ-05.08 pendente** · v1.8 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -76,7 +76,7 @@ A decisão trata do modelo conceitual. Os dois desenhos mantêm o ledger unifica
 
 ### Exemplo · Despesa com duas baixas
 
-Hipótese de reconhecimento por competência, sem juros, apenas para comparar as estruturas. A questão 7 decidirá o regime. Uma despesa de R$ 300 gera uma obrigação paga em dois momentos, conforme as [FEATURE 03](../features/FEATURE-03.md) e [FEATURE 08](../features/FEATURE-08.md).
+Hipótese de reconhecimento por competência, sem juros, apenas para comparar as estruturas. A questão 7 confirmou a integração entre competência e caixa. Uma despesa de R$ 300 gera uma obrigação paga em dois momentos, conforme as [FEATURE 03](../features/FEATURE-03.md) e [FEATURE 08](../features/FEATURE-08.md).
 
 | Lançamento | Débito | Crédito | Valor |
 |---|---|---|---:|
@@ -173,7 +173,7 @@ A opção B permite investigar os valores que fundamentaram análises anteriores
 
 ## ARQ-05.07 — Como apresentar caixa e competência?
 
-**Pendente de aprovação.** O fluxo de caixa realizado acompanha entradas e saídas efetivas. O resultado por competência atribui receitas e despesas ao período do fato econômico. A data de vencimento orienta compromissos e previsões.
+O fluxo de caixa realizado acompanha entradas e saídas efetivas. O resultado por competência atribui receitas e despesas ao período do fato econômico. A data de vencimento orienta compromissos e previsões.
 
 | Opção | Critério | Consequência |
 |---|---|---|
@@ -190,11 +190,43 @@ Um serviço integralmente consumido em dezembro custa R$ 900. O usuário paga R$
 | Janeiro | R$ 0 | R$ 300 | R$ 600 |
 | Fevereiro | R$ 0 | R$ 600 | R$ 0 |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-020](../adr/ADR-020.md)
 
 **Opção B.** Reconhecer uma única despesa e vincular as duas baixas à obrigação. O dashboard deve distinguir resultado e caixa. O pagamento de uma fatura reduz a obrigação e o caixa sem duplicar despesas já reconhecidas nas compras. Transferências entre contas próprias incluídas no mesmo consolidado têm efeito líquido zero sobre o caixa pelo principal.
 
-A proposta mantém o [ledger unificado](../adr/ADR-014.md) e a [estrutura de três níveis](../adr/ADR-015.md). A definição de datas, parcelamentos, cartões, pagamentos parciais e integração com orçamentos permanece nas questões 05.08, 05.14 a 05.16 e 05.26.
+A decisão mantém o [ledger unificado](../adr/ADR-014.md) e a [estrutura de três níveis](../adr/ADR-015.md). A definição de datas, parcelamentos, cartões, pagamentos parciais e integração com orçamentos permanece nas questões 05.08, 05.14 a 05.16 e 05.26.
+
+## ARQ-05.08 — Qual data determina o efeito de cada lançamento?
+
+**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) e a [ARQ-04](ARQ-04-data.md) já separam datas civis (`DATE`) de instantes (`TIMESTAMPTZ`). O [ADR-019](../adr/ADR-019.md) exige preservar quando cada versão passou a ser conhecida pelo sistema. A escolha abaixo trata de como determinar a data de efeito no ledger.
+
+| Opção | Como obter a data de efeito | Consequência |
+|---|---|---|
+| A · Derivar na consulta | Aplicar as regras às datas da versão de origem válida no corte de conhecimento solicitado. | Evita armazenar um valor derivado. A reconstrução exige recuperar também as regras históricas de cada produto. |
+| B · Fixar por lançamento | O motor determina a data de efeito ao registrar cada JournalEntry e aplica o mesmo dia a todas as suas partidas. | Simplifica os cortes históricos. Exige validar a data contra a origem e preservar os efeitos anteriores em correções. |
+
+### Papéis das datas
+
+| Informação | Significado proposto |
+|---|---|
+| Operação | Dia civil do fato de origem, como a contratação de um serviço. |
+| Competência | Período econômico de atribuição da receita ou despesa. A regra de reconhecimento define o dia de efeito dentro desse período. |
+| Vencimento | Prazo do compromisso ou parcela. Isoladamente, não gera baixa. |
+| Liquidação | Dia em que cada pagamento ou recebimento se efetivou. Determina o efeito da baixa sobre o caixa. |
+| Efeito do lançamento | Dia em que as partidas do lançamento afetam as respectivas contas. |
+| Registro e conhecimento | O registro identifica quando o sistema gravou um dado. O corte de conhecimento usa o instante em que a versão passou a integrar o histórico financeiro. Um rascunho pode ser salvo antes da confirmação. |
+
+### Exemplo · Pagamento informado com atraso
+
+O serviço de R$ 900 do exemplo anterior foi contratado em 15/12/2026, concluído e reconhecido em 20/12/2026, com vencimento em 15/01/2027. A baixa parcial de R$ 300 ocorreu em 08/01/2027 e foi registrada e confirmada em 12/01/2027. Os R$ 600 restantes foram pagos em fevereiro. O exemplo desconsidera encargos.
+
+Ao consultar 10/01 com o conhecimento disponível naquele dia, o sistema ainda mostra R$ 900 em aberto. Após 12/01, a reconstrução de 10/01 inclui a saída de R$ 300 e mostra R$ 600 em aberto. A competência permanece em dezembro.
+
+### Recomendação para validação
+
+**Opção B.** O motor determina a data de efeito de cada lançamento a partir do fato que ele representa. A interface solicita apenas os dados necessários à operação. A decisão não exige um campo editável adicional para o usuário.
+
+Estados, correções retroativas, parcelamentos, períodos bloqueados e fusos serão detalhados nas questões 05.09, 05.10, 05.14, 05.23 e 05.29.
 
 ## Diretrizes de entrada
 

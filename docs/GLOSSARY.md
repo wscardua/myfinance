@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.6 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.7 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -15,6 +15,8 @@
 | Ledger | Livro lógico único por workspace que reúne as partidas dos produtos financeiros. Cada recurso preserva suas permissões de acesso. |
 | Data de efeito | Data em que a partida afeta o saldo consultado. |
 | Instante de conhecimento | Momento a partir do qual um fato ou uma correção integra o histórico conhecido pelo sistema. |
+| Fluxo de caixa realizado | Entradas e saídas efetivas das contas incluídas no escopo da consulta. |
+| Resultado por competência | Receitas menos despesas atribuídas ao período econômico, independentemente da liquidação. |
 | Competência | Período ao qual se atribui o fato econômico. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
 | Liquidação | Efetivação total ou parcial do pagamento ou recebimento. |
