@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.20 aprovadas · ARQ-05.21 pendente** · v1.26 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.21 aprovadas · ARQ-05.22 pendente** · v1.27 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -644,7 +644,7 @@ Até o crédito, o disponível nas contas diminui R$ 1.010 e há R$ 1.000 em tr�
 
 ## ARQ-05.21 — Como separar recursos para finalidades específicas?
 
-**Pendente de aprovação.** A [questão funcional 2](../features/PENDING.md) propõe reservas virtuais vinculadas às contas da [FEATURE 02](../features/FEATURE-02.md). Uma reserva indica a destinação de recursos existentes. Uma meta define o objetivo e um compromisso registra uma obrigação. A decisão sobre subcontas continua independente.
+A [questão funcional 2](../features/PENDING.md) foi resolvida com a aprovação de reservas virtuais vinculadas às contas da [FEATURE 02](../features/FEATURE-02.md). Uma reserva indica a destinação de recursos existentes. Uma meta define o objetivo e um compromisso registra uma obrigação. A decisão sobre subcontas continua independente.
 
 | Opção | Representação | Consequência |
 |---|---|---|
@@ -655,7 +655,7 @@ Até o crédito, o disponível nas contas diminui R$ 1.010 e há R$ 1.000 em tr�
 
 Uma conta com R$ 10.000 tem R$ 3.000 destinados a emergências e R$ 2.000 a uma viagem. Restam R$ 5.000 sem destinação. Se R$ 800 da viagem já cobrem uma hospedagem a pagar, o compromisso e a reserva se sobrepõem nesse valor. Quando a hospedagem for paga pela mesma conta e o uso da reserva for confirmado, o saldo registrado cai para R$ 9.200 e a reserva da viagem para R$ 1.200. Permanecem R$ 5.000 sem destinação, na ausência de outros compromissos.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-040 e invariantes RES-01 a RES-15](../adr/ADR-040.md)
 
 **Opção B.** Permitir criar, reforçar, liberar, realocar e consumir reservas com histórico auditável. A alocação virtual não altera o ledger financeiro, o extrato bancário ou o saldo registrado. A movimentação efetiva segue as regras financeiras existentes.
 
@@ -663,6 +663,31 @@ Uma conta com R$ 10.000 tem R$ 3.000 destinados a emergências e R$ 2.000 a uma 
 - Se uma movimentação real reduzir a cobertura, preservar o fato financeiro e sinalizar o déficit. Não reduzir reservas silenciosamente nem impedir a importação do movimento.
 - Permitir vínculos com [metas](../features/FEATURE-14.md), [projetos](../features/FEATURE-15.md) e compromissos sem duplicar os valores. Controlar a sobreposição por valor vinculado, inclusive em usos parciais.
 - Financial controla as alocações. Planning consome os dados autorizados para acompanhar objetivos. A ARQ-05.22 detalhará os saldos livre e comprometido.
+
+## ARQ-05.22 — Quanto dos recursos atuais está livre?
+
+**Pendente de aprovação.** A [ARQ-05.21](../adr/ADR-040.md) exige eliminar sobreposições entre reservas e compromissos. A escolha define até quando considerar as obrigações para estimar a parcela livre dos recursos atuais.
+
+| Opção | Compromissos considerados | Consequência |
+|---|---|---|
+| A · Toda a vigência | Todo o saldo de obrigações confirmadas, independentemente do prazo. | Evidencia a cobertura integral com recursos atuais, mas inclui hoje parcelas com vencimento distante. |
+| B · Horizonte explícito | Vencidos em aberto e valores confirmados a pagar até a data escolhida, inclusive. | Permite avaliar o curto prazo. Exige mostrar a data de corte, os compromissos posteriores e os sem vencimento conhecido. |
+
+### Recomendação para validação
+
+**Opção B.** Exibir também o total de obrigações em aberto. Para o mesmo escopo autorizado, moeda e instante de consulta, propor os seguintes indicadores.
+
+- **Disponível agora (D)** — Saldos próprios de uso imediato, descontando bloqueios comprovados ainda não refletidos. Excluir crédito e trânsito. Manter eventuais déficits visíveis.
+- **Reservado (R)** — Alocações virtuais ativas nas contas do escopo, inclusive para objetivos posteriores ao horizonte. Mostrar insuficiências de cobertura por conta.
+- **Comprometido até o corte (C)** — Saldo pendente dos compromissos abrangidos, após baixas e ajustes válidos. Considerar uma única vez parcelas incorporadas a faturas.
+- **Sobreposição (V)** — Valor explicitamente vinculado entre as reservas e os compromissos incluídos no corte. Limitar cada vínculo à parcela remanescente de ambos os lados, sem reutilização.
+- **Livre até o corte** — D − R − (C − V). Preservar resultados negativos como insuficiência. Receitas futuras e estimativas de consumo entram na projeção de caixa separada.
+
+### Exemplo · Cobertura parcial
+
+Com R$ 10.000 disponíveis, R$ 3.000 reservados e R$ 1.000 de hospedagem a pagar, uma cobertura de R$ 600 deixa R$ 6.600 livres até o vencimento. Após pagar a hospedagem usando R$ 600 da reserva, D cai a R$ 9.000, R a R$ 2.400 e C e V a zero. O resultado continua R$ 6.600.
+
+Calcular por conta e moeda antes da [consolidação](../adr/ADR-035.md). Evidenciar compromissos sem conta de pagamento definida no total do workspace sem atribuí-los arbitrariamente a uma conta. Um resultado consolidado positivo pode coexistir com déficit em uma conta. Sinalizar conversões incompletas e não inferir cobertura por simples associação a uma mesma meta.
 
 ## Diretrizes de entrada
 

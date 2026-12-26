@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.24 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.25 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -14,6 +14,9 @@
 | Operação financeira (`FinancialOperation`) | Referência de negócio que agrupa zero ou mais lançamentos contábeis. |
 | Lançamento contábil (`JournalEntry`) | Registro balanceado de um fato reconhecido, persistido atomicamente com duas ou mais partidas. |
 | Partida (`Posting`) | Débito ou crédito individual com conta contábil, valor e moeda. |
+| Reserva virtual | Destinação de recursos existentes a uma finalidade, com histórico próprio e sem movimentação bancária. |
+| Alocação de reserva | Valor destinado a uma reserva em uma conta e na moeda nativa desse saldo. |
+| Cobertura de compromisso | Valor explicitamente vinculado entre uma reserva e um compromisso para impedir a dupla dedução. |
 | Saldo registrado | Resultado das partidas válidas do ledger para um workspace, uma conta, uma moeda e um corte definidos, incluindo a abertura. |
 | Saldo materializado | Resultado derivado mantido para leitura e reconstruível a partir do ledger. Na V1.0, o saldo atual é atualizado na mesma transação PostgreSQL que registra as partidas elegíveis. |
 | Ledger | Livro lógico único por workspace que reúne as partidas dos produtos financeiros. Cada recurso preserva suas permissões de acesso. |
