@@ -1,8 +1,8 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · questão 1 pendente de aprovação** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 aprovada · ARQ-05.02 pendente** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
-## 1. Como registrar os efeitos de uma operação?
+## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
 A decisão é interna ao domínio Financial. Nos dois modelos, a interface pode oferecer ações como “Registrar compra” e “Pagar fatura”. O servidor valida os efeitos em uma transação atômica. Permanecem válidos os [tipos monetários da ARQ-03](ARQ-03-grpc.md), a [persistência da ARQ-04](ARQ-04-data.md) e a [REV-08](REVIEW.md).
 
@@ -42,9 +42,28 @@ Uma falha que retire a tarifa sem ajustar o crédito deixa R$ 500 em débitos co
 - Na [FEATURE 29](../features/FEATURE-29.md), somar BRL e USD diretamente seria inválido. A questão 17 deverá comparar balanceamento por moeda com contas de conversão e balanceamento em base comum com valores originais preservados. A questão 18 tratará dos resíduos de arredondamento.
 - A escolha não define o esquema físico, a fonte dos saldos, a imutabilidade, o regime de reconhecimento ou a contabilização de previsões. Simulações permanecem isoladas dos fatos reais.
 
+### Decisão aprovada · [ADR-013](../adr/ADR-013.md)
+
+**Questão 1 — Adotar B, partidas dobradas internas, com ações de negócio simples na interface.** A combinação de cartões, transferências, tarifas e liquidações parciais já exige efeitos coordenados na V1.0. A validação comum justifica o custo de mapear as operações. O modelo A continua viável com verificações equivalentes por tipo.
+
+## ARQ-05.02 — Como organizar o ledger financeiro?
+
+**Pendente de aprovação.** O ledger é o livro de lançamentos que reúne as partidas geradas pelas operações. A questão é onde aplicar as regras comuns e como rastrear efeitos que envolvem mais de um produto financeiro.
+
+| Alternativa | Benefício | Custo ou risco |
+|---|---|---|
+| A · Livros especializados por produto, como contas e cartões | Cada produto pode evoluir seu registro de forma independente. | Operações entre livros exigem vínculos, regras de contrapartida e reconciliação entre os registros. |
+| B · Livro lógico único por workspace no domínio Financial | Um conjunto de regras valida as partidas de todos os produtos. O extrato pode rastrear a operação de origem. | Exige um contrato comum de registro e cuidado para preservar permissões por recurso. |
+
+### Exemplo · Pagamento de fatura
+
+Na baixa de R$ 120 do caso anterior, a fatura mantém o vínculo com a compra e o pagamento. Com B, o motor grava em conjunto o débito na obrigação do cartão e o crédito na conta bancária. Cada extrato consulta o efeito que lhe corresponde. Se o extrato bancário importado confirmar a mesma baixa, a conciliação deve associá-lo ao registro existente. Uma correspondência ambígua segue para revisão.
+
 ### Recomendação para validação
 
-**Questão 1 — Adotar B, partidas dobradas internas, com ações de negócio simples na interface.** A combinação de cartões, transferências, tarifas e liquidações parciais já exige efeitos coordenados na V1.0. A validação comum justifica o custo de mapear as operações. O modelo A continua viável com verificações equivalentes por tipo. Aguardar decisão antes da questão 2.
+**Opção B.** Contas, cartões e transferências compartilham o mesmo livro lógico dentro de cada workspace. Os módulos preservam seus dados específicos, como fechamento e vencimento de fatura. O acesso a uma conta não concede acesso automático aos dados da contrapartida.
+
+A proposta mantém o PostgreSQL compartilhado da [ARQ-04](ARQ-04-data.md) e a [REV-04](REVIEW.md). O isolamento é lógico, sem criar banco ou schema por workspace. A estrutura das partidas, a fonte dos saldos, a materialização e a imutabilidade seguem para as questões 3, 4, 5 e 24.
 
 ## Diretrizes de entrada
 

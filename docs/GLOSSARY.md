@@ -1,12 +1,12 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.0 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.1 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
 | Workspace | Espaço financeiro individual ou compartilhado e unidade principal de isolamento. |
 | Conta financeira | Conta ou carteira apresentada ao usuário. |
-| Conta contábil | Classificador interno de débitos e créditos na alternativa em estudo. Pode representar despesa ou obrigação. |
+| Conta contábil | Classificador interno de débitos e créditos no modelo de partidas dobradas. Pode representar despesa ou obrigação. |
 | Ledger | Livro de lançamentos que registra os efeitos das operações. Seu desenho está em análise. |
 | Competência | Período ao qual se atribui o fato econômico. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
