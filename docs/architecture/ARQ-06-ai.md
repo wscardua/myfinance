@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.22 aprovadas · ARQ-06.23 pendente** · v1.22 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.23 aprovadas · ARQ-06.24 pendente** · v1.23 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -406,18 +406,33 @@ Manter a autorização por workspace e recurso conforme a [REV-04](REVIEW.md) e 
 
 ## ARQ-06.23 — Como usar uma preferência quando o pedido omite o cartão?
 
-**Pendente de aprovação.** O [ADR-077](../adr/ADR-077.md) trata de escolhas explícitas. Quando o usuário informa que pagou no crédito e há vários cartões possíveis, o [ADR-066](../adr/ADR-066.md) exige esclarecer a escolha. A decisão é se uma preferência salva pode orientar a pergunta.
+O [ADR-077](../adr/ADR-077.md) trata de escolhas explícitas. Quando o usuário informa que pagou no crédito e há vários cartões possíveis, o [ADR-066](../adr/ADR-066.md) exige esclarecer a escolha.
 
 | Opção | Esclarecimento | Consequência |
 |---|---|---|
 | A · Lista sem destaque | Apresentar as opções autorizadas sem indicar preferência. | Reduz a influência da sugestão. Exige localizar o cartão preferido a cada compra. |
 | B · Destacar o preferido | Identificar como sugestão o cartão que o usuário definiu como preferido, sem pré-seleção. | Facilita a escolha habitual, mas pode induzir a aceitação por distração. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-078](../adr/ADR-078.md)
 
-**Opção B.** Se o usuário disser “Gastei R$ 180 no crédito”, perguntar qual cartão usou. Mostrar o preferido como sugestão junto às demais opções autorizadas e aceitar texto livre. Exigir uma escolha ativa. A frequência de uso sozinha não basta para destacar uma opção.
+**Opção B.** Se o usuário disser “Gastei R$ 180 no crédito”, perguntar qual cartão usou. Destacar o cartão definido pelo usuário como preferido junto às demais opções autorizadas, sem pré-seleção. Aceitar também texto livre. Exigir uma escolha ativa. A frequência de uso sozinha não basta para destacar uma opção.
 
 Verificar se a preferência é aplicável e se o usuário continua autorizado a acessar a memória e o cartão no workspace atual. Se a preferência estiver indisponível, apresentar as opções sem destaque. Preservar a [prévia e a confirmação financeira](../adr/ADR-046.md). A gestão de memórias permanece na ARQ-07.
+
+## ARQ-06.24 — Como relacionar as afirmações da resposta às fontes documentais?
+
+**Pendente de aprovação.** A [FEATURE 28](../features/FEATURE-28.md) exige referências às fontes e páginas. As duas opções usam trechos autorizados conforme o [perfil documental](../ai/PROFILES.md) e indicam quando faltam evidências. A decisão trata de como mostrar ao usuário qual trecho sustenta cada informação.
+
+| Opção | Referências | Consequência |
+|---|---|---|
+| A · Lista ao final | Reunir os documentos e as páginas consultadas ao fim da resposta. | Simplifica a leitura de respostas curtas. Exige localizar a origem de cada informação quando há várias fontes. |
+| B · Referências junto às afirmações | Vincular cada informação relevante ao documento e à página que a sustentam. | Facilita a conferência. Exige manter a associação com os trechos durante a geração e validar as referências no servidor. |
+
+### Recomendação para validação
+
+**Opção B.** O servidor verifica se cada referência corresponde a um trecho recuperado e ainda autorizado e obtém o documento e a página dos metadados disponíveis. Revalidar o acesso ao abrir a fonte. Se faltar suporte para uma parte da resposta, explicitar a lacuna e apresentar apenas as informações fundamentadas. A existência da referência, por si só, não garante que a interpretação esteja correta.
+
+Por exemplo, em um contrato fictício, indicar a página 2 junto à data de vencimento e a página 5 junto à multa. Se os trechos disponíveis só comprovarem o vencimento, informar que não foi possível verificar a multa. O detalhamento da recuperação por tipo documental permanece na ARQ-08.
 
 ## Pauta proposta para as próximas decisões
 

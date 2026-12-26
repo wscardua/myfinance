@@ -1,11 +1,12 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo preliminar** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
 - Construção progressiva de perfil.
 - Preferências. Uma [escolha diferente no pedido atual](../adr/ADR-077.md) preserva a preferência salva, salvo solicitação explícita de mudança.
+- O [destaque do cartão preferido](../adr/ADR-078.md) exige preferência explícita e acesso à memória e ao cartão no workspace atual.
 - Hábitos.
 - Prioridades.
 - Objetivos.
