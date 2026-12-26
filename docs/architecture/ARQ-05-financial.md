@@ -1,6 +1,16 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.28 aprovadas · ARQ-05.29 pendente** · v1.34 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.29 aprovadas · encerramento em validação** · v1.35 · 26/12/2026 · [Índice](../INDEX.md)
+
+## Revisão de encerramento
+
+As 29 questões têm decisões individuais aprovadas nos [ADRs 013 a 048](../adr/INDEX.md). A questão 05.06 reúne duas decisões e a 05.17 reúne sete. As alternativas e pendências descritas durante a análise registram o contexto de cada escolha. As decisões posteriores complementam as anteriores.
+
+- **Integridade financeira.** Cada fato usa partidas balanceadas por moeda. Uma baixa reduz o compromisso sem repetir a despesa. O saldo atual deve ser reconstruível a partir do livro, inclusive após correções e mudanças de fuso.
+- **Planejamento e IA.** A cobertura explícita evita deduzir duas vezes um compromisso reservado. Projeções e prévias não alteram o caixa. A confirmação de uma proposta exige autorização atual e execução idempotente.
+- **Escopo.** As [questões funcionais 1 e 4](../features/PENDING.md) seguem abertas. As FEATURES 10 e 11 continuam adiadas. Os critérios da [L07](GAPS.md) ainda precisam de verificação no produto.
+
+O encerramento conceitual do conjunto aguarda validação do proprietário antes da ARQ-06.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -226,7 +236,7 @@ Ao consultar 10/01 com o conhecimento disponível naquele dia, o sistema ainda m
 
 **Opção B.** O motor determina a data de efeito de cada lançamento a partir do fato que ele representa. A interface solicita apenas os dados necessários à operação. A decisão não exige um campo editável adicional para o usuário.
 
-Estados, correções retroativas, parcelamentos, períodos bloqueados e fusos serão detalhados nas questões 05.09, 05.10, 05.14, 05.23 e 05.29.
+Estados, correções retroativas, parcelamentos, períodos bloqueados e fusos estão detalhados nas questões 05.09, 05.10, 05.14, 05.23 e 05.29.
 
 ## ARQ-05.09 — Como representar os estados de uma operação?
 
@@ -792,16 +802,16 @@ A [FEATURE 10](../features/FEATURE-10.md) e a [FEATURE 11](../features/FEATURE-1
 
 ## ARQ-05.29 — Qual fuso determina o dia financeiro?
 
-**Pendente de aprovação.** O [ADR-021](../adr/ADR-021.md) já separa datas civis de instantes técnicos. Uma data de vencimento ou de efeito explicitamente informada e validada permanece no dia civil de origem. A escolha é como derivar uma data quando o fato é conhecido apenas por um instante.
+O [ADR-021](../adr/ADR-021.md) já separa datas civis de instantes técnicos. Uma data de vencimento ou de efeito explicitamente informada e validada permanece no dia civil de origem. A escolha é como derivar uma data quando o fato é conhecido apenas por um instante.
 
 | Opção | Regra para derivar o dia | Consequência |
 |---|---|---|
 | A · Fuso único do workspace | Converter todos os instantes pelo fuso financeiro do workspace. | Simplifica os cortes, mas pode divergir do extrato de uma conta em outro fuso. |
 | B · Fuso da operação com padrão do workspace | Usar o fuso financeiro definido pela origem ou conta quando aplicável. Nos demais casos, usar o do workspace. | Permite respeitar o calendário da conta. Exige registrar a regra usada e tratar ambiguidades. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-048](../adr/ADR-048.md)
 
-**Opção B.** Quando faltar a data civil, usar primeiro o fuso financeiro explícito e confiável da origem, depois o configurado para a conta e, por fim, o do workspace. Um instante em UTC, por si só, não define o calendário financeiro da origem. Registrar o instante, o fuso aplicado e a data de efeito. Usar identificadores regionais de fuso, como America/Sao_Paulo. Pedir revisão quando a hora local for ambígua ou inexistente e os dados não permitirem identificar o instante.
+**Opção B.** Quando faltar a data civil, usar primeiro o fuso financeiro explícito e confiável da origem, depois o configurado para a conta e, por fim, o do workspace. Um instante em UTC, por si só, não define o calendário financeiro da origem. Registrar o instante, o fuso aplicado e a data de efeito. Usar identificadores regionais IANA de fuso, como America/Sao_Paulo. Pedir revisão quando a hora local for ambígua ou inexistente e os dados não permitirem identificar o instante.
 
 Usar o fuso do workspace para o dia de referência dos relatórios compartilhados. Agrupar as operações pelas datas de efeito já registradas. A troca de fuso do aparelho só muda a apresentação dos instantes. Mudanças de configuração valem para novas derivações e preservam o histórico e os [períodos fechados](../adr/ADR-042.md). Manter os vencimentos de [recorrências](../adr/ADR-026.md) em datas civis e evitar duplicar ocorrências ao mudar de fuso.
 

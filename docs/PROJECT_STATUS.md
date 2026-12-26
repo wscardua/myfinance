@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.34 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.35 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.29 · Datas civis, fusos horários e localização](architecture/ARQ-05-financial.md). Vinte e oito das 29 questões estão concluídas. A ARQ-05.28 define a [integração futura de financiamentos e investimentos](adr/ADR-047.md). Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
+**Próxima validação** — [Encerramento conceitual da ARQ-05](architecture/ARQ-05-financial.md). As 29 questões foram aprovadas individualmente e correspondem aos ADRs 013 a 048. A ARQ-06 aguarda validação do conjunto. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -14,7 +14,7 @@ A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. 
 | [ARQ-02 — Arquitetura do backend](architecture/ARQ-02-backend.md) | Aprovada conceitualmente |
 | [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
-| [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Em análise |
+| [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | 29 de 29 aprovadas · encerramento em validação |
 | ARQ-06 — Arquitetura de IA | Pendente |
 | ARQ-07 — Memória e personalização | Pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
@@ -76,3 +76,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.26 aprovada com a opção B. ARQ-05.27 em análise.
 - 26/12/2026 — ARQ-05.27 aprovada com a opção B. ARQ-05.28 em análise.
 - 26/12/2026 — ARQ-05.28 aprovada com a opção B. FEATURE 10 e FEATURE 11 seguem adiadas. ARQ-05.29 em análise, com L07 aberta.
+- 26/12/2026 — ARQ-05.29 aprovada com a opção B conforme o [ADR-048](adr/ADR-048.md). Revisão do conjunto preparada. A L07 aguarda verificação no produto.
