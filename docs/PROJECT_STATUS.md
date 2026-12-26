@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.5 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.6 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.06 · Saldos históricos](architecture/ARQ-05-financial.md). Cinco das 29 questões estão aprovadas conforme [ADR-013](adr/ADR-013.md), [ADR-014](adr/ADR-014.md), [ADR-015](adr/ADR-015.md), [ADR-016](adr/ADR-016.md) e [ADR-017](adr/ADR-017.md).
+**Próxima validação** — [ARQ-05.06.2 · Rastreabilidade temporal](architecture/ARQ-05-financial.md). A ARQ-05.06.1 foi aprovada no [ADR-018](adr/ADR-018.md). Cinco das 29 questões estão integralmente aprovadas conforme [ADR-013](adr/ADR-013.md), [ADR-014](adr/ADR-014.md), [ADR-015](adr/ADR-015.md), [ADR-016](adr/ADR-016.md) e [ADR-017](adr/ADR-017.md).
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -47,3 +47,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.03 aprovada com a opção B, estrutura de três níveis. ARQ-05.04 aberta para validação.
 - 26/12/2026 — ARQ-05.04 aprovada com a opção B, ledger como fonte oficial dos saldos registrados. ARQ-05.05 aberta para validação.
 - 26/12/2026 — ARQ-05.05 aprovada com a opção B desde a V1.0. Reavaliar alternativas se houver gargalos. ARQ-05.06 aberta para validação.
+- 26/12/2026 — ARQ-05.06.1 aprovada com a opção A, cálculo histórico sob demanda. A ARQ-05.06.2 segue pendente.
