@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.28 aprovadas · ARQ-06.29 pendente** · v1.28 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.29 aprovadas · ARQ-06.30 pendente** · v1.29 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -496,18 +496,33 @@ Por exemplo, uma análise iniciada às 10h pode encontrar um lançamento sem com
 
 ## ARQ-06.29 — Como atualizar uma análise concluída?
 
-**Pendente de aprovação.** O [ADR-083](../adr/ADR-083.md) exige nova execução autorizada para incorporar mudanças posteriores. A questão é quais etapas precisam ser refeitas para produzir o resultado do novo instante.
+O [ADR-083](../adr/ADR-083.md) exige nova execução autorizada para incorporar mudanças posteriores. A questão é quais etapas precisam ser refeitas para produzir o resultado do novo instante.
 
 | Opção | Processamento | Consequência |
 |---|---|---|
 | A · Reprocessamento integral | Executar novamente todas as etapas do escopo solicitado. | Simplifica a verificação, mas repete trabalho mesmo quando poucos dados mudaram. |
 | B · Reaproveitamento seletivo | Reutilizar resultados intermediários verificáveis e refazer as etapas afetadas. | Pode reduzir tempo e custo. Exige rastrear versões, dependências e permissões para evitar resultados desatualizados. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-084](../adr/ADR-084.md)
 
 **Opção B.** Restringir o reaproveitamento a etapas cujas entradas, dependências e configurações relevantes permaneçam comprovadamente iguais, com autorização atual para todos os recursos. Se não for possível delimitar o impacto de uma mudança, reprocessar integralmente o escopo autorizado. Omitir dados sem permissão e sinalizar limitações de cobertura sem expor recursos restritos.
 
-Por exemplo, em uma conferência anual, a chegada de um comprovante pode permitir reutilizar extrações de documentos inalterados. Reavaliar correspondências que possam envolver o novo comprovante, inclusive em outros meses. Solicitar ao motor financeiro os cálculos afetados e gerar a conclusão para o novo instante. Validar o resultado contra uma execução integral em casos de teste antes de habilitar o reaproveitamento.
+Por exemplo, em uma conferência anual, a chegada de um comprovante pode permitir reutilizar extrações de documentos inalterados. Reavaliar correspondências que possam envolver o novo comprovante, inclusive em outros meses. Solicitar ao motor financeiro os cálculos afetados, atualizar o relatório e gerar novamente as conclusões para o novo instante. Validar o resultado contra uma execução integral em casos de teste antes de habilitar o reaproveitamento.
+
+## ARQ-06.30 — Como apresentar o que mudou após atualizar uma análise?
+
+**Pendente de aprovação.** O [ADR-084](../adr/ADR-084.md) prevê um novo relatório consolidado. A decisão trata de como ajudar o usuário a identificar mudanças entre execuções do mesmo período.
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Relatórios separados | Mostrar o resultado atualizado e permitir consultar o anterior quando autorizado. | Simplifica a apresentação. O usuário precisa localizar as diferenças. |
+| B · Resumo das mudanças | Acrescentar ao relatório atualizado um resumo das diferenças verificáveis entre os dois instantes. | Facilita a revisão. Exige conferir a comparabilidade das versões e o acesso atual às fontes. |
+
+### Recomendação para validação
+
+**Opção B.** Exibir os dois instantes de referência e destacar pendências novas, resolvidas e mantidas, com acesso às evidências permitidas. Por exemplo, se cinco comprovantes novos resolverem quatro pendências e o quinto ainda exigir revisão, apresentar essas situações separadamente.
+
+Comparar apenas itens com escopo, moeda e critérios compatíveis. Solicitar os cálculos financeiros ao motor. Se mudanças de acesso, cobertura ou método impedirem a comparação, omitir as diferenças afetadas e informar a limitação sem revelar recursos restritos. O desaparecimento de um item por perda de acesso não comprova sua resolução.
 
 ## Pauta proposta para as próximas decisões
 

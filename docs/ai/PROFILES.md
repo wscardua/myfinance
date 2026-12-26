@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -162,6 +162,8 @@ permitir revisão humana ou tratamento provisório genérico.
 - Reindexar lotes.
 - Acompanhar custos e desempenho.
 - Retornar à versão anterior quando possível.
+
+Ao [atualizar uma análise](../adr/ADR-084.md), verificar as versões e dependências de cada etapa antes de reutilizar extrações ou índices.
 
 Alterar pesos de recuperação não necessariamente requer
 reindexação.

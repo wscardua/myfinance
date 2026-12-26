@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.73 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.74 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-06.29 · Atualização de análises concluídas](architecture/ARQ-06-ai.md). A ARQ-06.28 aprovou o [instante de referência fixo](adr/ADR-083.md). A ARQ-06.27 aprovou as [análises extensas em segundo plano](adr/ADR-082.md). A ARQ-06.26 aprovou a [conferência guiada de comprovantes e lançamentos](adr/ADR-081.md). A ARQ-06.25 aprovou a [apresentação das divergências entre fontes](adr/ADR-080.md). A ARQ-06.24 aprovou as [referências junto às afirmações documentais](adr/ADR-079.md). A ARQ-06.23 aprovou o [destaque do cartão preferido sem pré-seleção](adr/ADR-078.md). A ARQ-06.22 aprovou a [prioridade da escolha explícita no pedido atual](adr/ADR-077.md). A ARQ-06.21 aprovou as [repetições por risco na avaliação de estabilidade](adr/ADR-076.md). A ARQ-06.20 aprovou os [casos reservados para validação final](adr/ADR-075.md). A ARQ-06.19 aprovou a [triagem seguida de avaliação completa](adr/ADR-074.md). A ARQ-06.18 aprovou a [avaliação inicial no Amazon Bedrock e expansão por necessidade](adr/ADR-073.md).
+**Próxima validação** — [ARQ-06.30 · Comparação entre análises](architecture/ARQ-06-ai.md). A ARQ-06.29 aprovou o [reaproveitamento seletivo na atualização de análises](adr/ADR-084.md). A ARQ-06.28 aprovou o [instante de referência fixo](adr/ADR-083.md). A ARQ-06.27 aprovou as [análises extensas em segundo plano](adr/ADR-082.md). A ARQ-06.26 aprovou a [conferência guiada de comprovantes e lançamentos](adr/ADR-081.md). A ARQ-06.25 aprovou a [apresentação das divergências entre fontes](adr/ADR-080.md). A ARQ-06.24 aprovou as [referências junto às afirmações documentais](adr/ADR-079.md). A ARQ-06.23 aprovou o [destaque do cartão preferido sem pré-seleção](adr/ADR-078.md). A ARQ-06.22 aprovou a [prioridade da escolha explícita no pedido atual](adr/ADR-077.md). A ARQ-06.21 aprovou as [repetições por risco na avaliação de estabilidade](adr/ADR-076.md). A ARQ-06.20 aprovou os [casos reservados para validação final](adr/ADR-075.md). A ARQ-06.19 aprovou a [triagem seguida de avaliação completa](adr/ADR-074.md). A ARQ-06.18 aprovou a [avaliação inicial no Amazon Bedrock e expansão por necessidade](adr/ADR-073.md).
 
 **Decisões anteriores** — A ARQ-06.17 aprovou a [expiração automática das exceções](adr/ADR-072.md). A ARQ-06.16 aprovou as [exceções por tarefa](adr/ADR-071.md). A ARQ-06.15 aprovou o [descarte de respostas tardias após a transição manual](adr/ADR-070.md). A ARQ-06.14 aprovou a [continuidade manual com preenchimento parcial](adr/ADR-069.md). A ARQ-06.13 aprovou as [referências temporárias por pedido](adr/ADR-068.md). A ARQ-06.12 aprovou a [matriz de privacidade por tarefa, ferramenta e provedor](adr/ADR-067.md). A ARQ-06.11 aprovou o [esclarecimento guiado com texto livre](adr/ADR-066.md). A ARQ-06.10 aprovou a [validação comum dos contratos de ferramentas](adr/ADR-065.md).
 
@@ -19,7 +19,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
 | [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Aprovada conceitualmente · 36 de 36 |
-| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Em análise · ARQ-06.01 a ARQ-06.28 aprovadas · ARQ-06.29 pendente |
+| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Em análise · ARQ-06.01 a ARQ-06.29 aprovadas · ARQ-06.30 pendente |
 | ARQ-07 — Memória e personalização | Pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
 | ARQ-09 — Eventos e processamento assíncrono | Pendente |
@@ -119,3 +119,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-06.26 aprovada com a opção B. ARQ-06.27 em análise.
 - 26/12/2026 — ARQ-06.27 aprovada com a opção B. ARQ-06.28 em análise.
 - 26/12/2026 — ARQ-06.28 aprovada com a opção B. ARQ-06.29 em análise.
+- 26/12/2026 — ARQ-06.29 aprovada com a opção B. ARQ-06.30 em análise.
