@@ -1,6 +1,6 @@
 # Lacunas transversais
 
-**15 abertas** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.5 · 26/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
@@ -16,7 +16,7 @@ Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretr
 | L08 | Internacionalização | ARQ-11 | Formatação por região e idioma |
 | L09 | Exportação e portabilidade dos dados dos usuários | ARQ-10 | Exportação validada por workspace |
 | L10 | Distribuição e atualização do aplicativo Electron | ARQ-11 e ARQ-12 | Atualização e recuperação do cliente |
-| L11 | Controle de versão dos modelos de IA | ARQ-06 | Inventário de revisões por execução e verificação das [exceções por tarefa](../adr/ADR-071.md) em cada tentativa |
+| L11 | Controle de versão dos modelos de IA | ARQ-06 | Inventário de revisões por execução e verificação das [exceções por tarefa](../adr/ADR-071.md) e da [vigência](../adr/ADR-072.md) em cada tentativa |
 | L12 | Indisponibilidade de dependências externas | ARQ-09 e ARQ-12 | Cenários de falha e recuperação por integração |
 | L13 | Testes de carga | ARQ-12 | Medições com cargas mistas |
 | L14 | Exclusão e desativação coordenada de workspaces | ARQ-10 | Verificação de arquivos, índices e memórias derivados |

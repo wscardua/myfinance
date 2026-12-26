@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.16 aprovadas · ARQ-06.17 pendente** · v1.16 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.17 aprovadas · ARQ-06.18 pendente** · v1.17 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -318,16 +318,31 @@ Se uma rota aprovada com revisão conhecida perder essa identificação, bloquea
 
 ## ARQ-06.17 — O que acontece se a reavaliação periódica de uma exceção atrasar?
 
-**Pendente de aprovação.** O [ADR-071](../adr/ADR-071.md) exige monitoramento periódico. Uma regressão crítica já determina suspensão imediata. A decisão aqui trata de uma reavaliação que não foi concluída no prazo.
+O [ADR-071](../adr/ADR-071.md) exige monitoramento periódico. Uma regressão crítica já determina suspensão imediata. A decisão aqui trata de uma reavaliação que não foi concluída no prazo.
 
 | Opção | Tratamento do atraso | Consequência |
 |---|---|---|
 | A · Alertar e manter a exceção | Notificar a administração e manter a rota até revisão ou suspensão. | Preserva a disponibilidade, mas pode prolongar o uso com evidências desatualizadas. |
 | B · Expirar a exceção | Avisar antes do vencimento e bloquear novas chamadas se a exceção não for renovada a tempo. | Limita o uso com evidências antigas. Pode interromper a tarefa se não houver alternativa elegível. |
 
+### Decisão aprovada · [ADR-072](../adr/ADR-072.md)
+
+**Opção B.** Definir a validade por tarefa e ambiente e avisar a administração antes do vencimento. Exigir reavaliação satisfatória e renovação administrativa explícita. Ao vencer, excluir a rota das novas tentativas, inclusive em contingência. Usar outra rota aprovada, ativa e elegível se houver. Caso contrário, comunicar a indisponibilidade e preservar as funções determinísticas. A duração e a antecedência do aviso ficam para especificação.
+
+## ARQ-06.18 — Quais provedores incluir na primeira avaliação de modelos generativos?
+
+**Pendente de aprovação.** O [ADR-011](../adr/ADR-011.md) prioriza o Amazon Bedrock em produção. O [ADR-058](../adr/ADR-058.md) exige comparar candidatos com os mesmos casos por tarefa. A decisão trata da abrangência da primeira rodada de avaliação.
+
+| Opção | Primeira rodada | Consequência |
+|---|---|---|
+| A · Comparar provedores desde o início | Avaliar candidatos do Bedrock e de pelo menos outro provedor nas mesmas tarefas. | Oferece uma referência externa imediata. Exige preparar outra integração e financiar mais avaliações. |
+| B · Começar pelo Bedrock e ampliar por necessidade | Avaliar candidatos elegíveis do Bedrock e incluir outro provedor nas tarefas em que houver necessidade demonstrada. | Reduz o trabalho inicial. Adia a comparação externa e a validação de contingência entre provedores. |
+
 ### Recomendação para validação
 
-**Opção B.** Definir a validade por tarefa e ambiente. Exigir reavaliação satisfatória e renovação administrativa explícita. Ao vencer, excluir a rota das novas tentativas, inclusive em contingência. Usar outra rota aprovada, ativa e elegível se houver. Caso contrário, comunicar a indisponibilidade e preservar as funções determinísticas. A duração e a antecedência do aviso ficam para especificação.
+**Opção B.** Verificar na documentação oficial a disponibilidade regional, as capacidades, a identificação das revisões e os preços antes de selecionar candidatos. Usar casos sintéticos em português brasileiro e orçamento próprio de avaliação. Ampliar a comparação se faltarem candidatos elegíveis, se os resultados não atenderem aos mínimos de qualidade ou aos limites de custo e latência, ou se a continuidade exigir um provedor independente.
+
+Preservar a [abstração de provedores](../adr/ADR-010.md). Aplicar os mesmos critérios a cada alternativa e exigir [ativação administrativa](../adr/ADR-060.md) antes do uso em produção. A escolha dos modelos e os limites numéricos permanecem pendentes.
 
 ## Pauta proposta para as próximas decisões
 
@@ -347,4 +362,4 @@ As [lacunas](GAPS.md) permanecem abertas. A aprovação conceitual não substitu
 | L01 | Verificar as funções determinísticas e a continuidade manual com preenchimento parcial e revalidação de acesso sem LLM. |
 | L04 | Rastrear versões efetivas de configurações e perfis por execução, em conjunto com a ARQ-08. |
 | L06 | Especificar por funcionalidade, ferramenta e provedor os dados permitidos e verificar o conteúdo efetivamente enviado, em conjunto com a ARQ-10. |
-| L11 | Registrar o modelo e a revisão utilizados em cada execução, explicitando limitações de identificação e verificando a autorização de cada exceção por tentativa. |
+| L11 | Registrar o modelo e a revisão utilizados em cada execução, explicitando limitações de identificação e verificando a autorização e a vigência de cada exceção por tentativa. |
