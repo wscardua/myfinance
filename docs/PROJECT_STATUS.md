@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.9 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.10 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.09 · Estados das transações financeiras](architecture/ARQ-05-financial.md). Oito das 29 questões estão aprovadas. A ARQ-05.08 estabelece a [data de efeito por lançamento](adr/ADR-021.md). Consulte o [registro de decisões](adr/INDEX.md) para as anteriores.
+**Próxima validação** — [ARQ-05.10 · Operações retroativas](architecture/ARQ-05-financial.md). Nove das 29 questões estão aprovadas. A ARQ-05.09 separa os [estados financeiros em cinco dimensões](adr/ADR-022.md). Consulte o [registro de decisões](adr/INDEX.md) para as anteriores.
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -51,3 +51,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.06.2 aprovada com a opção B. ARQ-05.06 concluída e ARQ-05.07 aberta para validação.
 - 26/12/2026 — ARQ-05.07 aprovada com a opção B. ARQ-05.08 aberta para validação.
 - 26/12/2026 — ARQ-05.08 aprovada com a opção B. ARQ-05.09 aberta para validação.
+- 26/12/2026 — ARQ-05.09 aprovada com a opção B. ARQ-05.10 aberta para validação.

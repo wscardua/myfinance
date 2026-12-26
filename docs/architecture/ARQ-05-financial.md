@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.08 aprovadas · ARQ-05.09 pendente** · v1.9 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.09 aprovadas · ARQ-05.10 pendente** · v1.10 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -230,22 +230,41 @@ Estados, correções retroativas, parcelamentos, períodos bloqueados e fusos se
 
 ## ARQ-05.09 — Como representar os estados de uma operação?
 
-**Pendente de aprovação.** A [FEATURE 08](../features/FEATURE-08.md) permite baixas parciais e a [FEATURE 18](../features/FEATURE-18.md) permite conciliar cada movimento. Uma obrigação pode continuar em atraso depois de uma baixa conciliada.
+A [FEATURE 08](../features/FEATURE-08.md) permite baixas parciais e a [FEATURE 18](../features/FEATURE-18.md) permite conciliar cada movimento. Uma obrigação pode continuar em atraso depois de uma baixa conciliada.
 
 | Alternativa | Funcionamento | Consequência |
 |---|---|---|
 | A · Estado único por operação | Um código resume o estado principal ou combina todas as condições. | Facilita fluxos simples. Para representar condições simultâneas, exige definir prioridades que ocultam informação ou multiplicar os códigos. |
-| B · Estados por responsabilidade | Separar o ciclo da operação, a liquidação do compromisso, a situação do vencimento e a conciliação de cada movimento. | Preserva condições simultâneas. Exige validar as relações entre os estados e definir como apresentá-los em conjunto. |
+| B · Estados por responsabilidade | Separar o ciclo da operação, a liquidação do compromisso, a situação do vencimento, a conciliação de cada movimento e a reversão dos lançamentos. | Preserva condições simultâneas. Exige validar as relações entre os estados e definir como apresentá-los em conjunto. |
 
 ### Exemplo · Posição em 20/01/2027
 
 No exemplo anterior, suponha que a saída de R$ 300 tenha sido conciliada em 18/01. Na consulta de 20/01 com os fatos conhecidos até esse dia, a despesa de R$ 900 está reconhecida, a obrigação está parcialmente liquidada e R$ 600 estão em atraso desde o dia seguinte ao vencimento de 15/01. A conciliação confirma a baixa de R$ 300 sem criar outra saída nem quitar a obrigação.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-022](../adr/ADR-022.md)
 
-**Opção B.** Registrar as decisões de negócio e os vínculos de conciliação. Derivar o grau de liquidação dos valores válidos e o atraso do vencimento e do valor em aberto no corte consultado, respeitando o [ADR-019](../adr/ADR-019.md). Exibir um resumo simples e permitir consultar as baixas individuais.
+**Opção B.** Registrar as decisões de negócio e os vínculos de conciliação. Derivar o grau de liquidação dos valores válidos e o atraso do vencimento e do valor em aberto no corte consultado, respeitando o [ADR-019](../adr/ADR-019.md). Derivar a reversão dos estornos vinculados aos lançamentos originais. Exibir um resumo simples e permitir consultar as baixas individuais.
 
 Uma previsão isolada não gera partidas. Cancelar uma previsão sem efeitos no ledger é distinto de reverter um efeito já reconhecido. Se uma baixa for revertida, recalcular o valor em aberto e reavaliar o vínculo de conciliação. Os códigos e as transições detalhadas permanecem em aberto, assim como as regras específicas de estorno, conciliação e pagamento parcial das questões 05.11, 05.12 e 05.16.
+
+## ARQ-05.10 — Como incorporar operações retroativas?
+
+**Pendente de aprovação.** O [ADR-021](../adr/ADR-021.md) distingue a data de efeito do momento de registro. A decisão trata da inclusão tardia de fatos em períodos permitidos. Correções de registros existentes e bloqueios de períodos ficam nas questões 05.11 e 05.23.
+
+| Alternativa | Tratamento | Consequência |
+|---|---|---|
+| A · Registro tardio com atualização imediata de todos os derivados determinísticos | Aguardar também o recálculo de indicadores, orçamentos e projeções afetados antes de concluir a solicitação. | Reduz a defasagem na entrega, mas aumenta a latência e o custo das importações. Uma falha posterior ao commit exige distinguir gravação concluída de atualização pendente. |
+| B · Registro tardio com atualização seletiva em segundo plano | Confirmar o núcleo financeiro atomicamente e processar os derivados afetados pela fila já aprovada. | Mantém o saldo atual consistente e exige controlar a defasagem dos derivados, as tentativas e a ordem das atualizações. |
+
+### Exemplo · Tarifa de janeiro informada em fevereiro
+
+Uma conta em BRL tinha R$ 1.000 no encerramento de janeiro e recebeu R$ 500 em fevereiro. Em 05/02, o usuário confirma uma tarifa ainda ausente de R$ 20 com efeito em 28/01. Admitindo período aberto e nenhuma outra movimentação, o saldo atual passa de R$ 1.500 para R$ 1.480. O encerramento de janeiro recalculado fica em R$ 980. A posição conhecida em 31/01 permanece em R$ 1.000.
+
+### Recomendação para validação
+
+**Opção B.** Validar autorização, período, origem e duplicidade. Aplicar a data de efeito real e preservar o instante de conhecimento. Gravar partidas, variação dos [saldos atuais](../adr/ADR-017.md) e evento de outbox na mesma transação. A [consulta histórica](../adr/ADR-018.md) continua sob demanda. Respeitar os valores e taxas das liquidações históricas.
+
+Identificar os derivados afetados por conta, moeda, período e dependências. Comparar a versão de origem com a versão processada para sinalizar defasagem desde o commit. Evitar que uma tarefa antiga sobrescreva um resultado mais recente. Reprocessar de forma idempotente, sem duplicar a operação em caso de falha. Preservar análises anteriores com seus cortes de conhecimento e versões. Reavaliar recomendações afetadas conforme a relevância, sem disparar uma nova inferência para cada lançamento.
 
 ## Diretrizes de entrada
 

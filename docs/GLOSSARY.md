@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.8 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.9 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -20,6 +20,7 @@
 | Competência | Período ao qual se atribui o fato econômico. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
 | Liquidação | Efetivação total ou parcial do pagamento ou recebimento. |
+| Estado financeiro | Composição do ciclo de vida, liquidação, vencimento, conciliação e reversão na granularidade aplicável a cada dimensão. |
 | Conciliação | Associação entre registros internos e evidências externas, com tratamento de divergências. |
 | Moedas | A conta tem uma moeda própria. A operação tem a moeda negociada, a liquidação usa a efetivamente movimentada e a referência permite consolidar o workspace. |
 | Idempotência | Repetir a mesma intenção identificada preserva o efeito original. |
