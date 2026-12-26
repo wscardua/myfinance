@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.5 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.6 · 26/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - Usuários.
@@ -15,6 +15,7 @@
 - Versionamento de prompts.
 - Configuração versionada do [roteamento de LLMs por tarefa](../adr/ADR-057.md), com prioridades, alternativas autorizadas e limites.
 - Consumo e custo de IA, distinguindo [reservas por tentativa](../adr/ADR-061.md), consumo contabilizado e orçamento disponível.
+- [Conciliação de consumo de IA](../adr/ADR-062.md) com quantidade e valor das pendências, tempo de espera, provedor, modelo, histórico, evidências, notificações e resolução manual autorizada e auditável.
 - Quotas.
 - Limites.
 - Feature flags.

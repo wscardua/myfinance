@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.06 aprovadas · ARQ-06.07 pendente** · v1.6 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.07 aprovadas · ARQ-06.08 pendente** · v1.7 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -138,14 +138,14 @@ A reserva controla a admissão de chamadas com base em estimativas. A cobrança 
 
 ## ARQ-06.07 — Como conciliar tentativas cujo consumo permanece desconhecido?
 
-**Pendente de aprovação.** O [ADR-061](../adr/ADR-061.md) mantém a reserva quando uma tentativa pode ter sido processada. A questão é como verificar o resultado sem repetir a inferência. Em ambas as opções, o simples decurso de prazo não comprova ausência de cobrança.
+O [ADR-061](../adr/ADR-061.md) mantém a reserva quando uma tentativa pode ter sido processada. A questão é como verificar o resultado sem repetir a inferência. Em ambas as opções, o simples decurso de prazo não comprova ausência de cobrança.
 
 | Opção | Conciliação | Consequência |
 |---|---|---|
 | A · Revisão manual | Uma pessoa autorizada compara a tentativa pendente com os registros disponíveis e documenta a resolução. | Exige menos automação. Pode acumular pendências e indisponibilizar orçamento por mais tempo. |
 | B · Conciliação automática com revisão de exceções | Associar evidências inequívocas à tentativa e encaminhar casos ambíguos ou prolongados para revisão administrativa. | Reduz trabalho repetitivo quando há evidência individual. Exige limitar consultas e tratar respostas tardias e divergentes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-062](../adr/ADR-062.md)
 
 **Opção B.** Usar primeiro os registros locais e as respostas tardias. Consultar o provedor apenas quando houver mecanismo compatível, autorizado e com custo justificado. Limitar tentativas de consulta e nunca reenviar o pedido generativo para descobrir se foi cobrado. Usar os workers existentes com autorização por workspace e recurso.
 
@@ -158,6 +158,27 @@ A reserva controla a admissão de chamadas com base em estimativas. A cobrança 
 Uma chamada com reserva de US$ 0,50 termina em timeout. Se uma resposta tardia confirmar US$ 0,32 de consumo, a conciliação devolve US$ 0,18 ao disponível. Receber o mesmo resultado novamente não libera outra parcela. Uma fatura com apenas o total mensal não comprova o custo dessa tentativa.
 
 Prazos e limites de consulta permanecem por definir. A disponibilidade de evidências por provedor precisará ser verificada antes de configurar cada integração.
+
+## ARQ-06.08 — Como dimensionar os limites de execução da IA?
+
+**Pendente de aprovação.** O [ADR-056](../adr/ADR-056.md) já exige limites de etapas, chamadas, tempo, contexto, tokens e orçamento. As duas alternativas preservam os limites de processamento por workspace da [REV-06](REVIEW.md) e a [reserva por tentativa](../adr/ADR-061.md). A escolha é como distribuir esses limites entre tarefas diferentes.
+
+| Opção | Regra | Consequência |
+|---|---|---|
+| A · Limites uniformes | Aplicar os mesmos tetos de execução a todas as tarefas generativas, respeitando as capacidades de cada rota. | Simplifica a configuração. Um teto amplo pode permitir tentativas excessivas em tarefas simples e um teto baixo pode interromper análises compostas. |
+| B · Limites por tarefa | Definir perfis versionados por tipo de tarefa dentro dos tetos da plataforma, do workspace e da execução. | Permite adequar o consumo à complexidade. Exige acompanhar o uso acumulado e calibrar cada perfil. |
+
+### Recomendação para validação
+
+**Opção B.** Configurar limites de entrada, saída, chamadas ao modelo e às ferramentas, repetições, duração e custo por tarefa. Aplicar o limite mais restritivo entre os tetos pertinentes. Considerar o prazo restante da requisição conforme a [ARQ-03](ARQ-03-grpc.md). Preservar a hierarquia de configurações da [ARQ-02](ARQ-02-backend.md).
+
+Todas as etapas de um pedido composto compartilham o orçamento da execução. Trocar de modelo ou iniciar uma subtarefa não reinicia os contadores. Antes de cada chamada, conferir permissões, limites restantes e capacidade da rota. Ao alcançar um limite, interromper novas chamadas afetadas e informar quais resultados autorizados foram obtidos e o que ficou pendente. Se houver consumo desconhecido, aplicar o [ADR-062](../adr/ADR-062.md).
+
+### Exemplo proposto
+
+Extrair os campos de uma despesa pode exigir apenas uma resposta estruturada. Comparar cenários de viagem pode envolver consultas a Financial e simulações em Planning. Se o limite de chamadas ao modelo acabar após a simulação, apresentar os valores calculados e sinalizar que a explicação generativa ficou pendente.
+
+Os valores de cada teto aguardam medições. A proposta não altera a autorização de ferramentas nem os critérios de confirmação financeira.
 
 ## Pauta proposta para as próximas decisões
 
