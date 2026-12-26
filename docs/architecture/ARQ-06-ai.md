@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.15 aprovadas · ARQ-06.16 pendente** · v1.15 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.16 aprovadas · ARQ-06.17 pendente** · v1.16 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -303,18 +303,31 @@ Depois que o usuário aceita [continuar manualmente](../adr/ADR-069.md), uma cha
 
 ## ARQ-06.16 — Quando aceitar um modelo cuja revisão exata o provedor não informa?
 
-**Pendente de aprovação.** O [ADR-057](../adr/ADR-057.md) exige registrar a revisão quando identificável e explicitar a ausência dessa informação. A [REV-07](REVIEW.md) exige rastrear as versões efetivas das configurações. Se apenas o identificador comercial do modelo estiver disponível, uma mudança interna pode passar despercebida. Falta definir a elegibilidade dessas rotas em produção.
+O [ADR-057](../adr/ADR-057.md) exige registrar a revisão quando identificável e explicitar a ausência dessa informação. A [REV-07](REVIEW.md) exige rastrear as versões efetivas das configurações. Se apenas o identificador comercial do modelo estiver disponível, uma mudança interna pode passar despercebida.
 
 | Opção | Política | Consequência |
 |---|---|---|
 | A · Exigir revisão identificável | Bloquear em produção toda rota sem revisão exata. | Facilita investigar mudanças de comportamento. Pode reduzir as alternativas disponíveis. |
 | B · Permitir exceções por tarefa | Bloquear por padrão e admitir exceção explícita para tarefas de baixo impacto com resultados verificáveis. | Amplia as opções. Exige monitorar regressões e aceitar a limitação de rastreabilidade. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-071](../adr/ADR-071.md)
 
-**Opção B.** Limitar a exceção a tarefas como reformular texto informativo sem dados privados, sem acionar ferramentas nem preparar alterações financeiras. Exigir [avaliação](../adr/ADR-058.md) e [ativação administrativa](../adr/ADR-060.md) específicas por tarefa e ambiente, inclusive em rotas alternativas. Registrar o identificador disponível, a revisão desconhecida e as versões das configurações por tentativa. Reavaliar periodicamente com casos versionados e suspender a rota diante de regressão crítica.
+**Opção B.** Bloquear por padrão em produção. Restringir exceções a tarefas verificáveis de baixo impacto, como reformular texto público ou explicar conceitos gerais. Excluir dados privados, interpretação de lançamentos, acionamento de ferramentas e preparação de operações financeiras. Exigir [avaliação](../adr/ADR-058.md) e [ativação administrativa](../adr/ADR-060.md) específicas por tarefa e ambiente, inclusive em rotas alternativas. Registrar o identificador disponível, a revisão desconhecida e as versões das configurações por tentativa. Reavaliar periodicamente com casos versionados e suspender a rota diante de regressão crítica.
 
 Se uma rota aprovada com revisão conhecida perder essa identificação, bloquear seu uso nessa condição até nova avaliação e decisão administrativa. A [L11](GAPS.md) permanece aberta para verificação.
+
+## ARQ-06.17 — O que acontece se a reavaliação periódica de uma exceção atrasar?
+
+**Pendente de aprovação.** O [ADR-071](../adr/ADR-071.md) exige monitoramento periódico. Uma regressão crítica já determina suspensão imediata. A decisão aqui trata de uma reavaliação que não foi concluída no prazo.
+
+| Opção | Tratamento do atraso | Consequência |
+|---|---|---|
+| A · Alertar e manter a exceção | Notificar a administração e manter a rota até revisão ou suspensão. | Preserva a disponibilidade, mas pode prolongar o uso com evidências desatualizadas. |
+| B · Expirar a exceção | Avisar antes do vencimento e bloquear novas chamadas se a exceção não for renovada a tempo. | Limita o uso com evidências antigas. Pode interromper a tarefa se não houver alternativa elegível. |
+
+### Recomendação para validação
+
+**Opção B.** Definir a validade por tarefa e ambiente. Exigir reavaliação satisfatória e renovação administrativa explícita. Ao vencer, excluir a rota das novas tentativas, inclusive em contingência. Usar outra rota aprovada, ativa e elegível se houver. Caso contrário, comunicar a indisponibilidade e preservar as funções determinísticas. A duração e a antecedência do aviso ficam para especificação.
 
 ## Pauta proposta para as próximas decisões
 
@@ -334,4 +347,4 @@ As [lacunas](GAPS.md) permanecem abertas. A aprovação conceitual não substitu
 | L01 | Verificar as funções determinísticas e a continuidade manual com preenchimento parcial e revalidação de acesso sem LLM. |
 | L04 | Rastrear versões efetivas de configurações e perfis por execução, em conjunto com a ARQ-08. |
 | L06 | Especificar por funcionalidade, ferramenta e provedor os dados permitidos e verificar o conteúdo efetivamente enviado, em conjunto com a ARQ-10. |
-| L11 | Registrar o modelo e a revisão utilizados em cada execução, explicitando limitações de identificação. |
+| L11 | Registrar o modelo e a revisão utilizados em cada execução, explicitando limitações de identificação e verificando a autorização de cada exceção por tentativa. |
