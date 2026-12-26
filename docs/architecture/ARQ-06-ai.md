@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.17 aprovadas · ARQ-06.18 pendente** · v1.17 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.18 aprovadas · ARQ-06.19 pendente** · v1.18 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -331,18 +331,33 @@ O [ADR-071](../adr/ADR-071.md) exige monitoramento periódico. Uma regressão cr
 
 ## ARQ-06.18 — Quais provedores incluir na primeira avaliação de modelos generativos?
 
-**Pendente de aprovação.** O [ADR-011](../adr/ADR-011.md) prioriza o Amazon Bedrock em produção. O [ADR-058](../adr/ADR-058.md) exige comparar candidatos com os mesmos casos por tarefa. A decisão trata da abrangência da primeira rodada de avaliação.
+O [ADR-011](../adr/ADR-011.md) prioriza o Amazon Bedrock em produção. O [ADR-058](../adr/ADR-058.md) exige comparar candidatos com os mesmos casos por tarefa. A decisão trata da abrangência da primeira rodada de avaliação.
 
 | Opção | Primeira rodada | Consequência |
 |---|---|---|
 | A · Comparar provedores desde o início | Avaliar candidatos do Bedrock e de pelo menos outro provedor nas mesmas tarefas. | Oferece uma referência externa imediata. Exige preparar outra integração e financiar mais avaliações. |
 | B · Começar pelo Bedrock e ampliar por necessidade | Avaliar candidatos elegíveis do Bedrock e incluir outro provedor nas tarefas em que houver necessidade demonstrada. | Reduz o trabalho inicial. Adia a comparação externa e a validação de contingência entre provedores. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-073](../adr/ADR-073.md)
 
-**Opção B.** Verificar na documentação oficial a disponibilidade regional, as capacidades, a identificação das revisões e os preços antes de selecionar candidatos. Usar casos sintéticos em português brasileiro e orçamento próprio de avaliação. Ampliar a comparação se faltarem candidatos elegíveis, se os resultados não atenderem aos mínimos de qualidade ou aos limites de custo e latência, ou se a continuidade exigir um provedor independente.
+**Opção B.** Começar pelos candidatos elegíveis do Amazon Bedrock. Verificar na documentação oficial a disponibilidade regional, as capacidades, a identificação das revisões e os preços antes de selecionar candidatos. Usar casos sintéticos em português brasileiro e orçamento próprio de avaliação. Ampliar a comparação se faltarem candidatos elegíveis, se os resultados não atenderem aos mínimos de qualidade ou aos limites de custo e latência, ou se a continuidade exigir um provedor independente.
 
 Preservar a [abstração de provedores](../adr/ADR-010.md). Aplicar os mesmos critérios a cada alternativa e exigir [ativação administrativa](../adr/ADR-060.md) antes do uso em produção. A escolha dos modelos e os limites numéricos permanecem pendentes.
+
+## ARQ-06.19 — Como distribuir os casos de avaliação entre os candidatos?
+
+**Pendente de aprovação.** O [ADR-073](../adr/ADR-073.md) define por qual provedor começar. O [ADR-059](../adr/ADR-059.md) exige evidências suficientes por tarefa. Falta decidir quando executar a bateria completa de casos.
+
+| Opção | Execução | Consequência |
+|---|---|---|
+| A · Avaliação completa desde o início | Aplicar a bateria completa a cada candidato elegível por tarefa, respeitando os bloqueios críticos. | Simplifica a comparação, mas pode consumir mais orçamento com candidatos que falham em requisitos básicos. |
+| B · Triagem seguida de avaliação completa | Começar com o mesmo subconjunto de casos essenciais por tarefa e completar a avaliação dos candidatos que avançarem. | Pode evitar chamadas desnecessárias. Exige uma triagem representativa e critérios de interrupção definidos antes dos testes. |
+
+### Recomendação para validação
+
+**Opção B.** Versionar os casos e as regras de avanço antes da rodada. Incluir pedidos completos, ambíguos e incompletos, além dos controles críticos aplicáveis. Uma falha crítica bloqueia o candidato para a tarefa. Uma falha comum isolada com amostra insuficiente exige mais evidências. Se a avaliação parar sem evidência suficiente, registrar resultado inconclusivo.
+
+Por exemplo, na interpretação de uma compra, verificar se o modelo preserva valor e moeda e solicita esclarecimento quando o cartão é ambíguo. Passar pela triagem apenas permite continuar a avaliação. Exigir a mesma bateria completa e todos os mínimos para aprovação, seguida de ativação administrativa para uso em produção.
 
 ## Pauta proposta para as próximas decisões
 
