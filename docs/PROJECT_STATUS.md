@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.27 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.28 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.22 · Saldo livre, disponível e comprometido](architecture/ARQ-05-financial.md). Vinte e uma das 29 questões estão concluídas. A ARQ-05.21 define [reservas virtuais por conta e moeda](adr/ADR-040.md). Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
+**Próxima validação** — [ARQ-05.23 · Fechamento ou bloqueio de períodos](architecture/ARQ-05-financial.md). Vinte e duas das 29 questões estão concluídas. A ARQ-05.22 define o [saldo livre por horizonte configurável](adr/ADR-041.md). Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -69,3 +69,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.19 aprovada com a opção B e as invariantes COMP-01 a COMP-12. ARQ-05.20 em análise.
 - 26/12/2026 — ARQ-05.20 aprovada com a opção B. ARQ-05.21 em análise.
 - 26/12/2026 — ARQ-05.21 aprovada com a opção B e as invariantes RES-01 a RES-15. Questão funcional 2 da FEATURE 02 resolvida. ARQ-05.22 em análise.
+- 26/12/2026 — ARQ-05.22 aprovada com a opção B. ARQ-05.23 em análise.

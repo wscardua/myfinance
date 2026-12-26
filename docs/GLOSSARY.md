@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.25 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.26 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -14,6 +14,9 @@
 | Operação financeira (`FinancialOperation`) | Referência de negócio que agrupa zero ou mais lançamentos contábeis. |
 | Lançamento contábil (`JournalEntry`) | Registro balanceado de um fato reconhecido, persistido atomicamente com duas ou mais partidas. |
 | Partida (`Posting`) | Débito ou crédito individual com conta contábil, valor e moeda. |
+| Disponível agora | Recursos próprios de uso imediato após bloqueios, sem crédito ou valores em trânsito. |
+| Comprometido até o corte | Valor confirmado ainda a pagar, incluindo vencidos e vencimentos até a data escolhida, inclusive. |
+| [Saldo livre até o corte](adr/ADR-041.md) | Disponível agora menos todas as reservas ativas e a parcela dos compromissos do horizonte sem cobertura explícita por essas reservas. Pode ser negativo. |
 | Reserva virtual | Destinação de recursos existentes a uma finalidade, com histórico próprio e sem movimentação bancária. |
 | Alocação de reserva | Valor destinado a uma reserva em uma conta e na moeda nativa desse saldo. |
 | Cobertura de compromisso | Valor explicitamente vinculado entre uma reserva e um compromisso para impedir a dupla dedução. |

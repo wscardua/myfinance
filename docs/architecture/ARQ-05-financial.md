@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.21 aprovadas · ARQ-05.22 pendente** · v1.27 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.22 aprovadas · ARQ-05.23 pendente** · v1.28 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -662,20 +662,20 @@ Uma conta com R$ 10.000 tem R$ 3.000 destinados a emergências e R$ 2.000 a uma 
 - Validar novas alocações de forma atômica contra recursos próprios elegíveis por conta e moeda. Excluir crédito e recursos em trânsito. Cada unidade monetária só pode integrar uma reserva por vez.
 - Se uma movimentação real reduzir a cobertura, preservar o fato financeiro e sinalizar o déficit. Não reduzir reservas silenciosamente nem impedir a importação do movimento.
 - Permitir vínculos com [metas](../features/FEATURE-14.md), [projetos](../features/FEATURE-15.md) e compromissos sem duplicar os valores. Controlar a sobreposição por valor vinculado, inclusive em usos parciais.
-- Financial controla as alocações. Planning consome os dados autorizados para acompanhar objetivos. A ARQ-05.22 detalhará os saldos livre e comprometido.
+- Financial controla as alocações. Planning consome os dados autorizados para acompanhar objetivos. A ARQ-05.22 detalha os saldos livre e comprometido.
 
 ## ARQ-05.22 — Quanto dos recursos atuais está livre?
 
-**Pendente de aprovação.** A [ARQ-05.21](../adr/ADR-040.md) exige eliminar sobreposições entre reservas e compromissos. A escolha define até quando considerar as obrigações para estimar a parcela livre dos recursos atuais.
+A [ARQ-05.21](../adr/ADR-040.md) exige eliminar sobreposições entre reservas e compromissos. A escolha define até quando considerar as obrigações para estimar a parcela livre dos recursos atuais.
 
 | Opção | Compromissos considerados | Consequência |
 |---|---|---|
 | A · Toda a vigência | Todo o saldo de obrigações confirmadas, independentemente do prazo. | Evidencia a cobertura integral com recursos atuais, mas inclui hoje parcelas com vencimento distante. |
 | B · Horizonte explícito | Vencidos em aberto e valores confirmados a pagar até a data escolhida, inclusive. | Permite avaliar o curto prazo. Exige mostrar a data de corte, os compromissos posteriores e os sem vencimento conhecido. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-041](../adr/ADR-041.md)
 
-**Opção B.** Exibir também o total de obrigações em aberto. Para o mesmo escopo autorizado, moeda e instante de consulta, propor os seguintes indicadores.
+**Opção B.** Permitir escolher hoje, fim do mês, próximos 30, 60 ou 90 dias ou uma data personalizada. Exibir o corte inclusivo, os valores posteriores, os sem vencimento conhecido e o total de obrigações em aberto. Calcular os indicadores para o mesmo escopo autorizado, moeda e instante de consulta.
 
 - **Disponível agora (D)** — Saldos próprios de uso imediato, descontando bloqueios comprovados ainda não refletidos. Excluir crédito e trânsito. Manter eventuais déficits visíveis.
 - **Reservado (R)** — Alocações virtuais ativas nas contas do escopo, inclusive para objetivos posteriores ao horizonte. Mostrar insuficiências de cobertura por conta.
@@ -688,6 +688,21 @@ Uma conta com R$ 10.000 tem R$ 3.000 destinados a emergências e R$ 2.000 a uma 
 Com R$ 10.000 disponíveis, R$ 3.000 reservados e R$ 1.000 de hospedagem a pagar, uma cobertura de R$ 600 deixa R$ 6.600 livres até o vencimento. Após pagar a hospedagem usando R$ 600 da reserva, D cai a R$ 9.000, R a R$ 2.400 e C e V a zero. O resultado continua R$ 6.600.
 
 Calcular por conta e moeda antes da [consolidação](../adr/ADR-035.md). Evidenciar compromissos sem conta de pagamento definida no total do workspace sem atribuí-los arbitrariamente a uma conta. Um resultado consolidado positivo pode coexistir com déficit em uma conta. Sinalizar conversões incompletas e não inferir cobertura por simples associação a uma mesma meta.
+
+## ARQ-05.23 — É necessário bloquear períodos já conferidos?
+
+**Pendente de aprovação.** O [ADR-023](../adr/ADR-023.md) permite fatos retroativos em períodos autorizados. Falta decidir se o usuário pode proteger um intervalo já revisado contra alterações com efeito financeiro. O fechamento da fatura do cartão segue regras próprias.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Períodos sempre abertos | Aceitar ajustes autorizados e manter histórico auditável. | Menos etapas para corrigir dados. Uma importação tardia pode mudar um mês já conferido. |
+| B · Fechamento opcional | Manter períodos abertos por padrão e permitir o bloqueio por conta até uma data inclusiva. | Protege a conferência. Exige permissão para reabrir e tratamento de pendências. |
+
+### Recomendação para validação
+
+**Opção B.** Propor a mesma validação no servidor para operações manuais, importações e workers. Verificar a data de efeito em todas as contas afetadas, inclusive a data original de uma correção. Se uma delas estiver bloqueada, impedir a operação inteira e indicar a pendência ao usuário autorizado.
+
+Por exemplo, uma tarifa de janeiro importada em fevereiro após o fechamento de janeiro ficaria pendente. Para registrá-la em janeiro, um usuário autorizado reabriria o período com justificativa. Registrar autor, data e motivo, preservar a visão anterior e recalcular os saldos afetados antes de nova conferência. Evitar deslocar a tarifa para fevereiro automaticamente.
 
 ## Diretrizes de entrada
 
