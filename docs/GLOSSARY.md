@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.7 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.8 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -13,7 +13,7 @@
 | Saldo registrado | Resultado das partidas válidas do ledger para um workspace, uma conta, uma moeda e um corte definidos, incluindo a abertura. |
 | Saldo materializado | Resultado derivado mantido para leitura e reconstruível a partir do ledger. Na V1.0, o saldo atual é atualizado na mesma transação PostgreSQL que registra as partidas elegíveis. |
 | Ledger | Livro lógico único por workspace que reúne as partidas dos produtos financeiros. Cada recurso preserva suas permissões de acesso. |
-| Data de efeito | Data em que a partida afeta o saldo consultado. |
+| Data de efeito | Dia civil determinado pelo motor e persistido no lançamento contábil. Todas as partidas desse lançamento afetam suas contas no mesmo dia. |
 | Instante de conhecimento | Momento a partir do qual um fato ou uma correção integra o histórico conhecido pelo sistema. |
 | Fluxo de caixa realizado | Entradas e saídas efetivas das contas incluídas no escopo da consulta. |
 | Resultado por competência | Receitas menos despesas atribuídas ao período econômico, independentemente da liquidação. |

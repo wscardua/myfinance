@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.07 aprovadas · ARQ-05.08 pendente** · v1.8 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.08 aprovadas · ARQ-05.09 pendente** · v1.9 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -198,7 +198,7 @@ A decisão mantém o [ledger unificado](../adr/ADR-014.md) e a [estrutura de tr�
 
 ## ARQ-05.08 — Qual data determina o efeito de cada lançamento?
 
-**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) e a [ARQ-04](ARQ-04-data.md) já separam datas civis (`DATE`) de instantes (`TIMESTAMPTZ`). O [ADR-019](../adr/ADR-019.md) exige preservar quando cada versão passou a ser conhecida pelo sistema. A escolha abaixo trata de como determinar a data de efeito no ledger.
+A [ARQ-03](ARQ-03-grpc.md) e a [ARQ-04](ARQ-04-data.md) já separam datas civis (`DATE`) de instantes (`TIMESTAMPTZ`). O [ADR-019](../adr/ADR-019.md) exige preservar quando cada versão passou a ser conhecida pelo sistema. A escolha abaixo trata de como determinar a data de efeito no ledger.
 
 | Opção | Como obter a data de efeito | Consequência |
 |---|---|---|
@@ -207,7 +207,7 @@ A decisão mantém o [ledger unificado](../adr/ADR-014.md) e a [estrutura de tr�
 
 ### Papéis das datas
 
-| Informação | Significado proposto |
+| Informação | Significado aprovado |
 |---|---|
 | Operação | Dia civil do fato de origem, como a contratação de um serviço. |
 | Competência | Período econômico de atribuição da receita ou despesa. A regra de reconhecimento define o dia de efeito dentro desse período. |
@@ -222,11 +222,30 @@ O serviço de R$ 900 do exemplo anterior foi contratado em 15/12/2026, concluíd
 
 Ao consultar 10/01 com o conhecimento disponível naquele dia, o sistema ainda mostra R$ 900 em aberto. Após 12/01, a reconstrução de 10/01 inclui a saída de R$ 300 e mostra R$ 600 em aberto. A competência permanece em dezembro.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-021](../adr/ADR-021.md)
 
 **Opção B.** O motor determina a data de efeito de cada lançamento a partir do fato que ele representa. A interface solicita apenas os dados necessários à operação. A decisão não exige um campo editável adicional para o usuário.
 
 Estados, correções retroativas, parcelamentos, períodos bloqueados e fusos serão detalhados nas questões 05.09, 05.10, 05.14, 05.23 e 05.29.
+
+## ARQ-05.09 — Como representar os estados de uma operação?
+
+**Pendente de aprovação.** A [FEATURE 08](../features/FEATURE-08.md) permite baixas parciais e a [FEATURE 18](../features/FEATURE-18.md) permite conciliar cada movimento. Uma obrigação pode continuar em atraso depois de uma baixa conciliada.
+
+| Alternativa | Funcionamento | Consequência |
+|---|---|---|
+| A · Estado único por operação | Um código resume o estado principal ou combina todas as condições. | Facilita fluxos simples. Para representar condições simultâneas, exige definir prioridades que ocultam informação ou multiplicar os códigos. |
+| B · Estados por responsabilidade | Separar o ciclo da operação, a liquidação do compromisso, a situação do vencimento e a conciliação de cada movimento. | Preserva condições simultâneas. Exige validar as relações entre os estados e definir como apresentá-los em conjunto. |
+
+### Exemplo · Posição em 20/01/2027
+
+No exemplo anterior, suponha que a saída de R$ 300 tenha sido conciliada em 18/01. Na consulta de 20/01 com os fatos conhecidos até esse dia, a despesa de R$ 900 está reconhecida, a obrigação está parcialmente liquidada e R$ 600 estão em atraso desde o dia seguinte ao vencimento de 15/01. A conciliação confirma a baixa de R$ 300 sem criar outra saída nem quitar a obrigação.
+
+### Recomendação para validação
+
+**Opção B.** Registrar as decisões de negócio e os vínculos de conciliação. Derivar o grau de liquidação dos valores válidos e o atraso do vencimento e do valor em aberto no corte consultado, respeitando o [ADR-019](../adr/ADR-019.md). Exibir um resumo simples e permitir consultar as baixas individuais.
+
+Uma previsão isolada não gera partidas. Cancelar uma previsão sem efeitos no ledger é distinto de reverter um efeito já reconhecido. Se uma baixa for revertida, recalcular o valor em aberto e reavaliar o vínculo de conciliação. Os códigos e as transições detalhadas permanecem em aberto, assim como as regras específicas de estorno, conciliação e pagamento parcial das questões 05.11, 05.12 e 05.16.
 
 ## Diretrizes de entrada
 
