@@ -1,0 +1,15 @@
+# FEATURE 07 — RECORRÊNCIAS
+
+**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+- Receitas e despesas recorrentes.
+- Frequências configuráveis.
+- Valores fixos e estimados.
+- Data inicial e final.
+- Geração de lançamentos previstos.
+- Alteração de ocorrências individuais.
+- Alteração de ocorrências futuras.
+- Suspensão e cancelamento.
+- Identificação inteligente de assinaturas e recorrências.
+
+[Catálogo](INDEX.md)

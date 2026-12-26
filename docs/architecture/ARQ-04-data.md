@@ -1,0 +1,440 @@
+# ARQ-04 — Arquitetura de dados
+
+**Aprovada conceitualmente** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
+
+1. Uma instância PostgreSQL e um banco da aplicação por ambiente.
+2. Schemas separados por domínio.
+3. Multitenancy por workspace.
+4. Row-Level Security.
+5. Padronização de tipos e identificadores.
+6. Modelagem predominantemente relacional.
+7. Memória de IA estruturada.
+8. Registro de consumo de IA.
+9. Armazenamento documental híbrido.
+10. Busca híbrida com BGE-M3 e pgvector.
+11. Fila persistente no PostgreSQL.
+12. Transactional Outbox.
+13. Agregações analíticas reconstruíveis.
+14. Índices orientados às consultas.
+15. Migrações controladas com Alembic.
+16. Auditoria e políticas de retenção.
+17. Backup e recuperação coordenados.
+
+Adicionalmente, o usuário determinou que deverão existir
+configurações administrativas especializadas por tipo documental.
+
+## 9.1. Schemas
+
+### identity
+
+- users
+- workspaces
+- memberships
+- roles
+- permissions
+- sessions
+
+### financial
+
+- accounts
+- transactions
+- categories
+- suppliers
+- currencies
+- exchange_rates
+- cards
+- statements
+- recurring_rules
+- import_batches
+
+### planning
+
+- budgets
+- goals
+- projects
+- milestones
+- simulations
+- forecasts
+
+### intelligence
+
+- user_profiles
+- memories
+- interactions
+- recommendations
+- feedback
+- prompt_versions
+- llm_usage
+
+### documents
+
+- documents
+- document_versions
+- collections
+- tags
+- chunks
+- embeddings
+- document_links
+- document_types
+- processing_profiles
+- processing_profile_versions
+- retrieval_profiles
+- metadata_schemas
+- processing_runs
+- index_generations
+
+### analytics
+
+- metrics
+- behavioral_patterns
+- financial_health
+- insights
+- aggregations
+- retrieval_evaluations
+
+### automation
+
+- jobs
+- job_attempts
+- scheduled_tasks
+- outbox_events
+- notifications
+
+### administration
+
+- settings
+- ai_providers
+- ai_models
+- routing_rules
+- quotas
+- feature_flags
+- audit_events
+
+Essas entidades são conceituais e preliminares.
+
+Não existe ainda modelagem física definitiva.
+Não criar tabelas desnecessárias apenas porque foram citadas.
+
+A propriedade definitiva de entidades transversais, como
+prompts, auditoria e configurações, deverá ser consolidada
+sem duplicação entre schemas.
+
+## 9.2. Multitenancy
+
+O workspace será a unidade principal de isolamento.
+
+**Escopos**
+
+- Global.
+- Usuário.
+- Workspace.
+- Operacional.
+
+Tabelas pertencentes aos workspaces deverão possuir
+workspace_id obrigatório.
+
+Reforçar integridade referencial entre entidades do mesmo
+workspace, inclusive por chaves compostas quando necessário.
+
+Não criar um banco ou schema por cliente.
+
+**Utilizar dupla proteção**
+
+1. Backend valida usuário, contexto e permissões.
+2. PostgreSQL utiliza Row-Level Security.
+
+**O usuário de runtime do banco**
+
+- Não será proprietário das tabelas.
+- Não possuirá BYPASSRLS.
+- Não deverá ser superusuário.
+
+O contexto deverá ser estabelecido dentro da transação,
+sem contaminar conexões reutilizadas pelo pool.
+
+RLS deverá contemplar leitura e escrita.
+
+Negar acessos na ausência de contexto válido.
+
+Workers e tarefas assíncronas também deverão estabelecer
+seu contexto de segurança.
+
+## 9.3. Padronização de dados
+
+- UUID para identificadores.
+- NUMERIC para dinheiro.
+- NUMERIC com precisão ampliada para câmbio.
+- DATE para datas civis financeiras.
+- TIMESTAMPTZ para eventos e instantes.
+- BOOLEAN para indicadores.
+- TEXT para textos.
+- JSONB quando justificado.
+- vector(1024) para BGE-M3.
+- BIGINT para controle de versão quando aplicável.
+
+**Campos de controle, conforme necessidade**
+
+- id.
+- workspace_id.
+- created_at.
+- created_by.
+- updated_at.
+- updated_by.
+- version.
+- archived_at.
+
+Utilizar modelagem predominantemente relacional.
+
+**JSONB poderá ser utilizado para**
+
+- Parâmetros específicos de modelos.
+- Metadados variáveis.
+- Payloads versionados.
+- Respostas estruturadas da IA.
+- Preferências flexíveis.
+
+Não utilizar JSONB indiscriminadamente em substituição à
+modelagem relacional.
+
+## 9.4. Memória de IA
+
+A memória será estruturada e evolutiva.
+
+**Categorias**
+
+- Perfil.
+- Preferências.
+- Contexto financeiro.
+- Metas.
+- Restrições.
+- Comportamento.
+- Regras aprendidas.
+- Feedback.
+- Correções.
+- Recomendações aceitas e rejeitadas.
+
+**Cada memória poderá possuir**
+
+- Tipo.
+- Conteúdo.
+- Origem.
+- Confiança.
+- Data de identificação.
+- Última validação.
+- Escopo.
+- Estado.
+- Validade temporal.
+- Versão.
+
+**Estados possíveis**
+
+- Inferida.
+- Confirmada.
+- Corrigida.
+- Descartada.
+
+Preferências pessoais pertencem ao usuário.
+
+Memórias derivadas de dados financeiros pertencem ao
+contexto autorizado do workspace.
+
+O assistente deverá selecionar apenas as informações
+necessárias para cada tarefa.
+
+Não enviar todo o histórico financeiro ao LLM.
+Não manter memória baseada exclusivamente em conversas.
+Não utilizar RAG como substituto de SQL para operações
+financeiras estruturadas.
+
+## 9.5. Governança do consumo de IA
+
+**Registrar**
+
+- Provedor.
+- Modelo.
+- Usuário.
+- Workspace.
+- Funcionalidade.
+- Tokens de entrada.
+- Tokens de saída.
+- Tokens de cache quando disponíveis.
+- Tokens de raciocínio quando disponibilizados.
+- Custo estimado.
+- Latência.
+- Versão do prompt.
+- Status.
+- Erros.
+- Identificador de execução.
+
+Evitar logs indiscriminados de conteúdos financeiros sensíveis.
+
+## 9.6. Armazenamento documental
+
+**Amazon S3**
+
+- Arquivos originais.
+- Versões.
+- Miniaturas.
+- Artefatos derivados.
+- Arquivos processados.
+
+**PostgreSQL**
+
+- Metadados.
+- Permissões.
+- Conteúdo textual extraído.
+- Chunks.
+- Embeddings.
+- Relacionamentos.
+- Histórico de processamento.
+- Configurações documentais.
+
+**Organização lógica**
+
+```text
+Document
+ └── DocumentVersion
+      └── ProcessingRun
+           └── DocumentChunk
+                └── Embedding
+```
+
+**Cada embedding deverá preservar**
+
+- workspace_id.
+- chunk_id.
+- model_id.
+- model_revision.
+- embedding.
+- content_hash.
+- created_at.
+- Referência à configuração utilizada.
+- Identificação da geração do índice.
+
+O documento deverá preservar a localização de origem dos
+trechos, como página, seção ou outra referência adequada.
+
+## 9.7. Busca documental
+
+**Utilizar busca híbrida**
+
+- PostgreSQL Full Text Search.
+- pgvector.
+- Metadados estruturados.
+- Filtros de autorização.
+- Combinação e ordenação de resultados.
+- Reranking quando justificado.
+
+Iniciar com busca vetorial exata para conjuntos pequenos.
+Avaliar HNSW mediante benchmarks e crescimento.
+
+Não misturar vetores incompatíveis de modelos diferentes.
+
+A versão do pgvector deverá ser compatível entre DEV e RDS.
+
+## 9.8. Fila PostgreSQL
+
+**Estados**
+
+- PENDING
+- RUNNING
+- RETRY_WAIT
+- COMPLETED
+- CANCELLED
+- FAILED
+
+**Requisitos**
+
+- Prioridade.
+- Agendamento.
+- Tentativas máximas.
+- Backoff.
+- Progresso.
+- Identificação do worker.
+- Lease com validade.
+- Recuperação de tarefas interrompidas.
+- Idempotência.
+- Cancelamento.
+- Histórico.
+
+Utilizar FOR UPDATE SKIP LOCKED para reserva concorrente de
+tarefas quando aplicável.
+
+Realizar reserva em transações curtas.
+
+Não manter bloqueios do banco durante inferências, OCR ou
+operações demoradas.
+
+## 9.9. Transactional Outbox
+
+Persistir operação de negócio e evento relevante na mesma
+transação PostgreSQL.
+
+Um dispatcher deverá processar os eventos posteriormente.
+
+Consumidores deverão ser idempotentes, pois poderá existir
+reentrega.
+
+Não assumir garantia automática de exactly-once.
+
+## 9.10. Dados analíticos
+
+**Utilizar**
+
+- Consultas diretas.
+- Views.
+- Agregações persistidas quando necessário.
+
+Indicadores derivados deverão ser reconstruíveis.
+
+Registrar data de atualização e versão das fórmulas quando
+aplicável.
+
+Agregações não substituem a fonte oficial das movimentações.
+
+## 9.11. Desempenho
+
+**Índices**
+
+- B-tree.
+- Unique.
+- GIN.
+- Índices parciais.
+- HNSW quando justificado.
+
+Considerar índices compostos por workspace_id e filtros
+frequentes.
+
+**Monitorar**
+
+- Consultas lentas.
+- Planos de execução.
+- Utilização de índices.
+- Pool de conexões.
+- CPU e memória.
+- Crescimento das tabelas.
+- Autovacuum.
+- Concorrência dos workers.
+
+Não utilizar particionamento generalizado inicialmente.
+
+## 9.12. Migrações, auditoria e backup
+
+- Alembic como mecanismo oficial.
+- Migrações versionadas e revisadas.
+- CI com testes de migração.
+- Evitar alterações manuais em produção.
+- Separar histórico financeiro, auditoria e logs operacionais.
+- Retenção específica por tipo de dado.
+- Exclusão coordenada de dados derivados.
+- Backup do RDS.
+- Recuperação pontual conforme política definida.
+- Versionamento dos objetos S3.
+- Procedimentos de restauração testados.
+- Verificação de consistência entre S3 e PostgreSQL.
+- Capacidade de reconstruir embeddings.
+- Capacidade de reconstruir indicadores.
+
+RPO e RTO serão definidos na ARQ-12.

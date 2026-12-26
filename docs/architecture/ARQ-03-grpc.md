@@ -1,0 +1,244 @@
+# ARQ-03 — Comunicação e contratos gRPC
+
+**Aprovada conceitualmente** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
+
+1. gRPC como protocolo principal.
+2. Contract-first com Protobuf e Buf.
+3. Serviços gRPC organizados por domínio.
+4. Tipos financeiros compartilhados.
+5. Autenticação e autorização centralizadas.
+6. Idempotência e controle de concorrência.
+7. Streaming estruturado de IA.
+8. Upload e download documental via gRPC.
+9. Tarefas assíncronas persistentes.
+10. Canal de notificações em tempo real.
+11. Deadlines, reconexão e retries controlados.
+12. Versionamento e geração automática de clientes.
+13. gRPC-Web para administração web.
+
+gRPC tradicional sobre HTTP/2, protegido por TLS em produção.
+
+## 8.1. Clientes
+
+**Desktop**
+
+- Electron.
+- React.
+- TypeScript.
+- Vite.
+- Tailwind e shadcn/ui como candidatos.
+- Zustand e TanStack Query como candidatos.
+- Recharts como candidato.
+
+O cliente gRPC deverá executar preferencialmente no processo
+principal do Electron utilizando @grpc/grpc-js.
+
+**O renderer terá acesso a operações específicas via**
+
+- IPC.
+- Preload.
+- Context Bridge.
+- Context Isolation.
+
+Evitar exposição direta de APIs privilegiadas do Electron.
+
+**Mobile futuro**
+
+- Flutter e Dart como proposta prioritária.
+- Decisão definitiva na ARQ-11.
+
+**Administração**
+
+- React Web.
+- gRPC-Web.
+- Camada de compatibilidade ou proxy.
+- Considerar limitações de client streaming e
+  streaming bidirecional em navegadores.
+
+## 8.2. Organização dos contratos
+
+```text
+contracts/
+├── buf.yaml
+├── buf.gen.yaml
+├── buf.lock
+└── proto/
+    └── finance/
+        ├── common/v1/
+        ├── auth/v1/
+        ├── users/v1/
+        ├── workspaces/v1/
+        ├── accounts/v1/
+        ├── transactions/v1/
+        ├── transfers/v1/
+        ├── categories/v1/
+        ├── suppliers/v1/
+        ├── credit_cards/v1/
+        ├── currencies/v1/
+        ├── recurring/v1/
+        ├── budgets/v1/
+        ├── planning/v1/
+        ├── imports/v1/
+        ├── reconciliation/v1/
+        ├── documents/v1/
+        ├── intelligence/v1/
+        ├── analytics/v1/
+        ├── notifications/v1/
+        ├── jobs/v1/
+        └── administration/v1/
+```
+
+## 8.3. Tipos de comunicação
+
+**Unary**
+
+- Cadastros, consultas e operações financeiras.
+
+**Server Streaming**
+
+- IA.
+- Notificações.
+- Progresso.
+- Download.
+
+**Client Streaming**
+
+- Envio de documentos em blocos.
+
+**Bidirectional Streaming**
+
+- Quando existir necessidade real.
+
+## 8.4. Tipos financeiros
+
+**Money**
+
+- amount: string decimal.
+- currency: string com código monetário.
+
+**ExchangeRate**
+
+- source_currency.
+- target_currency.
+- rate: string decimal.
+
+No backend utilizar Decimal.
+No PostgreSQL utilizar NUMERIC.
+
+Não utilizar float ou double para valores financeiros.
+
+UUIDs como identificadores.
+Datas civis separadas de timestamps.
+Listagens com paginação por cursor quando apropriado.
+
+## 8.5. Segurança e resiliência
+
+- Credenciais nos metadados gRPC.
+- Autenticação.
+- Autorização.
+- Validação do workspace.
+- Identificação do usuário.
+- Verificação de quotas.
+- Auditoria.
+- Request ID.
+- Versão do cliente.
+- Renovação controlada de sessão.
+- Reutilização de canais.
+- Health checks.
+- Backoff exponencial com jitter.
+- Limite de tentativas.
+- Deadlines explícitos.
+- Cancelamento.
+- Limites de mensagens.
+- Encerramento gracioso.
+
+**Timeouts preliminares sugeridos, sujeitos a benchmarks**
+
+- Consultas simples: 5 segundos.
+- Operações financeiras: 15 segundos.
+- Simulações: 30 segundos.
+- IA: até 120 segundos.
+- Uploads e downloads: configuráveis.
+
+**Idempotência**
+
+- Chaves únicas por operação.
+- Escopo por usuário, workspace e operação.
+- Persistência transacional da chave e do resultado.
+- Verificação do conteúdo da solicitação.
+- Prevenção de duplicidade após perda de conexão.
+- Controle de versão para concorrência otimista.
+
+## 8.6. Streaming estruturado de IA
+
+**Eventos conceituais**
+
+- REQUEST_ACCEPTED
+- CONTEXT_LOADING
+- TOOL_STARTED
+- TOOL_COMPLETED
+- RESPONSE_DELTA
+- ACTION_PROPOSED
+- RESPONSE_COMPLETED
+
+O objetivo é criar interfaces guiadas e apresentar progresso
+de operações, sem depender de uma janela de chat.
+
+Não expor raciocínio interno dos modelos.
+
+## 8.7. Contratos documentais
+
+- BeginUpload.
+- UploadDocument.
+- GetUploadStatus.
+- CompleteUpload.
+- DownloadDocument.
+- ListDocuments.
+- GetDocumentStatus.
+- WatchDocumentProcessing.
+
+Acesso ao S3 coordenado pelo servidor.
+
+URLs pré-assinadas poderão ser avaliadas futuramente para
+transferência direta de arquivos.
+
+## 8.8. Contratos de tarefas
+
+- GetJob.
+- ListJobs.
+- WatchJob.
+- CancelJob.
+- RetryJob.
+
+Uma tarefa persistente já aceita deverá continuar mesmo se
+o cliente fechar o aplicativo.
+
+O canal de notificações deverá permitir recuperação dos
+eventos relevantes após reconexão.
+
+## 8.9. Erros
+
+- INVALID_ARGUMENT
+- NOT_FOUND
+- UNAUTHENTICATED
+- PERMISSION_DENIED
+- ALREADY_EXISTS
+- FAILED_PRECONDITION
+- ABORTED
+- RESOURCE_EXHAUSTED
+- UNAVAILABLE
+- INTERNAL
+
+Padronizar códigos de negócio, mensagens seguras e rastreamento.
+
+## 8.10. Versionamento
+
+- Não renumerar campos Protobuf.
+- Reservar nomes e números removidos.
+- Preferir alterações aditivas.
+- Versionar alterações incompatíveis.
+- Manter compatibilidade entre clientes.
+- Gerar clientes automaticamente.
+- Validar contratos com Buf em CI.

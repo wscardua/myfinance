@@ -1,0 +1,18 @@
+# Registro de decisões arquiteturais
+
+**12 ADRs consolidados** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+
+- [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
+- [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
+- [ADR-003 — Comunicação gRPC e Protobuf](ADR-003.md) · ARQ-03
+- [ADR-004 — Multitenancy por workspace](ADR-004.md) · ARQ-04
+- [ADR-005 — AWS com infraestrutura enxuta](ADR-005.md) · ARQ-01
+- [ADR-006 — RDS PostgreSQL e pgvector](ADR-006.md) · ARQ-04
+- [ADR-007 — S3 em produção e emulação local](ADR-007.md) · ARQ-04
+- [ADR-008 — Fila persistente PostgreSQL](ADR-008.md) · ARQ-04
+- [ADR-009 — Arquitetura orientada a eventos](ADR-009.md) · ARQ-04
+- [ADR-010 — Abstração de provedores de IA](ADR-010.md) · ARQ-02
+- [ADR-011 — Amazon Bedrock como provedor prioritário](ADR-011.md) · ARQ-01
+- [ADR-012 — BAAI/bge-m3 self-hosted](ADR-012.md) · ARQ-01

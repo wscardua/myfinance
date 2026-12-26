@@ -1,0 +1,22 @@
+# Glossário técnico e funcional
+
+**Referência conceitual** · v1.0 · 26/12/2026 · [Índice](INDEX.md)
+
+| Termo | Significado no projeto |
+|---|---|
+| Workspace | Espaço financeiro individual ou compartilhado e unidade principal de isolamento. |
+| Conta financeira | Conta ou carteira apresentada ao usuário. |
+| Conta contábil | Classificador interno de débitos e créditos na alternativa em estudo. Pode representar despesa ou obrigação. |
+| Ledger | Livro de lançamentos que registra os efeitos das operações. Seu desenho está em análise. |
+| Competência | Período ao qual se atribui o fato econômico. |
+| Vencimento | Data limite prevista para cumprir a obrigação. |
+| Liquidação | Efetivação total ou parcial do pagamento ou recebimento. |
+| Conciliação | Associação entre registros internos e evidências externas, com tratamento de divergências. |
+| Moedas | A conta tem uma moeda própria. A operação tem a moeda negociada, a liquidação usa a efetivamente movimentada e a referência permite consolidar o workspace. |
+| Idempotência | Repetir a mesma intenção identificada preserva o efeito original. |
+| RLS | Políticas do PostgreSQL que restringem leitura e escrita de linhas conforme o contexto autorizado. |
+| Outbox | Registro transacional de eventos para entrega posterior. |
+| Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
+| RAG | Geração de uma resposta a partir de trechos autorizados, com referências à origem. |
+| Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |
+| ADR | Registro de uma decisão arquitetural, das alternativas e das consequências. |

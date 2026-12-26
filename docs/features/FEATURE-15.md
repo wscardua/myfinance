@@ -1,0 +1,31 @@
+# FEATURE 15 — PLANEJAMENTO POR PROJETOS
+
+**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
+
+**Exemplos**
+
+- Viagem internacional.
+- Reforma residencial.
+- Casamento.
+- Aquisição de veículo.
+
+**Funcionalidades**
+
+- Definição do objetivo.
+- Construção assistida do projeto.
+- Orçamento detalhado.
+- Cronograma.
+- Marcos definidos em conjunto com o usuário.
+- Receitas e despesas associadas.
+- Documentos vinculados.
+- Planejado versus realizado.
+- Identificação de riscos.
+- Revisão de etapas.
+- Acompanhamento proativo pela IA.
+- Propostas de replanejamento.
+
+O assistente deverá acompanhar o projeto após sua criação.
+
+[Catálogo](INDEX.md)

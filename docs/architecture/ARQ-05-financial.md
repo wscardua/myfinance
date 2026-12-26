@@ -1,0 +1,106 @@
+# ARQ-05 — Motor financeiro
+
+**Em análise · questão 1 pendente de aprovação** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+## 1. Como registrar os efeitos de uma operação?
+
+A decisão é interna ao domínio Financial. Nos dois modelos, a interface pode oferecer ações como “Registrar compra” e “Pagar fatura”. O servidor valida os efeitos em uma transação atômica. Permanecem válidos os [tipos monetários da ARQ-03](ARQ-03-grpc.md), a [persistência da ARQ-04](ARQ-04-data.md) e a [REV-08](REVIEW.md).
+
+| Critério | A · Movimentos tipados | B · Partidas dobradas internas |
+|---|---|---|
+| Representação | Tipo de operação, valores, contas afetadas e vínculos específicos | Operação de negócio traduzida em duas ou mais partidas com débitos e créditos |
+| Validação | Regras próprias por tipo e vínculos entre movimentos | Regras por tipo mais igualdade entre débitos e créditos na mesma base monetária |
+| Transferência | Vincular saída e entrada, excluir o principal dos totais de consumo | Movimentar duas contas de ativo e separar a despesa de tarifa |
+| Cartão | Controlar a obrigação e distinguir pagamento de compra nas consultas | Compra aumenta a obrigação. Pagamento reduz a obrigação e o ativo |
+| Esforço | Menor desenho inicial, mais caminhos de validação à medida que surgem operações compostas | Exige contas internas, mapeamento de operações e testes de classificação desde o começo |
+| Correção | Verificar os efeitos vinculados conforme cada tipo | Uma inversão balanceada pode compensar efeitos. A política de correção ainda será decidida |
+
+### Caso 1 · Compra de R$ 300 e pagamento parcial de R$ 120
+
+Hipótese ilustrativa para a [FEATURE 09](../features/FEATURE-09.md) com compra reconhecida integralmente, sem juros, sem saldo anterior no cartão e sem outras operações. O momento de reconhecimento definitivo pertence à questão 7.
+
+No modelo A, associar a compra à fatura e registrar o pagamento como baixa vinculada. O relatório de despesas deve excluir essa baixa e o fluxo da conta deve incluí-la.
+
+No modelo B, uma possibilidade de representação é a seguinte.
+
+| Operação | Débito | Crédito | Valor |
+|---|---|---|---:|
+| Compra | Despesa de alimentação | Obrigação do cartão | R$ 300 |
+| Pagamento | Obrigação do cartão | Conta bancária | R$ 120 |
+
+Os dois modelos devem resultar em R$ 300 de despesa reconhecida, R$ 120 de saída bancária e R$ 180 em aberto. Reenviar a confirmação com a mesma chave preserva os três resultados. Uma segunda baixa legítima de igual valor precisa de identificação própria.
+
+### Caso 2 · Transferência de R$ 500 com tarifa adicional de R$ 5
+
+Na [FEATURE 04](../features/FEATURE-04.md), ambas as contas próprias integram a consolidação. No modelo A, relacionar a saída do principal à entrada e associar a tarifa ao mesmo fato. No modelo B, debitar R$ 500 no destino e R$ 5 em despesa de tarifa e creditar R$ 505 na origem. Nos dois, o saldo consolidado cai R$ 5 e a receita é zero.
+
+Uma falha que retire a tarifa sem ajustar o crédito deixa R$ 500 em débitos contra R$ 505 em créditos. O balanceamento detecta a diferença. Se a tarifa for classificada como alimentação, os valores continuam balanceados. O domínio ainda precisa verificar a classificação e reconciliar os totais com a origem.
+
+### Limites da decisão
+
+- Uma operação duplicada também pode estar balanceada. Idempotência, autorização, concorrência e conciliação são controles independentes.
+- Na [FEATURE 29](../features/FEATURE-29.md), somar BRL e USD diretamente seria inválido. A questão 17 deverá comparar balanceamento por moeda com contas de conversão e balanceamento em base comum com valores originais preservados. A questão 18 tratará dos resíduos de arredondamento.
+- A escolha não define o esquema físico, a fonte dos saldos, a imutabilidade, o regime de reconhecimento ou a contabilização de previsões. Simulações permanecem isoladas dos fatos reais.
+
+### Recomendação para validação
+
+**Questão 1 — Adotar B, partidas dobradas internas, com ações de negócio simples na interface.** A combinação de cartões, transferências, tarifas e liquidações parciais já exige efeitos coordenados na V1.0. A validação comum justifica o custo de mapear as operações. O modelo A continua viável com verificações equivalentes por tipo. Aguardar decisão antes da questão 2.
+
+## Diretrizes de entrada
+
+**Pontos já discutidos**
+
+- Precisão monetária.
+- Decimal no Python.
+- NUMERIC no PostgreSQL.
+- Multimoedas nativas.
+- Integridade transacional.
+- Transferências sem duplicação de receita ou despesa.
+- Pagamento de fatura sem duplicação de despesa.
+- Saldo inicial sem reconhecimento indevido de receita.
+- Lançamentos previstos e realizados.
+- Competência, vencimento e efetivação.
+- Estornos e reversões.
+- Conciliação.
+- Idempotência.
+- Histórico.
+- Controle de concorrência.
+- Contas próprias e compromissos.
+- Separação entre recursos disponíveis e comprometidos.
+- Limite de crédito não representa recursos próprios.
+- Valores históricos liquidados devem ser preservados.
+- Simulações não alteram a realidade financeira.
+
+## Pauta original · 29 questões
+
+A numeração indica a ordem de análise. Nenhum item desta lista foi aprovado por antecipação.
+
+1. Partidas dobradas versus modelo simplificado.
+2. Ledger financeiro.
+3. Estrutura de transações e lançamentos internos.
+4. Fonte oficial dos saldos.
+5. Saldos calculados ou materializados.
+6. Controle de saldos históricos.
+7. Regime de caixa e competência.
+8. Data de lançamento, competência, vencimento e liquidação.
+9. Estados das transações financeiras.
+10. Operações retroativas.
+11. Correções, estornos e reversões.
+12. Conciliação.
+13. Recorrências.
+14. Parcelamentos.
+15. Cartões de crédito e faturas.
+16. Pagamentos parciais.
+17. Multimoedas.
+18. Precisão, escala e arredondamento.
+19. Tarifas, impostos, descontos e juros.
+20. Transferências.
+21. Reservas virtuais.
+22. Saldo livre e comprometido.
+23. Fechamento ou bloqueio de períodos, se necessário.
+24. Soft delete versus imutabilidade financeira.
+25. Idempotência e concorrência.
+26. Integração com orçamento, planejamento e projetos.
+27. Integração com IA sem delegar cálculos ao LLM.
+28. Extensibilidade para investimentos e financiamentos futuros.
+29. Datas civis, fusos horários e localização.

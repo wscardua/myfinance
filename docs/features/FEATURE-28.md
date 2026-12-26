@@ -1,0 +1,66 @@
+# FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
+
+**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+DIFERENCIAL INTELIGENTE CONFIRMADO.
+
+O usuário possui muitos documentos pessoais que precisam ser
+organizados. A gestão documental tem valor próprio mesmo fora
+do contexto financeiro.
+
+**Tipos documentais**
+
+- Contratos.
+- Extratos.
+- Comprovantes.
+- Notas fiscais.
+- Documentos pessoais.
+- Certidões.
+- Escrituras.
+- Apólices.
+- Documentos tributários.
+- Documentos profissionais.
+- Garantias.
+- Manuais.
+- Documentos diversos.
+
+**Subfuncionalidades**
+
+- Armazenamento.
+- Importação individual e em lote.
+- Organização por categorias, coleções e tags.
+- Classificação automática.
+- OCR.
+- Extração de texto.
+- Metadados inteligentes.
+- Deduplicação.
+- Controle de versões.
+- Visualizador integrado.
+- Busca textual.
+- Busca semântica.
+- Busca por metadados.
+- RAG.
+- Respostas com referências às fontes e páginas.
+- Resumos.
+- Comparação de documentos.
+- Relacionamento entre documentos.
+- Vinculação financeira.
+- Vencimentos e renovações.
+- Exportação.
+- Privacidade.
+- Controle de acesso.
+
+**REQUISITO EXPRESSO DO USUÁRIO**
+
+O administrador deverá possuir condições de configurar
+perfis de processamento especializados por tipo de documento.
+
+Cada tipo documental deverá permitir configurações específicas
+de processamento, chunking, embeddings, recuperação, metadados,
+prompts e análise.
+
+Não tratar todos os documentos com uma única estratégia de RAG.
+
+[Perfis documentais especializados](../ai/PROFILES.md)
+
+[Catálogo](INDEX.md)

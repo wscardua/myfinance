@@ -1,0 +1,15 @@
+# FEATURE 05 — CATEGORIAS E SUBCATEGORIAS
+
+**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+- Estrutura inicial sugerida.
+- Categorias personalizadas.
+- Hierarquia de subcategorias.
+- Separação de receitas e despesas.
+- Ícones e cores.
+- Mesclagem de categorias.
+- Reclassificação em lote.
+- Arquivamento.
+- Sugestão de novas categorias pela IA.
+
+[Catálogo](INDEX.md)

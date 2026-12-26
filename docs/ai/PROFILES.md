@@ -1,0 +1,191 @@
+# FEATURE 28 e FEATURE 31 — Perfis de processamento documental
+
+**Requisito confirmado · detalhamento na ARQ-08** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+Deverá existir uma capacidade administrativa denominada
+Document Processing Profiles.
+
+O administrador deverá conseguir configurar o processamento
+e a recuperação das informações conforme a natureza do documento.
+
+Não utilizar uma configuração global única e rígida para todos
+os documentos.
+
+## 10.1. Exemplos de estratégias
+
+**Contratos**
+
+- Segmentação por cláusulas, títulos e seções.
+- Preservação de hierarquia.
+- Recuperação textual e semântica.
+
+**Extratos bancários**
+
+- Segmentação por tabelas e movimentações.
+- Preservação dos cabeçalhos.
+- Extração de valores e datas.
+- Busca estruturada.
+
+**Notas fiscais**
+
+- Cabeçalho, itens, totais e impostos.
+- Metadados e campos estruturados.
+
+**Apólices**
+
+- Coberturas, condições, cláusulas e exclusões.
+
+**Imposto de renda**
+
+- Seções, fichas e campos.
+
+**Manuais**
+
+- Capítulos, títulos e subtítulos.
+
+**Certidões**
+
+- Documento completo ou pequenas seções.
+
+**Documentos pessoais**
+
+- Campos estruturados e trechos curtos.
+
+**Documentos genéricos**
+
+- Estratégia adaptativa.
+
+## 10.2. Parâmetros administrativos
+
+**Classificação**
+
+- Tipo e subtipo.
+- Critério de identificação.
+- Limite de confiança.
+
+**Extração**
+
+- Parser.
+- OCR.
+- Idiomas.
+- Reconhecimento de tabelas.
+
+**Chunking**
+
+- Estratégia.
+- Tamanho-alvo.
+- Tamanho máximo.
+- Sobreposição.
+- Hierarquia.
+- Preservação de estrutura.
+
+**Embeddings**
+
+- Provedor.
+- Modelo.
+- Revisão.
+- Normalização.
+- Modalidade.
+- Dimensionalidade compatível com o modelo.
+
+**Metadados**
+
+- Campos obrigatórios.
+- Campos opcionais.
+- Regras de extração.
+
+**Recuperação**
+
+- Busca textual.
+- Busca vetorial.
+- Busca estruturada.
+- Pesos de relevância quando aplicáveis.
+- Top K.
+- Filtros.
+
+**Reranking**
+
+- Habilitação.
+- Modelo.
+- Quantidade de resultados.
+- Estratégia.
+
+**Contexto**
+
+- Quantidade de trechos.
+- Limite de tokens.
+- Preservação de fontes.
+
+**Inteligência**
+
+- Prompts especializados.
+- Extração inteligente.
+- Análise contextual.
+
+**Automações**
+
+- Vencimentos.
+- Renovações.
+- Vinculação financeira.
+
+**Avaliações**
+
+- Métricas específicas por tipo documental.
+
+## 10.3. Pipeline adaptativo
+
+```text
+Recebimento
+→ Inspeção inicial
+→ Classificação documental
+→ Seleção do perfil e versão
+→ Extração e OCR
+→ Extração de metadados
+→ Segmentação
+→ Geração de embeddings
+→ Indexação
+→ Disponibilização para busca
+```
+
+Caso exista baixa confiança na identificação do tipo,
+permitir revisão humana ou tratamento provisório genérico.
+
+## 10.4. Versionamento
+
+**O administrador poderá**
+
+- Criar versões.
+- Testar perfis.
+- Comparar qualidade.
+- Ativar nova versão.
+- Reprocessar documentos selecionados.
+- Reindexar lotes.
+- Acompanhar custos e desempenho.
+- Retornar à versão anterior quando possível.
+
+Alterar pesos de recuperação não necessariamente requer
+reindexação.
+
+Alterar modelo de embedding ou chunking normalmente exige
+reprocessamento.
+
+Não sobrescrever silenciosamente índices e configurações
+anteriores.
+
+## 10.5. Métricas
+
+- Recall@K.
+- Precision@K.
+- MRR.
+- Precisão das citações.
+- Fidelidade factual.
+- Latência.
+- Consumo de tokens.
+- Custo computacional.
+
+O objetivo é garantir que a estratégia de busca e análise
+respeite as particularidades de cada tipo de documento.
+
+Esse requisito pertence às features 28 e 31.
+
+Não constitui uma nova feature independente.

@@ -1,0 +1,28 @@
+# MyFinance · Guia do projeto
+
+**Arquitetura em andamento** · v1.0 · 26/12/2026 · [Índice](INDEX.md)
+
+Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
+
+## Produto
+
+- [Catálogo das 31 funcionalidades](features/INDEX.md)
+- [Questões funcionais pendentes](features/PENDING.md)
+- [Glossário](GLOSSARY.md)
+
+## Arquitetura
+
+- [ARQ-01 — Arquitetura da solução](architecture/ARQ-01-solution.md)
+- [ARQ-02 — Arquitetura do backend](architecture/ARQ-02-backend.md)
+- [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md)
+- [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md)
+- [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md)
+
+## Decisões e acompanhamento
+
+- [ADRs e alternativas](adr/INDEX.md)
+- [REV-01 a REV-12 e sequência de entregas preliminar](architecture/REVIEW.md)
+- [L01 a L15 e critérios propostos de verificação](architecture/GAPS.md)
+- [Estratégia preliminar de IA](ai/STRATEGY.md)
+- [Perfis documentais por tipo](ai/PROFILES.md)
+- [Instruções para agentes](../AGENTS.md)

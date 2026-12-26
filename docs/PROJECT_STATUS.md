@@ -1,0 +1,44 @@
+# Estado do projeto
+
+**Etapa 4 de 11 · definição arquitetural** · v1.0 · 26/12/2026 · [Índice](INDEX.md)
+
+**Próxima validação** — [ARQ-05, questão 1](architecture/ARQ-05-financial.md). A escolha do modelo de registro financeiro permanece aberta.
+
+A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
+
+## Arquiteturas
+
+| Etapa | Estado |
+|---|---|
+| [ARQ-01 — Arquitetura da solução](architecture/ARQ-01-solution.md) | Aprovada conceitualmente |
+| [ARQ-02 — Arquitetura do backend](architecture/ARQ-02-backend.md) | Aprovada conceitualmente |
+| [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
+| [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
+| [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Em análise |
+| ARQ-06 — Arquitetura de IA | Pendente |
+| ARQ-07 — Memória e personalização | Pendente |
+| ARQ-08 — Arquitetura documental e RAG | Pendente |
+| ARQ-09 — Eventos e processamento assíncrono | Pendente |
+| ARQ-10 — Segurança e privacidade | Pendente |
+| ARQ-11 — Arquitetura dos clientes | Pendente |
+| ARQ-12 — Infraestrutura e operações | Pendente |
+
+## Dependências
+
+As [15 lacunas](architecture/GAPS.md) continuam abertas. A [REV-11](architecture/REVIEW.md) orienta entregas incrementais. A ordem proposta ainda pode mudar. O benchmark do BGE-M3 e o dimensionamento de produção aguardam validação.
+
+Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
+
+5. Refinamento funcional individual.
+6. Regras de negócio.
+7. Modelagem física.
+8. Contratos Protobuf detalhados.
+9. Experiência e design system.
+10. Roadmap, backlog e critérios de aceite.
+11. Desenvolvimento e testes.
+
+## Histórico
+
+- 22/12/2026 — PDFs preliminares preservados como referências históricas.
+- 26/12/2026 — O Prompt Mestre v1.0 consolidou ARQ-01 a ARQ-04, já aprovadas.
+- 26/12/2026 — O proprietário aprovou REV-01 a REV-12 com ressalvas e autorizou a documentação modular. Primeira edição dos documentos e abertura da análise ARQ-05. O Git registra as revisões por arquivo.

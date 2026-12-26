@@ -1,0 +1,139 @@
+# IA e personalização
+
+**Diretrizes preliminares · ARQ-06 e ARQ-07 pendentes** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+
+A ARQ-06 e a ARQ-07 ainda precisam ser detalhadas e aprovadas.
+
+Entretanto, já foram estabelecidas as seguintes diretrizes.
+
+## 11.1. Provedores
+
+Amazon Bedrock é o candidato prioritário de produção.
+
+**Utilizar abstração de provedores para viabilizar**
+
+- Amazon Bedrock.
+- OpenAI API.
+- Anthropic direta, se necessário.
+- Ollama.
+- LM Studio.
+- Outros provedores futuros.
+
+A disponibilidade de modelos, custos e recursos deverá ser
+verificada na documentação oficial no momento da definição.
+
+Não considerar válidos automaticamente os nomes ou preços de
+modelos mencionados nas conversas iniciais.
+
+Não existem modelos generativos específicos definitivamente
+selecionados ou benchmarks executados.
+
+O Bedrock poderá ser integrado por Boto3, Converse,
+ConverseStream e InvokeModel conforme a capacidade do modelo.
+
+## 11.2. Embeddings
+
+**Modelo escolhido pelo usuário**
+
+BAAI/bge-m3
+
+Execução self-hosted na infraestrutura do servidor.
+
+**Características de referência**
+
+- Aproximadamente 569 milhões de parâmetros.
+- 1.024 dimensões para embeddings densos.
+- Contexto máximo de 8.192 tokens.
+- Multilíngue.
+- Suporte a modalidades densas, esparsas e multivetoriais.
+
+**Biblioteca candidata**
+
+- FlagEmbedding.
+
+Utilização inicial de CPU.
+GPU não será contratada sem justificativa por benchmarks.
+
+Manter preferencialmente uma única cópia carregada do modelo.
+
+**Controlar**
+
+- Concorrência.
+- Processamento em lote.
+- Uso de RAM.
+- Latência.
+- Cache.
+- Deduplicação.
+- Revisão do modelo.
+- Reindexação.
+
+O custo total self-hosted deverá ser comparado com APIs externas.
+
+## 11.3. Componentes lógicos de IA propostos
+
+- AI Orchestrator.
+- LLM Router.
+- Context Manager.
+- Memory Manager.
+- Tool Registry.
+- RAG Engine.
+- Insight Engine.
+- AI Governance.
+- Evaluation Engine.
+
+Esses componentes não precisam ser microsserviços.
+
+## 11.4. Uso inteligente de recursos
+
+**Regras determinísticas**
+
+- Cálculos.
+- Saldos.
+- Limites.
+- Recorrências.
+- Alertas objetivos.
+
+**Algoritmos e estatística**
+
+- Tendências.
+- Sazonalidade.
+- Anomalias.
+- Análise comportamental.
+- Estimativas.
+
+**IA generativa**
+
+- Interpretação.
+- Extração de informações.
+- Resumos.
+- Planejamento assistido.
+- Explicações.
+- Recomendações.
+- Interações personalizadas.
+
+Usar regras aprendidas antes de acionar LLMs para tarefas
+repetitivas quando houver confiança suficiente.
+
+Evitar custos desnecessários com inferência.
+
+## 11.5. Ferramentas financeiras da IA
+
+**Exemplos conceituais**
+
+- get_account_balances
+- get_monthly_expenses
+- get_budget_status
+- get_future_commitments
+- get_financial_goals
+- forecast_cash_flow
+- simulate_purchase
+- detect_spending_anomalies
+- prepare_transaction
+
+A IA consumirá serviços autorizados do domínio.
+
+Não permitir acesso arbitrário do LLM ao banco.
+Não permitir execução irrestrita de SQL pelo LLM.
+
+Precisamos limitar ferramentas, tokens, tempo, contexto,
+permissões e quantidade de chamadas.
