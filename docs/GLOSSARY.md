@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.52 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.53 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -103,6 +103,7 @@
 | [Catálogo de ferramentas de IA](adr/ADR-064.md) | Registro versionado em Intelligence das ferramentas, contratos, permissões, limites e efeitos que orientam a seleção em cada etapa. Também chamado Tool Registry. |
 | [Contrato de ferramenta](adr/ADR-065.md) | Definição versionada dos campos, tipos, formatos e limites de entrada e saída. O domínio responsável verifica as permissões e as regras de negócio. |
 | [Esclarecimento guiado](adr/ADR-066.md) | Interação que completa ou corrige um pedido por escolha entre opções autorizadas ou por texto livre. A confirmação financeira ocorre em uma etapa separada. |
+| [Matriz de privacidade](adr/ADR-067.md) | Política versionada que define quais dados podem ser usados, transformados ou bloqueados por tarefa, ferramenta e destino. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
 | RAG | Geração de uma resposta a partir de trechos autorizados, com referências à origem. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |

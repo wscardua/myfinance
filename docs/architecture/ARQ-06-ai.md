@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.11 aprovadas · ARQ-06.12 pendente** · v1.11 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.12 aprovadas · ARQ-06.13 pendente** · v1.12 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -239,16 +239,16 @@ Para “Registre R$ 187,53 no supermercado no cartão do Itaú”, com dois cart
 
 ## ARQ-06.12 — Quais dados podem ser enviados ao modelo em cada tarefa?
 
-**Pendente de aprovação.** O [ADR-057](../adr/ADR-057.md) já exige autorização para o destino e minimização por finalidade. O [ADR-065](../adr/ADR-065.md) exige validar e filtrar resultados de ferramentas. A escolha é como aplicar essas regras a todo o contexto enviado, inclusive mensagens, histórico, memórias e trechos documentais.
+O [ADR-057](../adr/ADR-057.md) já exige autorização para o destino e minimização por finalidade. O [ADR-065](../adr/ADR-065.md) exige validar e filtrar resultados de ferramentas. A escolha é como aplicar essas regras a todo o contexto enviado, inclusive mensagens, histórico, memórias e trechos documentais.
 
 | Opção | Política | Consequência |
 |---|---|---|
 | A · Regras por integração | Cada fluxo define os dados necessários e aplica as restrições do provedor antes do envio. | Menor esforço inicial. Exige revisar cada fluxo para detectar divergências entre integrações. |
 | B · Matriz versionada por tarefa e provedor | Uma política comum identifica dados permitidos, transformações e proibições por finalidade e destino. | Facilita auditoria e revisão de rotas alternativas. Exige manter a matriz e verificar o conteúdo efetivamente enviado. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-067](../adr/ADR-067.md)
 
-**Opção B.** Antes de cada envio, cruzar as permissões atuais do usuário e do workspace, o acesso ao recurso, a finalidade da etapa e a política do provedor. Usar somente o subconjunto necessário. Omitir campos sem permissão explícita e impedir o envio se faltar uma política aplicável ou se a filtragem inviabilizar a tarefa. Reavaliar o contexto ao mudar de rota. Preservar resultados determinísticos autorizados quando a geração ficar indisponível.
+**Opção B.** Aplicar no servidor a matriz versionada por tarefa, ferramenta e provedor. Antes de cada envio, cruzar as permissões atuais do usuário e do workspace, o acesso ao recurso, a finalidade da etapa e a política do provedor. Usar somente o subconjunto necessário. Omitir campos sem permissão explícita e impedir o envio se faltar uma política aplicável ou se a filtragem inviabilizar a tarefa. Reavaliar o contexto ao mudar de rota. Preservar resultados determinísticos autorizados quando a geração ficar indisponível.
 
 | Exemplo de tarefa | Dados candidatos ao envio, se autorizados | Dados que podem permanecer no servidor |
 |---|---|---|
@@ -257,6 +257,21 @@ Para “Registre R$ 187,53 no supermercado no cartão do Itaú”, com dois cart
 | Responder sobre um documento | Trechos relevantes autorizados conforme o [perfil documental](../ai/PROFILES.md) | Arquivo integral e trechos sem relação com a pergunta |
 
 Registrar versão da política, tarefa, destino e categorias de dados usadas, evitando copiar conteúdo privado para os registros de auditoria. A tabela é ilustrativa. A [L06](GAPS.md) permanece aberta para especificação e verificação da matriz com a ARQ-10.
+
+## ARQ-06.13 — Por quanto tempo uma referência temporária pode ser reutilizada?
+
+**Pendente de aprovação.** O [ADR-067](../adr/ADR-067.md) mantém no servidor a associação entre a referência e o recurso. Falta decidir se uma segunda chamada para concluir o mesmo pedido pode usar a referência anterior.
+
+| Opção | Validade | Consequência |
+|---|---|---|
+| A · Por chamada | Gerar novas referências a cada chamada e atualizar o contexto correspondente. | Reduz a correlação entre chamadas. Exige substituir referências mesmo nas etapas de um único pedido. |
+| B · Por pedido | Reutilizar a referência nas etapas autorizadas do mesmo pedido, com prazo curto. | Facilita manter a escolha após um esclarecimento. Exige controlar expiração, revogação e isolamento entre pedidos. |
+
+### Recomendação para validação
+
+**Opção B.** Vincular cada referência ao pedido, usuário, workspace, finalidade e provedor. Revalidar escopo, prazo, política e acesso ao recurso em cada uso. Rejeitar referências desconhecidas, vencidas ou de outro contexto. Invalidar ao concluir ou cancelar o pedido, perder acesso ou mudar de contexto. Na troca de provedor, emitir outra referência somente se a nova política permitir.
+
+Por exemplo, se o usuário escolher um cartão e depois informar as parcelas, a referência pode acompanhar as duas etapas do pedido. Se a escolha perder validade, pedir novo esclarecimento quando necessário. A referência não autoriza o lançamento. A prévia e a confirmação seguem o [ADR-046](../adr/ADR-046.md). O prazo exato ainda depende de especificação.
 
 ## Pauta proposta para as próximas decisões
 
@@ -275,5 +290,5 @@ As [lacunas](GAPS.md) permanecem abertas. A aprovação conceitual não substitu
 |---|---|
 | L01 | Verificar o comportamento das funções determinísticas com o LLM indisponível. |
 | L04 | Rastrear versões efetivas de configurações e perfis por execução, em conjunto com a ARQ-08. |
-| L06 | Documentar quais dados cada funcionalidade pode enviar a cada provedor, em conjunto com a ARQ-10. |
+| L06 | Especificar por funcionalidade, ferramenta e provedor os dados permitidos e verificar o conteúdo efetivamente enviado, em conjunto com a ARQ-10. |
 | L11 | Registrar o modelo e a revisão utilizados em cada execução, explicitando limitações de identificação. |

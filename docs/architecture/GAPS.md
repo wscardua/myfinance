@@ -1,6 +1,6 @@
 # Lacunas transversais
 
-**15 abertas** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
@@ -11,7 +11,7 @@ Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretr
 | L03 | Permissões por recurso individual | ARQ-10 | Acesso revogado também em buscas e indicadores |
 | L04 | Versionamento de configurações críticas | ARQ-06 e ARQ-08 | Rastreio de execução até as versões usadas |
 | L05 | Proteção contra instruções maliciosas contidas nos documentos processados pela IA | ARQ-08 e ARQ-10 | Testes com instruções em documentos sem concessão de privilégios |
-| L06 | Políticas de privacidade por funcionalidade de IA | ARQ-06 e ARQ-10 | Matriz de dados enviados por recurso e provedor |
+| L06 | Políticas de privacidade por funcionalidade de IA | ARQ-06 e ARQ-10 | Detalhar a [matriz aprovada](../adr/ADR-067.md) por recurso, tarefa, ferramenta e provedor e verificar os envios inclusive em rotas alternativas |
 | L07 | Fusos horários e localização | ARQ-05 | Verificar no produto os [casos do ADR-048](../adr/ADR-048.md) de virada de mês, mudança de fuso e horário de verão |
 | L08 | Internacionalização | ARQ-11 | Formatação por região e idioma |
 | L09 | Exportação e portabilidade dos dados dos usuários | ARQ-10 | Exportação validada por workspace |
