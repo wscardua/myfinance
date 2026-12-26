@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.34 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.35 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -36,6 +36,7 @@
 | Plano de parcelamento | Condições e cronograma de uma operação de origem, com histórico das alterações. |
 | Parcela | Parte identificável do valor contratado, com vencimento e vínculos próprios. Sua cobrança e sua liquidação podem ocorrer em datas diferentes. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
+| [Identidade do criptoativo](adr/ADR-049.md) | Cadastro estável por workspace, reutilizado em várias carteiras. A identificação considera a rede e o identificador próprio do protocolo quando aplicável. O símbolo isolado não determina a identidade. |
 | [Carteira de criptoativos](features/FEATURE-32.md) | Registro de ativos mantidos pelo usuário em uma carteira pessoal ou corretora. O MyFinance acompanha quantidades e valores sem guardar chaves ou assinar transações. |
 | [Posição de investimento](adr/ADR-047.md) | Quantidade de um ativo mantida em determinada data. Sua avaliação monetária pode variar sem movimentação de caixa. O controle geral pertence à futura FEATURE 11. A FEATURE 32 cobre criptoativos na V1.0. |
 | Componente financeiro | Parcela identificável da composição econômica de uma operação, como principal, tarifa, imposto ou desconto. |

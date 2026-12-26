@@ -1,10 +1,10 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.0 · 26/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.1 · 26/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
-Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.30](../architecture/ARQ-05-financial.md) inicia o detalhamento técnico.
+Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.31](../architecture/ARQ-05-financial.md) discute como organizar as carteiras.
 
 ## Alternativas
 
@@ -34,9 +34,12 @@ O usuário tem 0,0500 BTC na corretora e saldo zero na carteira pessoal. A corre
 
 Somente a taxa reduz a quantidade consolidada. A transferência não gera receita nem despesa pelo principal. Se a chegada ainda não foi confirmada, identificar o valor em trânsito conforme o [ADR-039](../adr/ADR-039.md).
 
+## Identificação aprovada · ARQ-05.30
+
+Usar o [catálogo compartilhado no workspace](../adr/ADR-049.md), separado das moedas da [FEATURE 29](FEATURE-29.md). Referenciar o mesmo ativo confirmado em diferentes carteiras. Distinguir rede e identificador do protocolo, preservar o histórico por carteira e manter símbolos ambíguos em revisão sem consolidação automática.
+
 ## Impacto arquitetural a validar
 
-- Identificar o ativo por cadastro próprio, distinguindo rede e contrato quando aplicáveis. Evitar identificar tokens apenas pelo símbolo ou enquadrá-los automaticamente no catálogo ISO 4217 da [FEATURE 29](FEATURE-29.md).
 - Separar precisão da quantidade, do preço e da moeda de liquidação, conforme o [ADR-037](../adr/ADR-037.md). Preservar valores históricos. Definir como reconciliar quantidades por ativo com os lançamentos monetários do [ADR-030](../adr/ADR-030.md).
 - Preservar os contratos de Financial, a rastreabilidade e os vínculos do [ADR-047](../adr/ADR-047.md). Aplicar permissões de workspace e carteira aos registros e totais. Manter cálculos no motor e exigir validação do servidor e confirmação de propostas da IA.
 - A inclusão antecipa o acompanhamento de posições e preços manuais exclusivamente para criptoativos. A FEATURE 11 permanece adiada. A extensão do motor precisa de validação antes do encerramento da ARQ-05.

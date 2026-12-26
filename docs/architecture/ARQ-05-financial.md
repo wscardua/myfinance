@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**ARQ-05.01 a ARQ-05.29 aprovadas · ARQ-05.30 pendente** · v1.37 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.30 aprovadas · ARQ-05.31 pendente** · v1.38 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -14,7 +14,7 @@ O encerramento conceitual do conjunto aguarda validação do proprietário antes
 
 ### Extensão de escopo aprovada · FEATURE 32
 
-A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. A partir da ARQ-05.30, será preciso detalhar a identificação de ativos, o controle de quantidades, as taxas e a avaliação patrimonial, incluindo a relação com os [lançamentos por moeda](../adr/ADR-030.md) e a [integração futura de investimentos](../adr/ADR-047.md). O acompanhamento manual sem custódia foi aprovado. O desenho técnico aguarda validação.
+A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. A ARQ-05.31 discute a organização das carteiras. A pauta proposta para as questões 05.32 a 05.36 abrange precisão e quantidades, compras e trocas, transferências e taxas, cotações e avaliação, integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -828,20 +828,37 @@ A L07 permanece aberta. A apresentação regional de datas e números e a escolh
 
 ## ARQ-05.30 — Como identificar cada criptoativo?
 
-**Pendente de aprovação.** A [FEATURE 32](../features/FEATURE-32.md) exige distinguir o ativo do local onde o usuário o mantém. A identificação precisa evitar a soma indevida de tokens com o mesmo símbolo e preservar as unidades de cada ativo.
+A [FEATURE 32](../features/FEATURE-32.md) exige distinguir o ativo do local onde o usuário o mantém. A identificação precisa evitar a soma indevida de tokens com o mesmo símbolo e preservar as unidades de cada ativo.
 
 | Opção | Identificação | Consequência |
 |---|---|---|
 | A · Catálogo por carteira | Cada carteira mantém seu cadastro de ativos. O usuário vincula os correspondentes para consolidar. | Simplifica o cadastro inicial, mas exige conciliar identidades entre carteiras e pode fragmentar o histórico. |
 | B · Catálogo compartilhado no workspace | Um identificador estável por ativo, referenciado por várias carteiras, com rede e contrato ou identificador nativo quando aplicáveis. | Facilita transferências e consolidação. Exige tratar homônimos, redes distintas e dados incompletos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-049](../adr/ADR-049.md)
 
 **Opção B.** Usar o símbolo para exibição. Identificar o ativo nativo pela rede e os tokens pela rede e pelo identificador próprio do protocolo. Manter separados ativos de redes diferentes até avaliar um agrupamento explícito para apresentação. Se a corretora fornecer apenas um símbolo ambíguo, manter a posição identificada como pendente de revisão e evitar consolidação automática. Aplicar as permissões de cada carteira também aos totais conforme a [REV-04](REVIEW.md).
 
 Por exemplo, 0,03 BTC na corretora e 0,02 BTC na carteira pessoal somam 0,05 BTC quando ambos representam o mesmo ativo confirmado e as duas carteiras estão autorizadas. Dois tokens com símbolo igual e contratos diferentes mantêm posições independentes.
 
 O vínculo entre quantidades e [partidas monetárias](../adr/ADR-030.md), a precisão por ativo, as taxas e os preços manuais ainda requerem detalhamento. A decisão de identidade não define esses mecanismos.
+
+## ARQ-05.31 — Como organizar carteiras, redes e locais de armazenamento?
+
+**Pendente de aprovação.** O [ADR-049](../adr/ADR-049.md) identifica o ativo. Agora é preciso definir como o usuário organiza os locais onde mantém suas posições na [FEATURE 32](../features/FEATURE-32.md).
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A · Carteira por rede | Criar um cadastro por combinação de local e rede. | Facilita a conferência por rede. Multiplica cadastros e exige separar saldos de corretoras que não indicam rede. |
+| B · Carteira por local | Representar cada conta de corretora ou carteira pessoal por um cadastro que reúne posições em uma ou mais redes. | Aproxima o extrato da organização do usuário. Exige filtros e validação de identidade por posição. |
+
+### Recomendação para validação
+
+**Opção B.** Permitir várias carteiras na mesma instituição e várias posições por carteira. A rede do ativo vem do catálogo. Registrar separadamente a rede usada em uma transferência quando conhecida. As redes disponíveis para saque em uma corretora não representam saldos adicionais. Manter posições ambíguas em revisão.
+
+Permitir nome, tipo, instituição opcional, extrato, arquivamento com histórico e seleção para consolidação. Respeitar as permissões por carteira inclusive nos filtros e totais. O acompanhamento manual dispensa endereços públicos e não aceita chaves privadas ou frases de recuperação.
+
+Por exemplo, uma conta de corretora com 0,03 BTC e 1,5 ETH aparece uma vez com duas posições. Uma carteira pessoal com 0,02 BTC tem extrato independente. Selecionadas e autorizadas ambas, o usuário vê 0,05 BTC e 1,5 ETH, sem misturar unidades.
 
 ## Diretrizes de entrada
 
