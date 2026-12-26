@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**ARQ-05.01 a ARQ-05.29 aprovadas · encerramento em validação** · v1.35 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.29 aprovadas · encerramento aguarda FEATURE 32** · v1.36 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -11,6 +11,10 @@ As 29 questões têm decisões individuais aprovadas nos [ADRs 013 a 048](../adr
 - **Escopo.** As [questões funcionais 1 e 4](../features/PENDING.md) seguem abertas. As FEATURES 10 e 11 continuam adiadas. Os critérios da [L07](GAPS.md) ainda precisam de verificação no produto.
 
 O encerramento conceitual do conjunto aguarda validação do proprietário antes da ARQ-06.
+
+### Proposta adicional em avaliação · FEATURE 32
+
+A [carteira de criptoativos](../features/FEATURE-32.md) foi solicitada após as 29 decisões originais. Caso entre na V1.0, será preciso detalhar a identificação de ativos, o controle de quantidades, as taxas e a avaliação patrimonial, incluindo a relação com os [lançamentos por moeda](../adr/ADR-030.md) e a [integração futura de investimentos](../adr/ADR-047.md). Nenhuma dessas extensões está aprovada nesta revisão.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 

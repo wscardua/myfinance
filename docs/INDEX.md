@@ -1,12 +1,12 @@
 # MyFinance · Guia do projeto
 
-**Arquitetura em andamento** · v1.0 · 26/12/2026 · [Índice](INDEX.md)
+**Arquitetura em andamento** · v1.1 · 26/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
 ## Produto
 
-- [Catálogo das 31 funcionalidades](features/INDEX.md)
+- [Catálogo das 32 funcionalidades](features/INDEX.md)
 - [Questões funcionais pendentes](features/PENDING.md)
 - [Glossário](GLOSSARY.md)
 
