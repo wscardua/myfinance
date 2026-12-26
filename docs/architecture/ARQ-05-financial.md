@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.09 aprovadas · ARQ-05.10 pendente** · v1.10 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.10 aprovadas · ARQ-05.11 pendente** · v1.11 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -249,7 +249,7 @@ Uma previsão isolada não gera partidas. Cancelar uma previsão sem efeitos no 
 
 ## ARQ-05.10 — Como incorporar operações retroativas?
 
-**Pendente de aprovação.** O [ADR-021](../adr/ADR-021.md) distingue a data de efeito do momento de registro. A decisão trata da inclusão tardia de fatos em períodos permitidos. Correções de registros existentes e bloqueios de períodos ficam nas questões 05.11 e 05.23.
+O [ADR-021](../adr/ADR-021.md) distingue a data de efeito do momento de registro. A decisão trata da inclusão tardia de fatos em períodos permitidos. Correções de registros existentes e bloqueios de períodos ficam nas questões 05.11 e 05.23.
 
 | Alternativa | Tratamento | Consequência |
 |---|---|---|
@@ -260,11 +260,37 @@ Uma previsão isolada não gera partidas. Cancelar uma previsão sem efeitos no 
 
 Uma conta em BRL tinha R$ 1.000 no encerramento de janeiro e recebeu R$ 500 em fevereiro. Em 05/02, o usuário confirma uma tarifa ainda ausente de R$ 20 com efeito em 28/01. Admitindo período aberto e nenhuma outra movimentação, o saldo atual passa de R$ 1.500 para R$ 1.480. O encerramento de janeiro recalculado fica em R$ 980. A posição conhecida em 31/01 permanece em R$ 1.000.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-023](../adr/ADR-023.md)
 
 **Opção B.** Validar autorização, período, origem e duplicidade. Aplicar a data de efeito real e preservar o instante de conhecimento. Gravar partidas, variação dos [saldos atuais](../adr/ADR-017.md) e evento de outbox na mesma transação. A [consulta histórica](../adr/ADR-018.md) continua sob demanda. Respeitar os valores e taxas das liquidações históricas.
 
-Identificar os derivados afetados por conta, moeda, período e dependências. Comparar a versão de origem com a versão processada para sinalizar defasagem desde o commit. Evitar que uma tarefa antiga sobrescreva um resultado mais recente. Reprocessar de forma idempotente, sem duplicar a operação em caso de falha. Preservar análises anteriores com seus cortes de conhecimento e versões. Reavaliar recomendações afetadas conforme a relevância, sem disparar uma nova inferência para cada lançamento.
+Identificar os derivados afetados por conta, moeda, categoria, período e dependências. Consolidar os impactos de importações em lote. Comparar a versão de origem com a versão processada para sinalizar defasagem desde o commit. Evitar que uma tarefa antiga sobrescreva um resultado mais recente. Reprocessar de forma idempotente, sem duplicar a operação em caso de falha. Preservar análises anteriores com seus cortes de conhecimento e versões. Reavaliar recomendações afetadas conforme a relevância, sem disparar uma nova inferência para cada lançamento.
+
+## ARQ-05.11 — Como corrigir registros e representar estornos?
+
+**Pendente de aprovação.** A escolha trata dos efeitos já contabilizados. Rascunhos sem partidas podem ser editados diretamente. Uma alteração puramente descritiva pode ter histórico próprio. Se a mudança alterar conta, valor, moeda ou data de efeito, ela afeta o ledger.
+
+| Alternativa | Correção de erro de registro | Consequência |
+|---|---|---|
+| A · Versões do lançamento | Preservar a versão anterior e registrar a substituta. Para cada corte de conhecimento, considerar somente a versão aplicável. | Menos partidas de compensação. Consultas e conciliações precisam resolver a versão válida. |
+| B · Reversão vinculada e substituição | Manter o lançamento original, neutralizar seus efeitos com partidas inversas e registrar o lançamento correto, quando aplicável. | Permite reconstruir o saldo pela soma das partidas. Exige agrupar a cadeia e excluir correções técnicas dos totais brutos de entradas e saídas reais. |
+
+### Dois fatos com o mesmo efeito líquido
+
+Uma compra à vista foi registrada por R$ 500 em 10/01. Em 05/02, surge uma diferença de R$ 50. Os exemplos pressupõem períodos autorizados e ausência de encargos.
+
+| Situação | Tratamento proposto em B | Efeito no caixa de janeiro | Efeito no caixa de fevereiro |
+|---|---|---:|---:|
+| O comprovante confirma que a compra sempre foi de R$ 450 | Reverter os R$ 500 e registrar R$ 450 com efeito em 10/01 e conhecimento em 05/02. | −R$ 450 | R$ 0 |
+| A compra foi de R$ 500 e a loja devolveu R$ 50 em 05/02 | Vincular o reembolso parcial à compra com efeito na data real do crédito. | −R$ 500 | +R$ 50 |
+
+Nos dois casos, o caixa acumulado varia em −R$ 450. A consulta com conhecimento até 31/01 preserva a saída então conhecida de R$ 500. O reembolso real é um novo fato também na opção A.
+
+### Recomendação para validação
+
+**Opção B.** Vincular original, reversão e eventual substituição com motivo, autor e instante de conhecimento. Registrar a correção, os saldos afetados e o evento de outbox atomicamente, aplicando o [ADR-023](../adr/ADR-023.md). Uma duplicata confirmada pode exigir apenas reversão. Não gerar receita fictícia pela compensação técnica.
+
+Validar o valor ainda reversível e a idempotência. Reavaliar baixas e conciliações afetadas sem duplicar fluxos externos. Preservar a consulta detalhada para auditoria e apresentar a operação corrigida de forma agrupada. Bloqueio de períodos e política geral de exclusão permanecem nas questões 05.23 e 05.24.
 
 ## Diretrizes de entrada
 
