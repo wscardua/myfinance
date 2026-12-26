@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.27 aprovadas · ARQ-05.28 pendente** · v1.33 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.28 aprovadas · ARQ-05.29 pendente** · v1.34 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -776,19 +776,41 @@ O usuário pede para transferir R$ 300 do limite de passagens para passeios. Pla
 
 ## ARQ-05.28 — Como preparar o motor para investimentos e financiamentos futuros?
 
-**Pendente de aprovação.** A [FEATURE 10](../features/FEATURE-10.md) e a [FEATURE 11](../features/FEATURE-11.md) continuam adiadas. Na V1.0, parcelas de financiamentos podem ser registradas como compromissos comuns. A questão é quanto definir agora sobre a ligação futura desses produtos com o motor.
+A [FEATURE 10](../features/FEATURE-10.md) e a [FEATURE 11](../features/FEATURE-11.md) continuam adiadas. Na V1.0, parcelas de financiamentos podem ser registradas como compromissos comuns. A questão é quanto definir agora sobre a ligação futura desses produtos com o motor.
 
 | Opção | Preparação na V1.0 | Consequência |
 |---|---|---|
 | A · Adiar o detalhamento | Manter a referência genérica da operação ao produto e decidir os critérios de integração ao iniciar cada funcionalidade. | Menos decisões antecipadas. Exige revisar depois como vincular pagamentos históricos a contratos e ativos. |
 | B · Documentar regras de integração | Definir agora como preservar identidade, origem e efeitos financeiros ao incorporar produtos futuros. Deixar modelos e cálculos especializados para as respectivas funcionalidades. | Reduz o risco de duplicar movimentos na transição. Exige verificar os critérios com exemplos de ambos os produtos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-047](../adr/ADR-047.md)
 
 **Opção B.** Reutilizar a [operação financeira e suas partidas](../adr/ADR-015.md) e os [componentes financeiros](../adr/ADR-038.md). Preservar os identificadores das operações e baixas, datas, valores, moedas e taxas liquidadas. Vincular fatos existentes após validação, sem recriar pagamentos. Manter cálculos específicos de contratos e posições fora do núcleo comum. Não antecipar tabelas, serviços ou funcionalidades na V1.0.
 
 - **Financiamento futuro.** Uma parcela de R$ 1.000 já paga poderá ser vinculada ao contrato. Se comprovados R$ 800 de principal e R$ 200 de juros, a decomposição deve preservar uma única saída de R$ 1.000. Eventuais correções contábeis seguem o [ADR-024](../adr/ADR-024.md).
 - **Investimento futuro.** Uma compra de dez unidades por R$ 50 cada, sem taxas, gera uma saída de R$ 500 na conta de origem. Uma cotação posterior de R$ 55 por unidade altera a avaliação da posição para R$ 550 sem produzir uma entrada de caixa de R$ 50.
+
+## ARQ-05.29 — Qual fuso determina o dia financeiro?
+
+**Pendente de aprovação.** O [ADR-021](../adr/ADR-021.md) já separa datas civis de instantes técnicos. Uma data de vencimento ou de efeito explicitamente informada e validada permanece no dia civil de origem. A escolha é como derivar uma data quando o fato é conhecido apenas por um instante.
+
+| Opção | Regra para derivar o dia | Consequência |
+|---|---|---|
+| A · Fuso único do workspace | Converter todos os instantes pelo fuso financeiro do workspace. | Simplifica os cortes, mas pode divergir do extrato de uma conta em outro fuso. |
+| B · Fuso da operação com padrão do workspace | Usar o fuso financeiro definido pela origem ou conta quando aplicável. Nos demais casos, usar o do workspace. | Permite respeitar o calendário da conta. Exige registrar a regra usada e tratar ambiguidades. |
+
+### Recomendação para validação
+
+**Opção B.** Quando faltar a data civil, usar primeiro o fuso financeiro explícito e confiável da origem, depois o configurado para a conta e, por fim, o do workspace. Um instante em UTC, por si só, não define o calendário financeiro da origem. Registrar o instante, o fuso aplicado e a data de efeito. Usar identificadores regionais de fuso, como America/Sao_Paulo. Pedir revisão quando a hora local for ambígua ou inexistente e os dados não permitirem identificar o instante.
+
+Usar o fuso do workspace para o dia de referência dos relatórios compartilhados. Agrupar as operações pelas datas de efeito já registradas. A troca de fuso do aparelho só muda a apresentação dos instantes. Mudanças de configuração valem para novas derivações e preservam o histórico e os [períodos fechados](../adr/ADR-042.md). Manter os vencimentos de [recorrências](../adr/ADR-026.md) em datas civis e evitar duplicar ocorrências ao mudar de fuso.
+
+### Casos propostos para a [L07](GAPS.md)
+
+- **Virada do mês.** Em 01/02 às 01h30 UTC, uma conta em UTC−03 está em 31/01 às 22h30. Sem data civil explícita, registrar 31/01 nessa conta, mesmo que o workspace esteja em UTC. Se o extrato trouxer data de efeito válida de 01/02, preservar 01/02.
+- **Viagem ou troca de fuso.** Um vencimento em 10/02 permanece em 10/02 em qualquer aparelho. Alterar o fuso do workspace não desloca lançamentos já registrados nem reabre janeiro.
+
+A L07 permanece aberta. A apresentação regional de datas e números e a escolha de idioma pertencem à L08 na ARQ-11.
 
 ## Diretrizes de entrada
 

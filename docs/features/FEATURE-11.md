@@ -1,6 +1,6 @@
 # FEATURE 11 — INVESTIMENTOS
 
-**Adiada · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Adiada · escopo preliminar** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
 STATUS: ADIADA POR DECISÃO DO USUÁRIO.
 
@@ -18,4 +18,4 @@ STATUS: ADIADA POR DECISÃO DO USUÁRIO.
 
 Preservar extensibilidade no motor financeiro.
 
-[Catálogo](INDEX.md)
+[Regras de integração futura · ADR-047](../adr/ADR-047.md) · [Catálogo](INDEX.md)

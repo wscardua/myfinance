@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.31 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.32 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -35,6 +35,7 @@
 | Plano de parcelamento | Condições e cronograma de uma operação de origem, com histórico das alterações. |
 | Parcela | Parte identificável do valor contratado, com vencimento e vínculos próprios. Sua cobrança e sua liquidação podem ocorrer em datas diferentes. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
+| [Posição de investimento](adr/ADR-047.md) | Quantidade de um ativo mantida em determinada data. Sua avaliação monetária pode variar sem movimentação de caixa. Escopo futuro da FEATURE 11. |
 | Componente financeiro | Parcela identificável da composição econômica de uma operação, como principal, tarifa, imposto ou desconto. |
 | Componente incluído | Valor que já integra o total informado pela fonte. |
 | Componente adicional | Valor que ajusta o total de referência conforme seu sinal. |

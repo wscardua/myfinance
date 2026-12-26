@@ -1,6 +1,6 @@
 # FEATURE 10 — DÍVIDAS E FINANCIAMENTOS
 
-**Adiada · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Adiada · escopo preliminar** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
 STATUS: ADIADA POR DECISÃO DO USUÁRIO.
 
@@ -20,4 +20,4 @@ STATUS: ADIADA POR DECISÃO DO USUÁRIO.
 Na primeira versão, parcelas poderão ser registradas como
 compromissos financeiros comuns.
 
-[Catálogo](INDEX.md)
+[Regras de integração futura · ADR-047](../adr/ADR-047.md) · [Catálogo](INDEX.md)
