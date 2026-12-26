@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.41 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.42 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.34 · Transferências entre carteiras e taxas de rede](architecture/ARQ-05-financial.md). A ARQ-05.33 aprovou [negociações de criptoativos como operações compostas](adr/ADR-052.md). A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. As 29 questões originais foram aprovadas individualmente e correspondem aos ADRs 013 a 048. A ARQ-06 aguarda validação do conjunto. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
+**Próxima validação** — [ARQ-05.35 · Cotações manuais e avaliação patrimonial](architecture/ARQ-05-financial.md). A ARQ-05.34 aprovou [transferências de criptoativos com taxas discriminadas](adr/ADR-053.md). A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. As 29 questões originais foram aprovadas individualmente e correspondem aos ADRs 013 a 048. A ARQ-06 aguarda validação do conjunto. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
 
 O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão selecionadas para a V1.0. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -14,7 +14,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-02 — Arquitetura do backend](architecture/ARQ-02-backend.md) | Aprovada conceitualmente |
 | [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
-| [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | 33 questões aprovadas · ARQ-05.34 em análise |
+| [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | 34 questões aprovadas · ARQ-05.35 em análise |
 | ARQ-06 — Arquitetura de IA | Pendente |
 | ARQ-07 — Memória e personalização | Pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
@@ -83,3 +83,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.31 aprovada com a opção B. ARQ-05.32 em análise.
 - 26/12/2026 — ARQ-05.32 aprovada com a opção B. ARQ-05.33 em análise.
 - 26/12/2026 — ARQ-05.33 aprovada com a opção B. ARQ-05.34 em análise.
+- 26/12/2026 — ARQ-05.34 aprovada com a opção B. ARQ-05.35 em análise.

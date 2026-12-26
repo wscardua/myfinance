@@ -1,10 +1,10 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.4 · 26/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.5 · 26/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
-Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.34](../architecture/ARQ-05-financial.md) discute transferências e taxas de rede.
+Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.35](../architecture/ARQ-05-financial.md) discute cotações manuais e avaliação patrimonial.
 
 ## Alternativas
 
@@ -49,6 +49,10 @@ Validar quantidades e taxas pela [escala do ativo correspondente](../adr/ADR-051
 ## Negociações aprovadas · ARQ-05.33
 
 Registrar cada compra, venda ou troca como [operação composta](../adr/ADR-052.md). Preservar valores brutos e líquidos, quantidades, datas de liquidação e preço unitário quando conhecido. Distinguir taxas já retidas das adicionais, inclusive quando pagas em um terceiro ativo. Vincular movimentações bancárias existentes sem duplicar o caixa.
+
+## Transferências aprovadas · ARQ-05.34
+
+Reunir origem, destino, recebimentos e [taxas discriminadas](../adr/ADR-053.md) em uma operação. Separar as taxas incluídas das adicionais, inclusive em outro ativo. Mostrar o principal em trânsito uma única vez no patrimônio, sem disponibilidade imediata. Manter diferenças sem comprovação em conciliação.
 
 ## Impacto arquitetural a validar
 

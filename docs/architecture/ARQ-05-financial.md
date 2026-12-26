@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**ARQ-05.01 a ARQ-05.33 aprovadas · ARQ-05.34 pendente** · v1.41 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.34 aprovadas · ARQ-05.35 pendente** · v1.42 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -14,7 +14,7 @@ O encerramento conceitual do conjunto aguarda validação do proprietário antes
 
 ### Extensão de escopo aprovada · FEATURE 32
 
-A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. O [ADR-052](../adr/ADR-052.md) reúne os efeitos de cada negociação. A pauta proposta para as questões 05.34 a 05.36 abrange transferências e taxas, cotações e avaliação, integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
+A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. O [ADR-052](../adr/ADR-052.md) reúne os efeitos de cada negociação. O [ADR-053](../adr/ADR-053.md) trata das transferências e taxas. A pauta proposta para as questões 05.35 e 05.36 abrange cotações e avaliação, integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -898,22 +898,41 @@ O usuário entrega 0,01 BTC por 0,200 ETH brutos. A corretora retém 0,001 ETH e
 
 ## ARQ-05.34 — Como acompanhar transferências próprias e taxas de rede?
 
-**Pendente de aprovação.** Aplicar o [trânsito seletivo](../adr/ADR-039.md) a carteiras próprias do mesmo [ativo confirmado](../adr/ADR-049.md). A decisão trata de como registrar as taxas e resolver diferenças entre o débito e o crédito.
+Aplicar o [trânsito seletivo](../adr/ADR-039.md) a carteiras próprias do mesmo [ativo confirmado](../adr/ADR-049.md). A decisão trata de como registrar as taxas e resolver diferenças entre o débito e o crédito.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Taxas em registros separados | O usuário registra o principal e associa cobranças independentes à transferência. | Facilita registrar cobranças tardias, mas exige conferir manualmente o que já estava incluído no débito. |
 | B · Transferência com taxas discriminadas | Reunir principal, cobranças e recebimentos na mesma operação, preservando a unidade, a data e a evidência de cada efeito. | Explica o saldo em trânsito e reduz o risco de descontar a taxa duas vezes. Exige distinguir retenções, cobranças adicionais e diferenças sem explicação. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-053](../adr/ADR-053.md)
 
-**Opção B.** Registrar origem e destino autorizados, rede quando conhecida e referência externa opcional. Se ambas as pontas forem confirmadas juntas na mesma data, registrar a transferência diretamente. Caso contrário, acompanhar o principal enviado e ainda não recebido em trânsito, fora do disponível. Baixar o residual apenas por crédito, devolução ou ajuste comprovado, sem duplicar efeitos ao repetir uma confirmação.
+**Opção B.** Registrar origem e destino autorizados, rede quando conhecida e referência externa opcional. Se ambas as pontas forem confirmadas juntas na mesma data, registrar a transferência diretamente. Caso contrário, acompanhar o principal enviado e ainda não recebido em trânsito, incluído uma única vez no patrimônio e fora do disponível. Baixar o residual apenas por crédito, devolução ou ajuste comprovado, sem duplicar efeitos ao repetir uma confirmação.
 
 Separar a tarifa da corretora e a taxa de rede quando identificadas. Reconhecer apenas o que foi efetivamente cobrado do usuário. Uma cobrança em outro ativo reduz a posição desse ativo. Uma diferença sem comprovação continua em conciliação. Se a identidade do ativo mudar entre redes, solicitar revisão antes de classificar a operação como transferência simples.
 
 ### Exemplo hipotético · Taxa incluída no débito
 
 No [exemplo da FEATURE 32](../features/FEATURE-32.md), a origem debita 0,0200 BTC, dos quais 0,0001 BTC são taxa comprovada. Ficam 0,0199 BTC em trânsito até o crédito. Se primeiro chegarem 0,0150 BTC, restam 0,0049 BTC em trânsito. O crédito final zera o trânsito. O principal transferido não gera receita ou despesa.
+
+## ARQ-05.35 — Como avaliar criptoativos com cotações manuais?
+
+**Pendente de aprovação.** A [FEATURE 32](../features/FEATURE-32.md) prevê entrada manual do preço de cada ativo na V1.0. As duas opções registram fonte, moeda, preço por unidade e instante de referência. A escolha define se o usuário precisa informar o preço na moeda do workspace.
+
+| Opção | Preço manual | Consequência |
+|---|---|---|
+| A · Direto na moeda do workspace | Para um workspace em BRL, informar o preço em reais. | Simplifica a avaliação. O usuário precisa converter uma referência em dólares antes do cadastro. |
+| B · Direto ou em outra moeda fiduciária | Aceitar também uma cotação em outra moeda, como USD, e usar o câmbio elegível para o corte. | Preserva o preço original. Exige verificar validade, origem e data do preço e do câmbio separadamente. |
+
+### Recomendação para validação
+
+**Opção B.** Financial prioriza o preço manual direto válido do ativo confirmado. Na ausência dele, utiliza a referência manual em moeda estrangeira indicada para a avaliação e o [câmbio aplicável](../adr/ADR-036.md). Preservar versões, autoria, origem, instante de referência e de conhecimento. Não usar observações posteriores ao corte nem presumir paridade entre stablecoins e moedas fiduciárias.
+
+Somar as quantidades autorizadas do mesmo ativo, incluindo o [trânsito](../adr/ADR-053.md) uma só vez. Multiplicar pelo preço unitário e converter quando necessário com [precisão decimal](../adr/ADR-051.md). Identificar referências defasadas. Se faltar preço ou câmbio elegível, mostrar a quantidade e indicar o [subtotal parcial](../adr/ADR-035.md), sem atribuir zero à posição. A avaliação não altera caixa, saldo livre ou liquidações históricas. A tolerância de defasagem fica para especificação. A coleta automática de preços de criptoativos permanece fora da V1.0.
+
+### Exemplo hipotético
+
+Com 0,05 BTC, preço manual de US$ 80.000 por BTC e câmbio elegível de R$ 5,00 por dólar, a posição vale US$ 4.000 ou R$ 20.000. Sem câmbio elegível, manter a avaliação em dólares e sinalizar a ausência de conversão em reais.
 
 ## Diretrizes de entrada
 
