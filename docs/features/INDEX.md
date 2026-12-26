@@ -1,8 +1,8 @@
 # Catálogo funcional
 
-**Escopo selecionado e proposta em avaliação** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
+**Escopo selecionado** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
 
-Das 32 funcionalidades mapeadas, 28 estão selecionadas para a V1.0 (17 fundamentais e 11 diferenciais inteligentes), três foram adiadas e uma está em proposta. A profundidade será definida no refinamento. Os itens adiados preservam o escopo futuro. Consulte as [duas questões abertas](PENDING.md).
+Das 32 funcionalidades mapeadas, 29 estão selecionadas para a V1.0 (18 fundamentais e 11 diferenciais inteligentes) e três foram adiadas. A profundidade será definida no refinamento. Os itens adiados preservam o escopo futuro. Consulte as [duas questões abertas](PENDING.md).
 
 ## GRUPO 1 — VISÃO FINANCEIRA
 
@@ -20,7 +20,7 @@ Das 32 funcionalidades mapeadas, 28 estão selecionadas para a V1.0 (17 fundamen
 - [FEATURE 09 — CARTÕES DE CRÉDITO](FEATURE-09.md) · V1.0 · Fundamental
 - [FEATURE 10 — DÍVIDAS E FINANCIAMENTOS](FEATURE-10.md) · Adiada
 - [FEATURE 11 — INVESTIMENTOS](FEATURE-11.md) · Adiada
-- [FEATURE 32 — CARTEIRA DE CRIPTOATIVOS](FEATURE-32.md) · Proposta
+- [FEATURE 32 — CARTEIRA DE CRIPTOATIVOS](FEATURE-32.md) · V1.0 · Fundamental
 
 ## GRUPO 3 — PLANEJAMENTO FINANCEIRO
 

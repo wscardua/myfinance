@@ -1,10 +1,10 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**Proposta · versão de entrega em decisão** · v0.1 · 26/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.0 · 26/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
-Permitir que o usuário controle suas criptomoedas no MyFinance. O proprietário solicitou incluir essa necessidade antes do encerramento da [ARQ-05](../architecture/ARQ-05-financial.md). O escopo abaixo aguarda validação.
+Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.30](../architecture/ARQ-05-financial.md) inicia o detalhamento técnico.
 
 ## Alternativas
 
@@ -13,9 +13,9 @@ Permitir que o usuário controle suas criptomoedas no MyFinance. O proprietário
 | A · Junto com investimentos | Refinar o controle de criptoativos ao retomar a [FEATURE 11](FEATURE-11.md). | Permite desenhar as posições de diferentes ativos em conjunto, mas adia o controle de criptomoedas. |
 | B · Controle patrimonial na V1.0 | Oferecer acompanhamento manual independente, com fundamentos reutilizáveis pela FEATURE 11. | Antecipa o benefício e exige tratar precisão por ativo, transferências, taxas e avaliação patrimonial nesta versão. |
 
-**Recomendação para validação — opção B.** A carteira proposta é de acompanhamento. O usuário movimenta os ativos fora do MyFinance. Custódia, chaves privadas, frases de recuperação, assinatura de transações, negociação e saques ficam fora desta proposta.
+**Decisão aprovada · opção B.** A carteira é de acompanhamento manual e sem custódia. O usuário movimenta os ativos fora do MyFinance. Custódia, chaves privadas, frases de recuperação, assinatura de transações, execução de negociações e saques ficam fora do escopo.
 
-## Experiência proposta para a opção B
+## Escopo funcional da V1.0
 
 - Cadastrar locais de guarda, como uma corretora e uma carteira pessoal. Registrar saldo inicial por ativo sem criar receita. Permitir custo de aquisição desconhecido e indicá-lo como tal.
 - Registrar manualmente compras, vendas, trocas entre ativos, entradas, saídas e transferências próprias. Distinguir quantidade, preço, moeda de liquidação e taxa, inclusive quando paga em outro ativo.
@@ -39,6 +39,6 @@ Somente a taxa reduz a quantidade consolidada. A transferência não gera receit
 - Identificar o ativo por cadastro próprio, distinguindo rede e contrato quando aplicáveis. Evitar identificar tokens apenas pelo símbolo ou enquadrá-los automaticamente no catálogo ISO 4217 da [FEATURE 29](FEATURE-29.md).
 - Separar precisão da quantidade, do preço e da moeda de liquidação, conforme o [ADR-037](../adr/ADR-037.md). Preservar valores históricos. Definir como reconciliar quantidades por ativo com os lançamentos monetários do [ADR-030](../adr/ADR-030.md).
 - Preservar os contratos de Financial, a rastreabilidade e os vínculos do [ADR-047](../adr/ADR-047.md). Aplicar permissões de workspace e carteira aos registros e totais. Manter cálculos no motor e exigir validação do servidor e confirmação de propostas da IA.
-- A opção B antecipa parte da modelagem de posições e preços que o ADR-047 reservou para o futuro. Se aprovada, documentar a extensão específica antes do encerramento da ARQ-05, preservando o adiamento da FEATURE 11.
+- A inclusão antecipa o acompanhamento de posições e preços manuais exclusivamente para criptoativos. A FEATURE 11 permanece adiada. A extensão do motor precisa de validação antes do encerramento da ARQ-05.
 
 Cotações automáticas, sincronização de corretoras ou endereços públicos, rentabilidade, staking e apuração tributária ficam para avaliação futura. Nenhum provedor ou serviço adicional foi escolhido.

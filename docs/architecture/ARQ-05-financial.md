@@ -1,10 +1,10 @@
 # ARQ-05 — Motor financeiro
 
-**ARQ-05.01 a ARQ-05.29 aprovadas · encerramento aguarda FEATURE 32** · v1.36 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.29 aprovadas · ARQ-05.30 pendente** · v1.37 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
-As 29 questões têm decisões individuais aprovadas nos [ADRs 013 a 048](../adr/INDEX.md). A questão 05.06 reúne duas decisões e a 05.17 reúne sete. As alternativas e pendências descritas durante a análise registram o contexto de cada escolha. As decisões posteriores complementam as anteriores.
+As 29 questões originais têm decisões individuais aprovadas nos [ADRs 013 a 048](../adr/INDEX.md). A questão 05.06 reúne duas decisões e a 05.17 reúne sete. As alternativas e pendências descritas durante a análise registram o contexto de cada escolha. As decisões posteriores complementam as anteriores.
 
 - **Integridade financeira.** Cada fato usa partidas balanceadas por moeda. Uma baixa reduz o compromisso sem repetir a despesa. O saldo atual deve ser reconstruível a partir do livro, inclusive após correções e mudanças de fuso.
 - **Planejamento e IA.** A cobertura explícita evita deduzir duas vezes um compromisso reservado. Projeções e prévias não alteram o caixa. A confirmação de uma proposta exige autorização atual e execução idempotente.
@@ -12,9 +12,9 @@ As 29 questões têm decisões individuais aprovadas nos [ADRs 013 a 048](../adr
 
 O encerramento conceitual do conjunto aguarda validação do proprietário antes da ARQ-06.
 
-### Proposta adicional em avaliação · FEATURE 32
+### Extensão de escopo aprovada · FEATURE 32
 
-A [carteira de criptoativos](../features/FEATURE-32.md) foi solicitada após as 29 decisões originais. Caso entre na V1.0, será preciso detalhar a identificação de ativos, o controle de quantidades, as taxas e a avaliação patrimonial, incluindo a relação com os [lançamentos por moeda](../adr/ADR-030.md) e a [integração futura de investimentos](../adr/ADR-047.md). Nenhuma dessas extensões está aprovada nesta revisão.
+A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. A partir da ARQ-05.30, será preciso detalhar a identificação de ativos, o controle de quantidades, as taxas e a avaliação patrimonial, incluindo a relação com os [lançamentos por moeda](../adr/ADR-030.md) e a [integração futura de investimentos](../adr/ADR-047.md). O acompanhamento manual sem custódia foi aprovado. O desenho técnico aguarda validação.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -825,6 +825,23 @@ Usar o fuso do workspace para o dia de referência dos relatórios compartilhado
 - **Viagem ou troca de fuso.** Um vencimento em 10/02 permanece em 10/02 em qualquer aparelho. Alterar o fuso do workspace não desloca lançamentos já registrados nem reabre janeiro.
 
 A L07 permanece aberta. A apresentação regional de datas e números e a escolha de idioma pertencem à L08 na ARQ-11.
+
+## ARQ-05.30 — Como identificar cada criptoativo?
+
+**Pendente de aprovação.** A [FEATURE 32](../features/FEATURE-32.md) exige distinguir o ativo do local onde o usuário o mantém. A identificação precisa evitar a soma indevida de tokens com o mesmo símbolo e preservar as unidades de cada ativo.
+
+| Opção | Identificação | Consequência |
+|---|---|---|
+| A · Catálogo por carteira | Cada carteira mantém seu cadastro de ativos. O usuário vincula os correspondentes para consolidar. | Simplifica o cadastro inicial, mas exige conciliar identidades entre carteiras e pode fragmentar o histórico. |
+| B · Catálogo compartilhado no workspace | Um identificador estável por ativo, referenciado por várias carteiras, com rede e contrato ou identificador nativo quando aplicáveis. | Facilita transferências e consolidação. Exige tratar homônimos, redes distintas e dados incompletos. |
+
+### Recomendação para validação
+
+**Opção B.** Usar o símbolo para exibição. Identificar o ativo nativo pela rede e os tokens pela rede e pelo identificador próprio do protocolo. Manter separados ativos de redes diferentes até avaliar um agrupamento explícito para apresentação. Se a corretora fornecer apenas um símbolo ambíguo, manter a posição identificada como pendente de revisão e evitar consolidação automática. Aplicar as permissões de cada carteira também aos totais conforme a [REV-04](REVIEW.md).
+
+Por exemplo, 0,03 BTC na corretora e 0,02 BTC na carteira pessoal somam 0,05 BTC quando ambos representam o mesmo ativo confirmado e as duas carteiras estão autorizadas. Dois tokens com símbolo igual e contratos diferentes mantêm posições independentes.
+
+O vínculo entre quantidades e [partidas monetárias](../adr/ADR-030.md), a precisão por ativo, as taxas e os preços manuais ainda requerem detalhamento. A decisão de identidade não define esses mecanismos.
 
 ## Diretrizes de entrada
 

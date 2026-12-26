@@ -1,6 +1,6 @@
 # FEATURE 11 — INVESTIMENTOS
 
-**Adiada · escopo preliminar** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**Adiada · escopo preliminar** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
 
 STATUS: ADIADA POR DECISÃO DO USUÁRIO.
 
@@ -16,6 +16,6 @@ STATUS: ADIADA POR DECISÃO DO USUÁRIO.
 - Consolidação multimoedas.
 - Atualização de preços.
 
-Preservar extensibilidade no motor financeiro.
+Preservar extensibilidade no motor financeiro. O acompanhamento manual de criptoativos integra a V1.0 pela [FEATURE 32](FEATURE-32.md). A gestão geral de investimentos permanece adiada.
 
 [Regras de integração futura · ADR-047](../adr/ADR-047.md) · [Catálogo](INDEX.md)
