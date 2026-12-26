@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.25 aprovadas · ARQ-06.26 pendente** · v1.25 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.26 aprovadas · ARQ-06.27 pendente** · v1.26 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -451,18 +451,33 @@ Por exemplo, se duas cópias de um contrato indicarem vencimentos nos dias 5 e 1
 
 ## ARQ-06.26 — Como ajudar quando o comprovante diverge do lançamento contabilizado?
 
-**Pendente de aprovação.** O [ADR-080](../adr/ADR-080.md) trata das diferenças entre documentos. Aqui, uma fonte é o registro de Financial e a outra é um comprovante autorizado. As duas opções preservam o [histórico contabilizado](../adr/ADR-024.md) e identificam a origem de cada valor.
+O [ADR-080](../adr/ADR-080.md) trata das diferenças entre documentos. Aqui, uma fonte é o registro de Financial e a outra é um comprovante autorizado. As duas opções preservam o [histórico contabilizado](../adr/ADR-024.md) e identificam a origem de cada valor.
 
 | Opção | Assistência | Consequência |
 |---|---|---|
 | A · Exibir a diferença | Mostrar os dois valores e permitir abrir o lançamento e o comprovante. | Simplifica o fluxo. O usuário investiga a causa por conta própria. |
 | B · Oferecer conferência guiada | Além de exibir os valores, oferecer ajuda para verificar o vínculo e a composição do pagamento. | Ajuda a distinguir erro de registro de pagamento parcial ou agrupado. Exige consultar dados autorizados e lidar com vínculos incertos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-081](../adr/ADR-081.md)
 
-**Opção B.** Por exemplo, se o comprovante indicar R$ 980 e o lançamento registrar R$ 1.000, mostrar os dois valores e oferecer a conferência. Se o usuário aceitar, verificar se os registros se referem à mesma operação, moeda e período. Consultar os vínculos de [conciliação](../adr/ADR-025.md) e solicitar ao motor financeiro os cálculos aplicáveis. Se faltar evidência, indicar o que permanece em aberto.
+**Opção B.** Oferecer conferência guiada sem alterar lançamentos ou vínculos automaticamente. Por exemplo, se o comprovante indicar R$ 980 e o lançamento registrar R$ 1.000, mostrar os dois valores e oferecer a conferência. Se o usuário aceitar, verificar se os registros se referem à mesma operação, moeda e período. Consultar os vínculos de [conciliação](../adr/ADR-025.md) e solicitar ao motor financeiro os cálculos aplicáveis. Se faltar evidência, indicar o que permanece em aberto.
 
 Evitar presumir que o lançamento está errado. Só preparar uma correção se o usuário solicitar e os dados forem suficientes. Exigir a [prévia e a confirmação explícita](../adr/ADR-046.md) e preservar o original conforme o ADR-024.
+
+## ARQ-06.27 — Como atender pedidos de análise extensa no assistente?
+
+**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) prevê tarefas assíncronas persistentes. A questão é como o assistente deve oferecer uma análise de leitura que, pelo volume previsto, dificilmente caberia no prazo de uma interação. Os [limites de execução](../adr/ADR-063.md) continuam valendo.
+
+| Opção | Atendimento | Consequência |
+|---|---|---|
+| A · Dividir o pedido | Propor um período ou conjunto menor para cada interação. | Simplifica o acompanhamento. O usuário precisa reunir os resultados parciais. |
+| B · Oferecer análise em segundo plano | Apresentar o escopo e pedir aceite antes de iniciar uma tarefa persistente. Manter a opção de reduzir o pedido. | Permite consultar o resultado depois. Exige acompanhar progresso, cancelamento, consumo e mudanças de acesso. |
+
+### Recomendação para validação
+
+**Opção B.** Por exemplo, para comparar um ano de comprovantes com lançamentos, oferecer a análise em segundo plano antes de iniciar o processamento extenso. Reutilizar a infraestrutura prevista e definir o orçamento e o prazo da tarefa na admissão. Impedir duplicação ou reinício de limites por reconexão. Permitir acompanhar e cancelar a tarefa.
+
+Revalidar permissões do workspace e dos recursos durante a execução e ao exibir resultados. Notificar a conclusão sem expor dados financeiros. Restringir a análise à leitura e manter qualquer correção sujeita ao [ADR-081](../adr/ADR-081.md). A ARQ-09 detalhará o processamento assíncrono.
 
 ## Pauta proposta para as próximas decisões
 
