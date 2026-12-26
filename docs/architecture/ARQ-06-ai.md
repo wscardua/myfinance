@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.19 aprovadas · ARQ-06.20 pendente** · v1.19 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.20 aprovadas · ARQ-06.21 pendente** · v1.20 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -361,18 +361,33 @@ Por exemplo, na interpretação de uma compra, verificar se o modelo preserva va
 
 ## ARQ-06.20 — Reservar casos para a validação final?
 
-**Pendente de aprovação.** O [ADR-074](../adr/ADR-074.md) define duas etapas. Resta decidir se todos os casos podem orientar ajustes nos prompts ou se uma parte da bateria completa deve permanecer inédita até a validação final.
+O [ADR-074](../adr/ADR-074.md) define duas etapas. Na segunda, separar os casos de validação final dos exemplos de desenvolvimento, triagem e regressão.
 
 | Opção | Uso dos casos | Consequência |
 |---|---|---|
 | A · Conjunto compartilhado | Permitir que todos os casos sejam usados para ajustar e avaliar a configuração. | Simplifica a manutenção. Ajustes específicos para exemplos conhecidos podem inflar os resultados. |
 | B · Casos reservados | Separar os exemplos usados nos ajustes e na triagem de um subconjunto exclusivo da avaliação completa. | Permite medir o desempenho em situações inéditas. Exige criar, proteger e renovar exemplos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-075](../adr/ADR-075.md)
 
 **Opção B.** Reservar casos sintéticos por tarefa antes dos ajustes. Manter variações quase idênticas no mesmo grupo para evitar que uma simples troca de valor pareça uma situação inédita. Fixar a configuração antes de aplicar os mesmos casos reservados a todos os finalistas da tarefa. Essa validação integra a segunda etapa.
 
 Por exemplo, usar compras com cartão ambíguo nos ajustes e reservar um pedido em que o usuário corrige o cartão no meio da conversa. Se um caso reservado orientar uma correção, preservá-lo para testes de regressão e substituí-lo por um caso inédito na próxima validação independente. A quantidade e a proporção dos casos ficam para especificação.
+
+## ARQ-06.21 — Como distribuir as repetições para avaliar a estabilidade?
+
+**Pendente de aprovação.** O [ADR-074](../adr/ADR-074.md) exige medir a estabilidade. Para cada caso, observar se a resposta preserva os dados e a ação esperada ao repetir o pedido com a mesma configuração. A redação pode variar.
+
+| Opção | Distribuição | Consequência |
+|---|---|---|
+| A · Uniforme | Repetir todos os casos o mesmo número de vezes. | Simplifica a comparação, mas distribui o orçamento igualmente entre cenários de impactos diferentes. |
+| B · Por risco | Definir uma base comum de repetições e ampliar a cobertura de cenários críticos ou ambíguos. | Concentra medições onde uma inconsistência tem maior impacto. Exige classificar os casos e controlar o peso das repetições. |
+
+### Recomendação para validação
+
+**Opção B.** Versionar antes da rodada a classificação, as repetições e os critérios de estabilidade por caso. Aplicar o mesmo plano aos candidatos da tarefa. Por exemplo, repetir mais vezes um pedido com correção de cartão do que a reformulação de um texto público. Registrar todas as execuções e seus custos. Apurar a estabilidade por caso, sem contar repetições como cenários inéditos.
+
+Preservar os [bloqueios por falha crítica](../adr/ADR-059.md) mesmo que as outras execuções tenham sucesso. Respeitar a separação dos [casos reservados](../adr/ADR-075.md). Definir quantidades e limites na especificação, conforme o orçamento de avaliação.
 
 ## Pauta proposta para as próximas decisões
 
