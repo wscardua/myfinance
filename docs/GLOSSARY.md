@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.10 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.11 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -24,7 +24,9 @@
 | Reversão técnica | Lançamento vinculado que neutraliza efeitos contábeis incorretos sem representar fluxo externo real. |
 | Lançamento substituto | Registro dos efeitos corretos após a reversão de um erro. |
 | Estorno real | Devolução total ou parcial vinculada à operação de origem e reconhecida na data efetiva da devolução. |
-| Conciliação | Associação entre registros internos e evidências externas, com tratamento de divergências. |
+| Conciliação | Associação auditável entre movimentos internos e evidências externas por alocação de valores. |
+| Alocação de conciliação | Parcela do valor de uma linha externa vinculada a um movimento interno. |
+| Residual de conciliação | Montante ainda disponível para alocação em cada lado do vínculo. É distinto do valor pendente de pagamento. |
 | Moedas | A conta tem uma moeda própria. A operação tem a moeda negociada, a liquidação usa a efetivamente movimentada e a referência permite consolidar o workspace. |
 | Idempotência | Repetir a mesma intenção identificada preserva o efeito original. |
 | RLS | Políticas do PostgreSQL que restringem leitura e escrita de linhas conforme o contexto autorizado. |

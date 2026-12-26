@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.11 aprovadas · ARQ-05.12 pendente** · v1.12 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.12 aprovadas · ARQ-05.13 pendente** · v1.13 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -294,7 +294,7 @@ Suportar estornos totais, parciais e múltiplos. Validar o valor ainda reversív
 
 ## ARQ-05.12 — Como conciliar evidências externas com movimentos internos?
 
-**Pendente de aprovação.** A [FEATURE 17](../features/FEATURE-17.md) preserva a origem das linhas importadas. A [FEATURE 18](../features/FEATURE-18.md) compara essas evidências aos movimentos da conta, respeitando as permissões e a granularidade do [ADR-022](../adr/ADR-022.md).
+A [FEATURE 17](../features/FEATURE-17.md) preserva a origem das linhas importadas. A [FEATURE 18](../features/FEATURE-18.md) compara essas evidências aos movimentos da conta, respeitando as permissões e a granularidade do [ADR-022](../adr/ADR-022.md).
 
 | Alternativa | Vínculo | Consequência |
 |---|---|---|
@@ -305,11 +305,34 @@ Suportar estornos totais, parciais e múltiplos. Validar o valor ainda reversív
 
 Um débito bancário de R$ 900 liquida dois pagamentos de R$ 300 e R$ 600 já registrados na mesma conta. Com B, alocar R$ 300 ao primeiro e R$ 600 ao segundo. Após o primeiro vínculo, a linha ainda tem R$ 600 a conciliar. Após o segundo, o residual é zero. A soma coincidente não prova a correspondência. O saldo permanece igual nos dois passos.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-025](../adr/ADR-025.md)
 
 **Opção B.** Permitir todas as cardinalidades pelo mesmo mecanismo, começando a automação por correspondências 1:1 inequívocas. Validar workspace, conta, moeda, direção, valor disponível e identidade da origem. Exigir identificador externo estável e correspondente no movimento para o vínculo automático inicial. Submeter agrupamentos, diferenças e candidatos ambíguos à revisão. Similaridade de data, valor e descrição serve para ordenar sugestões.
 
 Tratar separadamente reimportação, conciliação e lançamento ausente. Reprocessar a mesma evidência identificada deve preservar os vínculos sem duplicá-los. Linhas idênticas sem identificação confiável podem representar compras distintas. Se só existir uma previsão, propor a baixa para confirmação e vincular a evidência ao movimento efetivo. Para transferências próprias, conciliar cada ponta na conta correspondente. Desfazer um vínculo exige histórico e libera o valor alocado. Uma correção financeira segue o [ADR-024](../adr/ADR-024.md).
+
+## ARQ-05.13 — Quando gerar os compromissos recorrentes?
+
+**Pendente de aprovação.** A [FEATURE 07](../features/FEATURE-07.md) abrange receitas e despesas fixas ou estimadas. A regra define frequência e vigência. Cada ocorrência representa um compromisso previsto. Somente fatos reconhecidos produzem partidas no ledger.
+
+| Alternativa | Funcionamento | Consequência |
+|---|---|---|
+| A · Geração sob demanda | Calcular as datas da série ao consultar um período. Persistir exceções e ocorrências que recebam uma ação. | Poucas gravações antecipadas. Consultas, lembretes e importações precisam resolver a mesma regra e as mesmas exceções. |
+| B · Janela móvel | Persistir as ocorrências próximas e estender o horizonte periodicamente. Projetar as mais distantes sob demanda. | Facilita lembretes, edições e vínculos com extratos. Exige reposição idempotente da janela e tratamento das mudanças de série. |
+
+### Exemplo · Mudança de mensalidade
+
+Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro tem desconto individual confirmado para R$ 80. A mensalidade padrão aumenta para R$ 120 a partir de fevereiro. Na proposta B, a prévia mantém janeiro em R$ 100, destaca a exceção de fevereiro em R$ 80 e aplica R$ 120 a março e aos meses seguintes. Substituir a exceção exige escolha explícita.
+
+### Recomendação para validação
+
+**Opção B.** O domínio Financial versiona a regra a partir da ocorrência escolhida. Automation agenda a reposição da janela. Planning usa a mesma regra e as exceções para projetar períodos além dela. A extensão da janela permanece configurável, sem prazo fixado nesta etapa.
+
+- Identificar cada ocorrência pela série e posição lógica original, preservando a identidade ao editar o vencimento. Reexecutar a geração deve manter uma única ocorrência por posição e respeitar cancelamentos individuais.
+- Oferecer edição individual ou desta ocorrência em diante. Preservar fatos contabilizados e vínculos. Sinalizar conflitos com exceções, pagamentos parciais ou mudanças de frequência para revisão.
+- Suspender a geração no intervalo indicado ou encerrar a série a partir do corte escolhido. Excluir da projeção as previsões simples atingidas, preservando o histórico e submetendo compromissos já assumidos a revisão.
+- Para cada posição, priorizar a ocorrência existente sobre a projeção virtual. Considerar apenas o residual previsto após uma baixa parcial. Aplicar a [conciliação aprovada](../adr/ADR-025.md) para evitar registrar novamente pagamentos importados.
+- Usar padrões históricos para sugerir assinaturas e recorrências. Solicitar confirmação antes de ativar a série. Vencimento e geração de previsões não comprovam pagamento.
 
 ## Diretrizes de entrada
 

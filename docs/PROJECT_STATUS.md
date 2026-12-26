@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.12 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.13 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.12 · Conciliação financeira](architecture/ARQ-05-financial.md). Onze das 29 questões estão aprovadas. A ARQ-05.11 define [reversões vinculadas e correções auditáveis](adr/ADR-024.md). Consulte o [registro de decisões](adr/INDEX.md) para as anteriores.
+**Próxima validação** — [ARQ-05.13 · Recorrências](architecture/ARQ-05-financial.md). Doze das 29 questões estão aprovadas. A ARQ-05.12 define a [conciliação por alocação de valores](adr/ADR-025.md). Consulte o [registro de decisões](adr/INDEX.md) para as anteriores.
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -54,3 +54,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.09 aprovada com a opção B. ARQ-05.10 aberta para validação.
 - 26/12/2026 — ARQ-05.10 aprovada com a opção B. ARQ-05.11 aberta para validação.
 - 26/12/2026 — ARQ-05.11 aprovada com a opção B. ARQ-05.12 aberta para validação.
+- 26/12/2026 — ARQ-05.12 aprovada com a opção B. ARQ-05.13 aberta para validação.
