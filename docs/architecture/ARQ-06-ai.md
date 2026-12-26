@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.29 aprovadas · ARQ-06.30 pendente** · v1.29 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-06.01 a ARQ-06.30 aprovadas · encerramento conceitual pendente** · v1.30 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -511,27 +511,29 @@ Por exemplo, em uma conferência anual, a chegada de um comprovante pode permiti
 
 ## ARQ-06.30 — Como apresentar o que mudou após atualizar uma análise?
 
-**Pendente de aprovação.** O [ADR-084](../adr/ADR-084.md) prevê um novo relatório consolidado. A decisão trata de como ajudar o usuário a identificar mudanças entre execuções do mesmo período.
+O [ADR-084](../adr/ADR-084.md) prevê um novo relatório consolidado. A decisão trata de como ajudar o usuário a identificar mudanças entre execuções do mesmo período.
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Relatórios separados | Mostrar o resultado atualizado e permitir consultar o anterior quando autorizado. | Simplifica a apresentação. O usuário precisa localizar as diferenças. |
 | B · Resumo das mudanças | Acrescentar ao relatório atualizado um resumo das diferenças verificáveis entre os dois instantes. | Facilita a revisão. Exige conferir a comparabilidade das versões e o acesso atual às fontes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-085](../adr/ADR-085.md)
 
-**Opção B.** Exibir os dois instantes de referência e destacar pendências novas, resolvidas e mantidas, com acesso às evidências permitidas. Por exemplo, se cinco comprovantes novos resolverem quatro pendências e o quinto ainda exigir revisão, apresentar essas situações separadamente.
+**Opção B.** Acrescentar ao relatório atualizado um resumo das mudanças verificáveis em documentos, inconsistências e valores. Exibir os dois instantes de referência e destacar pendências novas, resolvidas e mantidas, com acesso às evidências permitidas. Por exemplo, se cinco comprovantes novos resolverem quatro pendências e o quinto ainda exigir revisão, apresentar essas situações separadamente.
 
 Comparar apenas itens com escopo, moeda e critérios compatíveis. Solicitar os cálculos financeiros ao motor. Se mudanças de acesso, cobertura ou método impedirem a comparação, omitir as diferenças afetadas e informar a limitação sem revelar recursos restritos. O desaparecimento de um item por perda de acesso não comprova sua resolução.
 
-## Pauta proposta para as próximas decisões
+## Pendências para a especificação e a verificação
+
+A [revisão de encerramento](ARQ-06-review.md) reúne as 30 decisões para validação do conjunto pelo proprietário.
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Verificação das políticas de privacidade nas integrações.
 - Continuidade sem serviços generativos, rastreabilidade, avaliação da qualidade e controle de versões.
 - Fronteiras com memória e personalização (ARQ-07), recuperação documental (ARQ-08), processamento assíncrono (ARQ-09) e segurança (ARQ-10).
 
-A [estratégia preliminar](../ai/STRATEGY.md) mantém Amazon Bedrock como candidato prioritário e BGE-M3 como escolha para embeddings locais no servidor, com benchmark pendente. Nenhum modelo generativo, preço ou limite numérico foi aprovado nesta abertura.
+A [estratégia preliminar](../ai/STRATEGY.md) mantém Amazon Bedrock como candidato prioritário e BGE-M3 como escolha para embeddings locais no servidor, com benchmark pendente. A seleção de modelos generativos e a definição de preços e limites numéricos permanecem pendentes.
 
 ## Lacunas e evidências propostas
 
