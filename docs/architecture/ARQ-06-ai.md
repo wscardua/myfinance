@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.09 aprovadas · ARQ-06.10 pendente** · v1.9 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.10 aprovadas · ARQ-06.11 pendente** · v1.10 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -201,14 +201,14 @@ Ao perguntar “Quanto tenho livre até sexta?”, o usuário precisa de uma con
 
 ## ARQ-06.10 — Como validar entradas e resultados das ferramentas?
 
-**Pendente de aprovação.** O [ADR-064](../adr/ADR-064.md) exige contratos versionados e revalidação por chamada. Em ambas as alternativas, o servidor obtém identidade e workspace do contexto autenticado, o domínio valida permissões e regras de negócio e o modelo recebe somente informações autorizadas para a finalidade.
+O [ADR-064](../adr/ADR-064.md) exige contratos versionados e revalidação por chamada. Em ambas as alternativas, o servidor obtém identidade e workspace do contexto autenticado, o domínio valida permissões e regras de negócio e o modelo recebe somente informações autorizadas para a finalidade.
 
 | Opção | Validação | Consequência |
 |---|---|---|
 | A · Por ferramenta | Cada integração implementa as verificações de formato na entrada e na saída. | Oferece flexibilidade local. Exige repetir verificações e manter o comportamento consistente entre ferramentas. |
 | B · Validação comum e regras por domínio | Intelligence aplica um esquema versionado de entrada e saída por ferramenta. O domínio responsável valida a operação e seus efeitos. | Uniformiza formatos e erros. Exige manter os esquemas compatíveis com os contratos públicos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-065](../adr/ADR-065.md)
 
 **Opção B.** Validar campos obrigatórios, tipos, limites e formatos antes de chamar o domínio. Recusar campos não previstos e impedir que parâmetros do modelo substituam identidade ou permissões. Solicitar esclarecimento quando faltar um dado essencial ou houver ambiguidade. Preservar as [representações decimais e datas civis](ARQ-03-grpc.md).
 
@@ -218,10 +218,29 @@ Antes de encaminhar o resultado ao modelo, verificar a versão e os campos retor
 
 Ao preparar uma despesa de R$ 187,53, validar o valor decimal e a moeda. Se duas contas autorizadas corresponderem ao pedido, solicitar a escolha do usuário. Se o resultado do serviço omitir a moeda obrigatória, interromper a preparação e não apresentar uma prévia incompleta. Uma resposta válida continua sujeita ao [ADR-046](../adr/ADR-046.md).
 
+## ARQ-06.11 — Como esclarecer pedidos ambíguos?
+
+**Pendente de aprovação.** O [ADR-065](../adr/ADR-065.md) exige esclarecimento quando faltar um dado essencial ou houver mais de uma interpretação possível. As duas opções preservam os dados válidos do pedido e a [confirmação financeira](../adr/ADR-046.md) em etapa separada.
+
+| Opção | Interação | Consequência |
+|---|---|---|
+| A · Pergunta aberta | Pedir que o usuário informe o dado que falta em texto livre. | Simplifica a interface. Uma resposta genérica pode exigir outra pergunta. |
+| B · Escolha guiada com texto livre | Quando houver poucas opções autorizadas e distinguíveis, oferecer uma lista curta e aceitar uma resposta escrita. | Reduz a necessidade de lembrar nomes exatos. Exige limitar os dados exibidos e revalidar a escolha. |
+
+### Recomendação para validação
+
+**Opção B.** Perguntar apenas pelo que falta. Para recursos, apresentar nomes ou apelidos suficientes para distingui-los, sem números completos, saldos ou indicação de recursos privados. Se houver candidatos demais ou não for possível distingui-los com segurança, pedir um detalhe adicional em texto livre. Permitir corrigir o pedido ou cancelar. Não escolher automaticamente com base na frequência de uso.
+
+Associar a escolha ao pedido, usuário e workspace atuais. Validar novamente a permissão e a disponibilidade do recurso antes de usá-lo. Se o contexto mudar, descartar a seleção inválida e solicitar esclarecimento sem revelar dados restritos. Uma falha no contrato de saída do serviço exige tratamento pelo servidor.
+
+### Exemplo proposto
+
+Para “Registre R$ 187,53 no supermercado no cartão do Itaú”, com dois cartões autorizados, perguntar “Qual cartão você usou?” e oferecer os apelidos Platinum e Black. A escolha de Black completa o dado pendente. O servidor calcula e apresenta a prévia para confirmação, sem lançar a despesa nessa etapa.
+
 ## Pauta proposta para as próximas decisões
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
-- Contratos de ferramentas, tratamento de ambiguidades, dados mínimos por finalidade e proteção de informações privadas.
+- Dados mínimos por finalidade e proteção de informações privadas.
 - Continuidade sem serviços generativos, rastreabilidade, avaliação da qualidade e controle de versões.
 - Fronteiras com memória e personalização (ARQ-07), recuperação documental (ARQ-08), processamento assíncrono (ARQ-09) e segurança (ARQ-10).
 
