@@ -1,8 +1,8 @@
 # IA e personalização
 
-**Diretrizes preliminares · ARQ-06 em análise e ARQ-07 pendente** · v1.5 · 26/12/2026 · [Índice](../INDEX.md)
+**Diretrizes preliminares · ARQ-06 em análise e ARQ-07 pendente** · v1.6 · 26/12/2026 · [Índice](../INDEX.md)
 
-A [orquestração híbrida](../adr/ADR-056.md) foi aprovada. O [roteamento por tarefa](../adr/ADR-057.md) foi aprovado. O [ADR-058](../adr/ADR-058.md) define a avaliação por casos versionados. A [ARQ-06.04](../architecture/ARQ-06-ai.md) discute como aplicar os critérios de aprovação. A ARQ-07 detalhará memória e personalização. As diretrizes a seguir orientam a análise.
+A [orquestração híbrida](../adr/ADR-056.md) foi aprovada. O [roteamento por tarefa](../adr/ADR-057.md) foi aprovado. O [ADR-058](../adr/ADR-058.md) define a avaliação por casos versionados. O [ADR-059](../adr/ADR-059.md) exige mínimos independentes por tarefa. A [ARQ-06.05](../architecture/ARQ-06-ai.md) discute a habilitação em produção. A ARQ-07 detalhará memória e personalização. As diretrizes a seguir orientam a análise.
 
 ## 11.1. Provedores
 

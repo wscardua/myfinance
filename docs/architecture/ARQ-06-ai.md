@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.03 aprovadas · ARQ-06.04 pendente** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.04 aprovadas · ARQ-06.05 pendente** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -75,14 +75,14 @@ O método aprovado combina verificações automáticas e revisão humana, com or
 
 ## ARQ-06.04 — Como decidir se uma rota atingiu a qualidade necessária?
 
-**Pendente de aprovação.** O [ADR-058](../adr/ADR-058.md) já estabelece os bloqueios por falhas críticas. As duas opções preservam esses bloqueios e os limites obrigatórios de privacidade, capacidade e orçamento do [ADR-057](../adr/ADR-057.md). A escolha trata dos demais critérios de qualidade de cada tarefa.
+O [ADR-058](../adr/ADR-058.md) já estabelece os bloqueios por falhas críticas. As duas opções preservam esses bloqueios e os limites obrigatórios de privacidade, capacidade e orçamento do [ADR-057](../adr/ADR-057.md). A escolha trata dos demais critérios de qualidade de cada tarefa.
 
 | Opção | Regra de aprovação | Consequência |
 |---|---|---|
 | A · Nota ponderada por tarefa | Combinar as métricas de qualidade com pesos definidos antes do teste e exigir uma nota mínima. | Facilita ordenar candidatos, mas um bom resultado em casos simples pode esconder dificuldades com ambiguidades. |
 | B · Mínimos independentes por tarefa | Exigir que cada dimensão obrigatória atinja seu mínimo e comparar custo e latência entre os candidatos aptos. | Evita compensar uma deficiência relevante com outra métrica. Exige definir amostras e critérios por dimensão. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-059](../adr/ADR-059.md)
 
 **Opção B.** Versionar os critérios antes da avaliação. Para cada tarefa, indicar casos obrigatórios, quantidade mínima de evidências e como medir cada dimensão. Considerar inconclusiva uma avaliação sem evidência suficiente e não habilitar a nova rota até completar a verificação. Um candidato pode ser aprovado para uma tarefa e permanecer indisponível em outra.
 
@@ -95,6 +95,25 @@ O método aprovado combina verificações automáticas e revisão humana, com or
 Em um exemplo hipotético, um candidato extrai bem despesas com todos os dados, mas pede esclarecimentos com pouca frequência quando há várias contas possíveis. Se ficar abaixo do mínimo para ambiguidades, a opção B impede sua habilitação nessa tarefa mesmo com média alta. Uma violação de autorização já o bloquearia em ambas as opções.
 
 Os valores mínimos, os tamanhos de amostra e os modelos concretos permanecem em aberto. O resultado da avaliação indica aptidão por tarefa. A autorização de cada chamada continua a cargo do servidor.
+
+## ARQ-06.05 — Quando uma rota aprovada pode receber solicitações em produção?
+
+**Pendente de aprovação.** O [ADR-059](../adr/ADR-059.md) define aptidão por tarefa. A decisão agora é como ativar a configuração avaliada. As duas opções mantêm a validação de permissões, capacidades e orçamento a cada chamada conforme o [ADR-057](../adr/ADR-057.md).
+
+| Opção | Habilitação | Consequência |
+|---|---|---|
+| A · Automática | A aprovação torna a versão elegível para uso imediato conforme a política de roteamento vigente. | Menos etapas operacionais. Uma nova versão pode começar a receber pedidos antes da revisão do impacto em produção. |
+| B · Ativação explícita | Um administrador autorizado revisa a evidência e ativa a versão para a tarefa e o ambiente escolhidos. | Permite controlar a entrada em produção e auditar a decisão. Exige uma etapa administrativa por mudança. |
+
+### Recomendação para validação
+
+**Opção B.** Separar o resultado da avaliação do estado de ativação. Na [FEATURE 31](../features/FEATURE-31.md), apresentar o modelo, a revisão conhecida, a tarefa, as versões avaliadas, os resultados e os limites aplicáveis. Antes de ativar, revalidar a aptidão da configuração exata e registrar responsável, instante, ambiente e versão da política. Uma ativação não concede acesso a novos dados.
+
+Bloquear imediatamente uma rota suspensa, inclusive como alternativa. Permitir retorno à versão anterior somente se ainda estiver aprovada, autorizada e compatível. Sem alternativa elegível, preservar os resultados determinísticos e informar a limitação. Uma ativação administrativa não substitui a [confirmação de ações financeiras](../adr/ADR-046.md).
+
+### Exemplo proposto
+
+Uma nova versão foi aprovada para classificar despesas, mas a avaliação de explicações de projeções ficou inconclusiva. O administrador pode ativar apenas a classificação. A explicação continua na versão anterior se ainda for elegível. Sem essa versão, Planning continua fornecendo a projeção calculada.
 
 ## Pauta proposta para as próximas decisões
 
