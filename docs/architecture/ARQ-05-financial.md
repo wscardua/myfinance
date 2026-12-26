@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 aprovada · ARQ-05.02 pendente** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 e ARQ-05.02 aprovadas · ARQ-05.03 pendente** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -48,7 +48,7 @@ Uma falha que retire a tarifa sem ajustar o crédito deixa R$ 500 em débitos co
 
 ## ARQ-05.02 — Como organizar o ledger financeiro?
 
-**Pendente de aprovação.** O ledger é o livro de lançamentos que reúne as partidas geradas pelas operações. A questão é onde aplicar as regras comuns e como rastrear efeitos que envolvem mais de um produto financeiro.
+O ledger é o livro de lançamentos que reúne as partidas geradas pelas operações. A questão é onde aplicar as regras comuns e como rastrear efeitos que envolvem mais de um produto financeiro.
 
 | Alternativa | Benefício | Custo ou risco |
 |---|---|---|
@@ -59,11 +59,40 @@ Uma falha que retire a tarifa sem ajustar o crédito deixa R$ 500 em débitos co
 
 Na baixa de R$ 120 do caso anterior, a fatura mantém o vínculo com a compra e o pagamento. Com B, o motor grava em conjunto o débito na obrigação do cartão e o crédito na conta bancária. Cada extrato consulta o efeito que lhe corresponde. Se o extrato bancário importado confirmar a mesma baixa, a conciliação deve associá-lo ao registro existente. Uma correspondência ambígua segue para revisão.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-014](../adr/ADR-014.md)
 
 **Opção B.** Contas, cartões e transferências compartilham o mesmo livro lógico dentro de cada workspace. Os módulos preservam seus dados específicos, como fechamento e vencimento de fatura. O acesso a uma conta não concede acesso automático aos dados da contrapartida.
 
-A proposta mantém o PostgreSQL compartilhado da [ARQ-04](ARQ-04-data.md) e a [REV-04](REVIEW.md). O isolamento é lógico, sem criar banco ou schema por workspace. A estrutura das partidas, a fonte dos saldos, a materialização e a imutabilidade seguem para as questões 3, 4, 5 e 24.
+A decisão mantém o PostgreSQL compartilhado da [ARQ-04](ARQ-04-data.md) e a [REV-04](REVIEW.md). O isolamento é lógico, sem criar banco ou schema por workspace. A estrutura das partidas, a fonte dos saldos, a materialização e a imutabilidade seguem para as questões 3, 4, 5 e 24.
+
+## ARQ-05.03 — Como relacionar operações de negócio e partidas?
+
+**Pendente de aprovação.** A decisão trata do modelo conceitual. Os dois desenhos mantêm o ledger unificado e validam o balanceamento de cada lançamento.
+
+| Opção | Estrutura | Consequência |
+|---|---|---|
+| A · Dois níveis | Uma transação reúne os dados de negócio e um conjunto balanceado de duas ou mais partidas. | Menos entidades. Para reunir fatos em datas distintas, é preciso relacionar transações ou usar o registro de origem do produto. |
+| B · Três níveis | Uma operação agrupa lançamentos contábeis. Cada lançamento reúne duas ou mais partidas e se equilibra de forma independente. | Uma única referência permite rastrear efeitos em datas diferentes. O custo é manter a identidade da operação e evitar duplicação de dados entre os níveis. |
+
+### Exemplo · Despesa com duas baixas
+
+Hipótese de reconhecimento por competência, sem juros, apenas para comparar as estruturas. A questão 7 decidirá o regime. Uma despesa de R$ 300 gera uma obrigação paga em dois momentos, conforme as [FEATURE 03](../features/FEATURE-03.md) e [FEATURE 08](../features/FEATURE-08.md).
+
+| Lançamento | Débito | Crédito | Valor |
+|---|---|---|---:|
+| Reconhecimento | Despesa | Obrigação a pagar | R$ 300 |
+| Primeira baixa | Obrigação a pagar | Conta bancária | R$ 120 |
+| Segunda baixa | Obrigação a pagar | Conta bancária | R$ 180 |
+
+Com A, três transações podem apontar para o mesmo compromisso. Com B, uma operação reúne os três lançamentos e suas seis partidas. Depois da primeira baixa restam R$ 180 em aberto. A segunda zera a obrigação. A despesa total permanece em R$ 300.
+
+### Recomendação para validação
+
+**Opção B.** Usar a operação como referência comum para rastrear o ciclo financeiro entre produtos. Cada fato reconhecido gera um lançamento atômico com suas partidas. Uma operação ainda sem efeito reconhecido pode ter zero lançamentos. Cada baixa possui identificação própria para que repetir uma confirmação não duplique seu efeito.
+
+Uma transferência de R$ 500 com tarifa de R$ 5 cobrada no mesmo ato pode gerar um único lançamento com três partidas. A existência de três níveis não exige separar cada componente em um lançamento distinto.
+
+A operação financeira referencia os dados específicos de origem sem replicar o cadastro da fatura ou do compromisso. A modelagem física, as regras de reconhecimento e a alocação de um pagamento entre vários compromissos permanecem abertas.
 
 ## Diretrizes de entrada
 

@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**13 ADRs consolidados** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**14 ADRs consolidados** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e na questão ARQ-05.01. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e nas questões ARQ-05.01 e ARQ-05.02. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -17,3 +17,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e na questão 
 - [ADR-011 — Amazon Bedrock como provedor prioritário](ADR-011.md) · ARQ-01
 - [ADR-012 — BAAI/bge-m3 self-hosted](ADR-012.md) · ARQ-01
 - [ADR-013 — Partidas dobradas internas](ADR-013.md) · ARQ-05.01
+- [ADR-014 — Ledger lógico unificado por workspace](ADR-014.md) · ARQ-05.02

@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.1 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.2 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.02 · Organização do ledger](architecture/ARQ-05-financial.md). A primeira das 29 questões foi aprovada no [ADR-013](adr/ADR-013.md).
+**Próxima validação** — [ARQ-05.03 · Estrutura das transações e partidas](architecture/ARQ-05-financial.md). Duas das 29 questões estão aprovadas, conforme [ADR-013](adr/ADR-013.md) e [ADR-014](adr/ADR-014.md).
 
 A concepção preliminar, o mapeamento e a seleção da V1.0 foram concluídos. Das 31 funcionalidades, 28 estão selecionadas. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -43,3 +43,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — O Prompt Mestre v1.0 consolidou ARQ-01 a ARQ-04, já aprovadas.
 - 26/12/2026 — O proprietário aprovou REV-01 a REV-12 com ressalvas e autorizou a documentação modular. Primeira edição dos documentos e abertura da análise ARQ-05. O Git registra as revisões por arquivo.
 - 26/12/2026 — ARQ-05.01 aprovada com a opção B, partidas dobradas internas. ARQ-05.02 aberta para validação.
+- 26/12/2026 — ARQ-05.02 aprovada com a opção B, ledger lógico unificado por workspace. ARQ-05.03 aberta para validação.
