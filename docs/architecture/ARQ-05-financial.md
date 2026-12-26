@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.22 aprovadas · ARQ-05.23 pendente** · v1.28 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.23 aprovadas · ARQ-05.24 pendente** · v1.29 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -691,18 +691,33 @@ Calcular por conta e moeda antes da [consolidação](../adr/ADR-035.md). Evidenc
 
 ## ARQ-05.23 — É necessário bloquear períodos já conferidos?
 
-**Pendente de aprovação.** O [ADR-023](../adr/ADR-023.md) permite fatos retroativos em períodos autorizados. Falta decidir se o usuário pode proteger um intervalo já revisado contra alterações com efeito financeiro. O fechamento da fatura do cartão segue regras próprias.
+O [ADR-023](../adr/ADR-023.md) permite fatos retroativos em períodos autorizados. O fechamento da fatura do cartão segue regras próprias.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Períodos sempre abertos | Aceitar ajustes autorizados e manter histórico auditável. | Menos etapas para corrigir dados. Uma importação tardia pode mudar um mês já conferido. |
 | B · Fechamento opcional | Manter períodos abertos por padrão e permitir o bloqueio por conta até uma data inclusiva. | Protege a conferência. Exige permissão para reabrir e tratamento de pendências. |
 
+### Decisão aprovada · [ADR-042](../adr/ADR-042.md)
+
+**Opção B.** Manter períodos abertos por padrão. Permitir fechamento por conta até uma data inclusiva, mantendo as consultas autorizadas. Aplicar a mesma validação no servidor para operações manuais, importações, automações e workers. Verificar a data de efeito em todas as contas afetadas, inclusive a data original de uma correção. Se uma delas estiver bloqueada, impedir a operação inteira e indicar a pendência ao usuário autorizado.
+
+Uma tarifa de janeiro importada em fevereiro após o fechamento de janeiro fica pendente. Para registrá-la em janeiro, um usuário autorizado deve reabrir o período com justificativa. Registrar autor, data e motivo, preservar a visão anterior e recalcular os saldos afetados antes de nova conferência. Manter a data original da tarifa.
+
+## ARQ-05.24 — O que significa excluir um registro financeiro?
+
+**Pendente de aprovação.** O [ADR-024](../adr/ADR-024.md) já exige preservar partidas contabilizadas e corrigir seus efeitos por reversão vinculada. A questão é como representar a retirada de registros da operação cotidiana sem perder a trilha de auditoria.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Exclusão lógica uniforme | Marcar o registro de negócio como excluído após resolver seus efeitos e preservar as partidas. | Simplifica a interface, mas exige que cada consulta diferencie visibilidade e validade financeira. |
+| B · Ação conforme o estado | Descartar rascunhos sem vínculos, cancelar compromissos em aberto, arquivar cadastros usados e reverter lançamentos indevidos. | Explicita o efeito de cada ação. Exige validar estados e dependências. |
+
 ### Recomendação para validação
 
-**Opção B.** Propor a mesma validação no servidor para operações manuais, importações e workers. Verificar a data de efeito em todas as contas afetadas, inclusive a data original de uma correção. Se uma delas estiver bloqueada, impedir a operação inteira e indicar a pendência ao usuário autorizado.
+**Opção B.** Reservar a exclusão lógica para rascunhos sem efeitos nem vínculos. Manter cadastros arquivados nas consultas históricas. No cancelamento de um compromisso parcialmente pago, preservar as baixas e cancelar apenas o residual quando a obrigação deixar de existir. Para corrigir uma duplicata contabilizada, reverter somente o lançamento indevido, respeitando o [fechamento por conta](../adr/ADR-042.md).
 
-Por exemplo, uma tarifa de janeiro importada em fevereiro após o fechamento de janeiro ficaria pendente. Para registrá-la em janeiro, um usuário autorizado reabriria o período com justificativa. Registrar autor, data e motivo, preservar a visão anterior e recalcular os saldos afetados antes de nova conferência. Evitar deslocar a tarifa para fevereiro automaticamente.
+Por exemplo, se R$ 400 de uma obrigação de R$ 1.000 já foram pagos e o credor dispensou o restante, cancelar os R$ 600 pendentes. O extrato mantém a saída de R$ 400. Uma devolução efetiva seria registrada separadamente na data em que ocorreu.
 
 ## Diretrizes de entrada
 

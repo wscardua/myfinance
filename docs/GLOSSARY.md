@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.26 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.27 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -42,6 +42,7 @@
 | Liquidação | Movimento efetivo de pagamento ou recebimento com identidade própria. Pode atender a vários compromissos. |
 | Alocação de liquidação | Parte de uma liquidação destinada a reduzir o saldo ajustado de um compromisso. |
 | Residual de liquidação | Parte do valor movimentado que ainda requer destinação. Pode existir mesmo com o movimento bancário integralmente conciliado. |
+| [Fechamento de período](adr/ADR-042.md) | Proteção opcional por conta até uma data de efeito inclusiva. Mantém consultas autorizadas e exige reabertura justificada para alterações financeiras no período. |
 | Estado financeiro | Composição do ciclo de vida, liquidação, vencimento, conciliação e reversão na granularidade aplicável a cada dimensão. |
 | Reversão técnica | Lançamento vinculado que neutraliza efeitos contábeis incorretos sem representar fluxo externo real. |
 | Lançamento substituto | Registro dos efeitos corretos após a reversão de um erro. |
