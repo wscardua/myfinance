@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.19 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.20 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -41,6 +41,9 @@
 | Residual de conciliação | Montante ainda disponível para alocação em cada lado do vínculo. É distinto do valor pendente de pagamento. |
 | Moeda nativa | Unidade em que cada saldo individual é mantido, independentemente da moeda usada na apresentação. |
 | Conta técnica de conversão | Contrapartida interna de uma ponta cambial para balancear as partidas daquela moeda. Fica fora dos recursos próprios e do consumo. |
+| Escopo de consolidação | Conjunto de recursos selecionados para o indicador e autorizados para o usuário. |
+| Moeda de apresentação | Moeda usada para exibir uma consulta. Por padrão, corresponde à referência do workspace. |
+| Consolidação parcial | Subtotal das posições que puderam ser avaliadas, com identificação das posições autorizadas sem conversão válida. |
 | Cotação de referência | Valor usado para avaliação ou consolidação, selecionado conforme finalidade, escopo e vigência. |
 | Taxa contratada | Condição cambial acordada para a operação. |
 | Taxa aplicada | Taxa utilizada na liquidação quando identificada na evidência financeira. |

@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1 a ARQ-05.17.4 aprovadas · ARQ-05.17.5 pendente** · v1.21 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1 a ARQ-05.17.5 aprovadas · ARQ-05.17.6 pendente** · v1.22 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -531,7 +531,7 @@ O agrupamento das posições, a movimentação da base entre contas próprias e 
 
 ### ARQ-05.17.5 — Como consolidar posições e fluxos em uma moeda de referência?
 
-**Pendente de aprovação.** A [FEATURE 29](../features/FEATURE-29.md) prevê uma referência por workspace. A decisão trata da taxa de apresentação de cada indicador, preservando saldos nativos e valores liquidados. As duas opções respeitam o escopo de contas autorizadas e selecionadas.
+A [FEATURE 29](../features/FEATURE-29.md) prevê uma referência por workspace. A decisão trata da taxa de apresentação de cada indicador, preservando saldos nativos e valores liquidados. As duas opções respeitam o escopo de contas autorizadas e selecionadas.
 
 | Alternativa | Critério | Consequência |
 |---|---|---|
@@ -542,15 +542,32 @@ O agrupamento das posições, a movimentação da base entre contas próprias e 
 
 A abertura de US$ 1.000 a R$ 5,00 equivale a R$ 5.000. Uma entrada externa de US$ 200, mantida em dólares, equivale a R$ 1.020 pela referência de R$ 5,10 do dia. Ao fim do período, US$ 1.200 a R$ 5,30 equivalem a R$ 6.360. Sem outras mudanças, o aumento de R$ 1.360 se decompõe em R$ 1.020 de fluxo e R$ 340 de efeito cambial. Na opção A, a entrada apareceria como R$ 1.060.
 
-#### Recomendação para validação
+#### Decisão aprovada · [ADR-035](../adr/ADR-035.md)
 
 **Opção B.** Separar posição de encerramento, fluxos históricos e efeito cambial. Quando houver liquidação comprovada na moeda de apresentação, usar o valor efetivo no fluxo de caixa. Para competência, respeitar a data de reconhecimento. Avaliar períodos históricos com o corte de conhecimento pertinente. Identificar escopo, moeda, fonte, data e versão das taxas.
 
 Eliminar o principal de transferências internas quando as duas contas integrarem o consolidado. Preservar encargos e evidenciar diferenças de avaliação. Destacar mudanças de escopo separadamente. Não classificar resíduos inexplicados como variação cambial. Se faltar cotação, sinalizar a cobertura parcial sem atribuir valor zero à posição.
 
-#### Próxima subdecisão
+### ARQ-05.17.6 — Como avaliar uma posição sem cotação direta disponível?
 
-- ARQ-05.17.6 — Histórico e indisponibilidade de cotações.
+**Pendente de aprovação.** O [ADR-031](../adr/ADR-031.md) prioriza a referência manual autorizada e vigente para o par, finalidade e workspace. Na ausência dela, aplicar a política automática. Uma falha do provedor não invalida uma observação armazenada ainda elegível.
+
+| Alternativa | Tratamento | Consequência |
+|---|---|---|
+| A · Somente referências diretas válidas | Consultar observações diretas elegíveis das fontes autorizadas por prioridade. Sem referência, sinalizar cobertura parcial. | Seleção simples e menor cobertura quando faltar um par. |
+| B · Contingência controlada | Após as diretas válidas, permitir inversão, triangulação com uma moeda intermediária e, por último, referência direta anterior dentro da tolerância autorizada. | Amplia cobertura e exige rastrear o caminho, validar as datas e sinalizar defasagem. |
+
+#### Recomendação para validação
+
+**Opção B.** Para cada avaliação, usar somente observações positivas, autorizadas e compatíveis com a finalidade, a direção e os cortes de referência e de conhecimento. Uma revisão publicada depois do corte de conhecimento não pode ser usada para reproduzir o que era conhecido naquele instante. A reconstrução corrigida pode usar a revisão da mesma data de referência e deve identificar sua versão.
+
+1. Selecionar a taxa direta válida, inclusive de fonte alternativa habilitada. Resolver empates por regra determinística versionada.
+2. Na ausência de taxa direta, inverter uma referência compatível. Para referências simples, a inversa de 5,00 BRL por USD é 0,20 USD por BRL.
+3. Se necessário, triangular por uma única moeda intermediária autorizada. Usar pernas compatíveis em tipo e corte temporal. Para EUR → USD a 1,10 e USD → BRL a 5,20, a taxa EUR → BRL é 5,72. Registrar ambas as observações e suas versões.
+4. Sem caminho atual, admitir a última referência direta anterior apenas se a política de finalidade, par e calendário permitir. Exibir a data e a defasagem. Fora da tolerância, mostrar o subtotal e as posições sem conversão. Sem nenhuma posição avaliável, indicar total indisponível.
+5. Manter consultas nativas e registros com valores comprovados disponíveis. Não usar uma estimativa para confirmar liquidações. Atualizar derivados afetados quando surgir a cotação, preservando análises anteriores.
+
+Indicar separadamente método de obtenção, atualidade e cobertura. Os limites de defasagem e a compatibilidade entre fontes exigem refinamento com os calendários dos provedores. Não há tolerância numérica aprovada.
 
 ## Diretrizes de entrada
 
