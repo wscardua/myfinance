@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.25 aprovadas · ARQ-05.26 pendente** · v1.31 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.26 aprovadas · ARQ-05.27 pendente** · v1.32 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -194,7 +194,7 @@ Um serviço integralmente consumido em dezembro custa R$ 900. O usuário paga R$
 
 **Opção B.** Reconhecer uma única despesa e vincular as duas baixas à obrigação. O dashboard deve distinguir resultado e caixa. O pagamento de uma fatura reduz a obrigação e o caixa sem duplicar despesas já reconhecidas nas compras. Transferências entre contas próprias incluídas no mesmo consolidado têm efeito líquido zero sobre o caixa pelo principal.
 
-A decisão mantém o [ledger unificado](../adr/ADR-014.md) e a [estrutura de três níveis](../adr/ADR-015.md). A definição de datas, parcelamentos, cartões, pagamentos parciais e integração com orçamentos permanece nas questões 05.08, 05.14 a 05.16 e 05.26.
+A decisão mantém o [ledger unificado](../adr/ADR-014.md) e a [estrutura de três níveis](../adr/ADR-015.md). As questões 05.08 e 05.14 a 05.16 detalham datas, parcelamentos, cartões e pagamentos parciais. O [ADR-045](../adr/ADR-045.md) aplica essas regras ao planejamento.
 
 ## ARQ-05.08 — Qual data determina o efeito de cada lançamento?
 
@@ -738,22 +738,41 @@ Por exemplo, duas pessoas tentam alocar R$ 400 cada ao mesmo compromisso com R$ 
 
 ## ARQ-05.26 — Como relacionar orçamento, projeções, metas e projetos aos fatos financeiros?
 
-**Pendente de aprovação.** Conforme as [REV-03 e REV-04](REVIEW.md), Financial fornece fatos, saldos e baixas por contratos públicos autorizados. Planning mantém planos, projeções e simulações. As duas opções preservam [competência e caixa](../adr/ADR-020.md) e mantêm estimativas fora do livro financeiro.
+Conforme as [REV-03 e REV-04](REVIEW.md), Financial fornece fatos, saldos e baixas por contratos públicos autorizados. Planning mantém planos, projeções e simulações. As duas opções preservam [competência e caixa](../adr/ADR-020.md) e mantêm estimativas fora do livro financeiro.
 
 | Opção | Integração | Consequência |
 |---|---|---|
 | A · Apuração por filtros | Cada plano consulta os fatos por categoria, período e projeto, sem vínculo entre item previsto e fato. | Exige menos cadastro, mas dificulta identificar qual previsão foi atendida parcialmente. |
 | B · Vínculos por valor | Combinar filtros com vínculos explícitos entre itens planejados e fatos, inclusive parciais. | Permite explicar diferenças e atualizar o restante previsto. Exige controlar os valores atribuídos e rever vínculos após correções. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-045](../adr/ADR-045.md)
 
-**Opção B.** Usar a competência para comparar despesas com o [orçamento](../features/FEATURE-12.md) e os custos do [projeto](../features/FEATURE-15.md). No [fluxo de caixa](../features/FEATURE-13.md), separar pagamentos realizados, obrigações abertas e estimativas ainda aplicáveis. Substituir apenas a parcela prevista já coberta por um compromisso. Manter as [metas](../features/FEATURE-14.md) vinculadas às [reservas](../adr/ADR-040.md) sem tratá-las como despesas.
+**Opção B.** Permitir vínculos N:M por valor entre itens planejados e fatos financeiros, inclusive parciais. Usar a competência para comparar despesas com o [orçamento](../features/FEATURE-12.md) e os custos do [projeto](../features/FEATURE-15.md). No [fluxo de caixa](../features/FEATURE-13.md), separar pagamentos realizados, obrigações abertas e estimativas ainda aplicáveis. Substituir apenas a parcela prevista já coberta por um compromisso. Manter as [metas](../features/FEATURE-14.md) vinculadas às [reservas](../adr/ADR-040.md) sem tratá-las como despesas.
 
 Limitar atribuições dentro de cada plano ao valor do fato. Um mesmo fato pode aparecer em visões diferentes e entra uma única vez no consolidado. Respeitar permissões de conta e projeto também nos totais derivados. Reavaliar os vínculos após cancelamentos e reversões, sinalizando recálculos pendentes conforme o [ADR-023](../adr/ADR-023.md).
 
 ### Exemplo · Hospedagem de uma viagem
 
 Para um limite de R$ 1.200, a hospedagem concluída custou R$ 1.000. Foram pagos R$ 400 e faltam R$ 600. A categoria e o projeto mostram a mesma despesa de R$ 1.000. O consolidado reconhece R$ 1.000 uma vez. Os R$ 200 de folga no orçamento não geram uma saída prevista automática.
+
+## ARQ-05.27 — Como o assistente prepara uma ação financeira para confirmação?
+
+**Pendente de aprovação.** A [FEATURE 22](../features/FEATURE-22.md) prevê consultas e preparação de ações. Nas duas opções, Intelligence interpreta pedidos e explica resultados. Financial calcula os efeitos financeiros e Planning projeta cenários por contratos públicos autorizados. O LLM não calcula valores nem grava operações. O servidor valida a ação e o usuário confirma a alteração.
+
+| Opção | Fluxo | Consequência |
+|---|---|---|
+| A · Formulário preenchido | O assistente encaminha os dados para a tela comum de edição e confirmação. | Reaproveita a interface existente. O usuário precisa conferir o impacto no contexto do formulário. |
+| B · Proposta com prévia versionada | O servidor prepara uma proposta identificada com dados, versões e efeitos calculados. O usuário revisa e confirma a versão exibida. | Facilita comparar antes e depois. Exige controlar validade, alterações e confirmações repetidas. |
+
+### Recomendação para validação
+
+**Opção B.** Mostrar valores, moedas, recursos afetados e impacto antes da confirmação. Pedir esclarecimento quando faltar uma informação necessária. Vincular a confirmação ao usuário, workspace e versão da proposta. Revalidar no servidor permissões, dados e regras aplicáveis ao executar. Se o impacto mudar, apresentar nova prévia para confirmação. Se o acesso for revogado, bloquear a ação e proteger os dados. Aplicar o [ADR-044](../adr/ADR-044.md) para evitar duplicidade.
+
+A prévia não altera saldos nem mantém bloqueios enquanto o usuário decide. Preservar as operações manuais e os cálculos determinísticos sem o provedor de IA conforme a [REV-05](REVIEW.md). A escolha de modelos e a orquestração permanecem na ARQ-06.
+
+### Exemplo · Replanejamento de viagem
+
+O usuário pede para transferir R$ 300 do limite de passagens para passeios. Planning mostra passagens de R$ 5.000 para R$ 4.700 e passeios de R$ 1.000 para R$ 1.300. O orçamento total continua em R$ 11.000 e o saldo bancário permanece igual. Se alguém alterar um desses limites antes da confirmação, recalcular e solicitar nova confirmação dos valores atualizados.
 
 ## Diretrizes de entrada
 
