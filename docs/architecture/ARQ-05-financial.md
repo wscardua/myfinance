@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.17 aprovadas · ARQ-05.18 pendente** · v1.23 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.18 aprovadas · ARQ-05.19 pendente** · v1.24 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -571,14 +571,14 @@ Indicar separadamente método de obtenção, atualidade e cobertura. Os limites 
 
 ## ARQ-05.18 — Precisão monetária, escala e arredondamento
 
-**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) definiu strings decimais no Protobuf e Decimal no backend. A [ARQ-04](ARQ-04-data.md) definiu NUMERIC no PostgreSQL com precisão ampliada para taxas. A decisão atual trata da política de cálculo e do desempate padrão quando o sistema precisa produzir um valor monetário.
+A [ARQ-03](ARQ-03-grpc.md) definiu strings decimais no Protobuf e Decimal no backend. A [ARQ-04](ARQ-04-data.md) definiu NUMERIC no PostgreSQL com precisão ampliada para taxas. A decisão atual trata da política de cálculo e do desempate padrão quando o sistema precisa produzir um valor monetário.
 
 | Opção | Empate exato entre duas unidades | 10,005 em BRL | −10,005 em BRL |
 |---|---|---:|---:|
 | A · HALF_UP | Escolher o valor mais distante de zero. | 10,01 | −10,01 |
 | B · HALF_EVEN | Escolher o valor cuja última casa mantida seja par. | 10,00 | −10,00 |
 
-#### Recomendação para validação
+### Decisão aprovada · [ADR-037 e propriedades PREC-01 a PREC-10](../adr/ADR-037.md)
 
 **Opção B como padrão interno.** Alternar a direção conforme a paridade evita empurrar todos os empates positivos para cima. Regras contratuais específicas e montantes comprovados prevalecem. Preservar os dados originais e sinalizar divergências de escala para validação.
 
@@ -589,6 +589,29 @@ Indicar separadamente método de obtenção, atualidade e cobertura. Os limites 
 - Centralizar as regras no motor financeiro, com versão e casos de verificação para empates positivos e negativos, moedas de diferentes escalas, resíduos e conversões. Evitar novo arredondamento implícito na persistência ou no cliente.
 
 Dimensionar a precisão intermediária e os limites físicos de NUMERIC após definir os maiores valores, taxas e volumes de agregação suportados. Nenhum par de precisão e escala foi aprovado nesta etapa.
+
+## ARQ-05.19 — Como registrar tarifas, impostos, descontos, juros e multas?
+
+**Pendente de aprovação.** O [ADR-029](../adr/ADR-029.md) preserva o principal e os ajustes separadamente. A decisão trata de como associar cada componente aos [lançamentos contábeis](../adr/ADR-015.md) e apropriar baixas parciais.
+
+| Opção | Representação | Consequência |
+|---|---|---|
+| A · Lançamento individual por ajuste | Cada componente gera um lançamento balanceado próprio, mesmo quando cobrado simultaneamente com o principal. | Facilita reversões isoladas, mas exige agrupar lançamentos para reconstruir um débito bancário único. |
+| B · Agrupamento por fato financeiro | Discriminar componentes em partidas do mesmo lançamento quando integram o mesmo fato e data. Criar lançamentos vinculados para fatos posteriores ou com ciclo independente. | Preserva a correspondência com o extrato e permite ajustes posteriores. Exige identidade por componente mesmo dentro de um lançamento composto. |
+
+### Exemplos
+
+Uma transferência própria de R$ 500 com tarifa simultânea de R$ 5 gera, em B, débitos de R$ 500 no destino e R$ 5 em despesa de tarifa, com crédito único de R$ 505 na origem. Uma tarifa debitada separadamente no dia seguinte exige lançamento próprio vinculado.
+
+Em uma obrigação original de R$ 1.000, juros de R$ 25 e multa de R$ 20 elevam o devido a R$ 1.045. Um desconto confirmado de R$ 15 reduz o devido a R$ 1.030. Após pagamento de R$ 600, restam R$ 430 em aberto. O extrato comprova o pagamento, mas pode não indicar a distribuição entre principal e encargos.
+
+### Recomendação para validação
+
+**Opção B.** Registrar tipo, valor, moeda, sinal, origem, vínculo, data de efeito e condição de reconhecimento por componente. Preservar a distinção entre valor estimado e confirmado. Identificar se o valor já integra o total informado antes de somá-lo. Um imposto de R$ 20 incluído em uma cobrança total de R$ 120 não eleva a cobrança a R$ 140.
+
+Priorizar a destinação comprovada pelo credor ou a regra contratual aplicável. Se faltar evidência, reconhecer a baixa confirmada no compromisso e sinalizar a composição pendente. Distinguir encargos reconhecidos dos efetivamente pagos. Não presumir uma ordem universal de apropriação.
+
+Aplicar o mesmo critério a itens de cartões, parcelamentos, importações e conversões cambiais. Preservar idempotência e vínculos de conciliação. Corrigir componentes contabilizados conforme o [ADR-024](../adr/ADR-024.md). A classificação detalhada dos descontos e as regras específicas de cada produto serão refinadas posteriormente.
 
 ## Diretrizes de entrada
 

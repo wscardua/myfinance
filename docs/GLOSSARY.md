@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.21 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.22 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -47,6 +47,9 @@
 | Triangulação cambial | Derivação de uma taxa por meio de duas referências compatíveis ligadas por uma moeda intermediária autorizada. |
 | Cotação defasada | Referência anterior ainda permitida por uma política de contingência específica para a finalidade, o par e o calendário. |
 | Cobertura cambial | Grau de conversão das posições autorizadas no escopo. Uma cobertura completa pode incluir referências defasadas. |
+| Escala monetária | Número de casas decimais aplicável ao valor de uma moeda em uma operação. |
+| ROUND_HALF_EVEN | Arredondamento ao valor mais próximo. Em empate exato, escolhe o resultado cuja última casa mantida é par. |
+| Método dos maiores restos | Distribuição das unidades mínimas restantes de um rateio em ordem decrescente das frações descartadas, com desempate estável. |
 | Cotação de referência | Valor usado para avaliação ou consolidação, selecionado conforme finalidade, escopo e vigência. |
 | Taxa contratada | Condição cambial acordada para a operação. |
 | Taxa aplicada | Taxa utilizada na liquidação quando identificada na evidência financeira. |
