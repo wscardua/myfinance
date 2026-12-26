@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 pendente** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 aprovada · ARQ-06.02 pendente** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -12,26 +12,47 @@ O [ADR-046](../adr/ADR-046.md) exige prévia versionada e confirmação explíci
 
 ## ARQ-06.01 — Como coordenar pedidos simples e compostos?
 
-**Pendente de aprovação.** O [assistente financeiro](../features/FEATURE-22.md) deve responder a consultas objetivas e ajudar o usuário a comparar alternativas. A escolha define como a aplicação seleciona as etapas de cada pedido.
+O [assistente financeiro](../features/FEATURE-22.md) deve responder a consultas objetivas e ajudar o usuário a comparar alternativas. A escolha define como a aplicação seleciona as etapas de cada pedido.
 
 | Opção | Coordenação | Consequências |
 |---|---|---|
 | A · Fluxos predefinidos | O servidor seleciona uma sequência previamente especificada para cada intenção. O modelo pode interpretar o pedido e explicar a resposta. | Facilita prever custo e testar cada sequência. Pedidos que combinam intenções exigem novos fluxos ou interação em etapas. |
 | B · Orquestração híbrida | Manter fluxos predefinidos para tarefas conhecidas. Para pedidos compostos, permitir que o modelo proponha uma sequência limitada de consultas e simulações autorizadas. | Atende combinações novas. Pode aumentar a latência e o consumo de tokens e exige validação de cada etapa. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-056](../adr/ADR-056.md)
 
-**Opção B.** Começar pelos fluxos mais frequentes dentro de Intelligence no [backend modular](ARQ-02-backend.md). Usar regras determinísticas ou aprendidas quando suficientes. Recorrer ao modelo apenas quando a interpretação ou a combinação de etapas justificar o custo. A proposta não requer outro serviço nem um agente autônomo por domínio.
+**Opção B.** Começar pelos fluxos mais frequentes dentro de Intelligence no [backend modular](ARQ-02-backend.md). Usar regras determinísticas ou aprendidas quando suficientes. Recorrer ao modelo apenas quando a interpretação ou a combinação de etapas justificar o custo. Combinar os fluxos com análises especializadas. A decisão não exige outro serviço nem um agente autônomo por domínio.
 
-O servidor delimita ferramentas, valida parâmetros e permissões em cada chamada e limita tempo, etapas, contexto e tokens. Se faltar informação essencial, solicita esclarecimento. Se uma etapa falhar ou o orçamento de execução acabar, informa o que foi possível verificar e quais resultados ficaram pendentes. Nenhuma etapa de consulta pode efetivar uma mudança financeira.
+O servidor delimita ferramentas, valida parâmetros e permissões em cada chamada e limita chamadas, tempo, etapas, contexto, tokens e orçamento de processamento. Interrompe ciclos de execução. Se faltar informação essencial, solicita esclarecimento. Se uma etapa falhar ou o orçamento de execução acabar, informa o que foi possível verificar e quais resultados ficaram pendentes. Nenhuma etapa de consulta pode efetivar uma mudança financeira.
 
 ### Exemplo de verificação proposto
 
 Diante de “Quanto tenho livre até sexta e como muda minha projeção se eu reservar R$ 500 para a viagem?”, o servidor identifica a data de corte e o projeto autorizado. Financial calcula o [saldo livre](../adr/ADR-041.md). Planning simula o cenário considerando os vínculos já existentes. O assistente compara os resultados sem constituir a reserva. Se o usuário quiser efetivá-la, iniciar o fluxo de prévia e confirmação. Se a simulação falhar, exibir apenas o saldo apurado e identificar a comparação pendente.
 
+## ARQ-06.02 — Como selecionar o modelo quando o pedido exige IA generativa?
+
+**Pendente de aprovação.** A [abstração de provedores](../adr/ADR-010.md) e a [prioridade do Amazon Bedrock em produção](../adr/ADR-011.md) estão aprovadas. O [ADR-056](../adr/ADR-056.md) determina quando recorrer à geração. Esta decisão trata da escolha do modelo para cada tarefa generativa. A seleção dos modelos concretos e os embeddings ficam fora desta escolha.
+
+| Opção | Roteamento | Consequências |
+|---|---|---|
+| A · Modelo padrão por ambiente | Todas as tarefas generativas elegíveis usam o mesmo modelo configurado. | Menos combinações para avaliar. A troca do modelo afeta todos os fluxos e pode haver tarefas sem cobertura. |
+| B · Política por tarefa | A aplicação escolhe entre modelos previamente avaliados e autorizados para a tarefa. Uma mesma configuração pode atender a várias tarefas. | Permite evoluir um fluxo por vez. Exige versionar regras, medir qualidade e controlar o custo de cada rota. |
+
+### Recomendação para validação
+
+**Opção B.** Começar com poucas regras explícitas dentro de Intelligence. Admitir um único modelo inicial se ele atender aos critérios das tarefas habilitadas. Adicionar alternativas somente com evidência de benefício. Não exigir um modelo adicional para decidir o roteamento.
+
+1. Identificar a tarefa e os dados mínimos necessários. Excluir destinos sem autorização para esses dados ou sem as capacidades exigidas.
+2. Entre as opções elegíveis que atendam ao critério de qualidade, aplicar a prioridade configurada considerando custo, latência e orçamento restante.
+3. Registrar a versão da regra, o provedor, o modelo, a revisão quando disponível e o consumo. Em caso de falha, permitir somente alternativas previamente autorizadas e dentro do orçamento. Se nenhuma for elegível, preservar as funções determinísticas e informar a limitação.
+
+### Exemplo proposto
+
+Para extrair os campos de uma despesa digitada, a rota pode exigir saída estruturada validável. Para explicar uma simulação de viagem, pode priorizar fidelidade aos números calculados por Planning. Se o provedor permitido para essa explicação estiver indisponível, exibir os resultados determinísticos autorizados sem encaminhar dados a um provedor não habilitado.
+
 ## Pauta proposta para as próximas decisões
 
-- Provedores, seleção de modelos por tarefa, limites de uso, custo e latência.
+- Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Contratos de ferramentas, tratamento de ambiguidades, dados mínimos por finalidade e proteção de informações privadas.
 - Continuidade sem serviços generativos, rastreabilidade, avaliação da qualidade e controle de versões.
 - Fronteiras com memória e personalização (ARQ-07), recuperação documental (ARQ-08), processamento assíncrono (ARQ-09) e segurança (ARQ-10).

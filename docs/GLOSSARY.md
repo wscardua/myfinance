@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.41 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.42 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -92,6 +92,7 @@
 | Controle híbrido de concorrência | Combinação de versões para detectar edições desatualizadas e bloqueios transacionais curtos para proteger recursos financeiros compartilhados. |
 | RLS | Políticas do PostgreSQL que restringem leitura e escrita de linhas conforme o contexto autorizado. |
 | Outbox | Registro transacional de eventos para entrega posterior. |
+| [Orquestração híbrida](adr/ADR-056.md) | Coordenação de fluxos determinísticos, análises especializadas e etapas propostas por um modelo. O servidor valida e limita cada chamada. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
 | RAG | Geração de uma resposta a partir de trechos autorizados, com referências à origem. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |

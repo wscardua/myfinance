@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.45 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.46 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-06.01 · Orquestração de pedidos simples e compostos](architecture/ARQ-06-ai.md). O proprietário aprovou o [encerramento conceitual da ARQ-05](architecture/ARQ-05-review.md) com as 36 questões. A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
+**Próxima validação** — [ARQ-06.02 · Roteamento de modelos generativos](architecture/ARQ-06-ai.md). A ARQ-06.01 aprovou a [orquestração híbrida](adr/ADR-056.md). O proprietário aprovou o [encerramento conceitual da ARQ-05](architecture/ARQ-05-review.md) com as 36 questões. A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
 
 O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão selecionadas para a V1.0. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -15,7 +15,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
 | [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Aprovada conceitualmente · 36 de 36 |
-| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Em análise · ARQ-06.01 pendente |
+| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Em análise · ARQ-06.01 aprovada e ARQ-06.02 pendente |
 | ARQ-07 — Memória e personalização | Pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
 | ARQ-09 — Eventos e processamento assíncrono | Pendente |
@@ -87,3 +87,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-05.35 aprovada com a opção B. ARQ-05.36 em análise.
 - 26/12/2026 — ARQ-05.36 aprovada com a opção B. Revisão das 29 questões originais e das sete questões de criptoativos preparada para validação do conjunto.
 - 26/12/2026 — Proprietário aprovou o encerramento conceitual da ARQ-05, incluindo as sete questões da FEATURE 32. ARQ-06 aberta com a decisão de orquestração pendente.
+- 26/12/2026 — ARQ-06.01 aprovada com a opção B. ARQ-06.02 em análise.
