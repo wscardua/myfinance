@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**ARQ-05.01 a ARQ-05.31 aprovadas · ARQ-05.32 pendente** · v1.39 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.32 aprovadas · ARQ-05.33 pendente** · v1.40 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -14,7 +14,7 @@ O encerramento conceitual do conjunto aguarda validação do proprietário antes
 
 ### Extensão de escopo aprovada · FEATURE 32
 
-A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. A pauta proposta para as questões 05.32 a 05.36 abrange precisão e quantidades, compras e trocas, transferências e taxas, cotações e avaliação, integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
+A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. A pauta proposta para as questões 05.33 a 05.36 abrange compras, vendas e trocas, transferências e taxas, cotações e avaliação, integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -862,20 +862,39 @@ Por exemplo, uma conta de corretora com 0,03 BTC e 1,5 ETH aparece uma vez com d
 
 ## ARQ-05.32 — Como preservar a precisão das quantidades de criptoativos?
 
-**Pendente de aprovação.** O [ADR-037](../adr/ADR-037.md) já exige strings decimais no Protobuf, Decimal no servidor e NUMERIC no PostgreSQL. A questão é quantas casas decimais aceitar para uma quantidade e como impedir perda de unidades nas [carteiras](../adr/ADR-050.md).
+O [ADR-037](../adr/ADR-037.md) já exige strings decimais no Protobuf, Decimal no servidor e NUMERIC no PostgreSQL. A questão é quantas casas decimais aceitar para uma quantidade e como impedir perda de unidades nas [carteiras](../adr/ADR-050.md).
 
 | Opção | Validação | Consequência |
 |---|---|---|
 | A · Escala única | Usar o mesmo limite de casas decimais para todos os ativos. | Simplifica a validação, mas pode aceitar frações inválidas ou excluir ativos com escala maior. |
 | B · Escala por ativo | Validar quantidades e taxas na unidade do ativo correspondente, com escala registrada no catálogo. | Preserva as frações admitidas por cada ativo. Exige conferir a escala e tratar dados incompatíveis. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-051](../adr/ADR-051.md)
 
 **Opção B.** Registrar a escala validada por [ativo](../adr/ADR-049.md). No servidor, exigir múltiplos exatos da unidade mínima. Aceitar zeros excedentes sem alterar o valor. Encaminhar frações incompatíveis ou escala desconhecida para revisão antes de efetivar a movimentação. Preservar o histórico quando a configuração mudar.
 
-Separar a precisão da quantidade, do preço unitário, dos cálculos intermediários e do valor monetário liquidado. Somar quantidades exatas do mesmo ativo antes de formatar a exibição. Permitir consultar o valor integral de posições pequenas. Os limites físicos de magnitude e escala ficam para a modelagem.
+Validar cada taxa na unidade do ativo que a paga. Separar a precisão da quantidade, do preço unitário, dos cálculos intermediários e do valor monetário liquidado. Somar quantidades exatas do mesmo ativo antes de formatar a exibição. Permitir consultar o valor integral de posições pequenas. Os limites físicos de magnitude e escala ficam para a modelagem.
 
 Por exemplo, para um ativo de oito casas, 0,00000003 menos uma taxa de 0,00000001 deixa 0,00000002. Uma entrada de 0,000000010 é válida. Já 0,000000001 requer revisão, pois seria inferior à unidade mínima. Para um ativo de dezoito casas, 0,000000000000000001 representa uma unidade mínima válida.
+
+## ARQ-05.33 — Como registrar compras, vendas e trocas entre criptoativos?
+
+**Pendente de aprovação.** A [FEATURE 32](../features/FEATURE-32.md) registra manualmente operações realizadas fora do MyFinance. A escolha define como relacionar o que saiu, o que entrou e as taxas de uma negociação.
+
+| Opção | Representação | Consequência |
+|---|---|---|
+| A · Registros separados | Registrar saída e entrada como operações distintas e vinculá-las na conciliação. | Facilita receber dados em momentos diferentes, mas exige resolver vínculos incompletos e evitar duplicidades. |
+| B · Operação composta | Reunir as duas pontas e as taxas sob a mesma identidade de negócio. | Facilita conferir os valores líquidos e rastrear a troca. Exige distinguir valores brutos, líquidos e taxas já descontadas. |
+
+### Recomendação para validação
+
+**Opção B.** Reutilizar a [operação financeira](../adr/ADR-015.md) com quantidades, unidades, contas ou carteiras, datas e referências de origem por ponta. Preservar a [precisão de cada ativo](../adr/ADR-051.md) e discriminar [taxas](../adr/ADR-038.md) sem descontá-las duas vezes. Vincular movimentos já importados em vez de repetir o efeito. Manter as datas de liquidação efetivas quando forem distintas.
+
+Na compra, associar a saída monetária à entrada do ativo. Na venda, associar a saída do ativo ao recebimento líquido. Em uma troca direta, registrar os dois ativos sem criar uma movimentação bancária pela avaliação em reais. A representação das partidas no livro permanece para a ARQ-05.36.
+
+### Exemplo hipotético · Taxa retida na troca
+
+O usuário entrega 0,01 BTC por 0,200 ETH brutos. A corretora retém 0,001 ETH e credita 0,199 ETH. Se o extrato já mostrar 0,199 ETH líquidos, a taxa explica a diferença e não reduz novamente a entrada. O caixa em reais permanece inalterado.
 
 ## Diretrizes de entrada
 

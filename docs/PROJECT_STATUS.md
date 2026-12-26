@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.39 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.40 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-05.32 · Precisão decimal e controle de quantidades](architecture/ARQ-05-financial.md). A ARQ-05.31 aprovou [carteiras por local de guarda](adr/ADR-050.md) com múltiplos ativos e redes. A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. As 29 questões originais foram aprovadas individualmente e correspondem aos ADRs 013 a 048. A ARQ-06 aguarda validação do conjunto. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
+**Próxima validação** — [ARQ-05.33 · Compras, vendas e trocas entre criptoativos](architecture/ARQ-05-financial.md). A ARQ-05.32 aprovou a [escala decimal por criptoativo](adr/ADR-051.md). A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. As 29 questões originais foram aprovadas individualmente e correspondem aos ADRs 013 a 048. A ARQ-06 aguarda validação do conjunto. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
 
 O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão selecionadas para a V1.0. FEATURE 10, 11 e 25 permanecem adiadas.
 
@@ -14,7 +14,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-02 — Arquitetura do backend](architecture/ARQ-02-backend.md) | Aprovada conceitualmente |
 | [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
-| [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | 31 questões aprovadas · ARQ-05.32 em análise |
+| [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | 32 questões aprovadas · ARQ-05.33 em análise |
 | ARQ-06 — Arquitetura de IA | Pendente |
 | ARQ-07 — Memória e personalização | Pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
@@ -81,3 +81,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — FEATURE 32 aprovada para a V1.0 pela opção B. Catálogo atualizado de 28 para 29 selecionadas. Registrada a exceção de escopo no [ADR-047](adr/ADR-047.md). ARQ-05.30 em análise.
 - 26/12/2026 — ARQ-05.30 aprovada com a opção B. ARQ-05.31 em análise.
 - 26/12/2026 — ARQ-05.31 aprovada com a opção B. ARQ-05.32 em análise.
+- 26/12/2026 — ARQ-05.32 aprovada com a opção B. ARQ-05.33 em análise.

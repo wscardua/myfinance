@@ -1,10 +1,10 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.2 · 26/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.3 · 26/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
-Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.32](../architecture/ARQ-05-financial.md) discute a precisão das quantidades.
+Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.33](../architecture/ARQ-05-financial.md) discute compras, vendas e trocas.
 
 ## Alternativas
 
@@ -42,9 +42,13 @@ Usar o [catálogo compartilhado no workspace](../adr/ADR-049.md), separado das m
 
 Cadastrar [uma carteira por local de guarda](../adr/ADR-050.md), inclusive para contas distintas na mesma corretora. Uma carteira pode reunir vários ativos e redes. As opções de saque não multiplicam o saldo. Manter extrato, permissões, seleção para consolidação e histórico por carteira.
 
+## Precisão aprovada · ARQ-05.32
+
+Validar quantidades e taxas pela [escala do ativo correspondente](../adr/ADR-051.md). Preservar valores históricos e permitir consulta integral mesmo quando o resumo arredondar a exibição. Exigir revisão de frações incompatíveis, sem perda silenciosa de unidades.
+
 ## Impacto arquitetural a validar
 
-- Separar precisão da quantidade, do preço e da moeda de liquidação, conforme o [ADR-037](../adr/ADR-037.md). Preservar valores históricos. Definir como reconciliar quantidades por ativo com os lançamentos monetários do [ADR-030](../adr/ADR-030.md).
+- Definir como reconciliar quantidades por ativo com os lançamentos monetários do [ADR-030](../adr/ADR-030.md).
 - Preservar os contratos de Financial, a rastreabilidade e os vínculos do [ADR-047](../adr/ADR-047.md). Aplicar permissões de workspace e carteira aos registros e totais. Manter cálculos no motor e exigir validação do servidor e confirmação de propostas da IA.
 - A inclusão antecipa o acompanhamento de posições e preços manuais exclusivamente para criptoativos. A FEATURE 11 permanece adiada. A extensão do motor precisa de validação antes do encerramento da ARQ-05.
 
