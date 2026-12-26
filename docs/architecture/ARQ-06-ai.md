@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.20 aprovadas · ARQ-06.21 pendente** · v1.20 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.21 aprovadas · ARQ-06.22 pendente** · v1.21 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -376,18 +376,33 @@ Por exemplo, usar compras com cartão ambíguo nos ajustes e reservar um pedido 
 
 ## ARQ-06.21 — Como distribuir as repetições para avaliar a estabilidade?
 
-**Pendente de aprovação.** O [ADR-074](../adr/ADR-074.md) exige medir a estabilidade. Para cada caso, observar se a resposta preserva os dados e a ação esperada ao repetir o pedido com a mesma configuração. A redação pode variar.
+O [ADR-074](../adr/ADR-074.md) exige medir a estabilidade. Para cada caso, observar se a resposta preserva os dados e a ação esperada ao repetir o pedido com a mesma configuração. A redação pode variar.
 
 | Opção | Distribuição | Consequência |
 |---|---|---|
 | A · Uniforme | Repetir todos os casos o mesmo número de vezes. | Simplifica a comparação, mas distribui o orçamento igualmente entre cenários de impactos diferentes. |
 | B · Por risco | Definir uma base comum de repetições e ampliar a cobertura de cenários críticos ou ambíguos. | Concentra medições onde uma inconsistência tem maior impacto. Exige classificar os casos e controlar o peso das repetições. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-076](../adr/ADR-076.md)
 
-**Opção B.** Versionar antes da rodada a classificação, as repetições e os critérios de estabilidade por caso. Aplicar o mesmo plano aos candidatos da tarefa. Por exemplo, repetir mais vezes um pedido com correção de cartão do que a reformulação de um texto público. Registrar todas as execuções e seus custos. Apurar a estabilidade por caso, sem contar repetições como cenários inéditos.
+**Opção B.** Definir uma base comum de repetições e ampliá-la conforme o risco. Versionar antes da rodada a classificação, as repetições e os critérios de estabilidade por caso. Aplicar o mesmo plano aos candidatos da tarefa. Por exemplo, repetir mais vezes um pedido com correção de cartão do que a reformulação de um texto público. Registrar todas as execuções e seus custos. Apurar a estabilidade por caso, sem contar repetições como cenários inéditos.
 
 Preservar os [bloqueios por falha crítica](../adr/ADR-059.md) mesmo que as outras execuções tenham sucesso. Respeitar a separação dos [casos reservados](../adr/ADR-075.md). Definir quantidades e limites na especificação, conforme o orçamento de avaliação.
+
+## ARQ-06.22 — Como agir quando o pedido atual diverge de uma preferência salva?
+
+**Pendente de aprovação.** A [FEATURE 26](../features/FEATURE-26.md) prevê personalização e aprendizado com correções. A decisão trata de como o [assistente](../features/FEATURE-22.md) usa uma preferência autorizada ao interpretar o pedido atual. A gestão das memórias será detalhada na ARQ-07.
+
+| Opção | Tratamento da divergência | Consequência |
+|---|---|---|
+| A · Perguntar sempre | Pedir esclarecimento sempre que a escolha atual divergir da preferência salva. | Pode detectar enganos, mas acrescenta uma pergunta mesmo quando a escolha está clara. |
+| B · Priorizar a escolha explícita | Usar a escolha atual quando for clara, válida e autorizada. Pedir esclarecimento se houver dúvida. | Evita perguntas repetidas. Uma escolha equivocada, mas válida, pode chegar à prévia. |
+
+### Recomendação para validação
+
+**Opção B.** Se o usuário costuma preferir o Nubank, mas informa que usou o Itaú nesta compra, validar o cartão indicado e exibi-lo na prévia. Preservar a preferência para pedidos futuros, salvo solicitação explícita de mudança. Se houver dois cartões Itaú possíveis, aplicar o [esclarecimento guiado](../adr/ADR-066.md). Se a escolha for inválida ou perder autorização, solicitar outra sem revelar recursos restritos nem substituir o cartão automaticamente.
+
+Manter a autorização por workspace e recurso conforme a [REV-04](REVIEW.md) e a [confirmação explícita da prévia](../adr/ADR-046.md). Uma preferência não altera fatos financeiros registrados.
 
 ## Pauta proposta para as próximas decisões
 
