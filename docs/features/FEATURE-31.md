@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.6 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.7 · 26/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - Usuários.
@@ -17,7 +17,7 @@
 - Consumo e custo de IA, distinguindo [reservas por tentativa](../adr/ADR-061.md), consumo contabilizado e orçamento disponível.
 - [Conciliação de consumo de IA](../adr/ADR-062.md) com quantidade e valor das pendências, tempo de espera, provedor, modelo, histórico, evidências, notificações e resolução manual autorizada e auditável.
 - Quotas.
-- Limites.
+- [Perfis versionados de execução por tarefa](../adr/ADR-063.md) com limites de tokens, contexto, etapas, chamadas, repetições, duração e custo.
 - Feature flags.
 - Perfis de processamento documental.
 - Configurações de OCR, chunking, embeddings e RAG.

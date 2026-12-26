@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.07 aprovadas · ARQ-06.08 pendente** · v1.7 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.08 aprovadas · ARQ-06.09 pendente** · v1.8 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -161,14 +161,14 @@ Prazos e limites de consulta permanecem por definir. A disponibilidade de evidê
 
 ## ARQ-06.08 — Como dimensionar os limites de execução da IA?
 
-**Pendente de aprovação.** O [ADR-056](../adr/ADR-056.md) já exige limites de etapas, chamadas, tempo, contexto, tokens e orçamento. As duas alternativas preservam os limites de processamento por workspace da [REV-06](REVIEW.md) e a [reserva por tentativa](../adr/ADR-061.md). A escolha é como distribuir esses limites entre tarefas diferentes.
+O [ADR-056](../adr/ADR-056.md) já exige limites de etapas, chamadas, tempo, contexto, tokens e orçamento. As duas alternativas preservam os limites de processamento por workspace da [REV-06](REVIEW.md) e a [reserva por tentativa](../adr/ADR-061.md). A escolha é como distribuir esses limites entre tarefas diferentes.
 
 | Opção | Regra | Consequência |
 |---|---|---|
 | A · Limites uniformes | Aplicar os mesmos tetos de execução a todas as tarefas generativas, respeitando as capacidades de cada rota. | Simplifica a configuração. Um teto amplo pode permitir tentativas excessivas em tarefas simples e um teto baixo pode interromper análises compostas. |
 | B · Limites por tarefa | Definir perfis versionados por tipo de tarefa dentro dos tetos da plataforma, do workspace e da execução. | Permite adequar o consumo à complexidade. Exige acompanhar o uso acumulado e calibrar cada perfil. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-063](../adr/ADR-063.md)
 
 **Opção B.** Configurar limites de entrada, saída, chamadas ao modelo e às ferramentas, repetições, duração e custo por tarefa. Aplicar o limite mais restritivo entre os tetos pertinentes. Considerar o prazo restante da requisição conforme a [ARQ-03](ARQ-03-grpc.md). Preservar a hierarquia de configurações da [ARQ-02](ARQ-02-backend.md).
 
@@ -178,7 +178,26 @@ Todas as etapas de um pedido composto compartilham o orçamento da execução. T
 
 Extrair os campos de uma despesa pode exigir apenas uma resposta estruturada. Comparar cenários de viagem pode envolver consultas a Financial e simulações em Planning. Se o limite de chamadas ao modelo acabar após a simulação, apresentar os valores calculados e sinalizar que a explicação generativa ficou pendente.
 
-Os valores de cada teto aguardam medições. A proposta não altera a autorização de ferramentas nem os critérios de confirmação financeira.
+A [FEATURE 31](../features/FEATURE-31.md) administra os perfis versionados. Monitorar chamadas idênticas, erros recorrentes e ausência de progresso para interromper ciclos. Os valores de cada teto aguardam medições. A decisão não altera a autorização de ferramentas nem os critérios de confirmação financeira.
+
+## ARQ-06.09 — Quais ferramentas apresentar ao modelo em cada tarefa?
+
+**Pendente de aprovação.** O [ADR-056](../adr/ADR-056.md) exige controle pelo servidor. As duas opções usam contratos públicos dos domínios, limitam as ferramentas pela finalidade e pelas permissões e revalidam parâmetros, workspace e recursos em cada chamada. A escolha é quando determinar o conjunto apresentado ao modelo.
+
+| Opção | Seleção | Consequências |
+|---|---|---|
+| A · Lista por fluxo | Definir as ferramentas previstas para o fluxo e filtrar pelas permissões vigentes. | Facilita testar sequências conhecidas, mas pode apresentar ferramentas desnecessárias em algumas etapas. |
+| B · Seleção por etapa | Partir de um catálogo versionado e apresentar apenas as ferramentas necessárias e autorizadas para a etapa atual. | Reduz o contexto enviado ao modelo e restringe as escolhas. Exige manter as regras de seleção e testar transições. |
+
+### Recomendação para validação
+
+**Opção B.** Manter o catálogo no backend modular. Cada entrada descreve finalidade, domínio responsável, versão, entradas e saídas permitidas, permissões e tipo de efeito. Intelligence seleciona as ferramentas aplicáveis à etapa. O servidor rejeita chamadas fora do conjunto permitido e verifica novamente a autorização no domínio responsável, mesmo que a ferramenta tenha sido apresentada antes.
+
+Distinguir consultas, simulações e preparação de propostas. Preservar os [limites de execução](../adr/ADR-063.md) durante as transições. A efetivação de uma mudança financeira segue a [confirmação versionada](../adr/ADR-046.md) pelo usuário e fica fora das ferramentas que o modelo pode acionar diretamente.
+
+### Exemplo proposto
+
+Ao perguntar “Quanto tenho livre até sexta?”, o usuário precisa de uma consulta a Financial. Se depois pedir uma simulação de reserva de R$ 500 para a viagem, o servidor pode disponibilizar a simulação de Planning após validar o projeto. Se o acesso ao projeto foi revogado, a simulação deve ser bloqueada. Uma solicitação para efetivar a reserva inicia o fluxo de prévia e confirmação.
 
 ## Pauta proposta para as próximas decisões
 
