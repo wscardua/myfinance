@@ -1,10 +1,10 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.1 · 26/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.2 · 26/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
-Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.31](../architecture/ARQ-05-financial.md) discute como organizar as carteiras.
+Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.32](../architecture/ARQ-05-financial.md) discute a precisão das quantidades.
 
 ## Alternativas
 
@@ -37,6 +37,10 @@ Somente a taxa reduz a quantidade consolidada. A transferência não gera receit
 ## Identificação aprovada · ARQ-05.30
 
 Usar o [catálogo compartilhado no workspace](../adr/ADR-049.md), separado das moedas da [FEATURE 29](FEATURE-29.md). Referenciar o mesmo ativo confirmado em diferentes carteiras. Distinguir rede e identificador do protocolo, preservar o histórico por carteira e manter símbolos ambíguos em revisão sem consolidação automática.
+
+## Organização aprovada · ARQ-05.31
+
+Cadastrar [uma carteira por local de guarda](../adr/ADR-050.md), inclusive para contas distintas na mesma corretora. Uma carteira pode reunir vários ativos e redes. As opções de saque não multiplicam o saldo. Manter extrato, permissões, seleção para consolidação e histórico por carteira.
 
 ## Impacto arquitetural a validar
 

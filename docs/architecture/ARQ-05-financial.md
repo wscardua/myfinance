@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**ARQ-05.01 a ARQ-05.30 aprovadas · ARQ-05.31 pendente** · v1.38 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.31 aprovadas · ARQ-05.32 pendente** · v1.39 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -14,7 +14,7 @@ O encerramento conceitual do conjunto aguarda validação do proprietário antes
 
 ### Extensão de escopo aprovada · FEATURE 32
 
-A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. A ARQ-05.31 discute a organização das carteiras. A pauta proposta para as questões 05.32 a 05.36 abrange precisão e quantidades, compras e trocas, transferências e taxas, cotações e avaliação, integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
+A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. A pauta proposta para as questões 05.32 a 05.36 abrange precisão e quantidades, compras e trocas, transferências e taxas, cotações e avaliação, integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -845,20 +845,37 @@ O vínculo entre quantidades e [partidas monetárias](../adr/ADR-030.md), a prec
 
 ## ARQ-05.31 — Como organizar carteiras, redes e locais de armazenamento?
 
-**Pendente de aprovação.** O [ADR-049](../adr/ADR-049.md) identifica o ativo. Agora é preciso definir como o usuário organiza os locais onde mantém suas posições na [FEATURE 32](../features/FEATURE-32.md).
+O [ADR-049](../adr/ADR-049.md) identifica o ativo. A [FEATURE 32](../features/FEATURE-32.md) organiza as posições por local de guarda.
 
 | Opção | Organização | Consequência |
 |---|---|---|
 | A · Carteira por rede | Criar um cadastro por combinação de local e rede. | Facilita a conferência por rede. Multiplica cadastros e exige separar saldos de corretoras que não indicam rede. |
 | B · Carteira por local | Representar cada conta de corretora ou carteira pessoal por um cadastro que reúne posições em uma ou mais redes. | Aproxima o extrato da organização do usuário. Exige filtros e validação de identidade por posição. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-050](../adr/ADR-050.md)
 
 **Opção B.** Permitir várias carteiras na mesma instituição e várias posições por carteira. A rede do ativo vem do catálogo. Registrar separadamente a rede usada em uma transferência quando conhecida. As redes disponíveis para saque em uma corretora não representam saldos adicionais. Manter posições ambíguas em revisão.
 
 Permitir nome, tipo, instituição opcional, extrato, arquivamento com histórico e seleção para consolidação. Respeitar as permissões por carteira inclusive nos filtros e totais. O acompanhamento manual dispensa endereços públicos e não aceita chaves privadas ou frases de recuperação.
 
 Por exemplo, uma conta de corretora com 0,03 BTC e 1,5 ETH aparece uma vez com duas posições. Uma carteira pessoal com 0,02 BTC tem extrato independente. Selecionadas e autorizadas ambas, o usuário vê 0,05 BTC e 1,5 ETH, sem misturar unidades.
+
+## ARQ-05.32 — Como preservar a precisão das quantidades de criptoativos?
+
+**Pendente de aprovação.** O [ADR-037](../adr/ADR-037.md) já exige strings decimais no Protobuf, Decimal no servidor e NUMERIC no PostgreSQL. A questão é quantas casas decimais aceitar para uma quantidade e como impedir perda de unidades nas [carteiras](../adr/ADR-050.md).
+
+| Opção | Validação | Consequência |
+|---|---|---|
+| A · Escala única | Usar o mesmo limite de casas decimais para todos os ativos. | Simplifica a validação, mas pode aceitar frações inválidas ou excluir ativos com escala maior. |
+| B · Escala por ativo | Validar quantidades e taxas na unidade do ativo correspondente, com escala registrada no catálogo. | Preserva as frações admitidas por cada ativo. Exige conferir a escala e tratar dados incompatíveis. |
+
+### Recomendação para validação
+
+**Opção B.** Registrar a escala validada por [ativo](../adr/ADR-049.md). No servidor, exigir múltiplos exatos da unidade mínima. Aceitar zeros excedentes sem alterar o valor. Encaminhar frações incompatíveis ou escala desconhecida para revisão antes de efetivar a movimentação. Preservar o histórico quando a configuração mudar.
+
+Separar a precisão da quantidade, do preço unitário, dos cálculos intermediários e do valor monetário liquidado. Somar quantidades exatas do mesmo ativo antes de formatar a exibição. Permitir consultar o valor integral de posições pequenas. Os limites físicos de magnitude e escala ficam para a modelagem.
+
+Por exemplo, para um ativo de oito casas, 0,00000003 menos uma taxa de 0,00000001 deixa 0,00000002. Uma entrada de 0,000000010 é válida. Já 0,000000001 requer revisão, pois seria inferior à unidade mínima. Para um ativo de dezoito casas, 0,000000000000000001 representa uma unidade mínima válida.
 
 ## Diretrizes de entrada
 
