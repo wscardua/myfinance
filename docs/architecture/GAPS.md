@@ -1,12 +1,12 @@
 # Lacunas transversais
 
-**15 abertas** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
 | ID | Tema | Etapa sugerida | Evidência proposta para fechamento |
 |---|---|---|---|
-| L01 | Funcionamento sem IA externa | ARQ-06 | Teste com LLM indisponível |
+| L01 | Funcionamento sem IA externa | ARQ-06 | Teste de funções determinísticas e [continuidade manual](../adr/ADR-069.md) com LLM indisponível |
 | L02 | Governança dos recursos computacionais | ARQ-09 e ARQ-12 | Teste de saturação com filas concorrentes |
 | L03 | Permissões por recurso individual | ARQ-10 | Acesso revogado também em buscas e indicadores |
 | L04 | Versionamento de configurações críticas | ARQ-06 e ARQ-08 | Rastreio de execução até as versões usadas |

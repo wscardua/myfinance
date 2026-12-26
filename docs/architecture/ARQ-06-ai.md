@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.13 aprovadas · ARQ-06.14 pendente** · v1.13 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.14 aprovadas · ARQ-06.15 pendente** · v1.14 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -275,18 +275,31 @@ Por exemplo, se o usuário escolher um cartão e depois informar as parcelas, a 
 
 ## ARQ-06.14 — Como continuar um pedido incompleto se a IA generativa ficar indisponível?
 
-**Pendente de aprovação.** O [ADR-056](../adr/ADR-056.md) preserva as funções determinísticas e o [ADR-063](../adr/ADR-063.md) exige indicar pendências. Quando a intenção estiver clara, mas faltarem campos para preparar uma operação, como permitir que o usuário a complete?
+O [ADR-056](../adr/ADR-056.md) preserva as funções determinísticas e o [ADR-063](../adr/ADR-063.md) exige indicar pendências. Quando a intenção estiver clara, mas faltarem campos para preparar uma operação, como permitir que o usuário a complete?
 
 | Opção | Continuidade manual | Consequência |
 |---|---|---|
 | A · Abrir formulário vazio | Informar o que ficou pendente e oferecer o formulário da operação. | Integração mais simples. O usuário precisa repetir dados já validados. |
 | B · Abrir formulário parcialmente preenchido | Oferecer o formulário com os campos validados e ainda autorizados, destacando o que falta. | Evita redigitação. Exige mapear os campos por operação e revalidar os dados. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-069](../adr/ADR-069.md)
 
 **Opção B.** Se o usuário optar por continuar manualmente, o servidor revalida os campos e as permissões. O formulário recebe apenas dados válidos, sem referências do modelo. Se houver dúvida sobre a operação, oferecer a escolha manual. Se nenhum campo puder ser aproveitado, abrir o formulário vazio.
 
 Por exemplo, para uma compra de R$ 3.000 com cartão já validado, pedir apenas o número de parcelas se esse for o único campo pendente. Se o acesso ao cartão tiver sido revogado, omitir a seleção e solicitar outra. Manter a [prévia e a confirmação explícita](../adr/ADR-046.md). A [L01](GAPS.md) permanece aberta para verificação.
+
+## ARQ-06.15 — O que fazer se a resposta da IA chegar após a transição manual?
+
+**Pendente de aprovação.** Depois que o usuário aceita [continuar manualmente](../adr/ADR-069.md), uma chamada anterior pode retornar. Em ambas as alternativas, preservar as edições do usuário e tratar o consumo da tentativa conforme o [ADR-062](../adr/ADR-062.md).
+
+| Opção | Tratamento da resposta | Consequência |
+|---|---|---|
+| A · Oferecer sugestão | Enquanto o formulário estiver aberto, permitir importar mediante escolha explícita apenas sugestões revalidadas para campos ainda vazios. | Pode poupar digitação. Exige controlar conflitos com edições e mudanças de contexto. |
+| B · Ignorar o conteúdo tardio | Ao aceitar a continuação manual, encerrar a participação da chamada anterior no pedido. | Evita sugestões desatualizadas. O usuário completa os campos pendentes mesmo se a resposta chegar logo depois. |
+
+### Recomendação para validação
+
+**Opção B.** Marcar a transição no servidor e impedir que a resposta anterior preencha campos, acione ferramentas, gere outra prévia ou reabra o pedido. Manter a conciliação do consumo e a auditoria sem registrar conteúdo privado bruto. Se o usuário informar dez parcelas e a IA retornar doze, preservar as dez parcelas para validação pelo domínio.
 
 ## Pauta proposta para as próximas decisões
 
@@ -303,7 +316,7 @@ As [lacunas](GAPS.md) permanecem abertas. A aprovação conceitual não substitu
 
 | ID | Evidência esperada |
 |---|---|
-| L01 | Verificar o comportamento das funções determinísticas com o LLM indisponível. |
+| L01 | Verificar as funções determinísticas e a continuidade manual com preenchimento parcial e revalidação de acesso sem LLM. |
 | L04 | Rastrear versões efetivas de configurações e perfis por execução, em conjunto com a ARQ-08. |
 | L06 | Especificar por funcionalidade, ferramenta e provedor os dados permitidos e verificar o conteúdo efetivamente enviado, em conjunto com a ARQ-10. |
 | L11 | Registrar o modelo e a revisão utilizados em cada execução, explicitando limitações de identificação. |

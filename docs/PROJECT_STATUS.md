@@ -1,8 +1,8 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.58 · 26/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.59 · 26/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-06.14 · Continuidade manual de pedidos incompletos](architecture/ARQ-06-ai.md). A ARQ-06.13 aprovou as [referências temporárias por pedido](adr/ADR-068.md). A ARQ-06.12 aprovou a [matriz de privacidade por tarefa, ferramenta e provedor](adr/ADR-067.md). A ARQ-06.11 aprovou o [esclarecimento guiado com texto livre](adr/ADR-066.md). A ARQ-06.10 aprovou a [validação comum dos contratos de ferramentas](adr/ADR-065.md).
+**Próxima validação** — [ARQ-06.15 · Respostas tardias após a transição manual](architecture/ARQ-06-ai.md). A ARQ-06.14 aprovou a [continuidade manual com preenchimento parcial](adr/ADR-069.md). A ARQ-06.13 aprovou as [referências temporárias por pedido](adr/ADR-068.md). A ARQ-06.12 aprovou a [matriz de privacidade por tarefa, ferramenta e provedor](adr/ADR-067.md). A ARQ-06.11 aprovou o [esclarecimento guiado com texto livre](adr/ADR-066.md). A ARQ-06.10 aprovou a [validação comum dos contratos de ferramentas](adr/ADR-065.md).
 
 A ARQ-06.09 aprovou o [catálogo de ferramentas com seleção por etapa](adr/ADR-064.md). A ARQ-06.08 definiu os [limites de execução por tarefa](adr/ADR-063.md). A [reserva prévia por tentativa](adr/ADR-061.md) e a [conciliação automática com revisão de exceções](adr/ADR-062.md) estão aprovadas. A [ativação administrativa por tarefa e ambiente](adr/ADR-060.md) foi aprovada. A [avaliação com casos versionados](adr/ADR-058.md) exige [mínimos independentes por tarefa](adr/ADR-059.md). A [orquestração híbrida](adr/ADR-056.md) e o [roteamento por tarefa](adr/ADR-057.md) estão aprovados. O proprietário aprovou o [encerramento conceitual da ARQ-05](architecture/ARQ-05-review.md) com as 36 questões. A [FEATURE 32](features/FEATURE-32.md) integra a V1.0 com acompanhamento manual sem custódia. Permanecem abertas as [questões funcionais 1 e 4](features/PENDING.md).
 
@@ -17,7 +17,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
 | [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Aprovada conceitualmente · 36 de 36 |
-| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Em análise · ARQ-06.01 a ARQ-06.13 aprovadas · ARQ-06.14 pendente |
+| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Em análise · ARQ-06.01 a ARQ-06.14 aprovadas · ARQ-06.15 pendente |
 | ARQ-07 — Memória e personalização | Pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
 | ARQ-09 — Eventos e processamento assíncrono | Pendente |
@@ -102,3 +102,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-06.11 aprovada com a opção B. ARQ-06.12 em análise.
 - 26/12/2026 — ARQ-06.12 aprovada com a opção B. ARQ-06.13 em análise.
 - 26/12/2026 — ARQ-06.13 aprovada com a opção B. ARQ-06.14 em análise.
+- 26/12/2026 — ARQ-06.14 aprovada com a opção B. ARQ-06.15 em análise.
