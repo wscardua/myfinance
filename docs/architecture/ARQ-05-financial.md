@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1 a ARQ-05.17.5 aprovadas · ARQ-05.17.6 pendente** · v1.22 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.17 aprovadas · ARQ-05.18 pendente** · v1.23 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -550,14 +550,14 @@ Eliminar o principal de transferências internas quando as duas contas integrare
 
 ### ARQ-05.17.6 — Como avaliar uma posição sem cotação direta disponível?
 
-**Pendente de aprovação.** O [ADR-031](../adr/ADR-031.md) prioriza a referência manual autorizada e vigente para o par, finalidade e workspace. Na ausência dela, aplicar a política automática. Uma falha do provedor não invalida uma observação armazenada ainda elegível.
+O [ADR-031](../adr/ADR-031.md) prioriza a referência manual autorizada e vigente para o par, finalidade e workspace. Na ausência dela, aplicar a política automática. Uma falha do provedor não invalida uma observação armazenada ainda elegível.
 
 | Alternativa | Tratamento | Consequência |
 |---|---|---|
 | A · Somente referências diretas válidas | Consultar observações diretas elegíveis das fontes autorizadas por prioridade. Sem referência, sinalizar cobertura parcial. | Seleção simples e menor cobertura quando faltar um par. |
 | B · Contingência controlada | Após as diretas válidas, permitir inversão, triangulação com uma moeda intermediária e, por último, referência direta anterior dentro da tolerância autorizada. | Amplia cobertura e exige rastrear o caminho, validar as datas e sinalizar defasagem. |
 
-#### Recomendação para validação
+#### Decisão aprovada · [ADR-036](../adr/ADR-036.md)
 
 **Opção B.** Para cada avaliação, usar somente observações positivas, autorizadas e compatíveis com a finalidade, a direção e os cortes de referência e de conhecimento. Uma revisão publicada depois do corte de conhecimento não pode ser usada para reproduzir o que era conhecido naquele instante. A reconstrução corrigida pode usar a revisão da mesma data de referência e deve identificar sua versão.
 
@@ -568,6 +568,27 @@ Eliminar o principal de transferências internas quando as duas contas integrare
 5. Manter consultas nativas e registros com valores comprovados disponíveis. Não usar uma estimativa para confirmar liquidações. Atualizar derivados afetados quando surgir a cotação, preservando análises anteriores.
 
 Indicar separadamente método de obtenção, atualidade e cobertura. Os limites de defasagem e a compatibilidade entre fontes exigem refinamento com os calendários dos provedores. Não há tolerância numérica aprovada.
+
+## ARQ-05.18 — Precisão monetária, escala e arredondamento
+
+**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) definiu strings decimais no Protobuf e Decimal no backend. A [ARQ-04](ARQ-04-data.md) definiu NUMERIC no PostgreSQL com precisão ampliada para taxas. A decisão atual trata da política de cálculo e do desempate padrão quando o sistema precisa produzir um valor monetário.
+
+| Opção | Empate exato entre duas unidades | 10,005 em BRL | −10,005 em BRL |
+|---|---|---:|---:|
+| A · HALF_UP | Escolher o valor mais distante de zero. | 10,01 | −10,01 |
+| B · HALF_EVEN | Escolher o valor cuja última casa mantida seja par. | 10,00 | −10,00 |
+
+#### Recomendação para validação
+
+**Opção B como padrão interno.** Alternar a direção conforme a paridade evita empurrar todos os empates positivos para cima. Regras contratuais específicas e montantes comprovados prevalecem. Preservar os dados originais e sinalizar divergências de escala para validação.
+
+- Separar precisão total de dígitos, escala da moeda e precisão de taxas e cálculos intermediários. Rejeitar valores não finitos. Limitar e validar magnitude e escala antes da persistência.
+- Para conversão, manter a precisão de cálculo até o ponto de liquidação ou apresentação. Exemplo hipotético: US$ 1.000 a 5,123456 BRL por USD geram R$ 5.123,46. Reduzir a taxa para 5,12 antes da multiplicação produziria R$ 5.120,00.
+- Em consolidações, somar valores de avaliação com precisão ampliada antes do arredondamento final. Somar liquidações efetivas pelos valores confirmados. Identificar diferenças de apresentação sem criar partidas financeiras.
+- Em rateios, conservar o total em unidades mínimas. Aplicar a regra de [parcelas iguais](../adr/ADR-027.md) já aprovada. Para proporções desiguais, distribuir sobras pelos maiores restos fracionários, com desempate por ordem estável. Tratar o sinal sobre a magnitude e preservar o balanceamento exato por moeda.
+- Centralizar as regras no motor financeiro, com versão e casos de verificação para empates positivos e negativos, moedas de diferentes escalas, resíduos e conversões. Evitar novo arredondamento implícito na persistência ou no cliente.
+
+Dimensionar a precisão intermediária e os limites físicos de NUMERIC após definir os maiores valores, taxas e volumes de agregação suportados. Nenhum par de precisão e escala foi aprovado nesta etapa.
 
 ## Diretrizes de entrada
 

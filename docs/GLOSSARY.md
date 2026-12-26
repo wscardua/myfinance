@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.20 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.21 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -44,6 +44,9 @@
 | Escopo de consolidação | Conjunto de recursos selecionados para o indicador e autorizados para o usuário. |
 | Moeda de apresentação | Moeda usada para exibir uma consulta. Por padrão, corresponde à referência do workspace. |
 | Consolidação parcial | Subtotal das posições que puderam ser avaliadas, com identificação das posições autorizadas sem conversão válida. |
+| Triangulação cambial | Derivação de uma taxa por meio de duas referências compatíveis ligadas por uma moeda intermediária autorizada. |
+| Cotação defasada | Referência anterior ainda permitida por uma política de contingência específica para a finalidade, o par e o calendário. |
+| Cobertura cambial | Grau de conversão das posições autorizadas no escopo. Uma cobertura completa pode incluir referências defasadas. |
 | Cotação de referência | Valor usado para avaliação ou consolidação, selecionado conforme finalidade, escopo e vigência. |
 | Taxa contratada | Condição cambial acordada para a operação. |
 | Taxa aplicada | Taxa utilizada na liquidação quando identificada na evidência financeira. |
