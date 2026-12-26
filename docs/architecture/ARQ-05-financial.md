@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.16, ARQ-05.17.1 e ARQ-05.17.2 aprovadas · ARQ-05.17.3 pendente** · v1.19 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.16 e ARQ-05.17.1 a ARQ-05.17.3 aprovadas · ARQ-05.17.4 pendente** · v1.20 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -467,7 +467,7 @@ Exemplo hipotético para USD → BRL. Uma compra de US$ 100 liquidada a 5,12 sem
 
 ### ARQ-05.17.3 — Como alocar liquidações entre moedas?
 
-**Pendente de aprovação.** O [ADR-029](../adr/ADR-029.md) permite distribuir uma movimentação entre vários compromissos. O [ADR-030](../adr/ADR-030.md) exige conferir as duas pontas. Resta escolher a granularidade do vínculo cambial.
+O [ADR-029](../adr/ADR-029.md) permite distribuir uma movimentação entre vários compromissos. O [ADR-030](../adr/ADR-030.md) exige conferir as duas pontas. A conversão é vinculada à alocação.
 
 | Alternativa | Representação | Consequência |
 |---|---|---|
@@ -485,15 +485,42 @@ Valores hipotéticos com tarifa adicional discriminada em reais. Cada linha repr
 
 As duas opções cobrem o exemplo. A diferença aparece quando um único débito de R$ 2.100, sem encargos, paga US$ 300 a R$ 5 por dólar e EUR 100 a R$ 6 por euro. Com B, uma liquidação possui duas alocações de R$ 1.500 e R$ 600. O extrato continua apresentando um único débito.
 
-#### Recomendação para validação
+#### Decisão aprovada · [ADR-032 e invariantes FX-01 a FX-12](../adr/ADR-032.md)
 
 **Opção B.** Na moeda de caixa, conferir a soma do principal alocado, dos encargos incluídos no movimento e de eventual residual sem destinação. Na moeda de cada compromisso, controlar a baixa e o saldo pendente. Ligar a conversão a taxas e evidências confirmadas conforme o [ADR-031](../adr/ADR-031.md). Não presumir quitação por uma referência estimada.
 
-Se as pontas ocorrerem em dias diferentes, propor lançamentos balanceados por data, vinculados pela conversão e por uma conta transitória até a confirmação da outra ponta. Preservar as datas de efeito e de conhecimento. Uma reentrega da confirmação não pode gerar nova baixa.
+Se as pontas ocorrerem em dias diferentes, registrar lançamentos balanceados por data, vinculados pela conversão e por uma conta transitória até a confirmação da outra ponta. Preservar as datas de efeito e de conhecimento. Uma reentrega da confirmação não pode gerar nova baixa.
+
+### ARQ-05.17.4 — Como representar diferenças cambiais nos indicadores?
+
+**Pendente de aprovação.** Para a gestão pessoal, distinguir a diferença realizada sobre a parte liquidada da variação de avaliação da posição ainda aberta. A decisão trata de indicadores gerenciais. O ledger preserva as partidas nativas e os encargos efetivos.
+
+| Alternativa | Tratamento | Consequência |
+|---|---|---|
+| A · Indicadores derivados | Financial calcula os efeitos a partir das alocações, bases históricas e cotações versionadas. Analytics apresenta séries reconstruíveis. | Evita lançar reavaliações periódicas no ledger. Exige identificar a base e a versão de cada avaliação. |
+| B · Lançamentos de avaliação | Registrar diferenças em contas específicas na moeda de avaliação, separadas dos saldos bancários. | Facilita extrair resultados cambiais diretamente do livro. Exige controlar reavaliações, reversões e mudanças de moeda de referência. |
+
+#### Exemplo · Obrigação parcialmente paga
+
+Exemplo independente em BRL. Uma obrigação de US$ 1.000 foi inicialmente avaliada a R$ 5,00 por dólar. O usuário paga US$ 400 a R$ 5,20, com tarifa adicional de R$ 10. No corte seguinte, a referência está em R$ 5,10.
+
+| Componente | Cálculo | Resultado |
+|---|---|---|
+| Saída efetiva de caixa | 400 × 5,20 + 10 | R$ 2.090 |
+| Perda realizada no principal pago | 400 × (5,20 − 5,00) | R$ 80 |
+| Obrigação remanescente | 600 × 5,10 | R$ 3.060 |
+| Perda não realizada acumulada | 600 × (5,10 − 5,00) | R$ 60 |
+
+A tarifa é um encargo separado. Não somar R$ 80 ao desembolso já registrado. Se os US$ 600 forem depois quitados a R$ 5,15, a perda realizada dessa parcela será R$ 90. A variação em aberto cairá de R$ 60 para zero. O impacto adicional desde o corte anterior será R$ 30, sem encargos novos.
+
+#### Recomendação para validação
+
+**Opção A.** Identificar moeda e base histórica da avaliação, corte de conhecimento, fonte e versão das taxas. Para obrigações, a valorização da moeda devida aumenta o custo. Para direitos a receber, aumenta o valor esperado. No período, combinar o resultado realizado no intervalo com a mudança do resultado não realizado entre os cortes, usando a mesma base e sinais consistentes.
+
+Preservar esses componentes separados de consumo, receitas operacionais e fluxo de caixa. Sinalizar base histórica insuficiente em vez de assumir diferença zero. Para saldos em moeda estrangeira adquiridos em múltiplas datas, definir o critério de custo antes de atribuir ganho realizado. Essa escolha permanece aberta dentro da ARQ-05.17.4.
 
 #### Próximas subdecisões
 
-- ARQ-05.17.4 — Variações e diferenças cambiais.
 - ARQ-05.17.5 — Consolidação financeira multimoedas.
 - ARQ-05.17.6 — Histórico e indisponibilidade de cotações.
 
