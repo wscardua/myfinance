@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.12 aprovadas · ARQ-06.13 pendente** · v1.12 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.13 aprovadas · ARQ-06.14 pendente** · v1.13 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -260,18 +260,33 @@ Registrar versão da política, tarefa, destino e categorias de dados usadas, ev
 
 ## ARQ-06.13 — Por quanto tempo uma referência temporária pode ser reutilizada?
 
-**Pendente de aprovação.** O [ADR-067](../adr/ADR-067.md) mantém no servidor a associação entre a referência e o recurso. Falta decidir se uma segunda chamada para concluir o mesmo pedido pode usar a referência anterior.
+O [ADR-067](../adr/ADR-067.md) mantém no servidor a associação entre a referência e o recurso. A validade depende do escopo do pedido.
 
 | Opção | Validade | Consequência |
 |---|---|---|
 | A · Por chamada | Gerar novas referências a cada chamada e atualizar o contexto correspondente. | Reduz a correlação entre chamadas. Exige substituir referências mesmo nas etapas de um único pedido. |
 | B · Por pedido | Reutilizar a referência nas etapas autorizadas do mesmo pedido, com prazo curto. | Facilita manter a escolha após um esclarecimento. Exige controlar expiração, revogação e isolamento entre pedidos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-068](../adr/ADR-068.md)
 
 **Opção B.** Vincular cada referência ao pedido, usuário, workspace, finalidade e provedor. Revalidar escopo, prazo, política e acesso ao recurso em cada uso. Rejeitar referências desconhecidas, vencidas ou de outro contexto. Invalidar ao concluir ou cancelar o pedido, perder acesso ou mudar de contexto. Na troca de provedor, emitir outra referência somente se a nova política permitir.
 
 Por exemplo, se o usuário escolher um cartão e depois informar as parcelas, a referência pode acompanhar as duas etapas do pedido. Se a escolha perder validade, pedir novo esclarecimento quando necessário. A referência não autoriza o lançamento. A prévia e a confirmação seguem o [ADR-046](../adr/ADR-046.md). O prazo exato ainda depende de especificação.
+
+## ARQ-06.14 — Como continuar um pedido incompleto se a IA generativa ficar indisponível?
+
+**Pendente de aprovação.** O [ADR-056](../adr/ADR-056.md) preserva as funções determinísticas e o [ADR-063](../adr/ADR-063.md) exige indicar pendências. Quando a intenção estiver clara, mas faltarem campos para preparar uma operação, como permitir que o usuário a complete?
+
+| Opção | Continuidade manual | Consequência |
+|---|---|---|
+| A · Abrir formulário vazio | Informar o que ficou pendente e oferecer o formulário da operação. | Integração mais simples. O usuário precisa repetir dados já validados. |
+| B · Abrir formulário parcialmente preenchido | Oferecer o formulário com os campos validados e ainda autorizados, destacando o que falta. | Evita redigitação. Exige mapear os campos por operação e revalidar os dados. |
+
+### Recomendação para validação
+
+**Opção B.** Se o usuário optar por continuar manualmente, o servidor revalida os campos e as permissões. O formulário recebe apenas dados válidos, sem referências do modelo. Se houver dúvida sobre a operação, oferecer a escolha manual. Se nenhum campo puder ser aproveitado, abrir o formulário vazio.
+
+Por exemplo, para uma compra de R$ 3.000 com cartão já validado, pedir apenas o número de parcelas se esse for o único campo pendente. Se o acesso ao cartão tiver sido revogado, omitir a seleção e solicitar outra. Manter a [prévia e a confirmação explícita](../adr/ADR-046.md). A [L01](GAPS.md) permanece aberta para verificação.
 
 ## Pauta proposta para as próximas decisões
 

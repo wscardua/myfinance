@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.53 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.54 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -104,6 +104,7 @@
 | [Contrato de ferramenta](adr/ADR-065.md) | Definição versionada dos campos, tipos, formatos e limites de entrada e saída. O domínio responsável verifica as permissões e as regras de negócio. |
 | [Esclarecimento guiado](adr/ADR-066.md) | Interação que completa ou corrige um pedido por escolha entre opções autorizadas ou por texto livre. A confirmação financeira ocorre em uma etapa separada. |
 | [Matriz de privacidade](adr/ADR-067.md) | Política versionada que define quais dados podem ser usados, transformados ou bloqueados por tarefa, ferramenta e destino. |
+| [Referência temporária](adr/ADR-068.md) | Identificador de curta duração que o servidor associa a um recurso no escopo de um pedido, usuário, workspace, finalidade e provedor. Seu uso exige nova verificação de acesso. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
 | RAG | Geração de uma resposta a partir de trechos autorizados, com referências à origem. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |
