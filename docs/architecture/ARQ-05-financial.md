@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**ARQ-05.01 a ARQ-05.34 aprovadas · ARQ-05.35 pendente** · v1.42 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-05.01 a ARQ-05.35 aprovadas · ARQ-05.36 pendente** · v1.43 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -14,7 +14,7 @@ O encerramento conceitual do conjunto aguarda validação do proprietário antes
 
 ### Extensão de escopo aprovada · FEATURE 32
 
-A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. O [ADR-052](../adr/ADR-052.md) reúne os efeitos de cada negociação. O [ADR-053](../adr/ADR-053.md) trata das transferências e taxas. A pauta proposta para as questões 05.35 e 05.36 abrange cotações e avaliação, integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
+A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. O [ADR-052](../adr/ADR-052.md) reúne os efeitos de cada negociação. O [ADR-053](../adr/ADR-053.md) trata das transferências e taxas. O [ADR-054](../adr/ADR-054.md) define as cotações manuais e a avaliação. A ARQ-05.36 discute a integração com os [lançamentos por moeda](../adr/ADR-030.md) e consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -917,14 +917,14 @@ No [exemplo da FEATURE 32](../features/FEATURE-32.md), a origem debita 0,0200 BT
 
 ## ARQ-05.35 — Como avaliar criptoativos com cotações manuais?
 
-**Pendente de aprovação.** A [FEATURE 32](../features/FEATURE-32.md) prevê entrada manual do preço de cada ativo na V1.0. As duas opções registram fonte, moeda, preço por unidade e instante de referência. A escolha define se o usuário precisa informar o preço na moeda do workspace.
+A [FEATURE 32](../features/FEATURE-32.md) prevê entrada manual do preço de cada ativo na V1.0. As duas opções registram fonte, moeda, preço por unidade e instante de referência. A escolha define se o usuário precisa informar o preço na moeda do workspace.
 
 | Opção | Preço manual | Consequência |
 |---|---|---|
 | A · Direto na moeda do workspace | Para um workspace em BRL, informar o preço em reais. | Simplifica a avaliação. O usuário precisa converter uma referência em dólares antes do cadastro. |
 | B · Direto ou em outra moeda fiduciária | Aceitar também uma cotação em outra moeda, como USD, e usar o câmbio elegível para o corte. | Preserva o preço original. Exige verificar validade, origem e data do preço e do câmbio separadamente. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-054](../adr/ADR-054.md)
 
 **Opção B.** Financial prioriza o preço manual direto válido do ativo confirmado. Na ausência dele, utiliza a referência manual em moeda estrangeira indicada para a avaliação e o [câmbio aplicável](../adr/ADR-036.md). Preservar versões, autoria, origem, instante de referência e de conhecimento. Não usar observações posteriores ao corte nem presumir paridade entre stablecoins e moedas fiduciárias.
 
@@ -933,6 +933,25 @@ Somar as quantidades autorizadas do mesmo ativo, incluindo o [trânsito](../adr/
 ### Exemplo hipotético
 
 Com 0,05 BTC, preço manual de US$ 80.000 por BTC e câmbio elegível de R$ 5,00 por dólar, a posição vale US$ 4.000 ou R$ 20.000. Sem câmbio elegível, manter a avaliação em dólares e sinalizar a ausência de conversão em reais.
+
+## ARQ-05.36 — Como integrar quantidades de criptoativos ao livro financeiro?
+
+**Pendente de aprovação.** As duas alternativas preservam o [livro lógico por workspace](../adr/ADR-014.md), a [reconstrução por partidas](../adr/ADR-016.md) e o [balanceamento por moeda](../adr/ADR-030.md). A decisão define onde representar as unidades dos ativos da [FEATURE 32](../features/FEATURE-32.md).
+
+| Opção | Representação | Consequência |
+|---|---|---|
+| A · Partidas generalizadas | Estender a estrutura comum para aceitar unidades monetárias e criptoativos, com balanceamento independente por unidade. | Uniformiza a consulta, mas exige revisar as regras e os contratos que hoje pressupõem uma moeda em cada partida. |
+| B · Partidas auxiliares de quantidade | Manter as partidas monetárias e vincular partidas de quantidade por ativo à mesma operação no domínio Financial. | Preserva os contratos monetários. Exige validar a correspondência entre os efeitos monetários e as quantidades. |
+
+### Recomendação para validação
+
+**Opção B.** Dentro do mesmo livro lógico, reconstruir a posição de cada carteira pelas partidas de quantidade válidas. Balancear por identidade de ativo com contrapartidas identificadas. Manter os saldos bancários nas partidas monetárias. Registrar atomicamente os efeitos de cada fato confirmado com [idempotência](../adr/ADR-044.md), preservando datas distintas de liquidação. Vincular movimentos importados sem repetir seus efeitos.
+
+Na consolidação autorizada, somar os ativos e passivos monetários elegíveis pelos respectivos sinais e incorporar a [avaliação das posições](../adr/ADR-054.md) uma vez. Excluir contrapartidas técnicas e evitar somar custo de aquisição e valor de mercado da mesma posição. Incluir o [trânsito](../adr/ADR-053.md) uma vez. Evidenciar avaliações incompletas. Uma troca direta entre ativos não cria caixa fictício, e uma atualização de cotação não cria partidas.
+
+### Exemplo hipotético · Compra sem taxas
+
+Com R$ 10.000 no banco, o usuário adquire 0,01 BTC por R$ 4.000. Após a liquidação, há R$ 6.000 no banco e 0,01 BTC na carteira. A R$ 400.000 por BTC, o patrimônio soma R$ 10.000. Se a cotação passar a R$ 450.000, o patrimônio passa a R$ 10.500. O saldo bancário permanece em R$ 6.000, sem nova movimentação.
 
 ## Diretrizes de entrada
 

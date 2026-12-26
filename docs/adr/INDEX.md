@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**53 ADRs consolidados** · v1.42 · 26/12/2026 · [Índice](../INDEX.md)
+**54 ADRs consolidados** · v1.43 · 26/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e nas questões ARQ-05.01 a ARQ-05.34, incluindo as duas decisões de avaliação cambial. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e nas questões ARQ-05.01 a ARQ-05.35, incluindo as duas decisões de avaliação cambial. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -57,3 +57,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-04 e nas questõe
 - [ADR-051 — Escala decimal por criptoativo](ADR-051.md) · ARQ-05.32
 - [ADR-052 — Compras, vendas e trocas de criptoativos como operações compostas](ADR-052.md) · ARQ-05.33
 - [ADR-053 — Transferências de criptoativos com taxas discriminadas](ADR-053.md) · ARQ-05.34
+- [ADR-054 — Cotações manuais multimoedas para criptoativos](ADR-054.md) · ARQ-05.35

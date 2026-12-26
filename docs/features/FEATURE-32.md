@@ -1,10 +1,10 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.5 · 26/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.6 · 26/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
-Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.35](../architecture/ARQ-05-financial.md) discute cotações manuais e avaliação patrimonial.
+Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. A [ARQ-05.36](../architecture/ARQ-05-financial.md) discute a integração com o livro financeiro.
 
 ## Alternativas
 
@@ -54,10 +54,14 @@ Registrar cada compra, venda ou troca como [operação composta](../adr/ADR-052.
 
 Reunir origem, destino, recebimentos e [taxas discriminadas](../adr/ADR-053.md) em uma operação. Separar as taxas incluídas das adicionais, inclusive em outro ativo. Mostrar o principal em trânsito uma única vez no patrimônio, sem disponibilidade imediata. Manter diferenças sem comprovação em conciliação.
 
+## Avaliação patrimonial aprovada · ARQ-05.35
+
+Aceitar [preços manuais em moedas fiduciárias](../adr/ADR-054.md), com histórico, autoria e conversão cambial pelo motor. Sinalizar referências defasadas e totais parciais. Preservar a quantidade sem preço e o valor na moeda original quando faltar câmbio. Avaliar stablecoins por cotação própria.
+
 ## Impacto arquitetural a validar
 
 - Definir como reconciliar quantidades por ativo com os lançamentos monetários do [ADR-030](../adr/ADR-030.md).
 - Preservar os contratos de Financial, a rastreabilidade e os vínculos do [ADR-047](../adr/ADR-047.md). Aplicar permissões de workspace e carteira aos registros e totais. Manter cálculos no motor e exigir validação do servidor e confirmação de propostas da IA.
 - A inclusão antecipa o acompanhamento de posições e preços manuais exclusivamente para criptoativos. A FEATURE 11 permanece adiada. A extensão do motor precisa de validação antes do encerramento da ARQ-05.
 
-Cotações automáticas, sincronização de corretoras ou endereços públicos, rentabilidade, staking e apuração tributária ficam para avaliação futura. Nenhum provedor ou serviço adicional foi escolhido.
+Coleta automática de preços de criptoativos, sincronização de corretoras ou endereços públicos, rentabilidade, staking e apuração tributária ficam para avaliação futura. Nenhum provedor ou serviço adicional foi escolhido.
