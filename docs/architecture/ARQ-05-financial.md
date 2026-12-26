@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.26 aprovadas · ARQ-05.27 pendente** · v1.32 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.27 aprovadas · ARQ-05.28 pendente** · v1.33 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -757,22 +757,38 @@ Para um limite de R$ 1.200, a hospedagem concluída custou R$ 1.000. Foram pagos
 
 ## ARQ-05.27 — Como o assistente prepara uma ação financeira para confirmação?
 
-**Pendente de aprovação.** A [FEATURE 22](../features/FEATURE-22.md) prevê consultas e preparação de ações. Nas duas opções, Intelligence interpreta pedidos e explica resultados. Financial calcula os efeitos financeiros e Planning projeta cenários por contratos públicos autorizados. O LLM não calcula valores nem grava operações. O servidor valida a ação e o usuário confirma a alteração.
+A [FEATURE 22](../features/FEATURE-22.md) prevê consultas e preparação de ações. Nas duas opções, Intelligence interpreta pedidos e explica resultados. Financial calcula os efeitos financeiros e Planning projeta cenários por contratos públicos autorizados. O LLM não calcula valores nem grava operações. O servidor valida a ação e o usuário confirma a alteração.
 
 | Opção | Fluxo | Consequência |
 |---|---|---|
 | A · Formulário preenchido | O assistente encaminha os dados para a tela comum de edição e confirmação. | Reaproveita a interface existente. O usuário precisa conferir o impacto no contexto do formulário. |
 | B · Proposta com prévia versionada | O servidor prepara uma proposta identificada com dados, versões e efeitos calculados. O usuário revisa e confirma a versão exibida. | Facilita comparar antes e depois. Exige controlar validade, alterações e confirmações repetidas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-046](../adr/ADR-046.md)
 
 **Opção B.** Mostrar valores, moedas, recursos afetados e impacto antes da confirmação. Pedir esclarecimento quando faltar uma informação necessária. Vincular a confirmação ao usuário, workspace e versão da proposta. Revalidar no servidor permissões, dados e regras aplicáveis ao executar. Se o impacto mudar, apresentar nova prévia para confirmação. Se o acesso for revogado, bloquear a ação e proteger os dados. Aplicar o [ADR-044](../adr/ADR-044.md) para evitar duplicidade.
 
-A prévia não altera saldos nem mantém bloqueios enquanto o usuário decide. Preservar as operações manuais e os cálculos determinísticos sem o provedor de IA conforme a [REV-05](REVIEW.md). A escolha de modelos e a orquestração permanecem na ARQ-06.
+Permitir alteração ou cancelamento. Impedir a execução de versões canceladas, substituídas ou expiradas. Registrar a versão confirmada e o resultado para auditoria. A prévia não altera saldos nem mantém bloqueios enquanto o usuário decide. Preservar as operações manuais e os cálculos determinísticos sem o provedor de IA conforme a [REV-05](REVIEW.md). A escolha de modelos e a orquestração permanecem na ARQ-06.
 
 ### Exemplo · Replanejamento de viagem
 
 O usuário pede para transferir R$ 300 do limite de passagens para passeios. Planning mostra passagens de R$ 5.000 para R$ 4.700 e passeios de R$ 1.000 para R$ 1.300. O orçamento total continua em R$ 11.000 e o saldo bancário permanece igual. Se alguém alterar um desses limites antes da confirmação, recalcular e solicitar nova confirmação dos valores atualizados.
+
+## ARQ-05.28 — Como preparar o motor para investimentos e financiamentos futuros?
+
+**Pendente de aprovação.** A [FEATURE 10](../features/FEATURE-10.md) e a [FEATURE 11](../features/FEATURE-11.md) continuam adiadas. Na V1.0, parcelas de financiamentos podem ser registradas como compromissos comuns. A questão é quanto definir agora sobre a ligação futura desses produtos com o motor.
+
+| Opção | Preparação na V1.0 | Consequência |
+|---|---|---|
+| A · Adiar o detalhamento | Manter a referência genérica da operação ao produto e decidir os critérios de integração ao iniciar cada funcionalidade. | Menos decisões antecipadas. Exige revisar depois como vincular pagamentos históricos a contratos e ativos. |
+| B · Documentar regras de integração | Definir agora como preservar identidade, origem e efeitos financeiros ao incorporar produtos futuros. Deixar modelos e cálculos especializados para as respectivas funcionalidades. | Reduz o risco de duplicar movimentos na transição. Exige verificar os critérios com exemplos de ambos os produtos. |
+
+### Recomendação para validação
+
+**Opção B.** Reutilizar a [operação financeira e suas partidas](../adr/ADR-015.md) e os [componentes financeiros](../adr/ADR-038.md). Preservar os identificadores das operações e baixas, datas, valores, moedas e taxas liquidadas. Vincular fatos existentes após validação, sem recriar pagamentos. Manter cálculos específicos de contratos e posições fora do núcleo comum. Não antecipar tabelas, serviços ou funcionalidades na V1.0.
+
+- **Financiamento futuro.** Uma parcela de R$ 1.000 já paga poderá ser vinculada ao contrato. Se comprovados R$ 800 de principal e R$ 200 de juros, a decomposição deve preservar uma única saída de R$ 1.000. Eventuais correções contábeis seguem o [ADR-024](../adr/ADR-024.md).
+- **Investimento futuro.** Uma compra de dez unidades por R$ 50 cada, sem taxas, gera uma saída de R$ 500 na conta de origem. Uma cotação posterior de R$ 55 por unidade altera a avaliação da posição para R$ 550 sem produzir uma entrada de caixa de R$ 50.
 
 ## Diretrizes de entrada
 

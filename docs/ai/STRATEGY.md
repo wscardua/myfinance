@@ -1,6 +1,6 @@
 # IA e personalização
 
-**Diretrizes preliminares · ARQ-06 e ARQ-07 pendentes** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Diretrizes preliminares · ARQ-06 e ARQ-07 pendentes** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
 
 A ARQ-06 e a ARQ-07 ainda precisam ser detalhadas e aprovadas.
 
@@ -130,7 +130,7 @@ Evitar custos desnecessários com inferência.
 - detect_spending_anomalies
 - prepare_transaction
 
-A IA consumirá serviços autorizados do domínio.
+A IA consumirá serviços autorizados do domínio. O [ADR-046](../adr/ADR-046.md) define a preparação de ações financeiras. O servidor calcula a prévia e revalida a versão confirmada pelo usuário antes de executar. Os nomes das ferramentas continuam conceituais.
 
 Não permitir acesso arbitrário do LLM ao banco.
 Não permitir execução irrestrita de SQL pelo LLM.
