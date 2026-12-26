@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.43 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.44 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -94,6 +94,7 @@
 | Outbox | Registro transacional de eventos para entrega posterior. |
 | [Orquestração híbrida](adr/ADR-056.md) | Coordenação de fluxos determinísticos, análises especializadas e etapas propostas por um modelo. O servidor valida e limita cada chamada. |
 | [Roteamento por tarefa](adr/ADR-057.md) | Seleção de um modelo avaliado e autorizado para a tarefa e os dados, considerando capacidades, qualidade, disponibilidade, latência e orçamento. |
+| [Caso de avaliação versionado](adr/ADR-058.md) | Entrada, contexto e critérios esperados identificados por versão para comparar modelos ou detectar regressões na mesma tarefa. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
 | RAG | Geração de uma resposta a partir de trechos autorizados, com referências à origem. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |

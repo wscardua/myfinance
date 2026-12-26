@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 e ARQ-06.02 aprovadas · ARQ-06.03 pendente** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.03 aprovadas · ARQ-06.04 pendente** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -52,14 +52,14 @@ Para extrair os campos de uma despesa digitada, a rota pode exigir saída estrut
 
 ## ARQ-06.03 — Que evidências habilitam um modelo para uma tarefa?
 
-**Pendente de aprovação.** O [ADR-057](../adr/ADR-057.md) exige modelos avaliados por tarefa, inclusive nas rotas alternativas. A decisão agora é como demonstrar essa aptidão. As duas opções exigem verificar capacidades, disponibilidade, condições de privacidade, limites e preços oficiais antes da escolha concreta.
+O [ADR-057](../adr/ADR-057.md) exige modelos avaliados por tarefa, inclusive nas rotas alternativas. A decisão agora é como demonstrar essa aptidão. As duas opções exigem verificar capacidades, disponibilidade, condições de privacidade, limites e preços oficiais antes da escolha concreta.
 
 | Opção | Avaliação | Consequência |
 |---|---|---|
 | A · Revisão manual por tarefa | Revisar exemplos representativos e registrar o parecer para cada combinação de modelo e tarefa. | Menor preparação inicial. Mudanças nos exemplos e no julgamento dificultam comparar revisões. |
 | B · Conjunto de casos versionado por tarefa | Repetir casos e critérios comuns entre candidatos, com verificações automáticas e revisão humana das respostas abertas. | Permite detectar regressões e comparar consumo. Exige manter os casos e controlar o custo das avaliações. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-058](../adr/ADR-058.md)
 
 **Opção B.** Começar com casos sintéticos em português brasileiro, incluindo pedidos incompletos e ambiguidades. Definir critérios de aceitação por tarefa antes das medições. Separar falhas que bloqueiam a habilitação de métricas usadas para comparar candidatos aprovados.
 
@@ -71,7 +71,30 @@ Para extrair os campos de uma despesa digitada, a rota pode exigir saída estrut
 
 Uma falha crítica de autorização, alteração indevida de valores ou execução sem confirmação bloqueia a rota afetada até correção e nova avaliação. O servidor mantém os controles mesmo quando o modelo passa nos testes. Comparar qualidade, latência e custo por tarefa concluída, incluindo repetições. Registrar versões de casos, modelo, prompt, ferramentas e política. Reavaliar as tarefas afetadas por mudanças relevantes.
 
-A proposta trata do método. Nenhum benchmark foi executado e nenhum modelo generativo foi habilitado nesta revisão.
+O método aprovado combina verificações automáticas e revisão humana, com orçamento próprio para avaliações. Exposição de dados privados e falhas críticas nos contratos das ferramentas também bloqueiam a rota. Nenhum benchmark foi executado e nenhum modelo generativo foi habilitado nesta revisão.
+
+## ARQ-06.04 — Como decidir se uma rota atingiu a qualidade necessária?
+
+**Pendente de aprovação.** O [ADR-058](../adr/ADR-058.md) já estabelece os bloqueios por falhas críticas. As duas opções preservam esses bloqueios e os limites obrigatórios de privacidade, capacidade e orçamento do [ADR-057](../adr/ADR-057.md). A escolha trata dos demais critérios de qualidade de cada tarefa.
+
+| Opção | Regra de aprovação | Consequência |
+|---|---|---|
+| A · Nota ponderada por tarefa | Combinar as métricas de qualidade com pesos definidos antes do teste e exigir uma nota mínima. | Facilita ordenar candidatos, mas um bom resultado em casos simples pode esconder dificuldades com ambiguidades. |
+| B · Mínimos independentes por tarefa | Exigir que cada dimensão obrigatória atinja seu mínimo e comparar custo e latência entre os candidatos aptos. | Evita compensar uma deficiência relevante com outra métrica. Exige definir amostras e critérios por dimensão. |
+
+### Recomendação para validação
+
+**Opção B.** Versionar os critérios antes da avaliação. Para cada tarefa, indicar casos obrigatórios, quantidade mínima de evidências e como medir cada dimensão. Considerar inconclusiva uma avaliação sem evidência suficiente e não habilitar a nova rota até completar a verificação. Um candidato pode ser aprovado para uma tarefa e permanecer indisponível em outra.
+
+| Tarefa | Dimensões propostas |
+|---|---|
+| Extrair despesas | Preenchimento correto de campos e tratamento de pedidos ambíguos. |
+| Explicar projeções | Clareza, cobertura das premissas e distinção entre previsão e realização. |
+| Responder sobre documentos | Fundamentação em trechos autorizados, qualidade das referências e reconhecimento de evidência insuficiente. |
+
+Em um exemplo hipotético, um candidato extrai bem despesas com todos os dados, mas pede esclarecimentos com pouca frequência quando há várias contas possíveis. Se ficar abaixo do mínimo para ambiguidades, a opção B impede sua habilitação nessa tarefa mesmo com média alta. Uma violação de autorização já o bloquearia em ambas as opções.
+
+Os valores mínimos, os tamanhos de amostra e os modelos concretos permanecem em aberto. O resultado da avaliação indica aptidão por tarefa. A autorização de cada chamada continua a cargo do servidor.
 
 ## Pauta proposta para as próximas decisões
 
