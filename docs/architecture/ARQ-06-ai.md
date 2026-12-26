@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.04 aprovadas · ARQ-06.05 pendente** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.05 aprovadas · ARQ-06.06 pendente** · v1.5 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -98,22 +98,43 @@ Os valores mínimos, os tamanhos de amostra e os modelos concretos permanecem em
 
 ## ARQ-06.05 — Quando uma rota aprovada pode receber solicitações em produção?
 
-**Pendente de aprovação.** O [ADR-059](../adr/ADR-059.md) define aptidão por tarefa. A decisão agora é como ativar a configuração avaliada. As duas opções mantêm a validação de permissões, capacidades e orçamento a cada chamada conforme o [ADR-057](../adr/ADR-057.md).
+O [ADR-059](../adr/ADR-059.md) define aptidão por tarefa. A decisão agora é como ativar a configuração avaliada. As duas opções mantêm a validação de permissões, capacidades e orçamento a cada chamada conforme o [ADR-057](../adr/ADR-057.md).
 
 | Opção | Habilitação | Consequência |
 |---|---|---|
 | A · Automática | A aprovação torna a versão elegível para uso imediato conforme a política de roteamento vigente. | Menos etapas operacionais. Uma nova versão pode começar a receber pedidos antes da revisão do impacto em produção. |
 | B · Ativação explícita | Um administrador autorizado revisa a evidência e ativa a versão para a tarefa e o ambiente escolhidos. | Permite controlar a entrada em produção e auditar a decisão. Exige uma etapa administrativa por mudança. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-060](../adr/ADR-060.md)
 
-**Opção B.** Separar o resultado da avaliação do estado de ativação. Na [FEATURE 31](../features/FEATURE-31.md), apresentar o modelo, a revisão conhecida, a tarefa, as versões avaliadas, os resultados e os limites aplicáveis. Antes de ativar, revalidar a aptidão da configuração exata e registrar responsável, instante, ambiente e versão da política. Uma ativação não concede acesso a novos dados.
+**Opção B.** Separar o resultado da avaliação do estado de ativação. Na [FEATURE 31](../features/FEATURE-31.md), apresentar o modelo, a revisão conhecida, a tarefa, as versões avaliadas, os resultados e os limites aplicáveis. Antes de ativar, revalidar a aptidão da configuração exata e registrar responsável, instante, ambiente, tarefa, modelo e revisão disponível, versão da política, configurações anterior e nova, justificativa e referência à avaliação. Uma ativação não concede acesso a novos dados.
 
 Bloquear imediatamente uma rota suspensa, inclusive como alternativa. Permitir retorno à versão anterior somente se ainda estiver aprovada, autorizada e compatível. Sem alternativa elegível, preservar os resultados determinísticos e informar a limitação. Uma ativação administrativa não substitui a [confirmação de ações financeiras](../adr/ADR-046.md).
 
 ### Exemplo proposto
 
 Uma nova versão foi aprovada para classificar despesas, mas a avaliação de explicações de projeções ficou inconclusiva. O administrador pode ativar apenas a classificação. A explicação continua na versão anterior se ainda for elegível. Sem essa versão, Planning continua fornecendo a projeção calculada.
+
+## ARQ-06.06 — Como controlar o orçamento de inferência em chamadas simultâneas?
+
+**Pendente de aprovação.** O [ADR-057](../adr/ADR-057.md) exige verificar o orçamento a cada tentativa. O [ADR-060](../adr/ADR-060.md) exige uma rota ativa. A questão é como considerar chamadas em andamento quando várias solicitações disputam o mesmo limite de processamento.
+
+| Opção | Controle | Consequência |
+|---|---|---|
+| A · Conferência antes e registro depois | Conferir a estimativa contra o consumo registrado e contabilizar o uso após a resposta. | Menos escritas. Solicitações simultâneas podem considerar disponível a mesma parcela de orçamento. |
+| B · Reserva prévia e acerto pelo uso | Comprometer atomicamente uma estimativa por tentativa antes do envio e ajustar após conhecer o consumo. | Evita autorizar duas vezes o mesmo saldo estimado. Exige tratar falhas, respostas tardias e consumo desconhecido. |
+
+### Recomendação para validação
+
+**Opção B.** Conferir os limites aplicáveis à execução e ao workspace, incluindo consumo confirmado e reservas pendentes. Estimar o custo com a entrada, a saída máxima permitida e a política de preços aplicável. Usar uma transação curta no PostgreSQL e encerrá-la antes da chamada externa. Este controle operacional é independente das reservas financeiras do usuário.
+
+Identificar cada tentativa. Registrar seu consumo uma única vez, liberar a sobra e contabilizar eventual excesso. Em caso de falha comprovadamente anterior ao envio, liberar a reserva. Se o provedor puder ter processado o pedido, manter a estimativa pendente de conciliação. Qualquer nova tentativa ou troca de rota passa pelos mesmos controles. Preservar o orçamento separado de [avaliações](../adr/ADR-058.md).
+
+### Exemplo hipotético
+
+Com 10 unidades de orçamento restantes, dois pedidos simultâneos estimados em 7 unidades cada passariam na opção A se ambos consultassem o saldo antes da primeira resposta. Na opção B, o primeiro reserva 7 e restam 3. Se o consumo confirmado for 3, a liberação de 4 deixa 7 disponíveis para uma nova verificação do segundo pedido.
+
+A reserva controla a admissão de chamadas com base em estimativas. A cobrança final pode divergir. Valores, períodos de renovação e tratamento de pendências prolongadas continuam em aberto.
 
 ## Pauta proposta para as próximas decisões
 

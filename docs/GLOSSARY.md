@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.45 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.46 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -96,6 +96,7 @@
 | [Roteamento por tarefa](adr/ADR-057.md) | Seleção de um modelo avaliado e autorizado para a tarefa e os dados, considerando capacidades, qualidade, disponibilidade, latência e orçamento. |
 | [Caso de avaliação versionado](adr/ADR-058.md) | Entrada, contexto e critérios esperados identificados por versão para comparar modelos ou detectar regressões na mesma tarefa. |
 | [Aptidão por tarefa](adr/ADR-059.md) | Resultado de uma avaliação que comprova todos os mínimos obrigatórios para uma configuração e tarefa específicas. A ativação em produção e a autorização de cada chamada são verificações distintas. |
+| [Ativação de rota de IA](adr/ADR-060.md) | Ato administrativo que permite ao roteador considerar uma configuração aprovada para determinada tarefa e ambiente. Cada chamada continua sujeita às permissões e aos limites vigentes. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
 | RAG | Geração de uma resposta a partir de trechos autorizados, com referências à origem. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |

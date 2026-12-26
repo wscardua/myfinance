@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - Usuários.
@@ -9,6 +9,7 @@
 - Moedas e fontes cambiais.
 - Provedores e modelos de IA.
 - Catálogo de modelos.
+- [Ativação explícita por tarefa e ambiente](../adr/ADR-060.md), independente da aprovação técnica. Revisão das evidências, suspensão, retorno a versões elegíveis e histórico auditável das mudanças.
 - Configuração versionada de [mínimos por tarefa](../adr/ADR-059.md) e acompanhamento dos estados de avaliação, sem flexibilizar controles críticos.
 - [Avaliação por tarefa](../adr/ADR-058.md) com casos versionados, bloqueios por falhas críticas e orçamento próprio para benchmarks.
 - Versionamento de prompts.
