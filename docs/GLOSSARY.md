@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.9 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.10 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -21,6 +21,9 @@
 | Vencimento | Data limite prevista para cumprir a obrigação. |
 | Liquidação | Efetivação total ou parcial do pagamento ou recebimento. |
 | Estado financeiro | Composição do ciclo de vida, liquidação, vencimento, conciliação e reversão na granularidade aplicável a cada dimensão. |
+| Reversão técnica | Lançamento vinculado que neutraliza efeitos contábeis incorretos sem representar fluxo externo real. |
+| Lançamento substituto | Registro dos efeitos corretos após a reversão de um erro. |
+| Estorno real | Devolução total ou parcial vinculada à operação de origem e reconhecida na data efetiva da devolução. |
 | Conciliação | Associação entre registros internos e evidências externas, com tratamento de divergências. |
 | Moedas | A conta tem uma moeda própria. A operação tem a moeda negociada, a liquidação usa a efetivamente movimentada e a referência permite consolidar o workspace. |
 | Idempotência | Repetir a mesma intenção identificada preserva o efeito original. |

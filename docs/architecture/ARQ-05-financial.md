@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 a ARQ-05.10 aprovadas · ARQ-05.11 pendente** · v1.11 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.11 aprovadas · ARQ-05.12 pendente** · v1.12 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -268,7 +268,7 @@ Identificar os derivados afetados por conta, moeda, categoria, período e depend
 
 ## ARQ-05.11 — Como corrigir registros e representar estornos?
 
-**Pendente de aprovação.** A escolha trata dos efeitos já contabilizados. Rascunhos sem partidas podem ser editados diretamente. Uma alteração puramente descritiva pode ter histórico próprio. Se a mudança alterar conta, valor, moeda ou data de efeito, ela afeta o ledger.
+A escolha trata dos efeitos já contabilizados. Rascunhos sem partidas podem ser editados diretamente. Uma alteração puramente descritiva deve manter histórico auditável. Se a mudança alterar conta, valor, moeda ou data de efeito, ela afeta o ledger.
 
 | Alternativa | Correção de erro de registro | Consequência |
 |---|---|---|
@@ -279,18 +279,37 @@ Identificar os derivados afetados por conta, moeda, categoria, período e depend
 
 Uma compra à vista foi registrada por R$ 500 em 10/01. Em 05/02, surge uma diferença de R$ 50. Os exemplos pressupõem períodos autorizados e ausência de encargos.
 
-| Situação | Tratamento proposto em B | Efeito no caixa de janeiro | Efeito no caixa de fevereiro |
+| Situação | Tratamento aprovado em B | Efeito no caixa de janeiro | Efeito no caixa de fevereiro |
 |---|---|---:|---:|
 | O comprovante confirma que a compra sempre foi de R$ 450 | Reverter os R$ 500 e registrar R$ 450 com efeito em 10/01 e conhecimento em 05/02. | −R$ 450 | R$ 0 |
 | A compra foi de R$ 500 e a loja devolveu R$ 50 em 05/02 | Vincular o reembolso parcial à compra com efeito na data real do crédito. | −R$ 500 | +R$ 50 |
 
 Nos dois casos, o caixa acumulado varia em −R$ 450. A consulta com conhecimento até 31/01 preserva a saída então conhecida de R$ 500. O reembolso real é um novo fato também na opção A.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-024](../adr/ADR-024.md)
 
 **Opção B.** Vincular original, reversão e eventual substituição com motivo, autor e instante de conhecimento. Registrar a correção, os saldos afetados e o evento de outbox atomicamente, aplicando o [ADR-023](../adr/ADR-023.md). Uma duplicata confirmada pode exigir apenas reversão. Não gerar receita fictícia pela compensação técnica.
 
-Validar o valor ainda reversível e a idempotência. Reavaliar baixas e conciliações afetadas sem duplicar fluxos externos. Preservar a consulta detalhada para auditoria e apresentar a operação corrigida de forma agrupada. Bloqueio de períodos e política geral de exclusão permanecem nas questões 05.23 e 05.24.
+Suportar estornos totais, parciais e múltiplos. Validar o valor ainda reversível e a idempotência. Reavaliar baixas e conciliações afetadas sem duplicar fluxos externos. Preservar a consulta detalhada para auditoria e apresentar a operação corrigida de forma agrupada. Bloqueio de períodos e política geral de exclusão permanecem nas questões 05.23 e 05.24.
+
+## ARQ-05.12 — Como conciliar evidências externas com movimentos internos?
+
+**Pendente de aprovação.** A [FEATURE 17](../features/FEATURE-17.md) preserva a origem das linhas importadas. A [FEATURE 18](../features/FEATURE-18.md) compara essas evidências aos movimentos da conta, respeitando as permissões e a granularidade do [ADR-022](../adr/ADR-022.md).
+
+| Alternativa | Vínculo | Consequência |
+|---|---|---|
+| A · Um para um | Cada linha corresponde a um movimento interno. | Validação simples. Pagamentos agrupados ou fracionados ficam pendentes para tratamento excepcional. |
+| B · Alocação por valor | Cada vínculo identifica a linha, o movimento e a parcela conciliada. Vários vínculos permitem composições 1:1, 1:N, N:1 e N:M. | Preserva os registros originais e identifica o residual. Exige impedir alocações concorrentes acima do valor disponível em ambos os lados. |
+
+### Exemplo · Débito agrupado
+
+Um débito bancário de R$ 900 liquida dois pagamentos de R$ 300 e R$ 600 já registrados na mesma conta. Com B, alocar R$ 300 ao primeiro e R$ 600 ao segundo. Após o primeiro vínculo, a linha ainda tem R$ 600 a conciliar. Após o segundo, o residual é zero. A soma coincidente não prova a correspondência. O saldo permanece igual nos dois passos.
+
+### Recomendação para validação
+
+**Opção B.** Permitir todas as cardinalidades pelo mesmo mecanismo, começando a automação por correspondências 1:1 inequívocas. Validar workspace, conta, moeda, direção, valor disponível e identidade da origem. Exigir identificador externo estável e correspondente no movimento para o vínculo automático inicial. Submeter agrupamentos, diferenças e candidatos ambíguos à revisão. Similaridade de data, valor e descrição serve para ordenar sugestões.
+
+Tratar separadamente reimportação, conciliação e lançamento ausente. Reprocessar a mesma evidência identificada deve preservar os vínculos sem duplicá-los. Linhas idênticas sem identificação confiável podem representar compras distintas. Se só existir uma previsão, propor a baixa para confirmação e vincular a evidência ao movimento efetivo. Para transferências próprias, conciliar cada ponta na conta correspondente. Desfazer um vínculo exige histórico e libera o valor alocado. Uma correção financeira segue o [ADR-024](../adr/ADR-024.md).
 
 ## Diretrizes de entrada
 
