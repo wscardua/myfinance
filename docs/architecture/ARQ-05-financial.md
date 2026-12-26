@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Em análise · ARQ-05.01 e ARQ-05.02 aprovadas · ARQ-05.03 pendente** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-05.01 a ARQ-05.03 aprovadas · ARQ-05.04 pendente** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -67,7 +67,7 @@ A decisão mantém o PostgreSQL compartilhado da [ARQ-04](ARQ-04-data.md) e a [R
 
 ## ARQ-05.03 — Como relacionar operações de negócio e partidas?
 
-**Pendente de aprovação.** A decisão trata do modelo conceitual. Os dois desenhos mantêm o ledger unificado e validam o balanceamento de cada lançamento.
+A decisão trata do modelo conceitual. Os dois desenhos mantêm o ledger unificado e validam o balanceamento de cada lançamento.
 
 | Opção | Estrutura | Consequência |
 |---|---|---|
@@ -86,13 +86,37 @@ Hipótese de reconhecimento por competência, sem juros, apenas para comparar as
 
 Com A, três transações podem apontar para o mesmo compromisso. Com B, uma operação reúne os três lançamentos e suas seis partidas. Depois da primeira baixa restam R$ 180 em aberto. A segunda zera a obrigação. A despesa total permanece em R$ 300.
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-015](../adr/ADR-015.md)
+
+Estrutura conceitual aprovada — `FinancialOperation → JournalEntry → Posting`.
 
 **Opção B.** Usar a operação como referência comum para rastrear o ciclo financeiro entre produtos. Cada fato reconhecido gera um lançamento atômico com suas partidas. Uma operação ainda sem efeito reconhecido pode ter zero lançamentos. Cada baixa possui identificação própria para que repetir uma confirmação não duplique seu efeito.
 
 Uma transferência de R$ 500 com tarifa de R$ 5 cobrada no mesmo ato pode gerar um único lançamento com três partidas. A existência de três níveis não exige separar cada componente em um lançamento distinto.
 
 A operação financeira referencia os dados específicos de origem sem replicar o cadastro da fatura ou do compromisso. A modelagem física, as regras de reconhecimento e a alocação de um pagamento entre vários compromissos permanecem abertas.
+
+## ARQ-05.04 — Qual é a fonte oficial do saldo registrado de uma conta?
+
+**Pendente de aprovação.** A decisão define qual registro interno prevalece diante de uma divergência para o mesmo workspace, conta, moeda e instante de corte. A forma de servir consultas pertence à ARQ-05.05.
+
+| Opção | Autoridade | Consequência |
+|---|---|---|
+| A · Saldo persistido na conta | O valor mantido na conta prevalece. Cada alteração deve atualizar o saldo e o ledger atomicamente. | A leitura corrente é direta. Se o histórico divergir, a reconstrução pelas partidas sozinha não garante recuperar o valor considerado oficial. |
+| B · Partidas do ledger | O saldo resulta das partidas dos lançamentos válidos para o corte, incluindo a abertura. | Cada variação pode ser explicada pelo histórico. Qualquer saldo armazenado para leitura deve ser reconstruível e ter seu corte identificado. |
+
+### Exemplo · Divergência interna e conciliação externa
+
+Uma conta bancária de ativo em BRL tem abertura de R$ 1.000, entrada de R$ 500 e saída de R$ 120. Na opção B, os débitos aumentam esse ativo e os créditos o reduzem. O saldo registrado é R$ 1.380. A abertura participa do saldo sem gerar receita.
+
+- Se uma visão interna indicar R$ 1.500, conferir primeiro o corte e os filtros. Confirmada a inconsistência da visão, reconstruí-la a partir das partidas. Criar outra saída de R$ 120 duplicaria o efeito.
+- Se o banco informar R$ 1.370, investigar a diferença de R$ 10 na [conciliação](../features/FEATURE-18.md). Uma tarifa ausente é uma hipótese. Só registrar um novo fato após validar sua origem e descartar duplicidade.
+
+### Recomendação para validação
+
+**Opção B.** Usar o ledger como referência interna do saldo registrado. A aplicação pode manter visões derivadas para consulta. Um valor importado é evidência para conciliação. A existência de uma operação sem partidas, de uma previsão ou de uma simulação não altera o saldo registrado.
+
+Ficam abertas a materialização (05.05), a consulta histórica (05.06), as datas e estados elegíveis (05.07 a 05.09), as correções (05.11), o câmbio (05.17) e a distinção entre saldo livre e comprometido (05.22).
 
 ## Diretrizes de entrada
 

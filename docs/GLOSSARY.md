@@ -1,12 +1,15 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.2 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.3 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
 | Workspace | Espaço financeiro individual ou compartilhado e unidade principal de isolamento. |
 | Conta financeira | Conta ou carteira apresentada ao usuário. |
 | Conta contábil | Classificador interno de débitos e créditos no modelo de partidas dobradas. Pode representar despesa ou obrigação. |
+| Operação financeira (`FinancialOperation`) | Referência de negócio que agrupa zero ou mais lançamentos contábeis. |
+| Lançamento contábil (`JournalEntry`) | Registro balanceado de um fato reconhecido, persistido atomicamente com duas ou mais partidas. |
+| Partida (`Posting`) | Débito ou crédito individual com conta contábil, valor e moeda. |
 | Ledger | Livro lógico único por workspace que reúne as partidas dos produtos financeiros. Cada recurso preserva suas permissões de acesso. |
 | Competência | Período ao qual se atribui o fato econômico. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
