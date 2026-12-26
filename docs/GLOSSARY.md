@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.49 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.50 · 26/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -100,6 +100,7 @@
 | [Reserva de orçamento de inferência](adr/ADR-061.md) | Estimativa comprometida antes de uma chamada de IA e ajustada pelo consumo apurado. Uma tentativa de custo desconhecido permanece pendente. Não movimenta o patrimônio do usuário. |
 | [Conciliação de consumo de IA](adr/ADR-062.md) | Verificação do custo de uma tentativa pendente com evidências individuais. Ajusta a reserva uma única vez e encaminha divergências para revisão. |
 | [Perfil de execução de IA](adr/ADR-063.md) | Conjunto versionado de limites aplicáveis a um tipo de tarefa. Subtarefas compartilham o orçamento e o prazo do pedido principal. |
+| [Catálogo de ferramentas de IA](adr/ADR-064.md) | Registro versionado em Intelligence das ferramentas, contratos, permissões, limites e efeitos que orientam a seleção em cada etapa. Também chamado Tool Registry. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
 | RAG | Geração de uma resposta a partir de trechos autorizados, com referências à origem. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |

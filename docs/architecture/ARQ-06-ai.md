@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Em análise · ARQ-06.01 a ARQ-06.08 aprovadas · ARQ-06.09 pendente** · v1.8 · 26/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-06.01 a ARQ-06.09 aprovadas · ARQ-06.10 pendente** · v1.9 · 26/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -182,22 +182,41 @@ A [FEATURE 31](../features/FEATURE-31.md) administra os perfis versionados. Moni
 
 ## ARQ-06.09 — Quais ferramentas apresentar ao modelo em cada tarefa?
 
-**Pendente de aprovação.** O [ADR-056](../adr/ADR-056.md) exige controle pelo servidor. As duas opções usam contratos públicos dos domínios, limitam as ferramentas pela finalidade e pelas permissões e revalidam parâmetros, workspace e recursos em cada chamada. A escolha é quando determinar o conjunto apresentado ao modelo.
+O [ADR-056](../adr/ADR-056.md) exige controle pelo servidor. As duas opções usam contratos públicos dos domínios, limitam as ferramentas pela finalidade e pelas permissões e revalidam parâmetros, workspace e recursos em cada chamada. A escolha é quando determinar o conjunto apresentado ao modelo.
 
 | Opção | Seleção | Consequências |
 |---|---|---|
 | A · Lista por fluxo | Definir as ferramentas previstas para o fluxo e filtrar pelas permissões vigentes. | Facilita testar sequências conhecidas, mas pode apresentar ferramentas desnecessárias em algumas etapas. |
 | B · Seleção por etapa | Partir de um catálogo versionado e apresentar apenas as ferramentas necessárias e autorizadas para a etapa atual. | Reduz o contexto enviado ao modelo e restringe as escolhas. Exige manter as regras de seleção e testar transições. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-064](../adr/ADR-064.md)
 
-**Opção B.** Manter o catálogo no backend modular. Cada entrada descreve finalidade, domínio responsável, versão, entradas e saídas permitidas, permissões e tipo de efeito. Intelligence seleciona as ferramentas aplicáveis à etapa. O servidor rejeita chamadas fora do conjunto permitido e verifica novamente a autorização no domínio responsável, mesmo que a ferramenta tenha sido apresentada antes.
+**Opção B.** Manter o catálogo no backend modular. Cada entrada descreve finalidade, domínio responsável, versão, entradas e saídas permitidas, permissões e tipo de efeito. Registrar também identificador, nome, limites, regras de validação e situação. Intelligence seleciona as ferramentas ativas aplicáveis à etapa. O servidor rejeita chamadas fora do conjunto permitido e verifica novamente a autorização no domínio responsável, mesmo que a ferramenta tenha sido apresentada antes.
 
 Distinguir consultas, simulações e preparação de propostas. Preservar os [limites de execução](../adr/ADR-063.md) durante as transições. A efetivação de uma mudança financeira segue a [confirmação versionada](../adr/ADR-046.md) pelo usuário e fica fora das ferramentas que o modelo pode acionar diretamente.
 
 ### Exemplo proposto
 
 Ao perguntar “Quanto tenho livre até sexta?”, o usuário precisa de uma consulta a Financial. Se depois pedir uma simulação de reserva de R$ 500 para a viagem, o servidor pode disponibilizar a simulação de Planning após validar o projeto. Se o acesso ao projeto foi revogado, a simulação deve ser bloqueada. Uma solicitação para efetivar a reserva inicia o fluxo de prévia e confirmação.
+
+## ARQ-06.10 — Como validar entradas e resultados das ferramentas?
+
+**Pendente de aprovação.** O [ADR-064](../adr/ADR-064.md) exige contratos versionados e revalidação por chamada. Em ambas as alternativas, o servidor obtém identidade e workspace do contexto autenticado, o domínio valida permissões e regras de negócio e o modelo recebe somente informações autorizadas para a finalidade.
+
+| Opção | Validação | Consequência |
+|---|---|---|
+| A · Por ferramenta | Cada integração implementa as verificações de formato na entrada e na saída. | Oferece flexibilidade local. Exige repetir verificações e manter o comportamento consistente entre ferramentas. |
+| B · Validação comum e regras por domínio | Intelligence aplica um esquema versionado de entrada e saída por ferramenta. O domínio responsável valida a operação e seus efeitos. | Uniformiza formatos e erros. Exige manter os esquemas compatíveis com os contratos públicos. |
+
+### Recomendação para validação
+
+**Opção B.** Validar campos obrigatórios, tipos, limites e formatos antes de chamar o domínio. Recusar campos não previstos e impedir que parâmetros do modelo substituam identidade ou permissões. Solicitar esclarecimento quando faltar um dado essencial ou houver ambiguidade. Preservar as [representações decimais e datas civis](ARQ-03-grpc.md).
+
+Antes de encaminhar o resultado ao modelo, verificar a versão e os campos retornados. Aplicar as restrições de dados da [rota](../adr/ADR-057.md). Em caso de incompatibilidade, interromper a etapa e informar a limitação sem expor conteúdo bruto nem inventar valores. Respeitar os [limites da execução](../adr/ADR-063.md) em eventuais novas tentativas.
+
+### Exemplo proposto
+
+Ao preparar uma despesa de R$ 187,53, validar o valor decimal e a moeda. Se duas contas autorizadas corresponderem ao pedido, solicitar a escolha do usuário. Se o resultado do serviço omitir a moeda obrigatória, interromper a preparação e não apresentar uma prévia incompleta. Uma resposta válida continua sujeita ao [ADR-046](../adr/ADR-046.md).
 
 ## Pauta proposta para as próximas decisões
 

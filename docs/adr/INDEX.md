@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**63 ADRs consolidados** · v1.53 · 26/12/2026 · [Índice](../INDEX.md)
+**64 ADRs consolidados** · v1.54 · 26/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questões ARQ-06.01 a ARQ-06.08. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questões ARQ-06.01 a ARQ-06.09. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -67,3 +67,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questõe
 - [ADR-061 — Reserva prévia do orçamento de inferência por tentativa](ADR-061.md) · ARQ-06.06
 - [ADR-062 — Conciliação automática do consumo de IA com revisão de exceções](ADR-062.md) · ARQ-06.07
 - [ADR-063 — Limites de execução de IA por tarefa](ADR-063.md) · ARQ-06.08
+- [ADR-064 — Catálogo de ferramentas de IA com seleção por etapa](ADR-064.md) · ARQ-06.09

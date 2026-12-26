@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -11,7 +11,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Comparação de alternativas.
 - Recomendações personalizadas.
 - Preparação de ações com [prévia versionada e confirmação explícita](../adr/ADR-046.md).
-- Acesso controlado aos serviços financeiros e documentais.
+- Acesso aos serviços financeiros e documentais por [ferramentas selecionadas a cada etapa](../adr/ADR-064.md), com revalidação no servidor.
 
 O assistente deverá estar integrado à experiência do aplicativo. A [orquestração híbrida](../adr/ADR-056.md) permite combinar consultas e simulações autorizadas e informar resultados parciais quando uma etapa falhar.
 

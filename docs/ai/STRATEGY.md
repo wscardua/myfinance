@@ -1,8 +1,8 @@
 # IA e personalização
 
-**Diretrizes preliminares · ARQ-06 em análise e ARQ-07 pendente** · v1.10 · 26/12/2026 · [Índice](../INDEX.md)
+**Diretrizes preliminares · ARQ-06 em análise e ARQ-07 pendente** · v1.11 · 26/12/2026 · [Índice](../INDEX.md)
 
-A [orquestração híbrida](../adr/ADR-056.md) foi aprovada. O [roteamento por tarefa](../adr/ADR-057.md) foi aprovado. O [ADR-058](../adr/ADR-058.md) define a avaliação por casos versionados. O [ADR-059](../adr/ADR-059.md) exige mínimos independentes por tarefa. O [ADR-060](../adr/ADR-060.md) separa aptidão técnica e ativação em produção. O [ADR-061](../adr/ADR-061.md) define a reserva prévia do orçamento de inferência. O [ADR-062](../adr/ADR-062.md) define a conciliação de consumo pendente. O [ADR-063](../adr/ADR-063.md) define limites por tarefa. A [ARQ-06.09](../architecture/ARQ-06-ai.md) discute a seleção das ferramentas. A ARQ-07 detalhará memória e personalização. As diretrizes a seguir orientam a análise.
+A [orquestração híbrida](../adr/ADR-056.md) foi aprovada. O [roteamento por tarefa](../adr/ADR-057.md) foi aprovado. O [ADR-058](../adr/ADR-058.md) define a avaliação por casos versionados. O [ADR-059](../adr/ADR-059.md) exige mínimos independentes por tarefa. O [ADR-060](../adr/ADR-060.md) separa aptidão técnica e ativação em produção. O [ADR-061](../adr/ADR-061.md) define a reserva prévia do orçamento de inferência. O [ADR-062](../adr/ADR-062.md) define a conciliação de consumo pendente. O [ADR-063](../adr/ADR-063.md) define limites por tarefa. O [ADR-064](../adr/ADR-064.md) define a seleção das ferramentas por etapa. A [ARQ-06.10](../architecture/ARQ-06-ai.md) discute a validação de entradas e resultados. A ARQ-07 detalhará memória e personalização. As diretrizes a seguir orientam a análise.
 
 ## 11.1. Provedores
 
@@ -73,13 +73,13 @@ O custo total self-hosted deverá ser comparado com APIs externas.
 - LLM Router.
 - Context Manager.
 - Memory Manager.
-- Tool Registry.
+- [Tool Registry](../adr/ADR-064.md).
 - RAG Engine.
 - Insight Engine.
 - AI Governance.
 - Evaluation Engine.
 
-Esses componentes não precisam ser microsserviços. A coordenação e o roteamento em Intelligence e a avaliação por tarefa foram aprovados. A lista de componentes e seus nomes permanecem propostas.
+Esses componentes não precisam ser microsserviços. A orquestração, o roteamento, a avaliação por tarefa e o catálogo de ferramentas foram aprovados. Os demais componentes permanecem propostos.
 
 ## 11.4. Uso inteligente de recursos
 
