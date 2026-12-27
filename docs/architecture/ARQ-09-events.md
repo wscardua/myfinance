@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.25 aprovadas · ARQ-09.26 pendente** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.26 aprovadas · ARQ-09.27 pendente** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -398,18 +398,33 @@ A entrada em revisão não reinicia a tarefa nem amplia o orçamento. Qualquer n
 
 ## ARQ-09.26 — Qual parte de uma tarefa reprocessar após revisão administrativa?
 
-**Pendente de aprovação.** Uma coleta diária de dez criptoativos terminou em FAILED. O sistema confirmou nove preços, mas a fonte recusou a consulta do décimo ativo. Após a correção da causa, o administrador autorizado solicita o reprocessamento. Como representar o trabalho adicional sem modificar a execução original?
+Uma coleta diária de dez criptoativos terminou em FAILED. O sistema confirmou nove preços, mas a fonte recusou a consulta do décimo ativo. Após a correção da causa, o administrador autorizado solicita o reprocessamento. Como representar o trabalho adicional sem modificar a execução original?
 
 | Opção | Escopo da nova execução | Consequência |
 |---|---|---|
 | A · Etapa completa | Reexecutar a etapa de coleta inteira, respeitando a idempotência e os limites do provedor. | Simplifica a seleção das entradas, mas pode repetir consultas já atendidas e consumir cota. |
 | B · Unidades afetadas e dependências | Revalidar os resultados anteriores e refazer apenas as unidades pendentes ou incompatíveis e as etapas que dependem delas. | Pode reduzir consumo e tempo de processamento, mas exige comprovar a compatibilidade dos resultados reutilizados. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-169](../adr/ADR-169.md)
 
 **Opção B.** Para [lotes divisíveis](../adr/ADR-160.md), mostrar o escopo antes de autorizar uma nova execução vinculada à [revisão](../adr/ADR-168.md). Preservar o histórico, as datas de referência e os efeitos confirmados. Revalidar acesso, versões, [pontos de retomada](../adr/ADR-153.md), prazo e orçamento. Se o impacto não puder ser delimitado, exigir revisão do escopo antes de ampliar o reprocessamento.
 
 Manter indivisíveis as operações atômicas. Não reenviar chamadas externas de [resultado incerto](../adr/ADR-149.md) sem as garantias exigidas. Para [cotações](../adr/ADR-087.md), usar o preço da data correspondente e sinalizar a lacuna se ele estiver indisponível.
+
+## ARQ-09.27 — Como recuperar várias tarefas após uma falha comum?
+
+**Pendente de aprovação.** Após uma indisponibilidade do provedor de cotações, várias execuções da mesma rotina esgotaram as tentativas. A integração voltou a funcionar, mas algumas datas já foram recuperadas por outras coletas. Como autorizar a recuperação das pendências restantes?
+
+| Opção | Autorização | Consequência |
+|---|---|---|
+| A · Individual | Revisar e autorizar separadamente cada tarefa afetada. | Facilita examinar cada caso, mas exige repetir a revisão quando muitas tarefas têm a mesma causa. |
+| B · Em lote com escopo explícito | Apresentar uma prévia das tarefas elegíveis de uma mesma rotina e causa confirmada, com seleção explícita e validação individual. | Reduz trabalho administrativo repetido, mas exige impedir a inclusão de novos casos e controlar a carga sobre o provedor. |
+
+### Recomendação para validação
+
+**Opção B.** Permitir autorização conjunta apenas dentro do mesmo escopo de permissão. Fixar as tarefas e unidades selecionadas na prévia. Excluir itens já resolvidos, sem autorização ou com [resultado externo incerto](../adr/ADR-149.md) ainda sem garantia de reenvio. Falhas posteriores à seleção exigem outra revisão.
+
+Revalidar cada item antes de iniciar a [nova execução vinculada](../adr/ADR-169.md). Processar em [lotes limitados](../adr/ADR-159.md), respeitar o [circuit breaker](../adr/ADR-150.md) e registrar o resultado por tarefa. Preservar as exigências de confirmação financeira e as regras próprias de cada domínio.
 
 ## Pauta proposta para as próximas decisões
 
