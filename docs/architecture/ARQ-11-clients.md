@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.33 aprovadas · ARQ-11.34 pendente** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.34 aprovadas · ARQ-11.35 pendente** · v1.34 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -472,16 +472,31 @@ Durante o compartilhamento de tela, o usuário abre uma despesa para corrigir a 
 
 ## ARQ-11.34 — Como proteger descrições e observações com a privacidade ativa?
 
-**Pendente de aprovação.** Uma despesa tem a observação “Entrada de R$ 2.000,00 para a reforma”. Mesmo com o [valor estruturado oculto](../adr/ADR-268.md), a observação revela o montante. Como tratar textos livres de lançamentos nas consultas e nos formulários?
+Uma despesa tem a observação “Entrada de R$ 2.000,00 para a reforma”. Mesmo com o [valor estruturado oculto](../adr/ADR-268.md), a observação revela o montante. Como tratar textos livres de lançamentos nas consultas e nos formulários?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Manter o texto visível | Ocultar apenas os campos monetários estruturados e avisar que descrições e observações podem conter valores. | Facilita identificar lançamentos, mas expõe números e detalhes pessoais escritos no texto. |
 | B · Ocultar o texto inteiro | Ocultar descrições e observações por padrão e permitir revelar apenas o campo escolhido. | Protege também valores por extenso e informações pessoais, mas exige uma ação adicional para identificar lançamentos semelhantes. |
 
+### Decisão aprovada · [ADR-269](../adr/ADR-269.md)
+
+**Opção B.** Ocultar integralmente descrições e observações em consultas e formulários. Revelar apenas o campo escolhido daquele lançamento. Oferecer “Mostrar descrição” ou “Mostrar observação” por teclado ou clique. Manter o texto oculto também nos detalhes por foco e para leitores de tela até a escolha explícita. Encerrar a exibição ao sair da tela ou fechar o formulário. Manter independentes os controles de texto e de valores. Anexos e documentos originais ficam para avaliação separada.
+
+## ARQ-11.35 — Como apresentar os anexos de um lançamento com a privacidade ativa?
+
+**Pendente de aprovação.** O usuário abre uma despesa durante uma reunião. O nome de um comprovante inclui o beneficiário e o valor pago. Como listar os anexos sem expor o conteúdo dos arquivos?
+
+Em ambas as opções, respeitar a [autorização independente por documento](../adr/ADR-174.md). Listar e contar apenas anexos autorizados. Ocultar miniaturas e trechos extraídos. A abertura do documento original fica para decisão separada.
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Exibir os nomes | Mostrar os nomes originais sem prévias. | Facilita identificar o arquivo, mas o nome pode revelar informações pessoais ou valores. |
+| B · Usar rótulos genéricos | Mostrar “Anexo 1”, “Anexo 2” e permitir revelar cada nome individualmente. | Protege os nomes durante a navegação, mas exige uma ação adicional para diferenciar arquivos. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer “Mostrar descrição” ou “Mostrar observação” por teclado ou clique. Manter o texto oculto também nos detalhes por foco e para leitores de tela até a escolha explícita. Encerrar a exibição ao sair da tela ou fechar o formulário. Manter independentes os controles de texto e de valores. Anexos e documentos originais ficam para avaliação separada.
+**Opção B.** Oferecer “Mostrar nome” por clique ou teclado sem abrir o arquivo. Aplicar a proteção também aos leitores de tela e às dicas por foco ou ponteiro. Voltar a ocultar o nome ao sair da tela ou fechar o formulário, como nas [descrições e observações](../adr/ADR-269.md).
 
 ## Pauta proposta
 

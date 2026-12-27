@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.83 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.84 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -27,6 +27,7 @@
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [A cada troca de workspace](../adr/ADR-267.md), ocultar os valores antes de exibir ou anunciar o destino. Ao cancelar a troca, manter a visibilidade da origem.
 - [Mostrar valores neste formulário](../adr/ADR-268.md) sem alterar a ocultação global. Proteger também a leitura por tecnologias assistivas e encerrar a exibição local ao fechar o formulário.
+- [Ocultar descrições e observações de lançamentos](../adr/ADR-269.md) com a privacidade ativa em consultas e formulários. Revelar apenas o campo escolhido por clique ou teclado, independentemente dos valores. Encerrar a exibição ao sair da tela ou fechar o formulário.
 - Permitir [expandir grupos de forma independente](../adr/ADR-247.md), inclusive pelo teclado. Manter atalhos e rodapé visíveis durante a rolagem central e indicar o grupo da tela ativa mesmo quando recolhido.
 - [Guardar no dispositivo o estado da barra e de cada grupo](../adr/ADR-248.md) por usuário e workspace. Restaurar após autenticação e validação do espaço, respeitando as permissões atuais e sem armazenar dados financeiros.
 - [Alterações não salvas](../adr/ADR-250.md). Identificar origem e destino e permitir salvar na origem e trocar, descartar e trocar ou continuar editando. Se o usuário optar por salvar, aguardar o sucesso confirmado pelo servidor. Em erro ou dúvida, suspender a troca e preservar apenas o preenchimento autorizado.
