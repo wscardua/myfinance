@@ -1,6 +1,6 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo preliminar** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
 
@@ -11,6 +11,8 @@ A [transferência voluntária do projeto](../adr/ADR-184.md) depende do aceite d
 Com a [titularidade pendente após a saída](../adr/ADR-185.md), permitir somente a consulta ao projeto, orçamento e histórico autorizado por participantes anteriores ainda elegíveis. Bloquear edição, exclusão e novas concessões. Projetos privados permanecem inacessíveis aos demais membros.
 
 Para [assumir a titularidade pendente](../adr/ADR-186.md), um participante elegível precisa da aprovação de outro participante autorizado. Manter o projeto em modo de leitura até a conclusão da troca e preservar as permissões dos recursos vinculados.
+
+Se faltar outro aprovador habilitado, o [sucessor indicado previamente](../adr/ADR-187.md) pode assumir o projeto após a saída do titular, mediante aceite e revalidação. O titular pode alterar ou revogar a indicação enquanto ativo. Sem indicação válida ou aceite, manter a titularidade pendente.
 
 **Exemplos**
 

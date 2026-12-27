@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**186 ADRs consolidados** · v1.178 · 27/12/2026 · [Índice](../INDEX.md)
+**187 ADRs consolidados** · v1.179 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.13. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.14. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -190,3 +190,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-184 — Transferência voluntária de projeto com aceite do destinatário](ADR-184.md) · ARQ-10.11
 - [ADR-185 — Consulta a projetos com titularidade pendente](ADR-185.md) · ARQ-10.12
 - [ADR-186 — Regularização da titularidade de projeto com aprovação de outro participante](ADR-186.md) · ARQ-10.13
+- [ADR-187 — Indicação prévia de sucessor para projeto sem outro aprovador](ADR-187.md) · ARQ-10.14

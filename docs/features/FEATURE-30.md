@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -17,6 +17,7 @@
 - [Transferência voluntária de projeto](../adr/ADR-184.md) entre participantes elegíveis do mesmo espaço. Revalidar as duas partes no aceite e invalidar a solicitação se o titular sair antes da confirmação.
 - Se o titular sair sem concluir a transferência, [preservar a consulta ao projeto](../adr/ADR-185.md) somente para participantes anteriores ainda autorizados pelo mesmo vínculo. Não atribuir titularidade automática ao administrador.
 - [Regularização da titularidade de projeto](../adr/ADR-186.md) com solicitação e aprovação por pessoas distintas. Revalidar vínculos, acesso ao projeto, permissões de cada parte e pendência da titularidade. Registrar a decisão na auditoria.
+- [Sucessão previamente indicada por projeto](../adr/ADR-187.md) na ausência de outro aprovador habilitado. Exigir aceite após a saída e revalidar a indicação, o vínculo original e a elegibilidade. Auditar a operação.
 - [Suspensão temporária](../adr/ADR-183.md) com bloqueio de acesso ao espaço. Permitir ao titular revisar e retirar seleções durante a suspensão. Ao reativar o mesmo vínculo, conferir o papel atual e as seleções vigentes por recurso restrito de terceiros.
 - [Visibilidade privada, compartilhada ou restrita](../adr/ADR-174.md) por conta, projeto, documento e carteira de criptoativos. A seleção de membros respeita o vínculo ativo e a permissão de consulta pelo papel.
 - [Privacidade por padrão](../adr/ADR-175.md) para novos recursos desses quatro tipos com titular identificado. Mostrar o público antes da confirmação.

@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.13 aprovadas · ARQ-10.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.14 aprovadas · ARQ-10.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -199,22 +199,37 @@ Duas pessoas ainda podem consultar um [projeto de reforma com titularidade pende
 
 **Opção B.** Exigir aprovação por outra pessoa e impedir que o solicitante aprove o próprio pedido. Registrar a troca na auditoria. Exigir que ambos já tenham acesso válido ao projeto e que seus papéis permitam as respectivas ações. O servidor deve revalidar os dois vínculos e a pendência antes de registrar a troca. Preservar o histórico e as permissões próprias dos recursos vinculados. Até a confirmação, manter as restrições do [ADR-185](../adr/ADR-185.md).
 
-A decisão não concede acesso a administradores externos ao projeto. Projetos privados e situações sem uma segunda pessoa habilitada exigem decisão separada.
+A decisão não concede acesso a administradores externos ao projeto. Projetos privados permanecem inacessíveis aos demais membros. O [ADR-187](../adr/ADR-187.md) trata da ausência de outro aprovador habilitado.
 
 ## ARQ-10.14 — Como proceder quando falta uma segunda pessoa habilitada?
 
-**Pendente de aprovação.** Após a saída do titular de um projeto familiar, resta uma única pessoa autorizada a consultar o orçamento. Ela não pode aprovar a própria solicitação pelo [ADR-186](../adr/ADR-186.md). Seria possível prever essa situação antes da saída?
+Após a saída do titular de um projeto familiar, resta uma única pessoa autorizada a consultar o orçamento. Ela não pode aprovar a própria solicitação pelo [ADR-186](../adr/ADR-186.md). Seria possível prever essa situação antes da saída?
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Manter somente leitura | Aguardar até que seja possível cumprir a regra de aprovação por outra pessoa. | Evita exceções, mas o projeto pode permanecer sem gestão indefinidamente. |
 | B · Permitir indicação prévia de sucessor | Enquanto ativo, o titular pode indicar um participante autorizado para assumir o projeto se após sua saída faltar outra pessoa habilitada a aprovar a troca. | Permite planejar a continuidade, mas exige controlar a validade e a revogação da indicação. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-187](../adr/ADR-187.md)
 
-**Opção B.** Exigir indicação explícita e revogável pelo titular antes da saída e aceite do indicado após a saída. Registrar a indicação separadamente de uma [transferência voluntária](../adr/ADR-184.md) que não chegou a ser aceita. Uma solicitação invalidada não vale como indicação.
+**Opção B.** Permitir ao titular indicar, substituir ou revogar um sucessor por projeto enquanto ativo. Exigir aceite do indicado após a saída e registrar toda a operação na auditoria. Registrar a indicação separadamente de uma [transferência voluntária](../adr/ADR-184.md) que não chegou a ser aceita. Uma solicitação invalidada não vale como indicação.
 
 Antes da troca, revalidar a indicação, o vínculo original, a elegibilidade do indicado e a ausência de outro aprovador habilitado. Sem indicação válida ou aceite, manter a [titularidade pendente](../adr/ADR-185.md). Não permitir indicação retroativa nem ampliar o acesso a projetos privados.
+
+## ARQ-10.15 — Quem pode editar o planejamento de um projeto ativo?
+
+**Pendente de aprovação.** Duas pessoas podem [consultar um projeto de reforma](../adr/ADR-174.md). O titular quer que uma delas atualize o cronograma e o orçamento previsto, enquanto a outra apenas acompanha o progresso. Como conceder essa permissão na V1.0?
+
+| Opção | Edição do planejamento | Consequência |
+|---|---|---|
+| A · Somente o titular | Reservar ao titular a edição do planejamento. | Simplifica o controle, mas concentra as atualizações em uma pessoa. |
+| B · Editores por projeto | Permitir que o titular autorize individualmente participantes cujo papel permita editar. | Distribui o trabalho, mas exige controlar e revogar as permissões por projeto. |
+
+### Recomendação para validação
+
+**Opção B.** Exigir vínculo ativo, permissão pelo papel, acesso de consulta e concessão explícita do titular para cada colaborador. Revalidar no servidor antes de salvar. Limitar a edição ao planejamento, como cronograma, marcos e orçamento previsto.
+
+A edição por si só não permite alterar lançamentos efetivos, administrar participantes, excluir o projeto ou modificar recursos vinculados. Os cálculos continuam no [motor financeiro](ARQ-05-financial.md). Projetos com [titularidade pendente](../adr/ADR-185.md) permanecem somente para leitura.
 
 ## Pauta proposta
 
