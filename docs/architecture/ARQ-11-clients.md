@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 pendente** · v1.0 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 aprovada · ARQ-11.02 pendente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -20,20 +20,35 @@ Aplicar as [REV-03 a REV-05](REVIEW.md). O servidor revalida permissões por wor
 
 ## ARQ-11.01 — O que compartilhar entre o aplicativo desktop e o portal administrativo?
 
-**Pendente de aprovação.** Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), o usuário acompanha seus chamados no desktop e o suporte autorizado responde pelo portal. Ambos precisam exibir protocolo, andamento e histórico, mas têm ações e permissões diferentes.
+Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), o usuário acompanha seus chamados no desktop e o suporte autorizado responde pelo portal. Ambos precisam exibir protocolo, andamento e histórico, mas têm ações e permissões diferentes.
 
 | Opção | Organização | Consequência |
 |---|---|---|
 | A · Padrões visuais comuns | Compartilhar cores, tipografia e espaçamento. Cada aplicativo implementa seus componentes. | Maior autonomia para cada interface, mas correções de acessibilidade e comportamento podem precisar ser feitas duas vezes. |
 | B · Padrões e componentes comuns | Manter no monorepo uma biblioteca interna de componentes React reutilizáveis, além dos padrões visuais. Cada aplicativo controla suas telas e integrações. | Reduz duplicação, mas exige verificar mudanças da biblioteca nos dois clientes e evitar dependências específicas de uma plataforma. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-236](../adr/ADR-236.md)
 
-**Opção B.** Começar pelos componentes usados nos dois clientes, como botões, campos, diálogos e indicadores de andamento. Manter navegação, sessão, consultas, permissões, integrações IPC e gRPC-Web em cada aplicativo. A biblioteca recebe apenas os dados de apresentação necessários. O compartilhamento não exige serviço adicional.
+**Opção B.** Compartilhar padrões visuais e uma biblioteca interna de componentes React no monorepo. Começar pelos componentes usados nos dois clientes, como botões, campos, diálogos e indicadores de andamento. Manter navegação, sessão, consultas, permissões, integrações IPC e gRPC-Web em cada aplicativo. A biblioteca recebe apenas os dados de apresentação necessários. O compartilhamento não exige serviço adicional.
 
 No exemplo, o mesmo indicador exibe “Em atendimento” nos dois clientes. O desktop consulta apenas os chamados do autor. O portal usa a fila autorizada do atendente. O [painel de feedback](../adr/ADR-234.md) permanece exclusivo do administrador geral.
 
 **Verificação proposta.** Conferir o indicador em ambos os clientes com teclado e leitor de tela. Verificar que o portal não depende de APIs do Electron e que o desktop não importa operações administrativas. Confirmar a recusa de acesso a chamados de terceiros pelo servidor.
+
+## ARQ-11.02 — Qual base visual usar na biblioteca compartilhada?
+
+**Pendente de aprovação.** Um diálogo de confirmação deve ter comportamento consistente no desktop e no portal, incluindo foco inicial, navegação por teclado e retorno do foco ao fechar. Como construir os componentes aprovados no [ADR-236](../adr/ADR-236.md)?
+
+| Opção | Base visual | Consequência |
+|---|---|---|
+| A · React e CSS Modules | Implementar os componentes internamente e aplicar estilos locais com variáveis CSS compartilhadas. | Maior liberdade de implementação, mas exige construir e manter os comportamentos dos componentes interativos. |
+| B · Tailwind CSS e shadcn/ui | Incorporar seletivamente componentes à biblioteca interna e adaptá-los aos padrões visuais do MyFinance. | Permite partir de uma base comum, mas exige revisar dependências, atualizações e adaptações locais. |
+
+### Recomendação para validação
+
+**Opção B.** Centralizar cores, tipografia, espaçamentos e estados visuais em variáveis compartilhadas. Manter uma única versão interna de cada componente nos dois aplicativos. Começar com botão, campo, diálogo e indicador de andamento. Verificar contraste, teclado, leitura assistiva e foco nos dois ambientes antes de ampliar a biblioteca.
+
+A escolha não define a identidade visual final, bibliotecas de gráficos, gerenciamento de estado ou a tecnologia do aplicativo móvel.
 
 ## Pauta proposta
 

@@ -1,6 +1,6 @@
 # ARQ-02 — Arquitetura do backend
 
-**Aprovada conceitualmente** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -17,6 +17,8 @@ Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemp
 11. Padronização do desenvolvimento Python.
 
 ## 7.1. Estrutura proposta do monorepo
+
+O [ADR-236](../adr/ADR-236.md) acrescenta a biblioteca de apresentação compartilhada entre desktop e administração. A divisão e os nomes dos pacotes abaixo são exemplos.
 
 ```text
 finance-platform/
@@ -40,7 +42,10 @@ finance-platform/
 ├── contracts/
 │   └── proto/
 ├── packages/
-│   └── generated-clients/
+│   ├── generated-clients/
+│   ├── ui/
+│   ├── design-tokens/
+│   └── icons/
 ├── infrastructure/
 │   ├── docker/
 │   ├── localstack/
