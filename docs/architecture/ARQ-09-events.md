@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.18 aprovadas · ARQ-09.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.19 aprovadas · ARQ-09.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -291,18 +291,35 @@ Ao receber a decisão, conferir a autorização, a versão da fonte e a situaç�
 
 ## ARQ-09.19 — Como liberar o trabalho após a revisão humana?
 
-**Pendente de aprovação.** O usuário confirma o valor de um campo e a decisão fica registrada. O processamento do evento é interrompido antes de liberar a etapa dependente. Como detectar uma tarefa que permanece em espera mesmo depois de resolvida a última pendência?
+O usuário confirma o valor de um campo e a decisão fica registrada. O processamento do evento é interrompido antes de liberar a etapa dependente. Como detectar uma tarefa que permanece em espera mesmo depois de resolvida a última pendência?
 
 | Opção | Mecanismo de liberação | Consequência |
 |---|---|---|
 | A · Evento e reentregas | Usar o evento de revisão resolvida, suas tentativas de entrega e a revisão operacional de falhas persistentes. | Evita consultas periódicas adicionais, mas uma divergência persistente pode depender de intervenção manual. |
 | B · Evento e conferência periódica | Usar o mesmo evento e conferir periodicamente, em lotes limitados, as tarefas que continuam aguardando revisão. | Permite detectar divergências mesmo após falhas de entrega, mas gera consultas adicionais e exige coordenar os dois caminhos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-162](../adr/ADR-162.md)
 
 **Opção B.** Registrar a decisão e o evento de resolução na mesma transação pelo [Transactional Outbox](../adr/ADR-009.md). Usar o agendador e o worker existentes para conferir pendências por meio dos contratos públicos dos domínios, sem consultar conteúdo privado desnecessário. A conferência não consome tentativas de processamento da tarefa em espera.
 
 Tanto o evento quanto a conferência devem aplicar as [mesmas validações](../adr/ADR-161.md) e a [mesma proteção contra duplicidade](../adr/ADR-148.md). Se ambos coincidirem, liberar a etapa uma única vez. Manter a espera se a revisão tiver sido adiada ou se outra dependência obrigatória continuar aberta. Intervalos e tamanho dos lotes dependem de medições.
+
+## ARQ-09.20 — Como recuperar agendamentos perdidos durante uma interrupção?
+
+**Pendente de aprovação.** O agendador ficou indisponível durante três dias. Ao retornar, encontra horários passados de coleta de cotações, reposição de recorrências e conferência de revisões. Quais execuções ainda são necessárias?
+
+| Opção | Recuperação | Consequência |
+|---|---|---|
+| A · Por horário perdido | Enfileirar uma execução para cada horário perdido ainda válido e verificar sua necessidade no worker. | Simplifica o agendador, mas pode acumular tarefas redundantes após uma interrupção longa. |
+| B · Por finalidade | Definir por rotina quando recuperar cada ocorrência, consolidar em uma execução ou descartar horários cuja finalidade expirou. | Evita trabalho repetido, mas exige regras explícitas para não omitir ocorrências necessárias. |
+
+### Recomendação para validação
+
+**Opção B.** Identificar cada ocorrência pelo agendamento e pelo instante previsto, considerando a regra vigente, o [fuso e o calendário](../adr/ADR-048.md). Distinguir horários perdidos de tarefas já enfileiradas ou em execução. Respeitar permissões, idempotência e [capacidade compartilhada](../adr/ADR-157.md). Registrar a decisão de recuperação e seu motivo.
+
+- **Cotações diárias** — Recuperar cada data elegível se a fonte fornecer o [preço histórico correspondente](../adr/ADR-087.md). Sinalizar lacunas sem atribuir a cotação atual a datas passadas.
+- **Recorrências** — Uma execução pode recompor a [janela de ocorrências](../adr/ADR-026.md) se preservar cada ocorrência devida e suas exceções. Manter previsões separadas das liquidações.
+- **Revisões humanas** — Consolidar verificações atrasadas em uma [conferência das pendências atuais](../adr/ADR-162.md) por lotes, sem repetir todas as varreduras perdidas.
 
 ## Pauta proposta para as próximas decisões
 

@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.37 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.38 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -75,7 +75,7 @@ O [isolamento do piloto](../adr/ADR-120.md) mantém os resultados em avaliação
 
 O [OCR seletivo](../adr/ADR-122.md) preserva o texto digital legível, combina fontes em páginas mistas e sinaliza trechos incertos com a página de origem. Na [revisão por campo](../adr/ADR-123.md), consultar o trecho original, confirmar, corrigir ou adiar a leitura incerta. Preservar a leitura inicial e manter disponíveis os campos independentes e confiáveis.
 
-Em [falhas locais de processamento](../adr/ADR-160.md), permitir o avanço das páginas independentes. Mostrar ao usuário autorizado as unidades pendentes e preservar o bloqueio das conclusões dependentes até a revalidação. Quando restar apenas trabalho dependente de decisão humana, mostrar [“Aguardando revisão”](../adr/ADR-161.md) no progresso da tarefa.
+Em [falhas locais de processamento](../adr/ADR-160.md), permitir o avanço das páginas independentes. Mostrar ao usuário autorizado as unidades pendentes e preservar o bloqueio das conclusões dependentes até a revalidação. Quando restar apenas trabalho dependente de decisão humana, mostrar [“Aguardando revisão”](../adr/ADR-161.md) no progresso da tarefa. Após a revisão, [evento e reconciliação periódica](../adr/ADR-162.md) permitem liberar cada etapa elegível uma única vez.
 
 No [reprocessamento](../adr/ADR-124.md), preservar correções humanas compatíveis, sinalizar divergências e permitir nova revisão junto ao original.
 
