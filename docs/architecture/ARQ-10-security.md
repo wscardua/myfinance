@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.46 aprovadas · ARQ-10.47 pendente** · v1.46 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.47 aprovadas · ARQ-10.48 pendente** · v1.47 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -696,16 +696,29 @@ Enquanto houver titularidade pendente, manter a exclusão da conta em aberto. An
 
 ## ARQ-10.47 — O que acontece com as transferências pendentes ao cancelar a exclusão da conta?
 
-**Pendente de aprovação.** O proprietário propôs transferir o espaço familiar durante o [fluxo de exclusão da conta](../adr/ADR-219.md). Antes do aceite, decidiu manter a conta. O destinatário ainda poderá aceitar a proposta?
+O proprietário propôs transferir o espaço familiar durante o [fluxo de exclusão da conta](../adr/ADR-219.md). Antes do aceite, decidiu manter a conta. O destinatário ainda poderá aceitar a proposta?
 
 | Opção | Efeito do cancelamento | Consequência |
 |---|---|---|
 | A · Manter as propostas | Os convites continuam válidos até que o proprietário os revogue separadamente. | Preserva transferências ainda desejadas, mas um aceite posterior pode surpreender o proprietário. |
 | B · Invalidar as propostas do pedido | Cancelar somente as propostas ainda pendentes iniciadas naquele pedido de exclusão. | Evita transferências inesperadas, mas exige novo convite se o proprietário ainda quiser transferir o espaço. |
 
+### Decisão aprovada · [ADR-220](../adr/ADR-220.md)
+
+**Opção B.** Antes de cancelar, mostrar quais propostas perderão a validade. Ao cancelar, invalidar automaticamente apenas as propostas ainda pendentes daquele pedido. Preservar convites independentes, transferências concluídas e exclusões definitivas confirmadas. Se o aceite e o cancelamento ocorrerem ao mesmo tempo, o servidor deve considerar a primeira operação efetivada e informar o resultado. Um convite invalidado não pode ser aceito posteriormente.
+
+## ARQ-10.48 — Como concluir a exclusão da conta após resolver a última titularidade?
+
+**Pendente de aprovação.** O último destinatário aceita a transferência vários dias após a abertura do [pedido de exclusão da conta](../adr/ADR-219.md). O que deve acontecer se o servidor confirmar que todas as titularidades foram resolvidas?
+
+| Opção | Conclusão | Consequência |
+|---|---|---|
+| A · Automática | Obter autorização explícita no início para concluir assim que a última pendência for resolvida. | Dispensa o retorno do usuário, mas o aceite de outra pessoa pode disparar a exclusão dias depois. |
+| B · Confirmação final | Avisar o solicitante e aguardar sua confirmação explícita após a resolução das pendências. | Mantém a decisão final com o solicitante, mas o pedido pode ficar em aberto se ele não retornar. |
+
 ### Recomendação para validação
 
-**Opção B.** Antes de cancelar, mostrar quais propostas perderão a validade. Preservar convites independentes, transferências concluídas e exclusões definitivas confirmadas. Se o aceite e o cancelamento ocorrerem ao mesmo tempo, o servidor deve considerar a primeira operação efetivada e informar o resultado. Um convite invalidado não pode ser aceito posteriormente.
+**Opção B.** Mostrar um resumo atualizado das ações concluídas e dos efeitos da exclusão da conta. Permitir confirmar ou cancelar. Ao confirmar, revalidar no servidor o pedido e as titularidades, inclusive em espaços inativos. Se surgir nova pendência, interromper a conclusão e voltar ao fluxo guiado. O aceite de uma transferência por outro membro nunca conclui sozinho a exclusão da conta.
 
 ## Pauta proposta
 

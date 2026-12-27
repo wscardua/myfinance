@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.49 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.50 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -55,6 +55,7 @@
 - [Verificar automaticamente exclusões ao restaurar backups](../adr/ADR-217.md). Reaplicar exclusões e restrições antes de liberar o ambiente. Manter o isolamento se houver divergências ou faltar o registro atualizado. Auditar a recuperação.
 - [Manter a entrada mínima de exclusão](../adr/ADR-218.md) enquanto uma cópia recuperável ou restauração em curso puder reintroduzir os dados. Se faltar evidência, preservar a entrada para revisão. Tratar a auditoria separadamente.
 - [Exclusão guiada da conta](../adr/ADR-219.md). Listar os espaços compartilhados do proprietário, inclusive inativos. Permitir transferir cada espaço mediante aceite, confirmar separadamente sua exclusão ou cancelar o pedido da conta. Revalidar as titularidades no servidor antes de concluir. Bloquear a conclusão enquanto houver pendências e preservar a privacidade dos recursos.
+- [Ao cancelar a exclusão da conta](../adr/ADR-220.md), mostrar previamente e invalidar apenas os convites de transferência ainda pendentes daquele pedido. Preservar convites independentes e decisões já efetivadas. Em caso de concorrência, prevalece a primeira operação efetivada no servidor.
 
 **Papéis inicialmente considerados**
 
