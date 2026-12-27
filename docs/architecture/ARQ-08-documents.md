@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.21 aprovadas · ARQ-08.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.22 aprovadas · ARQ-08.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -312,16 +312,29 @@ Preservar em todas as estratégias as permissões, as restrições do [perfil pr
 
 ## ARQ-08.22 — Como tratar trechos sobrepostos no contexto da IA?
 
-**Pendente de aprovação.** Dois trechos consecutivos da mesma versão repetem uma cláusula de multa. O segundo inclui uma exceção. A repetição ocupa espaço no contexto da IA, mas descartar o segundo trecho eliminaria a exceção.
+Dois trechos consecutivos da mesma versão repetem uma cláusula de multa. O segundo inclui uma exceção. A repetição ocupa espaço no contexto da IA, mas descartar o segundo trecho eliminaria a exceção.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Manter os trechos separados | Enviar cada trecho selecionado com sua localização. | Simplifica as citações, mas pode ocupar espaço que serviria para outras evidências. |
 | B · Consolidar sobreposições comprovadas | Incluir uma vez a passagem comum e manter as partes exclusivas com suas origens. | Reduz repetições, mas exige mapear os fragmentos às fontes e validar a continuidade. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-135](../adr/ADR-135.md)
 
 **Opção B.** Consolidar apenas quando as posições de origem comprovarem a sobreposição no mesmo cadastro, versão e geração de processamento autorizados. Manter as [referências por afirmação](../adr/ADR-079.md), inclusive entre páginas. Quando houver dúvida, manter os trechos separados. Semelhança textual isolada não basta para unir cláusulas, linhas de tabela ou versões distintas. A consolidação afeta apenas o contexto da consulta.
+
+## ARQ-08.23 — Quando recuperar trechos vizinhos?
+
+**Pendente de aprovação.** A busca encontra a regra de cancelamento no fim de uma página. O parágrafo seguinte começa com “Essa multa não se aplica...” e ficou fora dos resultados. Como recuperar a continuação quando não há [referência explícita entre cláusulas](../adr/ADR-127.md)?
+
+| Opção | Recuperação | Consequência |
+|---|---|---|
+| A · Janela fixa por perfil | Incluir uma quantidade predefinida de trechos vizinhos para cada resultado. | Facilita prever o volume, mas pode incluir conteúdo irrelevante ou cortar uma continuação longa. |
+| B · Expansão seletiva por perfil | Verificar a estrutura e os sinais de continuidade nas bordas dos trechos, como um parágrafo de exceção na mesma cláusula. Incluir os vizinhos pertinentes. | Pode preservar espaço para outras fontes, mas exige testar se os critérios detectam exceções. |
+
+### Recomendação para validação
+
+**Opção B.** Examinar a continuidade antes e depois do resultado dentro da mesma unidade documental autorizada. Respeitar os filtros, a versão, a geração e os [limites da tarefa](../adr/ADR-063.md). Aplicar a [consolidação de sobreposições](../adr/ADR-135.md) e preservar as citações. Se faltar uma continuação necessária, indicar a lacuna e evitar conclusões que dependam dela. Avaliar a cobertura de exceções, o consumo de tokens e a latência por perfil.
 
 ## Pauta proposta para as próximas decisões
 
