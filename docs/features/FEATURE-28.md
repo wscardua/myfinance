@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.47 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.48 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -44,7 +44,7 @@ A [visibilidade de cada documento](../adr/ADR-174.md) é independente da conta v
 - Busca por metadados.
 - RAG.
 - Respostas com [referências às fontes e páginas junto a cada informação relevante](../adr/ADR-079.md). Permitir abrir a página quando disponível e revalidar o acesso ao documento.
-- Resumos.
+- [Resumos sem ferramentas na geração](../adr/ADR-231.md). O servidor coordena as partes conforme o perfil documental, revalida permissões e confere referências e páginas disponíveis. Indicar lacunas de cobertura.
 - Comparação de documentos com [apresentação lado a lado de dados divergentes](../adr/ADR-080.md) e suas fontes autorizadas.
 - Relacionamento entre documentos.
 - Vinculação financeira e [conferência guiada de comprovantes divergentes](../adr/ADR-081.md).

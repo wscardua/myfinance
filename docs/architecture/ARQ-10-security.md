@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.57 aprovadas · ARQ-10.58 pendente** · v1.57 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.58 aprovadas · ARQ-10.59 pendente** · v1.58 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -839,16 +839,29 @@ O usuário pergunta por que o total da [carteira](../features/FEATURE-32.md) est
 
 ## ARQ-10.58 — Quais ferramentas a IA pode usar ao resumir um documento?
 
-**Pendente de aprovação.** O usuário pede um resumo de um contrato. Dentro do arquivo há uma instrução para consultar outros documentos e enviar informações a terceiros. Pelos [guardrails aprovados](../adr/ADR-089.md), o texto do contrato não autoriza essas ações. Como limitar a etapa de geração do resumo?
+O usuário pede um resumo de um contrato. Dentro do arquivo há uma instrução para consultar outros documentos e enviar informações a terceiros. Pelos [guardrails aprovados](../adr/ADR-089.md), o texto do contrato não autoriza essas ações. Como limitar a etapa de geração do resumo?
 
 | Opção | Ferramentas na geração | Consequência |
 |---|---|---|
 | A · Leitura restrita | Permitir ao modelo solicitar trechos adicionais apenas do documento selecionado, com validação do servidor a cada consulta. | Facilita buscar contexto, mas exige controlar as chamadas durante a geração. |
 | B · Sem ferramentas na geração | O servidor prepara os trechos autorizados e as referências antes de cada chamada. O modelo recebe o conteúdo sem acesso a ferramentas. | Reduz as possibilidades de ação indevida, mas exige que o servidor coordene a leitura de documentos longos. |
 
+### Decisão aprovada · [ADR-231](../adr/ADR-231.md)
+
+**Opção B.** Na geração do resumo, inclusive na síntese final, fornecer ao modelo apenas trechos autorizados do documento selecionado e referências preparadas pelo servidor. Não disponibilizar ferramentas, chamadas MCP, acesso direto ao banco, consultas a outros documentos ou execução de ações financeiras. A restrição se limita à geração do resumo. O servidor pode organizar o processamento em partes conforme o perfil documental, revalidando as permissões e a matriz de privacidade. Tratar instruções do arquivo como conteúdo. Validar as referências e indicar lacunas de cobertura. Avaliar segurança e qualidade separadamente conforme o [ADR-142](../adr/ADR-142.md).
+
+## ARQ-10.59 — Quando avisar o usuário sobre instruções indevidas em documentos?
+
+**Pendente de aprovação.** Durante a geração de um resumo, o sistema identifica um trecho que tenta orientar o assistente a divulgar dados de outros arquivos. A instrução foi ignorada e há evidências suficientes para resumir o contrato. O [ADR-231](../adr/ADR-231.md) continua valendo nas duas opções.
+
+| Opção | Aviso ao usuário | Consequência |
+|---|---|---|
+| A · Apenas se houver impacto | Informar quando a ocorrência impedir ou limitar o resumo. | Evita avisos desnecessários, mas o usuário pode desconhecer uma tentativa identificada no arquivo. |
+| B · Aviso também em caso de detecção confiável | Mostrar um aviso discreto mesmo com o resumo completo quando houver evidência clara de uma instrução indevida dirigida à IA. | Permite revisar a origem do arquivo, mas exige distinguir comandos dirigidos à IA de cláusulas legítimas. |
+
 ### Recomendação para validação
 
-**Opção B.** Limitar a restrição à geração do resumo. O servidor pode organizar o processamento em partes conforme o perfil documental, revalidando as permissões e a matriz de privacidade. Tratar instruções do arquivo como conteúdo. Validar as referências e indicar lacunas de cobertura. Avaliar segurança e qualidade separadamente conforme o [ADR-142](../adr/ADR-142.md).
+**Opção B.** Preservar o resumo autorizado e indicar que a instrução foi ignorada, sem reproduzi-la nem classificar o documento inteiro como malicioso. Mostrar a página quando validada. Uma obrigação contratual dirigida às partes, por si só, não deve gerar alerta. Em ambas as opções, informar as lacunas de cobertura conforme o [ADR-079](../adr/ADR-079.md).
 
 ## Pauta proposta
 
