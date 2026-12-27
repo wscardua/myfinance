@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.03 aprovadas · ARQ-09.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.04 aprovadas · ARQ-09.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -66,18 +66,33 @@ Distinguir a janela de recuperação após entrega das regras para entregas pend
 
 ## ARQ-09.04 — Como acompanhar as entregas de um evento a vários consumidores?
 
-**Pendente de aprovação.** Um evento de estorno interessa a dois consumidores. O primeiro atualiza um indicador e o segundo precisa avaliar um alerta. Se apenas o segundo falhar, como localizar a pendência e retomar o trabalho sem repetir o efeito já concluído?
+Um evento de estorno interessa a dois consumidores. O primeiro atualiza um indicador e o segundo precisa avaliar um alerta. Se apenas o segundo falhar, como localizar a pendência e retomar o trabalho sem repetir o efeito já concluído?
 
 | Opção | Registro de progresso | Consequência |
 |---|---|---|
 | A · Posição por sequência e exceções | Cada consumidor registra até onde avançou em cada sequência e mantém as pendências à parte. | Pode reduzir o número de registros, mas exige reconstruir a situação de cada entrega a partir das posições, assinaturas e exceções. |
 | B · Registro por evento e consumidor | Registrar cada entrega prevista com seu estado, tentativas e resultado. | Facilita identificar o que falta e repetir somente a entrega afetada, mas o volume de registros cresce com o número de consumidores. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-147](../adr/ADR-147.md)
 
 **Opção B.** Manter uma identidade estável para cada combinação de evento e consumidor no escopo autorizado. Registrar as tentativas sem criar uma nova obrigação a cada reentrega. Preservar a [ordenação por recurso](../adr/ADR-144.md) e proteger as [pendências contra limpeza prematura](../adr/ADR-146.md). Uma falha no segundo consumidor mantém a entrega dele pendente sem reabrir a do primeiro.
 
 Reutilizar o PostgreSQL aprovado na [ARQ-04](ARQ-04-data.md). Avaliar volume de escrita e custo de armazenamento antes de definir a estrutura física. O registro de entrega por si só não impede efeitos duplicados se houver falha entre a execução e a confirmação. Aplicar a [REV-08](REVIEW.md), inclusive aos efeitos externos.
+
+## ARQ-09.05 — Como confirmar um efeito local sem duplicá-lo após uma falha?
+
+**Pendente de aprovação.** Um consumidor incrementa um contador de documentos indexados no PostgreSQL. O worker para após gravar o incremento e antes de marcar a [entrega](../adr/ADR-147.md) como concluída. Na retomada, como impedir que o mesmo evento incremente o contador novamente?
+
+| Opção | Confirmação de efeitos locais | Consequência |
+|---|---|---|
+| A · Confirmação separada | Gravar o efeito com uma chave única de idempotência na primeira transação. Confirmar a entrega em outra transação, consultando essa chave na retomada. | Permite separar as gravações, mas exige reconciliar entregas pendentes com efeitos já aplicados. |
+| B · Confirmação na mesma transação | Quando o efeito e a entrega puderem compartilhar uma transação curta, validar a entrega, aplicar o efeito e registrar a conclusão juntos. | Evita a divergência entre as duas gravações, mas exige coordenar o acesso concorrente e limitar o tempo de bloqueio. |
+
+### Recomendação para validação
+
+**Opção B.** Para efeitos locais compatíveis com a mesma transação PostgreSQL, verificar a autorização, a [ordem exigida](../adr/ADR-144.md) e a identidade da entrega. Garantir que apenas uma tentativa possa aplicar o efeito. Se a transação falhar, desfazer ambas as gravações. Se a confirmação da transação se perder, consultar o estado persistido antes de repetir o trabalho.
+
+Respeitar os contratos públicos dos domínios e as transações curtas da [ARQ-04](ARQ-04-data.md). Manter operações demoradas e chamadas externas fora da transação. O envio a provedores externos requer tratamento próprio conforme a [REV-08](REVIEW.md).
 
 ## Pauta proposta para as próximas decisões
 
