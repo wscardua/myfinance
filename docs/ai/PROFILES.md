@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -147,8 +147,7 @@ Recebimento
 → Disponibilização para busca
 ```
 
-Caso exista baixa confiança na identificação do tipo,
-permitir revisão humana ou tratamento provisório genérico. A [ARQ-08.01](../architecture/ARQ-08-documents.md) avalia a disponibilidade de busca textual antes da confirmação do tipo.
+Quando a classificação for incerta, permitir revisão humana e aplicar o tratamento provisório se as políticas de acesso e privacidade permitirem. O [ADR-114](../adr/ADR-114.md) define o perfil provisório versionado com extração de texto, OCR quando necessário e busca textual autorizada até a confirmação do tipo. A [ARQ-08.02](../architecture/ARQ-08-documents.md) avalia os critérios para aceitar a classificação automática.
 
 ## 10.4. Versionamento
 

@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 pendente** · v1.0 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 aprovada · ARQ-08.02 pendente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -13,28 +13,43 @@ O proprietário aprovou o [encerramento da ARQ-07](ARQ-07-review.md) e a abertur
 
 ## ARQ-08.01 — Como tratar um documento quando a classificação é incerta?
 
-**Pendente de aprovação.** Os [perfis documentais, seção 10.3](../ai/PROFILES.md) preveem revisão humana ou tratamento genérico provisório quando o tipo for incerto. Por exemplo, um PDF digitalizado pode parecer uma apólice ou um contrato. A decisão define o que ficará disponível até a revisão por alguém autorizado.
+Os [perfis documentais, seção 10.3](../ai/PROFILES.md) preveem revisão humana ou tratamento genérico provisório quando o tipo for incerto. Por exemplo, um PDF digitalizado pode parecer uma apólice ou um contrato. A decisão define o que ficará disponível até a revisão por alguém autorizado.
 
 | Opção | Enquanto o tipo estiver pendente | Consequência |
 |---|---|---|
 | A · Aguardar revisão | Disponibilizar o original autorizado e a revisão do tipo. Adiar a indexação do conteúdo até a confirmação. | Simplifica o processamento, mas um lote pendente fica fora da busca pelo texto interno. |
 | B · Permitir busca textual provisória | Aplicar um perfil genérico versionado e restrito à extração de texto, OCR quando necessário e busca textual autorizada. Sinalizar o tipo pendente e permitir a revisão. | Permite localizar arquivos pelo conteúdo mais cedo, mas pode exigir processamento adicional e substituição do índice provisório. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-114](../adr/ADR-114.md)
 
-**Opção B.** Se as verificações de acesso e privacidade permitirem o processamento genérico, preservar a origem do texto e identificar os resultados como provisórios. Restringir esse conteúdo à busca textual até confirmar o tipo. Adiar embeddings, respostas de RAG, extrações especializadas e automações baseadas no tipo. Se faltar uma política aplicável, suspender o processamento afetado e encaminhar o item para revisão autorizada.
+**Opção B.** Manter a visualização autorizada e a revisão manual do tipo. Usar um perfil genérico provisório versionado para extração de texto, OCR quando necessário e busca textual. Se as verificações de acesso e privacidade permitirem o processamento genérico, preservar a origem do texto e identificar os resultados como provisórios. Restringir esse conteúdo à busca textual até confirmar o tipo. Adiar embeddings, pesquisa semântica, respostas de RAG, extrações especializadas e automações documentais. Se faltar uma política aplicável, suspender o processamento afetado e encaminhar o item para revisão autorizada.
 
 Após a confirmação, aplicar o perfil especializado vigente à versão correta do documento. Reaproveitar somente etapas compatíveis, retirar da busca a representação provisória ao publicar a definitiva e preservar a rastreabilidade das execuções. Evitar resultados duplicados ou derivados de uma versão substituída.
 
-### Verificações propostas para a opção B
+### Verificações propostas
 
 - Localizar pelo texto um documento fictício de tipo incerto. Conferir a indicação de pendência e a ausência de respostas geradas ou automações baseadas nesse conteúdo.
 - Revogar o acesso durante o OCR. Verificar que o original, os trechos, as prévias e as contagens não revelam o documento ao usuário sem permissão.
 - Confirmar o tipo e conferir que a busca retorna uma única representação vigente, com origem e versões rastreáveis.
 
+## ARQ-08.02 — Quando aceitar a classificação automática de um documento?
+
+**Pendente de aprovação.** Os [perfis por tipo](../ai/PROFILES.md) já permitem definir critérios de identificação e limites de confiança. Falta decidir como tratar uma classificação que supera o limite, mas apresenta sinais contraditórios. Por exemplo, um arquivo chamado “contrato.pdf” pode conter uma apólice e mencionar um contrato em várias páginas.
+
+| Opção | Critério | Consequência |
+|---|---|---|
+| A · Limite por tipo | Aceitar o tipo mais bem classificado quando superar o limite do perfil e houver um único vencedor. | Simplifica a decisão, mas pode aceitar um resultado alto mesmo com evidências conflitantes. |
+| B · Limite e verificação de evidências | Exigir também sinais de identificação suficientes, conteúdo legível e ausência de conflito relevante com outro tipo plausível. | Reduz o risco de aplicar um perfil inadequado, mas exige calibrar os critérios e pode aumentar as revisões. |
+
+### Recomendação para validação
+
+**Opção B.** Avaliar apenas sinais disponíveis na inspeção autorizada, como títulos, estrutura e qualidade do texto. Tratar o nome do arquivo como pista auxiliar. Por exemplo, a presença de número de apólice, seguradora e vigência pode sustentar a classificação como apólice. Se a evidência for insuficiente ou houver conflito relevante, aplicar o [tratamento provisório](../adr/ADR-114.md) e permitir revisão.
+
+Versionar os critérios por tipo e registrar o motivo da decisão sem copiar conteúdo privado para a auditoria. Os limites numéricos e a definição de conflito relevante dependem de avaliação com documentos representativos.
+
 ## Pauta proposta para as próximas decisões
 
-- Critérios de classificação, revisão e tratamento de arquivos com vários tipos documentais.
+- Revisão da classificação e tratamento de arquivos com vários tipos documentais.
 - Seleção, avaliação, ativação e reversão de perfis por tipo.
 - Extração, OCR, segmentação, preservação de tabelas, localização das fontes e qualidade das citações.
 - Recuperação híbrida, deduplicação, reindexação e validação de qualidade, latência e custo.
