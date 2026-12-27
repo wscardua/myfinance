@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.62 aprovadas · ARQ-11.63 pendente** · v1.62 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.63 aprovadas · ARQ-11.64 pendente** · v1.63 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -846,7 +846,7 @@ O [download](../adr/ADR-295.md) terminou enquanto o usuário revisava uma import
 
 ### Decisão aprovada · [ADR-296](../adr/ADR-296.md)
 
-**Opção B.** Oferecer “Instalar e reiniciar agora”, “Instalar ao encerrar” e “Lembrar depois”. Permitir cancelar o agendamento da versão escolhida. Antes de interromper a sessão de trabalho, tratar alterações não salvas e operações em andamento. Ao escolher “Instalar ao encerrar”, aguardar o encerramento efetivo do aplicativo. Minimizar ou [fechar a janela mantendo o processo ativo](../adr/ADR-278.md) não dispara a instalação. Atualizações obrigatórias e recuperação de falhas ficam para decisões próprias.
+**Opção B.** Oferecer “Instalar e reiniciar agora”, “Instalar ao encerrar” e “Lembrar depois”. Permitir cancelar o agendamento da versão escolhida. Antes de interromper a sessão de trabalho, tratar alterações não salvas e operações em andamento. Ao escolher “Instalar ao encerrar”, aguardar o encerramento efetivo do aplicativo. Minimizar ou [fechar a janela mantendo o processo ativo](../adr/ADR-278.md) não dispara a instalação. A ARQ-11.63 define as atualizações obrigatórias. A recuperação de falhas segue em análise.
 
 ## ARQ-11.62 — Como tratar pendências antes da instalação no desktop?
 
@@ -863,16 +863,29 @@ Uma importação pode depender de um arquivo local ou já estar sob responsabili
 
 ## ARQ-11.63 — Quando exigir uma atualização obrigatória do desktop?
 
-**Pendente de aprovação.** Como tratar uma versão que perderá suporte enquanto o usuário ainda trabalha no aplicativo?
+Como tratar uma versão que perderá suporte enquanto o usuário ainda trabalha no aplicativo?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Bloqueio imediato | Bloquear novas operações assim que a atualização for marcada como obrigatória. | Simplifica a regra, mas pode interromper o trabalho mesmo quando a versão ainda é compatível. |
 | B · Prazo conforme o risco | Informar o motivo e o prazo enquanto a versão puder operar com segurança. Bloquear novas operações ao vencer o prazo ou imediatamente em caso de risco crítico ou incompatibilidade. | Permite planejar a instalação e exige critérios de bloqueio definidos no servidor. |
 
+### Decisão aprovada · [ADR-298](../adr/ADR-298.md)
+
+**Opção B.** O servidor aplica a versão mínima ao vencer o prazo ou imediatamente em caso de risco crítico ou incompatibilidade. Informar o motivo e o prazo restante. Manter acessíveis a atualização e a [revisão das pendências](../adr/ADR-297.md), respeitando as restrições de acesso. Preservar o trabalho local sem forçar reinício. Detalhar os critérios de distribuição e recuperação com a ARQ-12.
+
+## ARQ-11.64 — Como recuperar o desktop após uma falha de atualização?
+
+**Pendente de aprovação.** Uma instalação falhou e o aplicativo não abre. Como permitir a recuperação sem liberar operações em uma [versão bloqueada](../adr/ADR-298.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Recuperação manual | Orientar o usuário a baixar e reinstalar uma versão permitida. | Simplifica a distribuição, mas exige intervenção manual mesmo em falhas recuperáveis. |
+| B · Recuperação assistida | Oferecer nova tentativa e, quando viável, restaurar a versão anterior validada, compatível com os dados locais e ainda permitida. Manter a reinstalação manual como alternativa. | Reduz a dependência de suporte, mas exige verificar compatibilidade e testar a recuperação mesmo quando o aplicativo não abre. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter acessíveis a atualização e a [revisão das pendências](../adr/ADR-297.md), respeitando as restrições de acesso. Preservar o trabalho local sem forçar reinício. Detalhar os critérios de distribuição e recuperação com a ARQ-12.
+**Opção B.** Preservar os dados locais e evitar tentativas em ciclo. Se a versão anterior estiver bloqueada ou sua compatibilidade for incerta, orientar a reinstalação de uma versão permitida. Detalhar o mecanismo de recuperação na ARQ-12.
 
 ## Pauta proposta
 

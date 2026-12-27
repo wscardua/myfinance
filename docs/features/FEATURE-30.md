@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.103 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.104 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -37,6 +37,7 @@
 - [Baixar atualizações em segundo plano](../adr/ADR-295.md) por ação manual ou automação por dispositivo, desativada por padrão. Exibir progresso e tamanho quando conhecido, permitir cancelar e preservar o trabalho. Concluir o download não autoriza instalação ou reinício.
 - [Instalar atualizações opcionais](../adr/ADR-296.md) por escolha explícita, agora com reinício ou ao encerrar o aplicativo. Permitir adiar e cancelar o agendamento. Proteger o trabalho em andamento. Minimizar ou manter o aplicativo em segundo plano não inicia a instalação.
 - [Guiar a revisão de pendências](../adr/ADR-297.md) com acesso a cada item e nova verificação antes da instalação. Preservar formulários e envios locais. Consultar operações incertas sem reenviá-las e permitir que tarefas independentes confirmadas pelo servidor continuem.
+- [Exigir atualização conforme o risco](../adr/ADR-298.md). Informar motivo e prazo restante. O servidor bloqueia novas operações ao vencer o prazo ou imediatamente em caso crítico. Manter a atualização acessível e preservar pendências sem forçar reinício.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [Reabrir a janela com a privacidade ativa](../adr/ADR-279.md) após fechá-la e manter o aplicativo em segundo plano. Se a sessão expirou, exigir nova autenticação antes de consultar dados.
 - [Restabelecer a privacidade ao restaurar a janela minimizada](../adr/ADR-280.md). Preservar a escolha ao alternar o foco sem minimizar e exigir nova autenticação se a sessão expirou.
