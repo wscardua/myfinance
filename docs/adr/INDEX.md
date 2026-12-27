@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**283 ADRs consolidados** · v1.275 · 27/12/2026 · [Índice](../INDEX.md)
+**284 ADRs consolidados** · v1.276 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -287,3 +287,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-281 — Internacionalização do desktop e do portal administrativo](ADR-281.md) · ARQ-11.46
 - [ADR-282 — Formato regional selecionável na V1.0](ADR-282.md) · ARQ-11.47
 - [ADR-283 — Escolha explícita para números com separadores ambíguos](ADR-283.md) · ARQ-11.48
+- [ADR-284 — Escolha explícita para datas ambíguas digitadas ou coladas](ADR-284.md) · ARQ-11.49

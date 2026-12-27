@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.48 aprovadas · ARQ-11.49 pendente** · v1.48 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.49 aprovadas · ARQ-11.50 pendente** · v1.49 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -677,16 +677,31 @@ O usuário cola `1.234` em um campo de quantidade de BTC. No formato brasileiro,
 
 ## ARQ-11.49 — Como interpretar datas ambíguas digitadas ou coladas?
 
-**Pendente de aprovação.** O usuário cola `03/04/2026` no vencimento de uma conta. A data pode representar 3 de abril ou 4 de março. Como tratar o caso em um campo individual?
+O usuário cola `03/04/2026` no vencimento de uma conta. A data pode representar 3 de abril ou 4 de março. Como tratar o caso em um campo individual?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Usar a região escolhida | Interpretar a data conforme o [formato regional ativo](../adr/ADR-282.md) e mostrar o mês por extenso. | Agiliza o preenchimento, mas uma data copiada de outra região pode gerar um vencimento incorreto. |
 | B · Pedir escolha quando houver dúvida | Se as duas convenções resultarem em datas válidas distintas, exibir ambas com o mês por extenso, sem pré-seleção. | Evita trocar dia e mês silenciosamente, mas exige uma escolha adicional em datas ambíguas. |
 
+### Decisão aprovada · [ADR-284](../adr/ADR-284.md)
+
+**Opção B.** Quando houver duas datas válidas distintas, mostrar ambas com o mês por extenso, sem pré-seleção. Bloquear o salvamento até a escolha. Aceitar sem pergunta extra uma data inequívoca ou selecionada no calendário. Rejeitar datas impossíveis e validar a [data civil no servidor](../adr/ADR-048.md), sem deslocá-la por fuso horário. A importação de arquivos fica para decisão separada.
+
+## ARQ-11.50 — Como interpretar formatos regionais em importações CSV e XLSX?
+
+**Pendente de aprovação.** Uma planilha contém datas brasileiras como `27/12/2026` e valores em texto como `1,234.56`. Como definir a convenção de origem na [pré-visualização da importação](../features/FEATURE-17.md)?
+
+A questão abrange campos textuais de datas e números. Preservar células já identificadas como datas ou números no XLSX. Em ambas as opções, validar no servidor e impedir a efetivação de registros com interpretação pendente.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Uma região por arquivo | Escolher Brasil ou Estados Unidos para todas as colunas de texto. | Simplifica a configuração, mas arquivos mistos podem exigir ajustes antes de importar. |
+| B · Padrão do arquivo com ajustes por coluna | Sugerir uma região para o arquivo e permitir escolher outra para cada coluna de datas ou números. | Permite importar planilhas mistas, mas exige conferir as interpretações na prévia. |
+
 ### Recomendação para validação
 
-**Opção B.** Bloquear o salvamento até a escolha. Aceitar sem pergunta extra uma data inequívoca ou selecionada no calendário. Rejeitar datas impossíveis e validar a [data civil no servidor](../adr/ADR-048.md), sem deslocá-la por fuso horário. A importação de arquivos fica para decisão separada.
+**Opção B.** Mostrar exemplos lado a lado com o texto original e a interpretação proposta. Exigir escolha explícita quando a convenção estiver ambígua. Sinalizar linhas incompatíveis sem alternar automaticamente a convenção entre linhas. Preservar a [precisão decimal](../adr/ADR-037.md) e a [data civil](../adr/ADR-048.md). A configuração da importação não altera a preferência regional da interface.
 
 ## Pauta proposta
 

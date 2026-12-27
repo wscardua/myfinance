@@ -1,12 +1,13 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.57 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.58 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
 - [Escolher o formato regional](../adr/ADR-282.md) entre Brasil (padrão) e Estados Unidos, com exemplos antes da alteração. Preservar idioma, moedas, precisão, fuso financeiro e formatos de exportação.
 - [Esclarecer números ambíguos](../adr/ADR-283.md) digitados ou colados. Exibir as duas leituras válidas distintas com a unidade, sem pré-seleção, e bloquear o salvamento até a escolha. Preservar a validação decimal no servidor.
+- [Esclarecer datas ambíguas](../adr/ADR-284.md) digitadas ou coladas. Mostrar as duas datas válidas distintas com o mês por extenso, sem pré-seleção, e bloquear o salvamento até a escolha. Dispensar nova escolha para datas inequívocas ou selecionadas no calendário. Validar a data civil no servidor.
 - [Aparência do portal](../adr/ADR-238.md) com Sistema como padrão e seleção manual de Claro ou Escuro independente do desktop. [Recuperar a preferência do portal](../adr/ADR-239.md) após autenticação em cada dispositivo. Em Sistema, seguir a aparência local.
 - [Fila restrita de revisão de falhas](../adr/ADR-168.md) para tarefas com tentativas esgotadas. Acompanhar execução, rotina, categoria do erro, tentativas, última falha, responsável, situação e justificativa da resolução. Preservar o histórico original e exigir autorização específica para reprocessar.
 - [Reprocessamento seletivo](../adr/ADR-169.md) com prévia das unidades reutilizáveis, pendências e dependências. Vincular a nova execução à revisão e à falha original. Exigir nova autorização antes de ampliar o escopo.
