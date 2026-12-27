@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.23 aprovadas · ARQ-10.24 pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.24 aprovadas · ARQ-10.25 pendente** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -355,18 +355,33 @@ O [guia de gestão de sessões da OWASP](https://cheatsheetseries.owasp.org/chea
 
 ## ARQ-10.24 — Como avisar o usuário após uma alteração ou recuperação de senha?
 
-**Pendente de aprovação.** Uma pessoa conclui a [troca voluntária](../adr/ADR-196.md) ou a [recuperação de senha](../adr/ADR-195.md). Como permitir que ela identifique uma mudança que não reconhece, inclusive se não tiver visto o e-mail?
+Uma pessoa conclui a [troca voluntária](../adr/ADR-196.md) ou a [recuperação de senha](../adr/ADR-195.md). Como permitir que ela identifique uma mudança que não reconhece, inclusive se não tiver visto o e-mail?
 
 | Opção | Canais de aviso | Consequência |
 |---|---|---|
 | A · E-mail | Enviar aviso ao e-mail verificado da conta após a conclusão. | Simplifica a entrega, mas o aviso pode passar despercebido na caixa de entrada. |
 | B · E-mail e aplicativo | Enviar o e-mail e registrar um aviso privado na conta, disponível após autenticação. | Permite consultar o evento depois, mas exige controlar acesso e retenção dos avisos. |
 
+### Decisão aprovada · [ADR-197](../adr/ADR-197.md)
+
+**Opção B.** Enviar o aviso ao e-mail verificado e registrá-lo no aplicativo com acesso à central de segurança. Informar o tipo de alteração, a data, o horário e como agir se a pessoa não reconhecer a mudança. O aviso pertence ao usuário e não deve aparecer para outros membros do workspace. O aplicativo só pode exibi-lo em uma sessão válida. Omitir senhas, códigos, links de recuperação e dados financeiros.
+
+O [guia da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) recomenda avisar por e-mail após a redefinição sem incluir a senha. O aviso no aplicativo e a extensão à troca voluntária foram aprovados para a V1.0.
+
+## ARQ-10.25 — Como confirmar a troca do e-mail de acesso?
+
+**Pendente de aprovação.** Uma pessoa autenticada quer substituir o e-mail usado para entrar e recuperar a conta. Ela tem acesso aos dois endereços. Quais confirmações devem ser exigidas antes de efetivar a mudança?
+
+| Opção | Após validar a sessão e a senha atual | Consequência |
+|---|---|---|
+| A · Confirmar o novo endereço | Exigir confirmação no novo e-mail e apenas avisar o endereço atual. | Simplifica a troca, mas a alteração pode ser concluída sem a participação de quem controla o endereço atual. |
+| B · Confirmar ambos os endereços | Manter a alteração pendente até receber confirmações separadas no e-mail atual e no novo. | Exige acesso às duas caixas de entrada e um fluxo separado para quem perdeu acesso à antiga. |
+
 ### Recomendação para validação
 
-**Opção B.** Informar o tipo de alteração, a data, o horário e como agir se a pessoa não reconhecer a mudança. O aviso pertence ao usuário e não deve aparecer para outros membros do workspace. O aplicativo só pode exibi-lo em uma sessão válida. Omitir senhas, códigos, links de recuperação e dados financeiros.
+**Opção B.** Manter o endereço atual para login e recuperação até concluir as duas confirmações da mesma solicitação. Usar confirmações individuais com prazo de validade. Se a solicitação expirar ou for cancelada, manter o cadastro anterior.
 
-O [guia da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) recomenda avisar por e-mail após a redefinição sem incluir a senha. O aviso no aplicativo e a extensão à troca voluntária são propostas do produto.
+A [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) recomenda confirmar ambos os endereços quando a conta não utiliza autenticação multifator. O [adiamento do MFA](../adr/ADR-192.md) permanece vigente. A recuperação sem acesso à caixa anterior fica para decisão separada.
 
 ## Pauta proposta
 
