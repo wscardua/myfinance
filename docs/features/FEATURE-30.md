@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.39 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -45,6 +45,7 @@
 - [Revisão após revogação de acesso](../adr/ADR-205.md). Bloquear o pacote anterior, preservar os filtros e solicitar confirmação dos itens ainda autorizados antes de gerar novo arquivo. Encerrar sem download se o vínculo terminou ou a seleção ficou vazia.
 - [Central de exportações](../adr/ADR-208.md) com situação atual e aviso privado após a geração em segundo plano. Enviar aviso ao e-mail verificado sem anexo, link direto, identificação do espaço, nomes de arquivos ou valores. Liberar o download no aplicativo somente ao solicitante com sessão válida e permissões revalidadas.
 - [ZIP temporário disponível por até 24 horas](../adr/ADR-209.md) a partir da disponibilização. Exibir o vencimento, permitir exclusão antecipada e bloquear novos downloads ao expirar ou excluir. Remover automaticamente o ZIP sem alterar os originais.
+- [Tolerância de até 15 minutos após o vencimento](../adr/ADR-210.md) apenas para a transferência já ativa na mesma conexão. Bloquear reinícios e reconexões. Interromper imediatamente por exclusão do ZIP, encerramento da sessão ou revogação de acesso.
 - Exclusão de conta.
 
 **Papéis inicialmente considerados**

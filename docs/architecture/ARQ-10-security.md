@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.36 aprovadas · ARQ-10.37 pendente** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.37 aprovadas · ARQ-10.38 pendente** · v1.37 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -546,24 +546,39 @@ A [central de exportações](../adr/ADR-208.md) informa que o ZIP está pronto. 
 
 ### Decisão aprovada · [ADR-209](../adr/ADR-209.md)
 
-**Opção B.** Contar 24 horas a partir da disponibilização do ZIP. Mostrar no aplicativo a data e a hora de expiração. Após o vencimento, exigir nova solicitação de exportação. Permitir que o solicitante exclua o pacote antes do prazo. Ao expirar ou ser excluído, bloquear novos downloads imediatamente e remover automaticamente o ZIP temporário do servidor. Se a remoção falhar, manter o bloqueio e repetir a limpeza.
+**Opção B.** Contar 24 horas a partir da disponibilização do ZIP. Mostrar no aplicativo a data e a hora de expiração. Após o vencimento, exigir nova solicitação de exportação para iniciar outro download. Permitir que o solicitante exclua o pacote antes do prazo. Ao expirar ou ser excluído, bloquear novos downloads imediatamente e remover automaticamente o ZIP temporário do servidor, respeitando o [ADR-210](../adr/ADR-210.md) para transferências em andamento. Se a remoção falhar, manter o bloqueio e repetir a limpeza.
 
 Preservar os dados e documentos de origem. Os downloads não prorrogam o prazo. A [revogação de acesso](../adr/ADR-205.md) continua bloqueando o pacote mesmo antes da expiração. O prazo técnico de remoção e a retenção do histórico de pedidos ficam para especificação.
 
 ## ARQ-10.37 — O que acontece se o ZIP expirar durante um download?
 
-**Pendente de aprovação.** O usuário inicia o download de um pacote grande um minuto antes do [vencimento](../adr/ADR-209.md). A transferência ainda está ativa quando as 24 horas terminam. Como tratar essa conexão?
+O usuário inicia o download de um pacote grande um minuto antes do [vencimento](../adr/ADR-209.md). A transferência ainda está ativa quando as 24 horas terminam. Como tratar essa conexão?
 
 | Opção | Transferência em andamento | Consequência |
 |---|---|---|
 | A · Interromper no vencimento | Encerrar a transferência assim que o prazo terminar. | Simplifica a remoção do ZIP, mas pode exigir nova exportação mesmo quando faltava pouco para concluir. |
 | B · Permitir conclusão com limite | Dar um prazo adicional limitado apenas à transferência ativa iniciada antes do vencimento. | Evita interromper downloads próximos do fim, mas exige controlar a conexão e limitar o tempo de retenção adicional. |
 
+### Decisão aprovada · [ADR-210](../adr/ADR-210.md)
+
+**Opção B.** Permitir até 15 minutos a partir do vencimento para concluir a mesma transferência, sem permitir novo download, reinício ou reconexão. Manter o bloqueio de novas solicitações de download desde o vencimento. Concluir a limpeza assim que a transferência terminar ou atingir o limite.
+
+A tolerância se aplica somente à expiração por tempo. Interromper a transferência em caso de exclusão antecipada, [encerramento da sessão](../adr/ADR-194.md) ou [revogação de acesso](../adr/ADR-205.md). O limite aprovado de 15 minutos ainda depende de validação de desempenho.
+
+## ARQ-10.38 — Como separar desativação e exclusão de um workspace?
+
+**Pendente de aprovação.** Uma família quer interromper o uso de um espaço financeiro compartilhado, mas pode voltar a usá-lo. A [L14](GAPS.md) prevê coordenar os dados do espaço, arquivos, índices e memórias derivados. Como representar a intenção de quem solicita o encerramento?
+
+| Opção | Fluxo | Consequência |
+|---|---|---|
+| A · Encerramento com prazo para desistir | Desativar o espaço e agendar a exclusão para o fim do prazo de reversão. | Simplifica o encerramento definitivo, mas uma pausa esquecida pode resultar em perda de dados. |
+| B · Ações separadas | Permitir desativação reversível sem agendar exclusão. Exigir um pedido próprio e confirmação explícita para excluir. | Distingue pausa de exclusão definitiva, mas exige administrar os dados de espaços inativos. |
+
 ### Recomendação para validação
 
-**Opção B.** Propor até 15 minutos a partir do vencimento para concluir a mesma transferência, sem permitir novo download, reinício ou reconexão. Manter o bloqueio de novas solicitações de download desde o vencimento. Concluir a limpeza assim que a transferência terminar ou atingir o limite.
+**Opção B.** Durante a desativação, bloquear o uso normal do espaço e suspender suas automações, preservando os demais workspaces da conta. A desativação por si só não inicia a exclusão. Antes de confirmar um pedido de exclusão, identificar o espaço e apresentar o impacto sobre os membros e os dados vinculados.
 
-A tolerância se aplicaria somente à expiração por tempo. Interromper a transferência em caso de exclusão antecipada, [encerramento da sessão](../adr/ADR-194.md) ou [revogação de acesso](../adr/ADR-205.md). O limite de 15 minutos é uma proposta para validação, sem medição de desempenho realizada.
+A autoridade para cada ação, a reativação, os prazos de retenção e o tratamento dos dados derivados ficam para decisões próprias. Excluir a conta do usuário é uma operação distinta.
 
 ## Pauta proposta
 
