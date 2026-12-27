@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.10 aprovadas · ARQ-07.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.11 aprovadas · ARQ-07.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -176,16 +176,29 @@ Um usuário bloqueou sugestões de categoria para um fornecedor e depois pergunt
 
 ## ARQ-07.11 — Como escolher entre memórias relevantes quando o contexto é limitado?
 
-**Pendente de aprovação.** Depois de aplicar a [matriz de privacidade](../adr/ADR-067.md) e reservar espaço para os dados indispensáveis, pode faltar espaço para todas as memórias opcionais pertinentes. Os [limites da tarefa](../adr/ADR-063.md) continuam valendo. O servidor aplica permissões, bloqueios e escolhas explícitas independentemente do espaço disponível para personalização.
+Depois de aplicar a [matriz de privacidade](../adr/ADR-067.md) e reservar espaço para os dados indispensáveis, pode faltar espaço para todas as memórias opcionais pertinentes. Os [limites da tarefa](../adr/ADR-063.md) continuam valendo. O servidor aplica permissões, bloqueios e escolhas explícitas independentemente do espaço disponível para personalização.
 
 | Opção | Critério | Consequência |
 |---|---|---|
 | A · Ordem fixa | Usar a mesma ordem de prioridade entre tipos de memória em todas as tarefas. | Facilita a validação, mas uma preferência genérica pode ocupar o espaço de uma mais útil para o pedido. |
 | B · Prioridade por tarefa | Definir por tarefa quais memórias opcionais têm prioridade e como resolver empates. | Adapta a seleção à finalidade, mas exige manter e testar critérios para cada tarefa. |
 
+### Decisão aprovada · [ADR-101](../adr/ADR-101.md)
+
+**Opção B.** Definir critérios de prioridade e desempate no perfil versionado de cada tarefa. Por exemplo, ao revisar uma compra, priorizar uma preferência de classificação aplicável ao fornecedor. Ao resumir o mês, priorizar a preferência de apresentação do resumo. Considerar apenas memórias válidas, autorizadas e necessárias à etapa. Omitir personalização opcional quando faltar espaço. Se faltarem dados indispensáveis, seguir o ADR-067 e interromper a chamada.
+
+## ARQ-07.12 — Quando repetir uma sugestão que o usuário ignorou?
+
+**Pendente de aprovação.** O assistente oferece salvar uma preferência de classificação. O usuário segue para outra compra sem responder. O silêncio não confirma a preferência, não descarta o [padrão](../adr/ADR-091.md) e não ativa um [bloqueio pessoal](../adr/ADR-099.md).
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Repetir na próxima oportunidade | Reapresentar a sugestão quando os critérios voltarem a ser atendidos. | Dispensa controlar intervalos, mas pode interromper várias vezes quem registra compras em sequência. |
+| B · Aguardar antes de repetir | Adiar a mesma sugestão proativa por um intervalo definido por tipo, para aquele usuário e contexto. | Reduz repetições, mas pode adiar uma dica útil e exige registrar a última exibição. |
+
 ### Recomendação para validação
 
-**Opção B.** Por exemplo, ao revisar uma compra, priorizar uma preferência de classificação aplicável ao fornecedor. Ao resumir o mês, priorizar a preferência de apresentação do resumo. Considerar apenas memórias válidas, autorizadas e necessárias à etapa. Omitir personalização opcional quando faltar espaço. Se faltarem dados indispensáveis, seguir o ADR-067 e interromper a chamada.
+**Opção B.** Durante o intervalo, omitir apenas a repetição da mesma sugestão opcional no mesmo espaço e contexto. Preservar pedidos diretos, esclarecimentos necessários e confirmações financeiras. Ao final, revalidar permissões, bloqueios e pertinência antes de voltar a sugerir. A duração dos intervalos fica para especificação.
 
 ## Pauta proposta para as próximas decisões
 
