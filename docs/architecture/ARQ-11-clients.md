@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.07 aprovadas · ARQ-11.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.08 aprovadas · ARQ-11.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -119,16 +119,29 @@ O [fluxo de caixa](../features/FEATURE-13.md) prevê cenários provável, otimis
 
 ## ARQ-11.08 — Como destacar déficits projetados no dashboard?
 
-**Pendente de aprovação.** Na [comparação de cenários](../adr/ADR-242.md), o saldo provável permanece positivo, mas o pessimista fica negativo por alguns dias. Como mostrar quando o risco começa e qual a dimensão do déficit?
+Na [comparação de cenários](../adr/ADR-242.md), o saldo provável permanece positivo, mas o pessimista fica negativo por alguns dias. Como mostrar quando o risco começa e qual a dimensão do déficit?
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Destaque no gráfico | Destacar os trechos abaixo de zero e identificar os saldos negativos na tabela. | Ocupa menos espaço, mas exige consultar vários pontos para localizar o menor saldo. |
 | B · Destaque e resumo por cenário | Além do destaque, mostrar a primeira data com saldo negativo e o menor saldo projetado com sua data para cada cenário visível com déficit. | Facilita avaliar o risco, mas acrescenta informações ao dashboard. |
 
+### Decisão aprovada · [ADR-243](../adr/ADR-243.md)
+
+**Opção B.** Destacar os trechos negativos no gráfico e os saldos negativos na tabela. Para cada cenário visível afetado, resumir a primeira data negativa e o menor saldo projetado com sua data. Atualizar o resumo conforme o período e os cenários selecionados. Identificar explicitamente a projeção e usar os indicadores fornecidos por Planning. Distinguir saldo negativo de saldo zero. Preservar a leitura por sinais e rótulos, sem depender apenas de cor. Essa decisão trata da apresentação no dashboard. Notificações seguem as regras dos [alertas proativos](../features/FEATURE-24.md).
+
+## ARQ-11.09 — Como consultar a composição do saldo projetado?
+
+**Pendente de aprovação.** O [resumo de déficits](../adr/ADR-243.md) indica o menor saldo do cenário pessimista em 22/08. O usuário quer entender quais entradas e saídas previstas contribuíram para esse saldo.
+
+| Opção | Consulta | Consequência |
+|---|---|---|
+| A · Abrir o fluxo de caixa | Levar o usuário à tela de fluxo de caixa com data, período e cenário selecionados. | Reutiliza a tela completa, mas interrompe a comparação no dashboard. |
+| B · Abrir painel lateral | Mostrar a composição no dashboard e oferecer acesso à tela completa com os mesmos filtros. | Preserva o contexto da comparação, mas exige manter o painel sincronizado com a seleção. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar um resumo compacto por cenário afetado no período exibido. Identificar explicitamente a projeção e usar os indicadores fornecidos por Planning. Distinguir saldo negativo de saldo zero. Preservar a leitura por sinais e rótulos, sem depender apenas de cor. Essa decisão trata da apresentação no dashboard. Notificações seguem as regras dos [alertas proativos](../features/FEATURE-24.md).
+**Opção B.** Permitir abrir o painel pelo resumo, pelo gráfico e pela tabela acessível. Identificar data, cenário e moeda. Apresentar o saldo de partida e as entradas e saídas previstas até a data escolhida, distinguindo compromissos de estimativas. Usar os dados autorizados de Planning conforme o [ADR-045](../adr/ADR-045.md). Manter a consulta em modo de leitura e preservar os filtros ao fechar o painel.
 
 ## Pauta proposta
 
