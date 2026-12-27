@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.12 aprovadas · ARQ-10.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.13 aprovadas · ARQ-10.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -184,22 +184,37 @@ O titular de um projeto de reforma sai do workspace antes de o destinatário ace
 
 **Opção B.** Após o encerramento do vínculo, voluntário ou involuntário, preservar o projeto com titularidade pendente, sem atribuir automaticamente um novo titular. Permitir somente leitura e bloquear edição, exclusão e novas concessões. Limitar a consulta a quem já podia acessar o projeto antes da saída e ainda atende às [permissões atuais](../adr/ADR-174.md). Respeitar revogações e impedir que um [novo vínculo](../adr/ADR-182.md) herde o acesso anterior.
 
-Um projeto privado permanece inacessível aos demais membros. Contas, carteiras e documentos vinculados seguem suas próprias permissões. A definição de quem poderá regularizar a titularidade fica para decisão posterior.
+Um projeto privado permanece inacessível aos demais membros. Contas, carteiras e documentos vinculados seguem suas próprias permissões. O [ADR-186](../adr/ADR-186.md) define a regularização com aprovação de outro participante.
 
 ## ARQ-10.13 — Quem pode assumir um projeto com titularidade pendente?
 
-**Pendente de aprovação.** Duas pessoas ainda podem consultar um [projeto de reforma com titularidade pendente](../adr/ADR-185.md). Uma delas quer assumir a gestão para atualizar o cronograma. Quem deve confirmar essa mudança?
+Duas pessoas ainda podem consultar um [projeto de reforma com titularidade pendente](../adr/ADR-185.md). Uma delas quer assumir a gestão para atualizar o cronograma. Quem deve confirmar essa mudança?
 
 | Opção | Regularização | Consequência |
 |---|---|---|
 | A · Solicitação individual | Permitir que um participante elegível assuma o projeto após confirmar a solicitação e passar pela validação do servidor. | Agiliza a retomada, mas permite que uma pessoa assuma a gestão sem consultar os demais. |
 | B · Confirmação por outra pessoa | Exigir a solicitação de um participante elegível e a aprovação de outro participante autorizado a confirmar a troca. | Evita uma decisão unilateral, mas pode prolongar a pendência se faltar um segundo participante habilitado. |
 
+### Decisão aprovada · [ADR-186](../adr/ADR-186.md)
+
+**Opção B.** Exigir aprovação por outra pessoa e impedir que o solicitante aprove o próprio pedido. Registrar a troca na auditoria. Exigir que ambos já tenham acesso válido ao projeto e que seus papéis permitam as respectivas ações. O servidor deve revalidar os dois vínculos e a pendência antes de registrar a troca. Preservar o histórico e as permissões próprias dos recursos vinculados. Até a confirmação, manter as restrições do [ADR-185](../adr/ADR-185.md).
+
+A decisão não concede acesso a administradores externos ao projeto. Projetos privados e situações sem uma segunda pessoa habilitada exigem decisão separada.
+
+## ARQ-10.14 — Como proceder quando falta uma segunda pessoa habilitada?
+
+**Pendente de aprovação.** Após a saída do titular de um projeto familiar, resta uma única pessoa autorizada a consultar o orçamento. Ela não pode aprovar a própria solicitação pelo [ADR-186](../adr/ADR-186.md). Seria possível prever essa situação antes da saída?
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Manter somente leitura | Aguardar até que seja possível cumprir a regra de aprovação por outra pessoa. | Evita exceções, mas o projeto pode permanecer sem gestão indefinidamente. |
+| B · Permitir indicação prévia de sucessor | Enquanto ativo, o titular pode indicar um participante autorizado para assumir o projeto se após sua saída faltar outra pessoa habilitada a aprovar a troca. | Permite planejar a continuidade, mas exige controlar a validade e a revogação da indicação. |
+
 ### Recomendação para validação
 
-**Opção B.** Exigir que ambos já tenham acesso válido ao projeto e que seus papéis permitam as respectivas ações. O servidor deve revalidar os dois vínculos e a pendência antes de registrar a troca. Preservar o histórico e as permissões próprias dos recursos vinculados. Até a confirmação, manter as restrições do [ADR-185](../adr/ADR-185.md).
+**Opção B.** Exigir indicação explícita e revogável pelo titular antes da saída e aceite do indicado após a saída. Registrar a indicação separadamente de uma [transferência voluntária](../adr/ADR-184.md) que não chegou a ser aceita. Uma solicitação invalidada não vale como indicação.
 
-A proposta não concede acesso a administradores externos ao projeto. Projetos privados e situações sem uma segunda pessoa habilitada exigem decisão separada.
+Antes da troca, revalidar a indicação, o vínculo original, a elegibilidade do indicado e a ausência de outro aprovador habilitado. Sem indicação válida ou aceite, manter a [titularidade pendente](../adr/ADR-185.md). Não permitir indicação retroativa nem ampliar o acesso a projetos privados.
 
 ## Pauta proposta
 
