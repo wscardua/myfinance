@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.39 aprovadas · ARQ-11.40 pendente** · v1.39 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.40 aprovadas · ARQ-11.41 pendente** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -556,7 +556,7 @@ Em ambas as opções, ocultar inicialmente mensagens, títulos sensíveis e pré
 
 ## ARQ-11.40 — Como revisar uma proposta financeira da IA com a privacidade ativa?
 
-**Pendente de aprovação.** Durante uma reunião, o usuário pede ao assistente que prepare o registro de uma despesa. Como revisar os efeitos da proposta sem expor outras informações?
+Durante uma reunião, o usuário pede ao assistente que prepare o registro de uma despesa. Como revisar os efeitos da proposta sem expor outras informações?
 
 Em ambas as opções, [mostrar uma mensagem](../adr/ADR-274.md) não confirma a operação. A [prévia versionada](../adr/ADR-046.md) deve apresentar a ação, os recursos, os valores, as moedas e os impactos antes e depois. O motor financeiro calcula os efeitos. A execução exige confirmação explícita da versão e revalidação no servidor.
 
@@ -565,9 +565,24 @@ Em ambas as opções, [mostrar uma mensagem](../adr/ADR-274.md) não confirma a 
 | A · Visibilidade global | Exigir a desativação da privacidade para revisar a prévia. | Simplifica o controle, mas pode expor outras mensagens e consultas. |
 | B · Exibição restrita à proposta | Oferecer “Revisar proposta” para revelar somente a prévia selecionada, mantendo a proteção das demais telas. | Limita a exposição aos dados necessários para decidir, mas exige um controle próprio de exibição. |
 
+### Decisão aprovada · [ADR-275](../adr/ADR-275.md)
+
+**Opção B.** Oferecer “Revisar proposta” para abrir somente a prévia selecionada e manter as demais mensagens e telas protegidas. Permitir cancelar sem revelar detalhes. Disponibilizar a confirmação somente com a prévia completa e atual aberta, inclusive para leitores de tela. Encerrar a exibição local ao sair da revisão. Se os efeitos mudarem, apresentar nova prévia e exigir nova confirmação.
+
+## ARQ-11.41 — Como apresentar alertas financeiros no desktop com privacidade ativa?
+
+**Pendente de aprovação.** Durante uma apresentação, o usuário recebe um [alerta de risco de saldo insuficiente](../features/FEATURE-24.md). O próprio título pode revelar a situação financeira, mesmo sem valores. Como chamar a atenção do usuário sem expor detalhes?
+
+A decisão abrange os avisos dentro do aplicativo. Preservar as regras de geração, frequência, canais e autorização por recurso da [REV-04](REVIEW.md).
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Mostrar o tipo do alerta | Exibir “Risco de saldo insuficiente” sem valores, contas ou nomes. | Facilita avaliar o assunto de imediato, mas pode revelar uma dificuldade financeira. |
+| B · Mostrar apenas a prioridade | Exibir um aviso genérico com a prioridade e oferecer “Ver alerta” para revelar apenas o item escolhido. | Protege o assunto, mas exige uma ação para entender a situação. |
+
 ### Recomendação para validação
 
-**Opção B.** Permitir cancelar sem revelar detalhes. Disponibilizar a confirmação somente com a prévia completa e atual aberta, inclusive para leitores de tela. Encerrar a exibição local ao sair da revisão. Se os efeitos mudarem, apresentar nova prévia e exigir nova confirmação.
+**Opção B.** Identificar a prioridade em texto, inclusive para leitores de tela. Revalidar o acesso antes de abrir os detalhes. Manter os demais alertas e consultas protegidos e ocultar novamente o conteúdo ao fechar. A proposta não altera os avisos de segurança da conta.
 
 ## Pauta proposta
 

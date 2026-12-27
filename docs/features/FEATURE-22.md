@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -32,6 +32,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Preferências pessoais de apresentação](../adr/ADR-095.md) por workspace, com retorno ao padrão global ao remover uma exceção.
 - Recomendações personalizadas. A [escolha explícita no pedido atual](../adr/ADR-077.md) prevalece sobre uma preferência salva quando for clara, válida e autorizada.
 - Preparação de ações com [prévia versionada e confirmação explícita](../adr/ADR-046.md).
+- [Revisar apenas a proposta selecionada](../adr/ADR-275.md) com a privacidade ativa. Permitir cancelar sem revelar detalhes. Exigir a prévia completa e atual aberta para confirmar e nova confirmação se os efeitos mudarem.
 - [Gerar resumos sem ferramentas](../adr/ADR-231.md), inclusive sem chamadas MCP pelo modelo. O servidor prepara os trechos do documento selecionado, valida as referências e indica lacunas.
 - [Avisar sobre instruções indevidas dirigidas à IA](../adr/ADR-232.md) quando houver evidência clara, mesmo com resumo completo. Informar que a instrução foi ignorada sem reproduzi-la. Indicar a página apenas quando validada.
 - [Sinalizar possível engano](../adr/ADR-233.md) diretamente no aviso, com ou sem voto no resumo. Preservar a avaliação e exigir autorização separada para enviar um trecho.
