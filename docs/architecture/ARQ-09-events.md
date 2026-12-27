@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.22 aprovadas · ARQ-09.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.23 aprovadas · ARQ-09.24 pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -353,18 +353,33 @@ Usar o contrato da [fila PostgreSQL](../adr/ADR-008.md) e preservar o [Transacti
 
 ## ARQ-09.23 — Quando aplicar a mudança de horário de uma rotina agendada?
 
-**Pendente de aprovação.** A coleta diária de uma cotação estava prevista para as 8h. Às 9h, o administrador altera o horário para as 10h. A ocorrência das 8h já está na fila, mas ainda não começou. Os dois horários correspondem à mesma fonte, ativo e data de referência. A [unicidade por horário](../adr/ADR-165.md) sozinha não evita duas coletas equivalentes.
+A coleta diária de uma cotação estava prevista para as 8h. Às 9h, o administrador altera o horário para as 10h. A ocorrência das 8h já está na fila, mas ainda não começou. Os dois horários correspondem à mesma fonte, ativo e data de referência. A [unicidade por horário](../adr/ADR-165.md) sozinha não evita duas coletas equivalentes.
 
 | Opção | Aplicação da mudança | Consequência |
 |---|---|---|
 | A · Próximo ciclo | Manter a regra anterior até o fim do ciclo atual e aplicar a nova no seguinte. | Simplifica a transição, mas impede antecipar uma mudança para o mesmo dia. |
 | B · Vigência explícita | Registrar a nova versão com o instante de início e verificar a cobertura das ocorrências na transição. | Permite escolher quando a mudança começa, mas exige reconciliar horários antigos e novos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-166](../adr/ADR-166.md)
 
 **Opção B.** Para mudanças de horário, registrar a versão e o início da vigência no [fuso aplicável](../adr/ADR-048.md). Usar a regra anterior antes desse instante e a nova a partir dele. Preservar o histórico e as tarefas em execução. Se a coleta das 8h já cobrir a mesma necessidade diária, vincular o novo horário à tarefa compatível conforme a [política de sobreposição](../adr/ADR-164.md). Se houver uma [ocorrência perdida](../adr/ADR-163.md), verificar a cobertura antes de recuperá-la.
 
 Distinguir horários equivalentes de coletas que exigem observações distintas. Preservar as [datas de referência](../adr/ADR-087.md) e evitar que uma mudança de horário altere regras de recorrência financeira ou liquidações.
+
+## ARQ-09.24 — Como retomar uma rotina após uma pausa administrativa?
+
+**Pendente de aprovação.** Um administrador autorizado pausa a coleta automática de cotações durante dois dias para revisar a fonte. Quando a rotina é reativada, o agendador deve buscar os preços históricos desse intervalo? A pausa foi intencional e difere da [indisponibilidade técnica](../adr/ADR-163.md).
+
+| Opção | Horários abrangidos pela pausa | Consequência |
+|---|---|---|
+| A · Retomar no próximo horário | Registrar os horários suspensos e seguir o calendário futuro. Uma recuperação histórica exige uma solicitação separada. | Torna a retomada previsível, mas exige outra ação para preencher lacunas. |
+| B · Definir a recuperação na reativação | Apresentar o período e as ocorrências afetadas. Permitir ao administrador autorizado escolher entre retomar apenas os próximos horários e recuperar também ocorrências elegíveis. | Explicita o alcance da recuperação, mas exige validar a seleção e controlar a carga adicional. |
+
+### Recomendação para validação
+
+**Opção B.** Na ausência de escolha explícita de recuperação, retomar apenas os próximos horários. Registrar a decisão e respeitar a [vigência das configurações](../adr/ADR-166.md), as permissões atuais e as políticas de cada rotina. Para cotações, exigir fonte habilitada e preço histórico correspondente à data. Sinalizar lacunas remanescentes. Não repetir alertas expirados nem descartar obrigações financeiras.
+
+Distinguir os horários suspensos das tarefas já admitidas e das falhas técnicas fora do intervalo. A pausa da agenda não substitui o [cancelamento de uma tarefa](../adr/ADR-154.md).
 
 ## Pauta proposta para as próximas decisões
 
