@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.05 aprovadas · ARQ-08.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.06 aprovadas · ARQ-08.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -92,18 +92,33 @@ Por exemplo, uma alteração apenas nos pesos de busca pode dispensar reindexaç
 
 ## ARQ-08.06 — Como validar uma atualização de grande impacto antes de ampliar o reprocessamento?
 
-**Pendente de aprovação.** Um novo perfil altera a segmentação de muitos contratos. O [plano aprovado](../adr/ADR-118.md) prevê execução gradual. Falta decidir se a expansão deve depender dos resultados de um lote piloto.
+Um novo perfil altera a segmentação de muitos contratos. O [plano aprovado](../adr/ADR-118.md) prevê execução gradual.
 
 | Opção | Execução após aprovação do plano | Consequência |
 |---|---|---|
 | A · Lotes sucessivos | Avançar conforme os limites operacionais, com monitoramento e pausa manual. | Simplifica a execução, mas uma queda na qualidade da busca pode atingir vários lotes antes da intervenção. |
 | B · Piloto com critérios de avanço | Nos planos de grande impacto, começar com uma amostra representativa e liberar os demais lotes somente se os critérios definidos no plano forem atendidos. | Limita o alcance de regressões, mas exige preparar a amostra e avaliar os resultados antes de avançar. |
 
+### Decisão aprovada · [ADR-119](../adr/ADR-119.md)
+
+**Opção B.** Iniciar atualizações de grande impacto com um lote piloto representativo. Definir na aprovação do plano quais [métricas do perfil](../ai/PROFILES.md) serão avaliadas e quais limites operacionais devem ser respeitados. Por exemplo, comparar a recuperação de cláusulas e a precisão das citações com a versão anterior, além de acompanhar falhas, latência e custo. Usar somente documentos autorizados e apresentar resultados agregados.
+
+Se todos os critérios obrigatórios forem atendidos, prosseguir automaticamente dentro do plano já aprovado. Se houver regressão além do limite ou evidência insuficiente, pausar a expansão para revisão administrativa. A definição de grande impacto, o tamanho da amostra e os limites numéricos ficam para especificação.
+
+## ARQ-08.07 — Quando os resultados do piloto podem aparecer na busca e no RAG?
+
+**Pendente de aprovação.** O [ADR-119](../adr/ADR-119.md) condiciona a expansão do reprocessamento ao resultado do piloto. Resta definir qual versão dos trechos e índices da amostra atende às consultas dos usuários durante a avaliação.
+
+| Opção | Durante o piloto | Consequência |
+|---|---|---|
+| A · Publicar por documento | Disponibilizar cada documento reprocessado após suas verificações individuais, antes de concluir a avaliação do lote. | Antecipa o acesso à atualização, mas uma regressão descoberta no piloto já pode ter afetado buscas e citações. |
+| B · Isolar os resultados em avaliação | Reservar os novos trechos e índices para a avaliação e manter nas consultas apenas a versão vigente, válida e autorizada. | Evita expor resultados ainda em avaliação, mas requer armazenamento temporário e controle de publicação. |
+
 ### Recomendação para validação
 
-**Opção B.** Definir na aprovação do plano quais [métricas do perfil](../ai/PROFILES.md) serão avaliadas e quais limites operacionais devem ser respeitados. Por exemplo, comparar a recuperação de cláusulas e a precisão das citações com a versão anterior, além de acompanhar falhas, latência e custo. Usar somente documentos autorizados e apresentar resultados agregados.
+**Opção B.** Distinguir as gerações do índice conforme a [ARQ-04](ARQ-04-data.md). Após o piloto atender aos critérios, revalidar as permissões e a versão de origem antes de publicar os resultados da amostra. Evitar duplicações e a mistura de vetores incompatíveis. Se a expansão for pausada, manter os resultados em avaliação fora das consultas dos usuários.
 
-Se os critérios forem atendidos, prosseguir dentro do plano já aprovado. Se houver regressão além do limite ou evidência insuficiente, pausar a expansão para revisão administrativa. A definição de grande impacto, o tamanho da amostra e os limites numéricos ficam para especificação.
+Se o acesso tiver sido revogado ou a representação anterior estiver [desatualizada](../adr/ADR-117.md), omitir o conteúdo afetado. O isolamento proposto vale para os documentos do piloto e preserva a ativação do perfil para novos processamentos conforme o [ADR-118](../adr/ADR-118.md).
 
 ## Pauta proposta para as próximas decisões
 

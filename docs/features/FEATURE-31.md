@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -38,6 +38,6 @@ O [perfil genérico provisório](../adr/ADR-114.md) exige versionamento e rastre
 
 Rastrear versões e dependências de cada etapa no [reprocessamento seletivo após correção de tipo](../adr/ADR-117.md).
 
-Revisar e aprovar o [plano de atualização por impacto](../adr/ADR-118.md) separadamente da ativação do perfil. Acompanhar progresso, custos, desempenho, falhas e novas tentativas, com pausa e retomada de lotes sem expor conteúdo privado. A [ARQ-08.06](../architecture/ARQ-08-documents.md) avalia o uso de um lote piloto para atualizações de grande impacto.
+Revisar e aprovar o [plano de atualização por impacto](../adr/ADR-118.md) separadamente da ativação do perfil. Acompanhar progresso, custos, desempenho, falhas e novas tentativas, com pausa e retomada de lotes sem expor conteúdo privado. Definir os critérios de avanço do [lote piloto](../adr/ADR-119.md) no plano de grande impacto. Exibir resultados agregados e o motivo da pausa quando faltarem evidências ou algum critério obrigatório falhar. A [ARQ-08.07](../architecture/ARQ-08-documents.md) avalia a visibilidade dos resultados do piloto na busca e no RAG.
 
 [Catálogo](INDEX.md)
