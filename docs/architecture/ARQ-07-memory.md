@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.18 aprovadas · ARQ-07.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.19 aprovadas · ARQ-07.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -280,16 +280,29 @@ Um usuário compra um eletrodoméstico para um familiar. Quer manter a despesa n
 
 ## ARQ-07.19 — Onde revisar as compras excluídas individualmente do aprendizado?
 
-**Pendente de aprovação.** O [ADR-108](../adr/ADR-108.md) permite desfazer a exclusão no lançamento. Meses depois, o usuário pode querer rever suas escolhas sem lembrar a data ou o fornecedor de cada compra.
+O [ADR-108](../adr/ADR-108.md) permite desfazer a exclusão no lançamento. Meses depois, o usuário pode querer rever suas escolhas sem lembrar a data ou o fornecedor de cada compra.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Revisar no lançamento | Consultar e desfazer a escolha ao abrir a compra. | Simplifica a interface, mas exige localizar cada lançamento. |
 | B · Revisar também na central | Reunir as exclusões individuais do usuário no workspace atual em [Minhas Memórias](../adr/ADR-098.md), com acesso ao lançamento e reversão por item. | Facilita a revisão, mas exige revalidar o acesso a cada compra na listagem e nas ações. |
 
+### Decisão aprovada · [ADR-109](../adr/ADR-109.md)
+
+**Opção B.** Reunir em Minhas Memórias as exclusões individuais do usuário no workspace atual, com acesso ao lançamento original e reversão por item. Mostrar apenas compras ainda autorizadas, sem revelar itens restritos por meio de filtros ou contagens. Antes da reversão, indicar quando a [suspensão por período](../adr/ADR-106.md) continuará impedindo o uso daquela compra. Manter a mesma escolha disponível no lançamento.
+
+## ARQ-07.20 — Quando uma compra compartilhada pode influenciar hábitos pessoais?
+
+**Pendente de aprovação.** Em um workspace familiar, uma pessoa pode importar o extrato de uma conta conjunta com compras de vários membros. A [permissão de consulta](REVIEW.md) e a autoria da importação, por si sós, não identificam quem consumiu cada item.
+
+| Opção | Critério | Consequência |
+|---|---|---|
+| A · Usar apenas nas análises do espaço | Manter compras de contas compartilhadas fora das inferências sobre hábitos individuais. | Evita atribuições indevidas, mas deixa de considerar compras que o próprio usuário reconhece como suas. |
+| B · Permitir indicação pessoal explícita | Permitir que o usuário indique quais compras compartilhadas podem contribuir para seus próprios hábitos. | Aumenta a cobertura da personalização, mas exige uma escolha adicional e controle de acesso por compra. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar apenas compras ainda autorizadas, sem revelar itens restritos por meio de filtros ou contagens. Antes da reversão, indicar quando a [suspensão por período](../adr/ADR-106.md) continuará impedindo o uso daquela compra. A proposta preserva o controle no lançamento e mantém a reversão individual.
+**Opção B.** Na ausência de uma indicação pessoal, manter a compra compartilhada fora das inferências individuais. A escolha de um membro vale apenas para ele. Respeitar as [exclusões individuais](../adr/ADR-108.md), os [períodos de suspensão](../adr/ADR-106.md) e os [critérios de confiança](../adr/ADR-092.md). Preservar o lançamento, o rateio financeiro e os relatórios autorizados do espaço.
 
 ## Pauta proposta para as próximas decisões
 
