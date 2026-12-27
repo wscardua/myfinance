@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.32 aprovadas · ARQ-10.33 pendente** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.33 aprovadas · ARQ-10.34 pendente** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -441,7 +441,7 @@ Uma pessoa participa de um espaço pessoal e de um familiar. Ela quer exportar a
 
 **Opção B.** Permitir exportação integral ou seletiva por categoria, recurso e período aplicável, em um único workspace por solicitação. Mostrar o resumo antes da confirmação. Exigir seleção explícita de documentos e anexos em ambos os modos. No exemplo, incluir apenas as movimentações autorizadas da conta e do período selecionados. Não incluir automaticamente documentos vinculados nem dados de outro espaço.
 
-Validar no servidor as permissões de exportação por workspace e recurso conforme a [REV-04](REVIEW.md). A definição de quem poderá exportar, os formatos e a entrega do arquivo ainda exigem decisões próprias. A [L09](GAPS.md) permanece aberta.
+Validar no servidor as permissões de exportação por workspace e recurso conforme a [REV-04](REVIEW.md). As permissões seguem os ADRs 203 e 204 e os formatos seguem o [ADR-206](../adr/ADR-206.md). A entrega permanece pendente. A [L09](GAPS.md) permanece aberta.
 
 ## ARQ-10.30 — Quem pode exportar dados compartilhados por outra pessoa?
 
@@ -456,7 +456,7 @@ Um membro do espaço familiar pode [consultar um extrato restrito](../adr/ADR-17
 
 **Opção B.** Separar a permissão de exportação da consulta, da edição e da gestão de participantes. Exigir vínculo ativo, papel compatível, acesso de consulta vigente e concessão do titular para o recurso de terceiro. Permitir revogar a exportação mantendo a consulta. Aplicar a mesma regra aos dois modos de exportação.
 
-Esta questão trata dos pacotes de dados do workspace. O acesso do titular aos próprios dados, os formatos e a entrega do pacote ficam para decisões separadas.
+Esta questão trata dos pacotes de dados do workspace. O ADR-204 detalha os recursos próprios e o ADR-206 define os formatos. A entrega permanece pendente.
 
 ## ARQ-10.31 — Como definir a exportação de recursos próprios no workspace?
 
@@ -490,18 +490,33 @@ Em ambas as opções, revalidar as [permissões por recurso](../adr/ADR-204.md) 
 
 ## ARQ-10.33 — Quais formatos oferecer para os dados exportados?
 
-**Pendente de aprovação.** Uma pessoa quer analisar as movimentações em uma planilha. Outra quer levar os dados para um sistema que precisa reconstruir os vínculos entre contas, faturas e lançamentos. Quais formatos oferecer na V1.0?
+Uma pessoa quer analisar as movimentações em uma planilha. Outra quer levar os dados para um sistema que precisa reconstruir os vínculos entre contas, faturas e lançamentos. Quais formatos oferecer na V1.0?
 
 | Opção | Formatos | Consequência |
 |---|---|---|
 | A · CSV | Um arquivo tabular por conjunto de dados, com campos de referência para relacionar os registros. | Simplifica a geração, mas exige cruzar tabelas para reconstruir os vínculos. |
 | B · CSV e JSON | Permitir escolher CSV, JSON estruturado ou ambos na mesma solicitação. | Atende planilhas e integrações, mas exige verificar a equivalência dos dois formatos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-206](../adr/ADR-206.md)
 
-**Opção B.** Usar a mesma [seleção autorizada](../adr/ADR-205.md) nos dois formatos. Preservar valores decimais, moedas, datas, vínculos permitidos e valores históricos liquidados conforme o [motor financeiro](ARQ-05-financial.md). Separar previsões de movimentações efetivas. No JSON, representar valores decimais como texto para preservar a precisão.
+**Opção B.** Oferecer CSV, JSON ou ambos na mesma solicitação. Usar a mesma [seleção autorizada](../adr/ADR-205.md) nos dois formatos. Preservar valores decimais, quantidades de criptoativos, moedas, taxas de câmbio históricas, datas, identificadores, vínculos permitidos e valores históricos liquidados conforme o [motor financeiro](ARQ-05-financial.md). Separar previsões de movimentações efetivas. No JSON, representar valores decimais como texto para preservar a precisão.
 
 A escolha de formato se aplica aos dados estruturados. Documentos e anexos continuam sujeitos à [seleção explícita](../adr/ADR-202.md). O empacotamento e a entrega permanecem pendentes.
+
+## ARQ-10.34 — Como organizar o pacote de exportação?
+
+**Pendente de aprovação.** Uma pessoa solicitou [CSV e JSON](../adr/ADR-206.md) e selecionou comprovantes de várias contas. Como facilitar a conferência dos arquivos e a identificação dos comprovantes de cada lançamento?
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A · Arquivos separados | Disponibilizar os arquivos individualmente, com nomes e referências nos dados. | Permite baixar itens isolados, mas exige reunir os arquivos e conferir se falta algum. |
+| B · ZIP com índice | Reunir dados e anexos autorizados em pastas dentro de um ZIP, com um índice do conteúdo. | Facilita conferir o conjunto, mas exige preparar o pacote e pode aumentar o tempo de espera em exportações grandes. |
+
+### Recomendação para validação
+
+**Opção B.** Separar CSV, JSON e anexos em pastas. Incluir cada anexo selecionado uma única vez e usar referências para relacioná-lo aos registros autorizados. Propor um índice legível em texto e um arquivo de inventário em JSON com a versão do formato, os caminhos e as contagens por conjunto.
+
+Aplicar a [revisão após revogação](../adr/ADR-205.md) também aos índices e nomes dos arquivos. O canal de entrega e o prazo para download ficam para decisões posteriores.
 
 ## Pauta proposta
 
