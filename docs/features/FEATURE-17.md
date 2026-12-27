@@ -1,6 +1,6 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Arquivos OFX.
 - CSV.
@@ -9,7 +9,7 @@
 - Identificação de layouts.
 - Mapeamento de colunas.
 - [Sugerir o formato regional do CSV ou XLSX e permitir ajustes por coluna](../adr/ADR-285.md). Comparar original e interpretação na prévia. Preservar datas e números já reconhecidos no XLSX. Exigir escolha nas ambiguidades, sinalizar linhas incompatíveis e bloquear registros pendentes no servidor.
-- Templates reutilizáveis.
+- [Modelos reutilizáveis de CSV e XLSX](../adr/ADR-286.md) com mapeamento, formato regional padrão e ajustes por coluna, sem dados de exemplo. Revalidar a compatibilidade a cada arquivo, identificar os formatos na prévia e exigir revisão das inconsistências sem alterar automaticamente o modelo ou as rotinas aceitas.
 - Identificação de conta e moeda.
 - Reconhecimento de categorias e fornecedores existentes.
 - Sugestão de novos cadastros quando necessário.

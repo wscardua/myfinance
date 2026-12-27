@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.50 aprovadas · ARQ-11.51 pendente** · v1.50 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.51 aprovadas · ARQ-11.52 pendente** · v1.51 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -705,16 +705,29 @@ A questão abrange campos textuais de datas e números. Preservar células já i
 
 ## ARQ-11.51 — Como reutilizar formatos regionais nos modelos de importação?
 
-**Pendente de aprovação.** O usuário importa todo mês uma planilha da mesma corretora, com datas brasileiras e valores no formato dos Estados Unidos. Ao salvar um [modelo de importação](../features/FEATURE-17.md), quais configurações poderá reaproveitar?
+O usuário importa todo mês uma planilha da mesma corretora, com datas brasileiras e valores no formato dos Estados Unidos. Ao salvar um [modelo de importação](../features/FEATURE-17.md), quais configurações poderá reaproveitar?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Salvar apenas o mapeamento | Reutilizar a associação das colunas e sugerir os formatos novamente em cada arquivo. | Evita depender de uma configuração regional antiga, mas repete a conferência dos formatos. |
 | B · Salvar também os formatos | Guardar o padrão de origem e os ajustes por coluna no modelo. Revalidar a compatibilidade com cada arquivo antes de reutilizá-los. | Reduz o trabalho repetitivo, mas exige detectar mudanças no layout ou nas convenções da origem. |
 
+### Decisão aprovada · [ADR-286](../adr/ADR-286.md)
+
+**Opção B.** Salvar o mapeamento, o formato regional padrão e os ajustes por coluna, sem copiar os dados de exemplo. Revalidar a estrutura e os formatos a cada arquivo. Identificar na [prévia](../adr/ADR-285.md) os formatos recuperados do modelo. Se houver incompatibilidade ou ambiguidade pendente, pedir revisão antes de efetivar os registros afetados. Não alterar silenciosamente o modelo nem a [versão aceita de uma rotina automática](../adr/ADR-180.md).
+
+## ARQ-11.52 — Como guardar correções feitas na prévia de uma importação?
+
+**Pendente de aprovação.** Uma corretora muda o formato da coluna de preços. O usuário corrige a interpretação na [prévia do arquivo atual](../adr/ADR-285.md), mas ainda não sabe se a mudança será permanente. Como aproveitar a correção nas próximas importações?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Corrigir somente o arquivo | Aplicar a correção ao lote atual. Para reutilizá-la, editar o modelo separadamente. | Evita mudanças acidentais, mas exige repetir a configuração se a alteração for permanente. |
+| B · Oferecer uma nova versão | Aplicar a correção ao arquivo atual por padrão e oferecer “Salvar como nova versão do modelo”. | Evita repetir a configuração e preserva a versão anterior, mas exige distinguir as versões na próxima importação. |
+
 ### Recomendação para validação
 
-**Opção B.** Salvar apenas as configurações, sem copiar os dados de exemplo. Identificar na [prévia](../adr/ADR-285.md) os formatos recuperados do modelo. Se houver incompatibilidade ou ambiguidade pendente, pedir revisão antes de efetivar os registros afetados. Não alterar silenciosamente o modelo nem a [versão aceita de uma rotina automática](../adr/ADR-180.md).
+**Opção B.** Mostrar as diferenças de configuração antes de salvar a nova versão, sem copiar dados financeiros. Manter a [revalidação por arquivo](../adr/ADR-286.md). Criar uma versão não importa o lote nem substitui a [configuração aceita de uma rotina automática](../adr/ADR-180.md).
 
 ## Pauta proposta
 
