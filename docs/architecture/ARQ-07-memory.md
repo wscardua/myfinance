@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.12 aprovadas · ARQ-07.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.13 aprovadas · ARQ-07.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -202,16 +202,29 @@ O assistente oferece salvar uma preferência de classificação. O usuário segu
 
 ## ARQ-07.13 — Como apresentar várias sugestões opcionais na mesma interação?
 
-**Pendente de aprovação.** Ao concluir um pedido, o assistente identifica duas sugestões pertinentes, como salvar uma preferência de classificação e ajustar o formato do resumo. Ambas atendem aos critérios de confiança e aos [intervalos de repetição](../adr/ADR-102.md). A [prioridade das memórias](../adr/ADR-101.md) trata da seleção de contexto. Aqui a questão é quantas propostas apresentar ao usuário.
+Ao concluir um pedido, o assistente identifica duas sugestões pertinentes, como salvar uma preferência de classificação e ajustar o formato do resumo. Ambas atendem aos critérios de confiança e aos [intervalos de repetição](../adr/ADR-102.md). A [prioridade das memórias](../adr/ADR-101.md) trata da seleção de contexto. Aqui a questão é quantas propostas apresentar ao usuário.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Agrupar | Mostrar juntas as sugestões elegíveis, com ações independentes. | Dá visibilidade imediata às opções, mas pode desviar a atenção da tarefa principal. |
 | B · Priorizar uma | Mostrar no máximo uma sugestão proativa opcional por interação, conforme a relevância para o pedido. | Reduz interrupções, mas pode adiar uma sugestão útil. |
 
+### Decisão aprovada · [ADR-103](../adr/ADR-103.md)
+
+**Opção B.** Apresentar no máximo uma sugestão proativa opcional por interação, escolhendo a mais relevante para o pedido entre as elegíveis. Em uma classificação de compra, priorizar a oferta de salvar a preferência para aquele fornecedor. Reavaliar as demais apenas em oportunidades pertinentes, sem iniciar o intervalo das propostas que ficaram ocultas. Preservar pedidos explícitos de várias sugestões, esclarecimentos necessários e confirmações financeiras.
+
+## ARQ-07.14 — O usuário pode pausar as sugestões proativas no workspace atual?
+
+**Pendente de aprovação.** Ao registrar várias compras em sequência, o usuário ainda pode receber uma sugestão diferente a cada interação, mesmo com o [limite por interação](../adr/ADR-103.md) e os [intervalos por sugestão](../adr/ADR-102.md).
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Manter os controles atuais | Aplicar os intervalos, o limite por interação e os bloqueios específicos. | Exige menos configurações, mas o usuário pode continuar recebendo dicas distintas enquanto trabalha. |
+| B · Permitir pausa pessoal | Suspender por escolha explícita todas as sugestões proativas opcionais do assistente naquele espaço até o usuário retomá-las. | Evita interrupções em sequência, mas o usuário pode esquecer a pausa e deixar de receber dicas úteis. |
+
 ### Recomendação para validação
 
-**Opção B.** Em uma classificação de compra, priorizar a oferta de salvar a preferência para aquele fornecedor. Reavaliar as demais apenas em oportunidades pertinentes, sem iniciar o intervalo das propostas que ficaram ocultas. Preservar pedidos explícitos de várias sugestões, esclarecimentos necessários e confirmações financeiras.
+**Opção B.** Mostrar que a pausa está ativa e oferecer a retomada no mesmo local. Preservar as memórias, os bloqueios específicos, as preferências dos demais membros e os outros espaços. Manter disponíveis pedidos diretos, esclarecimentos necessários, confirmações financeiras e alertas configurados. Na retomada, reavaliar a pertinência das sugestões sem apresentar uma lista acumulada.
 
 ## Pauta proposta para as próximas decisões
 

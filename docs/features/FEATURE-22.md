@@ -1,12 +1,13 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
 - [Configuração inicial adaptativa](../adr/ADR-088.md) opcional, com revisão das sugestões, retomada entre dispositivos e formulários equivalentes sem IA generativa.
 - Consultas financeiras.
 - [Gestão de memórias na conversa](../adr/ADR-098.md), com consulta à origem autorizada das sugestões, correção e exclusão também disponíveis em Minhas Memórias. Ao excluir, oferecer separadamente o [bloqueio de sugestões futuras](../adr/ADR-099.md).
+- [No máximo uma sugestão proativa opcional por interação](../adr/ADR-103.md), preservando pedidos explícitos de várias sugestões, esclarecimentos e confirmações.
 - [Intervalo por tipo](../adr/ADR-102.md) antes de repetir uma sugestão opcional ignorada pelo mesmo usuário no mesmo workspace e contexto.
 - [Sugestão pontual](../adr/ADR-100.md) apenas para o item solicitado explicitamente, com aviso de que o bloqueio permanece ativo.
 - [Avaliação por resposta](../adr/ADR-090.md) com 👍 ou 👎, motivo e comentário opcionais, alteração ou retirada do voto e compartilhamento explícito de trechos revisados.
