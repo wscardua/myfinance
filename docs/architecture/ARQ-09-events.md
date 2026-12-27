@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.08 aprovadas · ARQ-09.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.09 aprovadas · ARQ-09.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -141,23 +141,38 @@ Usar identificadores de escopo sem armazenar credenciais. Medir o impacto no ban
 
 ## ARQ-09.09 — Como manter a reserva de uma tarefa longa?
 
-**Pendente de aprovação.** A [fila PostgreSQL](../adr/ADR-008.md) já prevê uma reserva temporária de execução (lease). Durante o OCR de um documento extenso, a reserva pode vencer enquanto o worker ainda trabalha. Uma reserva muito longa, por outro lado, atrasa a retomada se o worker parar. Esta decisão trata da posse da tarefa na fila, separada da reserva de vagas de teste do disjuntor.
+A [fila PostgreSQL](../adr/ADR-008.md) já prevê uma reserva temporária de execução (lease). Durante o OCR de um documento extenso, a reserva pode vencer enquanto o worker ainda trabalha. Uma reserva muito longa, por outro lado, atrasa a retomada se o worker parar. Esta decisão trata da posse da tarefa na fila, separada da reserva de vagas de teste do disjuntor.
 
 | Opção | Duração da reserva | Consequência |
 |---|---|---|
 | A · Prazo fixo por tipo de tarefa | Definir a validade no início de cada tentativa, sem renovação. | Reduz escritas no banco, mas exige estimar a duração e pode levar à repetição de etapas demoradas. |
 | B · Reserva renovável | Permitir que o worker renove a reserva vigente enquanto a execução estiver autorizada, ativa e dentro dos limites. | Permite acomodar durações variáveis e recuperar tarefas abandonadas, mas exige escritas periódicas e proteção contra renovações indevidas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-152](../adr/ADR-152.md)
 
 **Opção B.** Usar uma identidade própria por reserva. Renovar em transação curta somente se a reserva ainda for a vigente, estiver válida e a tarefa continuar elegível. Respeitar cancelamento, autorização e prazo máximo da execução. Limitar o tempo sem progresso por tipo de tarefa para impedir que um worker travado retenha a reserva indefinidamente.
 
 Se outro worker assumir a tarefa, impedir que o anterior renove a reserva ou publique resultados locais fora de prazo. Preservar os controles de [idempotência local](../adr/ADR-148.md) e de [resultados externos incertos](../adr/ADR-149.md). Avaliar intervalos de renovação e impacto no banco conforme a [L02](GAPS.md).
 
+## ARQ-09.10 — De onde retomar uma tarefa interrompida?
+
+**Pendente de aprovação.** Um worker concluiu o OCR de 210 das 300 páginas de um documento quando perdeu a [reserva de execução](../adr/ADR-152.md). O contador de progresso informa quanto trabalho foi feito, mas não comprova que os resultados dessas páginas estão disponíveis e válidos.
+
+| Opção | Retomada | Consequência |
+|---|---|---|
+| A · Reiniciar a etapa interrompida | Preservar etapas anteriores válidas e refazer o OCR inteiro. | Simplifica a recuperação, mas repete trabalho em documentos extensos. |
+| B · Usar pontos de retomada validados | Em etapas divisíveis, registrar unidades concluídas e as referências aos resultados persistidos. Reaproveitar somente as unidades válidas. | Pode reduzir o trabalho repetido, mas exige armazenamento, validação de dependências e limpeza de resultados parciais. |
+
+### Recomendação para validação
+
+**Opção B.** Para tarefas longas e divisíveis, definir pontos de retomada (checkpoints) por unidade ou lote. Antes de reutilizar um resultado, conferir a autorização atual, a versão da entrada, o perfil, as dependências e a integridade do resultado persistido. Se a validade de uma unidade for incerta, refazê-la junto com as dependentes. Se o impacto não puder ser delimitado, reiniciar a etapa afetada.
+
+Preservar o [instante de referência](../adr/ADR-083.md) quando aplicável, os limites acumulados e a [idempotência dos efeitos](../adr/ADR-148.md). Uma tentativa nova não deve repetir chamadas externas de [resultado incerto](../adr/ADR-149.md) sem verificação. Avaliar o custo de persistência e a granularidade por tipo de tarefa.
+
 ## Pauta proposta para as próximas decisões
 
 - Reentrega, idempotência por consumidor e recuperação de falhas.
-- Reserva de tarefas, renovação, cancelamento, tentativas, prioridades e concorrência entre filas.
+- Cancelamento, tentativas, prioridades e concorrência entre filas.
 - Agendamentos, recorrências, [cotações diárias](../adr/ADR-087.md), processamento documental e [análises extensas](../adr/ADR-082.md).
 - Indicadores operacionais e verificação das [lacunas L02 e L12](GAPS.md) com a ARQ-12, incluindo saturação e indisponibilidade de dependências.
 
