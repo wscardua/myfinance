@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.22 aprovadas · ARQ-08.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.23 aprovadas · ARQ-08.24 pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -325,16 +325,29 @@ Dois trechos consecutivos da mesma versão repetem uma cláusula de multa. O seg
 
 ## ARQ-08.23 — Quando recuperar trechos vizinhos?
 
-**Pendente de aprovação.** A busca encontra a regra de cancelamento no fim de uma página. O parágrafo seguinte começa com “Essa multa não se aplica...” e ficou fora dos resultados. Como recuperar a continuação quando não há [referência explícita entre cláusulas](../adr/ADR-127.md)?
+A busca encontra a regra de cancelamento no fim de uma página. O parágrafo seguinte começa com “Essa multa não se aplica...” e ficou fora dos resultados. Como recuperar a continuação quando não há [referência explícita entre cláusulas](../adr/ADR-127.md)?
 
 | Opção | Recuperação | Consequência |
 |---|---|---|
 | A · Janela fixa por perfil | Incluir uma quantidade predefinida de trechos vizinhos para cada resultado. | Facilita prever o volume, mas pode incluir conteúdo irrelevante ou cortar uma continuação longa. |
 | B · Expansão seletiva por perfil | Verificar a estrutura e os sinais de continuidade nas bordas dos trechos, como um parágrafo de exceção na mesma cláusula. Incluir os vizinhos pertinentes. | Pode preservar espaço para outras fontes, mas exige testar se os critérios detectam exceções. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-136](../adr/ADR-136.md)
 
 **Opção B.** Examinar a continuidade antes e depois do resultado dentro da mesma unidade documental autorizada. Respeitar os filtros, a versão, a geração e os [limites da tarefa](../adr/ADR-063.md). Aplicar a [consolidação de sobreposições](../adr/ADR-135.md) e preservar as citações. Se faltar uma continuação necessária, indicar a lacuna e evitar conclusões que dependam dela. Avaliar a cobertura de exceções, o consumo de tokens e a latência por perfil.
+
+## ARQ-08.24 — Como distribuir o contexto entre fontes em uma comparação?
+
+**Pendente de aprovação.** O usuário pede para comparar multas e prazos de cancelamento de dois contratos. Um deles repete o termo “cancelamento” em várias cláusulas. O outro trata do assunto em uma única seção intitulada “Rescisão”. Os resultados mais bem classificados podem vir todos do primeiro contrato.
+
+| Opção | Seleção de evidências | Consequência |
+|---|---|---|
+| A · Classificação global | Selecionar os trechos mais relevantes do conjunto e verificar depois quais fontes e critérios ficaram cobertos. | Simplifica a seleção, mas uma fonte pode ocupar todo o contexto. |
+| B · Cobertura por fonte e critério | Buscar evidências pertinentes em cada fonte solicitada para cada critério antes de distribuir o espaço restante por relevância. | Reduz o risco de omitir uma fonte, mas pode exigir mais buscas e aumentar a latência. |
+
+### Recomendação para validação
+
+**Opção B.** Aplicar a pedidos explícitos de comparação entre documentos ou [versões autorizadas](../adr/ADR-133.md). Priorizar a regra e suas exceções em cada fonte, sem preencher lacunas com trechos irrelevantes. Respeitar os [limites acumulados](../adr/ADR-063.md) e identificar os critérios sem evidência suficiente. Se a busca não localizar uma multa, evitar concluir que há isenção. Preservar as [citações](../adr/ADR-079.md) e as [divergências](../adr/ADR-080.md).
 
 ## Pauta proposta para as próximas decisões
 
