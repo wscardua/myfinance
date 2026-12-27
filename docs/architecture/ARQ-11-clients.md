@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.47 aprovadas · ARQ-11.48 pendente** · v1.47 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.48 aprovadas · ARQ-11.49 pendente** · v1.48 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -664,16 +664,29 @@ Uma pessoa usa o MyFinance em português brasileiro e trabalha com planilhas no 
 
 ## ARQ-11.48 — Como interpretar números digitados ou colados com separadores ambíguos?
 
-**Pendente de aprovação.** O usuário cola `1.234` em um campo de quantidade de BTC. No formato brasileiro, isso representa 1 234 BTC. No formato dos Estados Unidos, representa um inteiro e 234 milésimos de BTC. As duas leituras podem respeitar a [escala do ativo](../adr/ADR-051.md).
+O usuário cola `1.234` em um campo de quantidade de BTC. No formato brasileiro, isso representa 1 234 BTC. No formato dos Estados Unidos, representa um inteiro e 234 milésimos de BTC. As duas leituras podem respeitar a [escala do ativo](../adr/ADR-051.md).
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Usar o formato escolhido | Interpretar conforme o [formato regional ativo](../adr/ADR-282.md), indicar a convenção e rejeitar entradas incompatíveis. | Agiliza o preenchimento, mas um valor colado de outra região pode ser válido e ter significado diferente. |
 | B · Esclarecer ambiguidades | Se as duas convenções produzirem valores válidos e diferentes, exibir ambas as leituras e exigir uma escolha antes de salvar. | Evita assumir uma quantidade incorreta, mas adiciona uma ação em entradas ambíguas. |
 
+### Decisão aprovada · [ADR-283](../adr/ADR-283.md)
+
+**Opção B.** Se houver duas interpretações válidas e diferentes, mostrar as duas leituras na convenção de exibição do usuário, com a unidade e sem pré-seleção. Manter a gravação bloqueada até a escolha. Rejeitar entradas inválidas nos dois formatos e preservar a [validação decimal no servidor](../adr/ADR-037.md). A decisão trata de números digitados ou colados em campos individuais. Datas e importação de arquivos ficam para decisões próprias.
+
+## ARQ-11.49 — Como interpretar datas ambíguas digitadas ou coladas?
+
+**Pendente de aprovação.** O usuário cola `03/04/2026` no vencimento de uma conta. A data pode representar 3 de abril ou 4 de março. Como tratar o caso em um campo individual?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Usar a região escolhida | Interpretar a data conforme o [formato regional ativo](../adr/ADR-282.md) e mostrar o mês por extenso. | Agiliza o preenchimento, mas uma data copiada de outra região pode gerar um vencimento incorreto. |
+| B · Pedir escolha quando houver dúvida | Se as duas convenções resultarem em datas válidas distintas, exibir ambas com o mês por extenso, sem pré-seleção. | Evita trocar dia e mês silenciosamente, mas exige uma escolha adicional em datas ambíguas. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar as duas leituras na convenção de exibição do usuário, com a unidade e sem pré-seleção. Manter a gravação bloqueada até a escolha. Rejeitar entradas inválidas nos dois formatos e preservar a [validação decimal no servidor](../adr/ADR-037.md). A proposta trata de números digitados ou colados em campos individuais. Datas e importação de arquivos ficam para decisões próprias.
+**Opção B.** Bloquear o salvamento até a escolha. Aceitar sem pergunta extra uma data inequívoca ou selecionada no calendário. Rejeitar datas impossíveis e validar a [data civil no servidor](../adr/ADR-048.md), sem deslocá-la por fuso horário. A importação de arquivos fica para decisão separada.
 
 ## Pauta proposta
 

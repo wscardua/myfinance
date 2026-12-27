@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.14 · 27/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.15 · 27/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
@@ -46,6 +46,8 @@ Cadastrar [uma carteira por local de guarda](../adr/ADR-050.md), inclusive para 
 ## Precisão aprovada · ARQ-05.32
 
 Validar quantidades e taxas pela [escala do ativo correspondente](../adr/ADR-051.md). Preservar valores históricos e permitir consulta integral mesmo quando o resumo arredondar a exibição. Exigir revisão de frações incompatíveis, sem perda silenciosa de unidades.
+
+Quando uma quantidade digitada ou colada admitir [duas leituras válidas distintas](../adr/ADR-283.md), exigir escolha explícita da quantidade com a unidade do ativo antes de salvar.
 
 ## Negociações aprovadas · ARQ-05.33
 
