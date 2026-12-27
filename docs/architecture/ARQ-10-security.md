@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.37 aprovadas · ARQ-10.38 pendente** · v1.37 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.38 aprovadas · ARQ-10.39 pendente** · v1.38 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -567,18 +567,33 @@ A tolerância se aplica somente à expiração por tempo. Interromper a transfer
 
 ## ARQ-10.38 — Como separar desativação e exclusão de um workspace?
 
-**Pendente de aprovação.** Uma família quer interromper o uso de um espaço financeiro compartilhado, mas pode voltar a usá-lo. A [L14](GAPS.md) prevê coordenar os dados do espaço, arquivos, índices e memórias derivados. Como representar a intenção de quem solicita o encerramento?
+Uma família quer interromper o uso de um espaço financeiro compartilhado, mas pode voltar a usá-lo. A [L14](GAPS.md) prevê coordenar os dados do espaço, arquivos, índices e memórias derivados. Como representar a intenção de quem solicita o encerramento?
 
 | Opção | Fluxo | Consequência |
 |---|---|---|
 | A · Encerramento com prazo para desistir | Desativar o espaço e agendar a exclusão para o fim do prazo de reversão. | Simplifica o encerramento definitivo, mas uma pausa esquecida pode resultar em perda de dados. |
 | B · Ações separadas | Permitir desativação reversível sem agendar exclusão. Exigir um pedido próprio e confirmação explícita para excluir. | Distingue pausa de exclusão definitiva, mas exige administrar os dados de espaços inativos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-211](../adr/ADR-211.md)
 
-**Opção B.** Durante a desativação, bloquear o uso normal do espaço e suspender suas automações, preservando os demais workspaces da conta. A desativação por si só não inicia a exclusão. Antes de confirmar um pedido de exclusão, identificar o espaço e apresentar o impacto sobre os membros e os dados vinculados.
+**Opção B.** Exigir confirmação explícita de cada ação após identificar o espaço e apresentar os efeitos sobre membros, dados e automações. Durante a desativação, bloquear o uso normal do espaço e suspender suas automações, preservando os demais workspaces da conta. A desativação por si só não inicia a exclusão. Preservar dados e documentos durante a pausa. A exclusão definitiva exige pedido próprio, bloqueia o acesso e encerra as automações. Aplicar as regras de retenção aos dados e a política de exclusão aos documentos.
 
 A autoridade para cada ação, a reativação, os prazos de retenção e o tratamento dos dados derivados ficam para decisões próprias. Excluir a conta do usuário é uma operação distinta.
+
+## ARQ-10.39 — Quem pode desativar e reativar um workspace compartilhado?
+
+**Pendente de aprovação.** Durante a ausência do proprietário, outro membro precisa pausar o espaço familiar. Uma pausa afeta todos os participantes. Quem pode decidir pela interrupção e pela retomada?
+
+| Opção | Quem pode agir | Consequência |
+|---|---|---|
+| A · Somente o proprietário | Reservar ambas as ações ao proprietário. | Reduz o risco de interrupção indevida, mas a família precisa aguardar o retorno do proprietário. |
+| B · Delegação explícita | O proprietário pode conceder e revogar cada permissão separadamente para um membro elegível daquele espaço. | Permite agir na ausência do proprietário, mas exige controlar e auditar as delegações. |
+
+### Recomendação para validação
+
+**Opção B.** Reservar as ações ao proprietário por padrão. Revalidar no servidor o vínculo, o papel e a autorização específica a cada confirmação. Registrar concessões, revogações e ações. No espaço inativo, permitir verificar a autorização para reativar sem abrir o conteúdo financeiro. Uma delegação revogada não pode autorizar a retomada.
+
+A delegação não concede exclusão definitiva nem acesso a recursos privados. Administrar a plataforma ou gerir o compartilhamento de um recurso não concede essas permissões.
 
 ## Pauta proposta
 
