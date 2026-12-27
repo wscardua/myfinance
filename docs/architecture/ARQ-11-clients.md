@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.55 aprovadas · ARQ-11.56 pendente** · v1.55 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.56 aprovadas · ARQ-11.57 pendente** · v1.56 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -770,16 +770,31 @@ O usuário volta ao [lote parcialmente importado](../adr/ADR-289.md) para corrig
 
 ## ARQ-11.56 — Como tratar linhas novas no reenvio de um arquivo corrigido?
 
-**Pendente de aprovação.** Ao [reenviar a planilha](../adr/ADR-290.md) para corrigir três pendências do lote de 100 linhas, o usuário inclui cinco lançamentos novos. Como aproveitar essas linhas sem misturá-las com a correção?
+Ao [reenviar a planilha](../adr/ADR-290.md) para corrigir três pendências do lote de 100 linhas, o usuário inclui cinco lançamentos novos. Como aproveitar essas linhas sem misturá-las com a correção?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Solicitar outra importação | Informar que cinco linhas ficaram fora da correção e orientar o usuário a importá-las separadamente. | Simplifica a retomada, mas exige preparar e enviar outro arquivo. |
 | B · Oferecer um novo lote | Separar as cinco linhas identificadas como novas e oferecer uma prévia independente, com confirmação própria. | Evita outro envio, mas exige distinguir linhas novas de correspondências incertas e registros já efetivados. |
 
+### Decisão aprovada · [ADR-291](../adr/ADR-291.md)
+
+**Opção B.** Aproveitar o arquivo reenviado para oferecer uma prévia das linhas novas em lote independente, com confirmação própria. Preservar as 100 linhas do lote original e permitir concluir as correções independentemente do novo lote. Exigir revisão das correspondências incertas antes de classificá-las. Aplicar a [validação e o controle de duplicidade](../adr/ADR-044.md) ao novo lote sem importar automaticamente nenhuma linha adicional.
+
+## ARQ-11.57 — Como apresentar divergências em registros já efetivados no reenvio?
+
+**Pendente de aprovação.** Um lançamento já contabilizado de R$ 150,00 aparece no arquivo reenviado com o mesmo identificador de origem e o valor de R$ 180,00. A correspondência é segura. Como orientar o usuário?
+
+Em ambas as opções, preservar o histórico e excluir a linha do [lote de novos registros](../adr/ADR-291.md). Uma correção financeira exige revisão explícita e segue as [regras de reversão vinculada](../adr/ADR-024.md).
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Sinalizar no resumo | Informar a divergência e orientar o usuário a localizar o lançamento no histórico. | Simplifica a prévia, mas exige localizar o registro e comparar os dados manualmente. |
+| B · Comparar e encaminhar para revisão | Mostrar os campos divergentes lado a lado e oferecer acesso à revisão do lançamento autorizado. | Facilita a conferência, mas exige separar a correção financeira das confirmações da importação. |
+
 ### Recomendação para validação
 
-**Opção B.** Preservar as 100 linhas do lote original e permitir concluir as correções independentemente do novo lote. Exigir revisão das correspondências incertas antes de classificá-las. Aplicar a [validação e o controle de duplicidade](../adr/ADR-044.md) ao novo lote sem importar automaticamente nenhuma linha adicional.
+**Opção B.** Mostrar o valor contabilizado e o recebido. Permitir manter o registro atual ou abrir a revisão, com revalidação das permissões. Abrir a revisão não efetiva correções. Se a identidade da linha for incerta, resolver a [correspondência](../adr/ADR-290.md) antes de oferecer a comparação.
 
 ## Pauta proposta
 

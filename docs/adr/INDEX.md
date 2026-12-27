@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**290 ADRs consolidados** · v1.282 · 27/12/2026 · [Índice](../INDEX.md)
+**291 ADRs consolidados** · v1.283 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -294,3 +294,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-288 — Sugestão de versão compatível na importação manual](ADR-288.md) · ARQ-11.53
 - [ADR-289 — Importação manual parcial com confirmação explícita](ADR-289.md) · ARQ-11.54
 - [ADR-290 — Correção de linhas pendentes no aplicativo ou por reenvio](ADR-290.md) · ARQ-11.55
+- [ADR-291 — Lote independente para linhas novas no reenvio](ADR-291.md) · ARQ-11.56
