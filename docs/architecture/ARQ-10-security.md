@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.17 aprovadas · ARQ-10.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.18 aprovadas · ARQ-10.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -263,18 +263,33 @@ Exportação integral de dados e transferência de titularidade são exemplos pr
 
 ## ARQ-10.18 — Quais ações dos usuários exigem MFA na V1.0?
 
-**Pendente de aprovação.** Um usuário pode consultar o próprio saldo sem ter ativado o [MFA para todos os acessos](../adr/ADR-190.md). Se ele decidir compartilhar um extrato privado, deve concluir a verificação antes de liberar o documento?
+Um usuário pode consultar o próprio saldo sem ter ativado o [MFA para todos os acessos](../adr/ADR-190.md). Se ele decidir compartilhar um extrato privado, deve concluir a verificação antes de liberar o documento?
 
 | Opção | Ações protegidas | Consequência |
 |---|---|---|
 | A · Conta, exportação e titularidade | Exigir MFA para alterar senha, e-mail de acesso ou fatores de autenticação, excluir a conta, exportar todos os dados e transferir titularidade de projeto. | Reduz interrupções, mas permite ampliar o acesso a dados privados com apenas um fator. |
 | B · Incluir ampliações de acesso | Proteger também convites ao workspace, inclusão de leitores, ampliação de visibilidade ou papel, concessão de edição e delegação de compartilhamento. | Acrescenta uma verificação ao conceder acesso ou privilégios a terceiros, com impacto sobre a colaboração frequente. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-191](../adr/ADR-191.md)
 
-**Opção B.** Exigir MFA antes de efetivar as ações das duas linhas. Abranger também a indicação de sucessor e as confirmações que efetivam uma mudança de titularidade. Preservar as verificações de papel, vínculo e recurso. Uma retirada de acesso sem ampliação simultânea deve continuar disponível sem exigência adicional de MFA por esta regra.
+**Opção B.** Exigir MFA antes de efetivar as ações das duas linhas, inclusive desativar o MFA ou compartilhar um documento privado. Abranger também a indicação de sucessor e as confirmações que efetivam uma mudança de titularidade. Preservar as verificações de papel, vínculo e recurso. Uma retirada de permissões de terceiros sem ampliação simultânea deve continuar disponível sem exigência adicional de MFA por esta regra.
 
 O cadastro inicial e a consulta cotidiana de saldo seguem o ADR-190. A recuperação de acesso em caso de perda de um fator e a possibilidade de aproveitar uma verificação recente serão tratadas separadamente.
+
+## ARQ-10.19 — Quando aproveitar uma verificação MFA recente?
+
+**Pendente de aprovação.** Uma pessoa acabou de verificar o segundo fator para convidar um familiar e quer convidar outro para o mesmo workspace. O servidor pode aproveitar a verificação anterior para o segundo [convite](../adr/ADR-191.md)?
+
+| Opção | Verificação | Consequência |
+|---|---|---|
+| A · A cada ação | Solicitar nova verificação MFA em cada operação protegida. | Simplifica a regra, mas repete a solicitação em tarefas semelhantes. |
+| B · Janela limitada para colaboração | Permitir o uso de uma verificação recente para a mesma ação de colaboração na mesma sessão, workspace e recurso aplicável. | Reduz interrupções, mas uma sessão comprometida pode permitir outras concessões durante a janela. |
+
+### Recomendação para validação
+
+**Opção B.** Limitar o aproveitamento a convites, inclusão de leitores e concessão de edição, sem misturar esses tipos de ação. Confirmar cada operação e revalidar as permissões no servidor. Exigir nova verificação se mudar o contexto ou expirar a janela. Bloquear sessões revogadas. Nunca reutilizar o código de uso único.
+
+Para as demais ações do [ADR-191](../adr/ADR-191.md), exigir nova verificação por operação. A [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html) recomenda reautenticar com um fator já cadastrado antes de substituir fatores. A duração da janela e a recuperação de acesso ficam para decisões posteriores.
 
 ## Pauta proposta
 

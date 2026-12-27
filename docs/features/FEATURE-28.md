@@ -1,8 +1,10 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
+
+[Exigir MFA](../adr/ADR-191.md) antes de compartilhar um documento privado ou ampliar seu público. Retirar um leitor sem conceder novo acesso dispensa verificação adicional por essa regra.
 
 O usuário possui muitos documentos pessoais que precisam ser
 organizados. A gestão documental tem valor próprio mesmo fora
