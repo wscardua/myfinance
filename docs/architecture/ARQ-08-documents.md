@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 e ARQ-08.02 aprovadas · ARQ-08.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.03 aprovadas · ARQ-08.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -49,20 +49,35 @@ Versionar os critérios por tipo e registrar o motivo da decisão sem copiar con
 
 ## ARQ-08.03 — Como tratar um PDF com vários documentos independentes?
 
-**Pendente de aprovação.** Uma digitalização pode reunir um contrato nas páginas 1 a 5, uma nota fiscal na página 6 e um comprovante na página 7. A [classificação por evidências](../adr/ADR-115.md) pode encontrar tipos conflitantes quando avalia o arquivo inteiro.
+Uma digitalização pode reunir um contrato nas páginas 1 a 5, uma nota fiscal na página 6 e um comprovante na página 7. A [classificação por evidências](../adr/ADR-115.md) pode encontrar tipos conflitantes quando avalia o arquivo inteiro.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Separação manual | Manter o arquivo em revisão e permitir que o usuário indique os intervalos de páginas e seus tipos. | Simplifica a identificação dos limites, mas exige revisar todo o arquivo manualmente. |
 | B · Separação sugerida com revisão | Sugerir intervalos e tipos para o usuário autorizado conferir e corrigir antes de confirmar a divisão. | Poupa trabalho em digitalizações extensas, mas exige detectar limites e evitar separar anexos que pertencem ao mesmo documento. |
 
+### Decisão aprovada · [ADR-116](../adr/ADR-116.md)
+
+**Opção B.** Sugerir intervalos de páginas e tipos e exigir confirmação de uma pessoa autorizada antes da divisão. Preservar o PDF original e vincular cada parte confirmada à versão e às páginas de origem. Permitir ajustar, unir ou rejeitar divisões. Até a confirmação, manter o [tratamento provisório](../adr/ADR-114.md). Depois, aplicar a cada parte o perfil correspondente ao tipo validado, sem ampliar as permissões do original. Preservar a numeração original nas [referências](../adr/ADR-079.md).
+
+## ARQ-08.04 — Como corrigir o tipo de um documento já indexado?
+
+**Pendente de aprovação.** Uma apólice foi classificada como contrato. O usuário autorizado corrige o tipo depois que o sistema já extraiu metadados e indexou o texto. As duas opções preservam o original, retiram de uso os resultados incompatíveis e aplicam o perfil correto.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Reprocessamento integral | Refazer todas as etapas do documento ou da parte corrigida. | Simplifica o controle de dependências, mas pode repetir OCR e outras etapas ainda válidas. |
+| B · Reprocessamento seletivo | Conferir as dependências e versões de cada etapa e refazer somente o que foi afetado direta ou indiretamente. | Pode evitar trabalho repetido, mas exige comprovar a compatibilidade de cada resultado reutilizado. |
+
 ### Recomendação para validação
 
-**Opção B.** Preservar o PDF original e vincular cada parte confirmada à versão e às páginas de origem. Permitir ajustar, unir ou rejeitar divisões. Até a confirmação, manter o [tratamento provisório](../adr/ADR-114.md). Depois, aplicar a cada parte o perfil correspondente ao tipo validado, sem ampliar as permissões do original. Preservar a numeração original nas [referências](../adr/ADR-079.md).
+**Opção B.** Aplicar à correção de tipo o princípio de [reaproveitamento verificável](../adr/ADR-084.md). Por exemplo, conservar o texto do OCR se a versão do arquivo, as páginas, o método e os parâmetros relevantes continuarem compatíveis. Refazer a extração dos campos da apólice e rever a segmentação. Se os trechos mudarem, regenerar os vetores afetados e atualizar o índice.
+
+Quando não for possível delimitar o impacto, reprocessar integralmente o escopo autorizado. Preservar o histórico e impedir que resultados desatualizados voltem à busca ou ao RAG. A correção documental não altera lançamentos financeiros.
 
 ## Pauta proposta para as próximas decisões
 
-- Revisão e correção da classificação de documentos.
+- Revisão de versões e atualização de documentos corrigidos.
 - Seleção, avaliação, ativação e reversão de perfis por tipo.
 - Extração, OCR, segmentação, preservação de tabelas, localização das fontes e qualidade das citações.
 - Recuperação híbrida, deduplicação, reindexação e validação de qualidade, latência e custo.
