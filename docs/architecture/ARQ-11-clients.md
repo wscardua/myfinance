@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.09 aprovadas · ARQ-11.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.10 aprovadas · ARQ-11.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -145,16 +145,42 @@ O [resumo de déficits](../adr/ADR-243.md) indica o menor saldo do cenário pess
 
 ## ARQ-11.10 — Como organizar a navegação principal do aplicativo desktop?
 
-**Pendente de aprovação.** O usuário alterna entre dashboard, contas e fluxo de caixa enquanto consulta uma tabela com várias colunas. Como facilitar a troca de telas e preservar espaço para os dados?
+O usuário alterna entre dashboard, contas e fluxo de caixa enquanto consulta uma tabela com várias colunas. Como facilitar a troca de telas e preservar espaço para os dados?
 
 | Opção | Navegação | Consequência |
 |---|---|---|
 | A · Menu superior | Agrupar módulos em menus no topo da janela. | Preserva a largura da tabela, mas exige abrir menus para localizar destinos internos. |
 | B · Barra lateral recolhível | Agrupar módulos à esquerda, com ícones e nomes no modo expandido. Permitir recolher a barra para ampliar o conteúdo. | Mantém os destinos frequentes visíveis, mas ocupa largura quando expandida. |
 
+### Decisão aprovada · [ADR-245](../adr/ADR-245.md)
+
+**Opção B.** Usar barra lateral esquerda recolhível no desktop. Exibir ícones e nomes no modo expandido. No modo recolhido, identificar os ícones ao passar o ponteiro ou receber foco. Destacar a tela atual nos dois modos. Manter nomes acessíveis e navegação por teclado nos dois modos. Deixar o workspace ativo visível no cabeçalho e reservar o lado direito para consultas contextuais, como o [painel de composição](../adr/ADR-244.md). Exibir destinos conforme as permissões, mantendo a autorização no servidor. A organização dos grupos e a navegação do portal administrativo ficam para decisões próprias.
+
+## ARQ-11.11 — Como organizar os grupos da barra lateral do desktop?
+
+**Pendente de aprovação.** O [catálogo](../features/INDEX.md) reúne funcionalidades, inclusive recursos que atuam dentro de outras telas. Como facilitar o acesso às tarefas cotidianas na [barra lateral](../adr/ADR-245.md)?
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A · Seguir o catálogo | Espelhar os grupos funcionais aplicáveis ao desktop e listar seus recursos. | Facilita localizar uma funcionalidade pelo nome do catálogo, mas cria entradas para funções usadas dentro de outros fluxos. |
+| B · Agrupar por tarefa | Fixar destinos frequentes, agrupar as telas por objetivo e oferecer ações contextuais onde forem usadas. | Encurta a lista, mas exige tornar as ações contextuais fáceis de encontrar. |
+
 ### Recomendação para validação
 
-**Opção B.** Destacar a tela atual com texto e indicador visual. Manter nomes acessíveis e navegação por teclado nos dois modos. Deixar o workspace ativo visível no cabeçalho e reservar o lado direito para consultas contextuais, como o [painel de composição](../adr/ADR-244.md). Exibir destinos conforme as permissões, mantendo a autorização no servidor. A organização dos grupos e a navegação do portal administrativo ficam para decisões próprias.
+**Opção B.** Proposta para a V1.0, sujeita às permissões do usuário.
+
+| Área | Destinos ou ações | FEATURE |
+|---|---|---|
+| Acesso direto | Dashboard e assistente de IA | 01, 22 |
+| Financeiro | Contas, receitas e despesas, transferências, contas a pagar e receber, cartões, recorrências e carteira de criptoativos | 02, 03, 04, 08, 09, 07, 32 |
+| Planejamento | Orçamentos, fluxo de caixa, metas, projetos e simulador | 12 a 16 |
+| Importação e documentos | Importar, conciliar e consultar documentos. Oferecer leitura de comprovantes durante a importação | 17, 18, 28, 19 |
+| Análises | Comportamento financeiro, alertas e saúde financeira | 23, 24, 27 |
+| Cadastros | Categorias, fornecedores e moedas | 05, 06, 29 |
+| Rodapé | Configurações, personalização e Central de Ajuda e Sugestões | 26, 30 |
+| Dentro dos fluxos | Lançamento em linguagem natural no assistente e classificação inteligente nos lançamentos e importações | 20, 21 |
+
+Manter a administração da plataforma (FEATURE 31) no portal web. As funcionalidades adiadas 10, 11 e 25 ficam fora da navegação da V1.0. A carteira de criptoativos permanece acessível independentemente da futura área de investimentos.
 
 ## Pauta proposta
 
