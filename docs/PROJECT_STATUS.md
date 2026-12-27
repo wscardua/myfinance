@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.89 · 27/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.90 · 27/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-07.08 · Consulta e gestão das memórias pelo usuário](architecture/ARQ-07-memory.md).
+**Próxima validação** — [ARQ-07.09 · Sugestões futuras após a exclusão de uma memória](architecture/ARQ-07-memory.md).
 
-**Última aprovação** — A ARQ-07.07 aprovou a [preferência pessoal para conflitos recorrentes de classificação](adr/ADR-097.md). A ARQ-07.06 aprovou o [compartilhamento explícito de regras de classificação](adr/ADR-096.md). A ARQ-07.05 aprovou as [preferências pessoais de apresentação por workspace](adr/ADR-095.md). A ARQ-07.04 aprovou as [orientações temporárias por pedido ou conversa](adr/ADR-094.md). A ARQ-07.03 aprovou a [reavaliação por eventos e validade temporal](adr/ADR-093.md). A ARQ-07.02 aprovou os [critérios de confiança por tipo de sugestão](adr/ADR-092.md). A ARQ-07.01 aprovou as [sugestões de baixo impacto com base em padrões inferidos](adr/ADR-091.md). O proprietário aprovou o [encerramento conceitual da ARQ-06](architecture/ARQ-06-review.md) com as 35 decisões e autorizou a abertura da ARQ-07.
+**Última aprovação** — A ARQ-07.08 aprovou a [central Minhas Memórias e os controles na conversa](adr/ADR-098.md). A ARQ-07.07 aprovou a [preferência pessoal para conflitos recorrentes de classificação](adr/ADR-097.md). A ARQ-07.06 aprovou o [compartilhamento explícito de regras de classificação](adr/ADR-096.md). A ARQ-07.05 aprovou as [preferências pessoais de apresentação por workspace](adr/ADR-095.md). A ARQ-07.04 aprovou as [orientações temporárias por pedido ou conversa](adr/ADR-094.md). A ARQ-07.03 aprovou a [reavaliação por eventos e validade temporal](adr/ADR-093.md). A ARQ-07.02 aprovou os [critérios de confiança por tipo de sugestão](adr/ADR-092.md). A ARQ-07.01 aprovou as [sugestões de baixo impacto com base em padrões inferidos](adr/ADR-091.md). O proprietário aprovou o [encerramento conceitual da ARQ-06](architecture/ARQ-06-review.md) com as 35 decisões e autorizou a abertura da ARQ-07.
 
 **Decisões recentes** — A ARQ-06.35 aprovou a [avaliação estruturada das respostas](adr/ADR-090.md). A ARQ-06.34 aprovou os [guardrails comuns por finalidade](adr/ADR-089.md). A ARQ-06.33 aprovou a [configuração inicial adaptativa](adr/ADR-088.md). A ARQ-06.32 aprovou as [cotações diárias](adr/ADR-087.md) na V1.0 e revisou a restrição do [ADR-054](adr/ADR-054.md). A ARQ-06.31 aprovou as [interfaces MCP segregadas](adr/ADR-086.md). A ARQ-06.30 aprovou o [resumo das mudanças entre análises](adr/ADR-085.md).
 
@@ -26,7 +26,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
 | [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Aprovada conceitualmente · 36 de 36 |
 | [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Aprovada conceitualmente · 35 de 35 |
-| [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Em análise · ARQ-07.01 a ARQ-07.07 aprovadas · ARQ-07.08 pendente |
+| [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Em análise · ARQ-07.01 a ARQ-07.08 aprovadas · ARQ-07.09 pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
 | ARQ-09 — Eventos e processamento assíncrono | Pendente |
 | ARQ-10 — Segurança e privacidade | Pendente |
@@ -141,3 +141,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 27/12/2026 — ARQ-07.05 aprovada com a opção B. ADR-095 registra o padrão pessoal global com exceções por workspace. ARQ-07.06 em análise.
 - 27/12/2026 — ARQ-07.06 aprovada com a opção B. ADR-096 mantém as regras pessoais privadas e permite publicação explícita no workspace. ARQ-07.07 em análise.
 - 27/12/2026 — ARQ-07.07 aprovada com a opção B. O ADR-097 exige aceite separado para salvar uma preferência por conflito. ARQ-07.08 em análise.
+- 27/12/2026 — ARQ-07.08 aprovada com a opção B. O ADR-098 registra a central Minhas Memórias e os controles contextuais. ARQ-07.09 em análise.

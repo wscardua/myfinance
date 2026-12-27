@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.07 aprovadas · ARQ-07.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.08 aprovadas · ARQ-07.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -133,18 +133,33 @@ Vincular a exceção ao usuário, ao workspace e às condições das regras envo
 
 ## ARQ-07.08 — Como o usuário poderá consultar e gerenciar as memórias?
 
-**Pendente de aprovação.** A [FEATURE 26](../features/FEATURE-26.md) já prevê corrigir e excluir memórias. A questão é como encontrar e revisar informações que influenciam o assistente, inclusive quando não apareceram nas conversas recentes.
+A [FEATURE 26](../features/FEATURE-26.md) já prevê corrigir e excluir memórias. A questão é como encontrar e revisar informações que influenciam o assistente, inclusive quando não apareceram nas conversas recentes.
 
 | Opção | Acesso | Consequência |
 |---|---|---|
 | A · Controles no contexto | Permitir consultar, corrigir e excluir memórias na conversa e nas telas de origem. | Facilita ajustes imediatos, mas exige procurar em vários lugares para revisar o conjunto. |
 | B · Central de memórias e controles no contexto | Manter os atalhos e reunir as memórias autorizadas em uma área de consulta e gestão. | Facilita revisar o que está ativo. Exige filtrar fontes, explicações e ações por permissão. |
 
+### Decisão aprovada · [ADR-098](../adr/ADR-098.md)
+
+**Opção B.** Criar a central Minhas Memórias com busca, consulta, correção e exclusão, mantendo os controles na conversa e nas telas de origem. Permitir filtrar por tipo, estado e escopo, distinguindo preferências pessoais globais das vinculadas ao workspace atual. Mostrar o que foi salvo ou inferido, o motivo, a última validação, a validade quando aplicável e as ações disponíveis. Exibir a origem apenas se o acesso continuar autorizado, conforme a [REV-04](REVIEW.md).
+
+Por exemplo, o usuário poderia localizar e remover uma [preferência de classificação](../adr/ADR-097.md) sem procurar a conversa em que a salvou. Indicar o efeito antes da remoção. Preservar as regras originais, os lançamentos financeiros, os documentos e as preferências de outros membros. A apresentação das telas fica para a ARQ-11 e a política de retenção e exclusão para detalhamento com a ARQ-10.
+
+## ARQ-07.09 — O usuário pode impedir novas sugestões semelhantes após excluir uma memória?
+
+**Pendente de aprovação.** O [ADR-098](../adr/ADR-098.md) permite excluir memórias pessoais. O [ADR-093](../adr/ADR-093.md) impede que uma reavaliação reative um padrão descartado. A questão é como tratar novas evidências independentes que, no futuro, possam sustentar uma sugestão semelhante.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Excluir apenas a memória | Interromper o uso da memória removida. Permitir novas sugestões com base em evidências posteriores suficientes. | Simplifica a exclusão, mas o usuário pode voltar a receber sugestões que não deseja. |
+| B · Oferecer bloqueio adicional | Além da exclusão simples, permitir bloquear sugestões para uma finalidade e um contexto específicos. | Dá controle sobre sugestões futuras. Exige delimitar e permitir remover o bloqueio. |
+
 ### Recomendação para validação
 
-**Opção B.** Permitir filtrar por tipo, estado e escopo, distinguindo preferências pessoais globais das vinculadas ao workspace atual. Mostrar o que foi salvo ou inferido, o motivo, a última validação e as ações disponíveis. Exibir a origem apenas se o acesso continuar autorizado, conforme a [REV-04](REVIEW.md).
+**Opção B.** Por exemplo, ao excluir um padrão de classificação de supermercado, oferecer separadamente “Não sugerir categorias para este fornecedor neste espaço”. Sem essa escolha, exigir novas evidências posteriores à exclusão conforme o [ADR-092](../adr/ADR-092.md). Em nenhuma opção reutilizar o mesmo histórico para recriar o padrão descartado.
 
-Por exemplo, o usuário poderia localizar e remover uma [preferência de classificação](../adr/ADR-097.md) sem procurar a conversa em que a salvou. Indicar o efeito antes da remoção. Preservar as regras originais, os lançamentos financeiros e as preferências de outros membros. A apresentação das telas fica para a ARQ-11 e a política de retenção e exclusão para detalhamento com a ARQ-10.
+Se o usuário optar pelo bloqueio, guardar apenas a configuração necessária para aplicá-lo, sem copiar o conteúdo excluído. Permitir consultá-lo e removê-lo em Minhas Memórias. Remover o bloqueio não restaura a memória excluída. Preservar o lançamento manual e as escolhas dos demais membros.
 
 ## Pauta proposta para as próximas decisões
 
