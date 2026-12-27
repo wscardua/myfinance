@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.71 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.72 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -32,6 +32,7 @@
 - [Quando a sessão expirar por tempo](../adr/ADR-254.md), interromper as consultas e ocultar as pendências. Preservar as referências protegidas até o prazo original. Exigir nova autenticação da mesma conta e autorização atual para consultar.
 - [Após encerramento remoto](../adr/ADR-255.md), apagar apenas as referências da sessão encerrada assim que o desktop receber a confirmação do servidor ou quando vencerem, o que ocorrer primeiro. Preservar as demais sessões.
 - [Após revogação confirmada](../adr/ADR-256.md), ocultar os dados, interromper as consultas e remover somente as referências afetadas do usuário. Preservar as operações ainda autorizadas.
+- [Se perder acesso ao workspace ativo](../adr/ADR-257.md), exibir tela neutra e exigir escolha explícita de um espaço autorizado, mesmo se restar apenas um. Revalidar o destino. Oferecer suporte se a lista estiver vazia e distinguir falhas de rede.
 - [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.

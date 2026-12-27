@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.21 aprovadas · ARQ-11.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.22 aprovadas · ARQ-11.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -314,16 +314,29 @@ O usuário continua conectado, mas perde a permissão de consultar uma conta fin
 
 ## ARQ-11.22 — Para onde ir quando o usuário perde acesso ao workspace ativo?
 
-**Pendente de aprovação.** O usuário está no espaço familiar e perde o acesso a ele, mas continua autenticado. Após a [revogação confirmada](../adr/ADR-256.md), limpar a tela e as seleções do espaço anterior, descartar respostas tardias e consultar os espaços autorizados. A questão trata da perda de acesso ao espaço inteiro.
+O usuário está no espaço familiar e perde o acesso a ele, mas continua autenticado. Após a [revogação confirmada](../adr/ADR-256.md), limpar a tela e as seleções do espaço anterior, descartar respostas tardias e consultar os espaços autorizados. A questão trata da perda de acesso ao espaço inteiro.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Abrir outro espaço automaticamente | Avisar e abrir a visão inicial do último espaço ainda autorizado. | Reduz os passos, mas pode exibir dados pessoais durante uma apresentação do espaço familiar. |
 | B · Solicitar escolha explícita | Exibir uma tela neutra com um aviso e um seletor de espaços autorizados, mesmo que reste apenas um. | Evita abrir dados financeiros de outro espaço sem intenção do usuário, mas exige uma escolha adicional. |
 
+### Decisão aprovada · [ADR-257](../adr/ADR-257.md)
+
+**Opção B.** Informar em uma tela neutra que o acesso ao espaço foi encerrado. Exigir escolha explícita entre os espaços autorizados, mesmo que reste apenas um. Revalidar o destino escolhido no servidor antes de abrir a [visão autorizada](../adr/ADR-249.md). Se não houver espaços disponíveis, informar essa condição e oferecer acesso ao [suporte](../adr/ADR-235.md). Distinguir indisponibilidade de rede de uma lista vazia confirmada.
+
+## ARQ-11.23 — Para onde ir quando o usuário perde acesso apenas ao recurso aberto?
+
+**Pendente de aprovação.** O usuário consulta uma conta bancária familiar e perde a permissão de vê-la, mas continua autorizado no workspace. Em ambas as opções, [ocultar o conteúdo e interromper as consultas afetadas](../adr/ADR-256.md), descartar respostas tardias e avisar sobre a perda de acesso sem revelar detalhes do recurso.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Voltar à visão inicial | Abrir o dashboard autorizado ou a visão inicial permitida do workspace. | Simplifica a navegação, mas exige reabrir a seção para continuar o trabalho. |
+| B · Voltar à lista autorizada | Atualizar a lista da mesma seção com as permissões atuais, sem selecionar outro item. Se a seção ficar indisponível, abrir a visão inicial permitida. | Preserva o contexto, mas exige atualizar também filtros e totais afetados pela revogação. |
+
 ### Recomendação para validação
 
-**Opção B.** Informar que o acesso ao espaço foi encerrado. Revalidar o destino escolhido no servidor antes de abrir a [visão autorizada](../adr/ADR-249.md). Se não houver espaços disponíveis, informar essa condição e oferecer acesso ao [suporte](../adr/ADR-235.md). Distinguir indisponibilidade de rede de uma lista vazia confirmada.
+**Opção B.** Manter o workspace ativo e revalidar a seção e os recursos no servidor conforme a [REV-04](REVIEW.md). Não abrir automaticamente outra conta. Se o acesso ao workspace inteiro também for revogado, aplicar a [escolha explícita de espaço](../adr/ADR-257.md).
 
 ## Pauta proposta
 
