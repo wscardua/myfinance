@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.10 aprovadas · ARQ-11.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.11 aprovadas · ARQ-11.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -154,20 +154,20 @@ O usuário alterna entre dashboard, contas e fluxo de caixa enquanto consulta um
 
 ### Decisão aprovada · [ADR-245](../adr/ADR-245.md)
 
-**Opção B.** Usar barra lateral esquerda recolhível no desktop. Exibir ícones e nomes no modo expandido. No modo recolhido, identificar os ícones ao passar o ponteiro ou receber foco. Destacar a tela atual nos dois modos. Manter nomes acessíveis e navegação por teclado nos dois modos. Deixar o workspace ativo visível no cabeçalho e reservar o lado direito para consultas contextuais, como o [painel de composição](../adr/ADR-244.md). Exibir destinos conforme as permissões, mantendo a autorização no servidor. A organização dos grupos e a navegação do portal administrativo ficam para decisões próprias.
+**Opção B.** Usar barra lateral esquerda recolhível no desktop. Exibir ícones e nomes no modo expandido. No modo recolhido, identificar os ícones ao passar o ponteiro ou receber foco. Destacar a tela atual nos dois modos. Manter nomes acessíveis e navegação por teclado nos dois modos. Deixar o workspace ativo visível no cabeçalho e reservar o lado direito para consultas contextuais, como o [painel de composição](../adr/ADR-244.md). Exibir destinos conforme as permissões, mantendo a autorização no servidor. O [ADR-246](../adr/ADR-246.md) definiu os grupos do desktop. A navegação do portal administrativo permanece em aberto.
 
 ## ARQ-11.11 — Como organizar os grupos da barra lateral do desktop?
 
-**Pendente de aprovação.** O [catálogo](../features/INDEX.md) reúne funcionalidades, inclusive recursos que atuam dentro de outras telas. Como facilitar o acesso às tarefas cotidianas na [barra lateral](../adr/ADR-245.md)?
+O [catálogo](../features/INDEX.md) reúne funcionalidades, inclusive recursos que atuam dentro de outras telas. Como facilitar o acesso às tarefas cotidianas na [barra lateral](../adr/ADR-245.md)?
 
 | Opção | Organização | Consequência |
 |---|---|---|
 | A · Seguir o catálogo | Espelhar os grupos funcionais aplicáveis ao desktop e listar seus recursos. | Facilita localizar uma funcionalidade pelo nome do catálogo, mas cria entradas para funções usadas dentro de outros fluxos. |
 | B · Agrupar por tarefa | Fixar destinos frequentes, agrupar as telas por objetivo e oferecer ações contextuais onde forem usadas. | Encurta a lista, mas exige tornar as ações contextuais fáceis de encontrar. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-246](../adr/ADR-246.md)
 
-**Opção B.** Proposta para a V1.0, sujeita às permissões do usuário.
+**Opção B.** Organizar as 28 funcionalidades do desktop por tarefa, com os destinos e ações abaixo sujeitos às permissões do usuário.
 
 | Área | Destinos ou ações | FEATURE |
 |---|---|---|
@@ -177,10 +177,23 @@ O usuário alterna entre dashboard, contas e fluxo de caixa enquanto consulta um
 | Importação e documentos | Importar, conciliar e consultar documentos. Oferecer leitura de comprovantes durante a importação | 17, 18, 28, 19 |
 | Análises | Comportamento financeiro, alertas e saúde financeira | 23, 24, 27 |
 | Cadastros | Categorias, fornecedores e moedas | 05, 06, 29 |
-| Rodapé | Configurações, personalização e Central de Ajuda e Sugestões | 26, 30 |
+| Rodapé | Configurações (incluindo personalização e aprendizado) e Central de Ajuda e Sugestões | 26, 30 |
 | Dentro dos fluxos | Lançamento em linguagem natural no assistente e classificação inteligente nos lançamentos e importações | 20, 21 |
 
 Manter a administração da plataforma (FEATURE 31) no portal web. As funcionalidades adiadas 10, 11 e 25 ficam fora da navegação da V1.0. A carteira de criptoativos permanece acessível independentemente da futura área de investimentos.
+
+## ARQ-11.12 — Como expandir os grupos da barra lateral?
+
+**Pendente de aprovação.** Uma pessoa alterna entre Cartões de crédito, em Financeiro, e Fluxo de caixa, em Planejamento. Ao abrir Planejamento na [barra lateral](../adr/ADR-246.md), o que acontece com Financeiro?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Um grupo por vez | Recolher o grupo anterior ao abrir outro. | Reduz a rolagem, mas exige reabrir o grupo a cada troca. |
+| B · Grupos independentes | Permitir expandir e recolher cada grupo separadamente. | Facilita alternar entre destinos frequentes, mas pode exigir rolagem em janelas menores. |
+
+### Recomendação para validação
+
+**Opção B.** Manter os grupos abertos até o usuário recolhê-los. Permitir rolar a lista central, preservando os acessos diretos e o rodapé. Se o grupo da tela atual for recolhido, indicar nele a localização ativa. Permitir operar os grupos pelo teclado e informar o estado expandido ou recolhido aos leitores de tela. A persistência entre sessões fica fora desta decisão.
 
 ## Pauta proposta
 
