@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.45 aprovadas · ARQ-10.46 pendente** · v1.45 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.46 aprovadas · ARQ-10.47 pendente** · v1.46 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -681,18 +681,31 @@ Um backup antigo foi preservado por mais tempo que o previsto. Se a entrada de e
 
 ## ARQ-10.46 — Como tratar os workspaces compartilhados ao excluir a conta do proprietário?
 
-**Pendente de aprovação.** Uma pessoa quer excluir sua conta e deixar o espaço familiar em funcionamento. Ela também é proprietária de outro espaço compartilhado que pretende encerrar. Como resolver o destino de cada espaço antes de concluir a exclusão da conta?
+Uma pessoa quer excluir sua conta e deixar o espaço familiar em funcionamento. Ela também é proprietária de outro espaço compartilhado que pretende encerrar. Como resolver o destino de cada espaço antes de concluir a exclusão da conta?
 
 | Opção | Fluxo | Consequência |
 |---|---|---|
 | A · Resolver em cada espaço | Listar os espaços pendentes e direcionar o proprietário às configurações de cada um para transferir a titularidade ou solicitar a exclusão definitiva. | Reaproveita fluxos separados, mas exige acompanhar as pendências em várias telas. |
 | B · Orientar no fluxo da conta | Listar os espaços e permitir iniciar cada transferência ou acessar a confirmação própria de exclusão, acompanhando o andamento em um só lugar. | Facilita acompanhar vários espaços, mas exige sincronizar os estados e revalidar a titularidade. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-219](../adr/ADR-219.md)
 
-**Opção B.** Para preservar o espaço, propor a transferência a um membro elegível e aguardar o aceite, seguindo o exemplo dos [projetos](../adr/ADR-184.md). Para encerrar o espaço, exigir a [confirmação individual do proprietário](../adr/ADR-214.md). Não escolher sucessor nem excluir espaços automaticamente.
+**Opção B.** Centralizar no pedido de exclusão da conta o acompanhamento de cada espaço e permitir cancelar o pedido enquanto estiver pendente. Para preservar o espaço, propor a transferência a um membro elegível e aguardar o aceite, seguindo o exemplo dos [projetos](../adr/ADR-184.md). Para encerrar o espaço, exigir a [confirmação individual do proprietário](../adr/ADR-214.md). Não escolher sucessor nem excluir espaços automaticamente.
 
 Enquanto houver titularidade pendente, manter a exclusão da conta em aberto. Antes de concluí-la, revalidar no servidor a situação de todos os espaços compartilhados, inclusive inativos. A transferência não concede acesso automático a recursos privados.
+
+## ARQ-10.47 — O que acontece com as transferências pendentes ao cancelar a exclusão da conta?
+
+**Pendente de aprovação.** O proprietário propôs transferir o espaço familiar durante o [fluxo de exclusão da conta](../adr/ADR-219.md). Antes do aceite, decidiu manter a conta. O destinatário ainda poderá aceitar a proposta?
+
+| Opção | Efeito do cancelamento | Consequência |
+|---|---|---|
+| A · Manter as propostas | Os convites continuam válidos até que o proprietário os revogue separadamente. | Preserva transferências ainda desejadas, mas um aceite posterior pode surpreender o proprietário. |
+| B · Invalidar as propostas do pedido | Cancelar somente as propostas ainda pendentes iniciadas naquele pedido de exclusão. | Evita transferências inesperadas, mas exige novo convite se o proprietário ainda quiser transferir o espaço. |
+
+### Recomendação para validação
+
+**Opção B.** Antes de cancelar, mostrar quais propostas perderão a validade. Preservar convites independentes, transferências concluídas e exclusões definitivas confirmadas. Se o aceite e o cancelamento ocorrerem ao mesmo tempo, o servidor deve considerar a primeira operação efetivada e informar o resultado. Um convite invalidado não pode ser aceito posteriormente.
 
 ## Pauta proposta
 
