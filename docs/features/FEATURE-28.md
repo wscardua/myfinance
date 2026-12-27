@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -63,5 +63,7 @@ prompts e análise.
 Não tratar todos os documentos com uma única estratégia de RAG.
 
 [Perfis documentais especializados](../ai/PROFILES.md)
+
+A [ARQ-08.01](../architecture/ARQ-08-documents.md) avalia o tratamento provisório de documentos com classificação incerta. A proposta aguarda aprovação.
 
 [Catálogo](INDEX.md)

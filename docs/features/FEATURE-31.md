@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -33,5 +33,7 @@
 - Gestão futura de planos e assinaturas.
 
 [Perfis documentais especializados](../ai/PROFILES.md)
+
+A [ARQ-08.01](../architecture/ARQ-08-documents.md) avalia o tratamento provisório de documentos com classificação incerta. A proposta aguarda aprovação.
 
 [Catálogo](INDEX.md)

@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**ARQ-07.01 a ARQ-07.23 aprovadas · encerramento pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 23 de 23 decisões** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -343,6 +343,6 @@ Em janeiro, 9 de 10 compras contribuíram para a média pessoal. Em fevereiro, f
 
 **Opção B.** Exigir bases comparáveis e evidências suficientes para apresentar a variação. Conferir permissões, período, moeda, filtros, método e composição das compras consideradas. Se a ausência de valores puder distorcer a conclusão e não houver como avaliar o efeito, apresentar os resultados válidos separadamente e explicar a limitação. Quando a comparação for válida, solicitar a variação ao motor financeiro e indicar a cobertura de cada período. Evitar inferir mudança de hábito apenas pela diferença entre duas médias.
 
-## Encerramento pendente
+## Encerramento aprovado
 
-A [revisão das 23 decisões](ARQ-07-review.md) reúne as decisões aprovadas, os riscos e as verificações propostas. O encerramento conceitual e a abertura da ARQ-08 aguardam validação do proprietário. A implementação aguarda a conclusão da arquitetura e da especificação.
+A [revisão das 23 decisões](ARQ-07-review.md) reúne as decisões aprovadas, os riscos e as verificações propostas. Em 27/12/2026, o proprietário aprovou o encerramento conceitual e autorizou a abertura da [ARQ-08](ARQ-08-documents.md). A implementação aguarda a conclusão da arquitetura e da especificação.

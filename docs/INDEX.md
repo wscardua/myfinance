@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Arquitetura em andamento** · v1.12 · 27/12/2026 · [Índice](INDEX.md)
+**Arquitetura em andamento** · v1.13 · 27/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -21,7 +21,8 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [ARQ-06 — Arquitetura de inteligência artificial](architecture/ARQ-06-ai.md)
   - [Revisão aprovada das 35 decisões](architecture/ARQ-06-review.md)
 - [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md)
-  - [Revisão das 23 decisões para validação do encerramento](architecture/ARQ-07-review.md)
+  - [Revisão aprovada das 23 decisões](architecture/ARQ-07-review.md)
+- [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md)
 
 ## Decisões e acompanhamento
 

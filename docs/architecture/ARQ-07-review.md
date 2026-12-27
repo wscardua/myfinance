@@ -1,6 +1,6 @@
 # ARQ-07 — Revisão de encerramento
 
-**23 decisões aprovadas individualmente · encerramento pendente** · v1.0 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 23 decisões** · v1.1 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura de memória e personalização](ARQ-07-memory.md) define quando o assistente pode aprender com atividades autorizadas, como o usuário controla esse aprendizado e como explicar as evidências. O servidor mantém as permissões por workspace e recurso. Os domínios preservam seus registros oficiais e o motor financeiro realiza os cálculos.
 
@@ -48,4 +48,4 @@ A especificação detalhará os critérios de confiança, prioridade, desempate 
 
 Aplicar a [revisão aprovada](REVIEW.md) às próximas arquiteturas. A ARQ-08 tratará dos perfis documentais e da recuperação de conteúdo. A ARQ-09 detalhará o processamento em segundo plano, a ARQ-10 as permissões, retenção e exclusão técnica, e a ARQ-11 a apresentação dos controles. As [lacunas](GAPS.md) seguem abertas.
 
-**Validação solicitada** — Aprovar o encerramento conceitual da ARQ-07 e autorizar a abertura da ARQ-08. A implementação permanece pendente até a conclusão da arquitetura e da especificação.
+**Aprovação** — Em 27/12/2026, o proprietário aprovou o encerramento conceitual da ARQ-07 e autorizou a abertura da [ARQ-08](ARQ-08-documents.md). A implementação permanece pendente até a conclusão da arquitetura e da especificação.
