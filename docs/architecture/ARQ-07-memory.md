@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.11 aprovadas · ARQ-07.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.12 aprovadas · ARQ-07.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -189,16 +189,29 @@ Depois de aplicar a [matriz de privacidade](../adr/ADR-067.md) e reservar espaç
 
 ## ARQ-07.12 — Quando repetir uma sugestão que o usuário ignorou?
 
-**Pendente de aprovação.** O assistente oferece salvar uma preferência de classificação. O usuário segue para outra compra sem responder. O silêncio não confirma a preferência, não descarta o [padrão](../adr/ADR-091.md) e não ativa um [bloqueio pessoal](../adr/ADR-099.md).
+O assistente oferece salvar uma preferência de classificação. O usuário segue para outra compra sem responder. O silêncio não confirma a preferência, não descarta o [padrão](../adr/ADR-091.md) e não ativa um [bloqueio pessoal](../adr/ADR-099.md).
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Repetir na próxima oportunidade | Reapresentar a sugestão quando os critérios voltarem a ser atendidos. | Dispensa controlar intervalos, mas pode interromper várias vezes quem registra compras em sequência. |
 | B · Aguardar antes de repetir | Adiar a mesma sugestão proativa por um intervalo definido por tipo, para aquele usuário e contexto. | Reduz repetições, mas pode adiar uma dica útil e exige registrar a última exibição. |
 
+### Decisão aprovada · [ADR-102](../adr/ADR-102.md)
+
+**Opção B.** Contar o intervalo definido por tipo a partir da última exibição ao usuário. Durante a espera, omitir apenas a repetição da mesma sugestão opcional no mesmo espaço e contexto. Preservar pedidos diretos, esclarecimentos necessários e confirmações financeiras. Ao final, revalidar permissões, bloqueios e pertinência antes de voltar a sugerir. A duração dos intervalos fica para especificação.
+
+## ARQ-07.13 — Como apresentar várias sugestões opcionais na mesma interação?
+
+**Pendente de aprovação.** Ao concluir um pedido, o assistente identifica duas sugestões pertinentes, como salvar uma preferência de classificação e ajustar o formato do resumo. Ambas atendem aos critérios de confiança e aos [intervalos de repetição](../adr/ADR-102.md). A [prioridade das memórias](../adr/ADR-101.md) trata da seleção de contexto. Aqui a questão é quantas propostas apresentar ao usuário.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Agrupar | Mostrar juntas as sugestões elegíveis, com ações independentes. | Dá visibilidade imediata às opções, mas pode desviar a atenção da tarefa principal. |
+| B · Priorizar uma | Mostrar no máximo uma sugestão proativa opcional por interação, conforme a relevância para o pedido. | Reduz interrupções, mas pode adiar uma sugestão útil. |
+
 ### Recomendação para validação
 
-**Opção B.** Durante o intervalo, omitir apenas a repetição da mesma sugestão opcional no mesmo espaço e contexto. Preservar pedidos diretos, esclarecimentos necessários e confirmações financeiras. Ao final, revalidar permissões, bloqueios e pertinência antes de voltar a sugerir. A duração dos intervalos fica para especificação.
+**Opção B.** Em uma classificação de compra, priorizar a oferta de salvar a preferência para aquele fornecedor. Reavaliar as demais apenas em oportunidades pertinentes, sem iniciar o intervalo das propostas que ficaram ocultas. Preservar pedidos explícitos de várias sugestões, esclarecimentos necessários e confirmações financeiras.
 
 ## Pauta proposta para as próximas decisões
 
