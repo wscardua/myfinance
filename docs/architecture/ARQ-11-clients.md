@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.68 aprovadas · ARQ-11.69 pendente** · v1.68 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.69 aprovadas · ARQ-11.70 pendente** · v1.69 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -941,16 +941,29 @@ A [matriz de compatibilidade](../adr/ADR-302.md) prevê a retirada de suporte a 
 
 ## ARQ-11.69 — Como distribuir atualizações opcionais do desktop?
 
-**Pendente de aprovação.** Uma nova versão passou pelas verificações de compatibilidade. Como oferecê-la pelo [atualizador](../adr/ADR-294.md) se ainda houver risco de falha em condições específicas de uso?
+Uma nova versão passou pelas verificações de compatibilidade. Como oferecê-la pelo [atualizador](../adr/ADR-294.md) se ainda houver risco de falha em condições específicas de uso?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Liberação simultânea | Oferecer a versão a todas as instalações compatíveis de uma vez. | Simplifica a distribuição, mas uma falha pode atingir todos os usuários antes da suspensão. |
 | B · Liberação gradual | Oferecer a versão a grupos de instalações compatíveis, ampliando ou pausando a oferta conforme os resultados. | Limita o impacto de falhas, mas exige acompanhar cada etapa e pode atrasar o acesso para parte dos usuários. |
 
+### Decisão aprovada · [ADR-304](../adr/ADR-304.md)
+
+**Opção B.** Distribuir atualizações opcionais por etapas no aplicativo. Acompanhar falhas de instalação e inicialização por sistema e arquitetura. Permitir pausar a expansão ou retirar uma versão problemática da oferta. Preservar a escolha de [quando instalar](../adr/ADR-296.md) e manter as [atualizações obrigatórias](../adr/ADR-298.md) sob a política de risco. Detalhar critérios de expansão e pausa na ARQ-12.
+
+## ARQ-11.70 — Como tratar uma atualização retirada após o download?
+
+**Pendente de aprovação.** O usuário escolheu [instalar ao encerrar](../adr/ADR-296.md), mas a versão foi [retirada da oferta](../adr/ADR-304.md) enquanto ele trabalhava. Como lidar com o pacote local se o aplicativo estiver sem conexão?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Usar a última consulta | Permitir instalar se a última consulta indicava que o pacote estava liberado. | Permite instalar sem conexão, mas uma retirada recente pode passar despercebida. |
+| B · Confirmar antes de instalar | Consultar a situação da versão antes da instalação imediata ou agendada. Se a consulta falhar, adiar a instalação e permitir encerrar o aplicativo. | Reduz o risco de instalar uma versão retirada, mas exige conexão para confirmar a liberação. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar a liberação gradual às atualizações opcionais oferecidas pelo aplicativo. Preservar a escolha de [quando instalar](../adr/ADR-296.md) e manter as [atualizações obrigatórias](../adr/ADR-298.md) sob a política de risco. Detalhar critérios de expansão e pausa na ARQ-12.
+**Opção B.** Se a retirada for confirmada, impedir a instalação do pacote, cancelar seu agendamento e informar o usuário. Uma falha de consulta apenas adia a instalação. Preservar a possibilidade de encerrar o aplicativo. Uma pausa na expansão para novos grupos mantém a oferta aos grupos já incluídos.
 
 ## Pauta proposta
 
