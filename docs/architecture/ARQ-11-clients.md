@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.29 aprovadas · ARQ-11.30 pendente** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.30 aprovadas · ARQ-11.31 pendente** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -420,16 +420,29 @@ João já escolheu como resolver os conflitos de valor e categoria. Antes de con
 
 ## ARQ-11.30 — Onde permitir a ocultação de valores financeiros no desktop?
 
-**Pendente de aprovação.** Durante um compartilhamento de tela, o usuário quer explicar como organiza suas contas sem exibir saldos ou valores de lançamentos. Como manter a privacidade ao navegar?
+Durante um compartilhamento de tela, o usuário quer explicar como organiza suas contas sem exibir saldos ou valores de lançamentos. Como manter a privacidade ao navegar?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Apenas no dashboard | Oferecer “Ocultar valores” no [dashboard](../features/FEATURE-01.md), com indicação do alcance local. | Simplifica a aplicação, mas os valores voltam a aparecer ao abrir outra seção. |
 | B · Em todas as telas de consulta | Oferecer o controle no [cabeçalho do desktop](../adr/ADR-245.md) e manter a ocultação ao navegar entre consultas. | Evita exposição ao trocar de tela, mas exige tratar também gráficos, detalhes, tabelas e leitores de tela. |
 
+### Decisão aprovada · [ADR-265](../adr/ADR-265.md)
+
+**Opção B.** Oferecer “Ocultar valores” e “Mostrar valores” no cabeçalho com ícone de olho e acesso por teclado. Manter a ocultação ao navegar entre consultas. Enquanto a ocultação estiver ativa, substituir os montantes por uma indicação neutra, inclusive em rótulos acessíveis e detalhes de gráficos. Ocultar visualizações que revelem os valores pela escala. Preservar as [permissões por recurso](REVIEW.md). A decisão cobre as consultas estruturadas do aplicativo. Formulários, documentos originais, texto livre e arquivos exportados ficam fora desta decisão.
+
+## ARQ-11.31 — Como exibir os valores ao reabrir o desktop?
+
+**Pendente de aprovação.** O usuário fecha o aplicativo com os valores visíveis e o reabre durante uma reunião. Como iniciar a primeira [consulta financeira](../adr/ADR-265.md) após a autenticação?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Lembrar a última escolha | Restaurar a preferência local da mesma conta no dispositivo. | Poupa uma ação frequente, mas pode expor valores se o usuário mudou de ambiente. |
+| B · Sempre iniciar com valores ocultos | A cada abertura do aplicativo, manter os montantes ocultos até o usuário escolher “Mostrar valores”. | Evita exposição na primeira tela, mas exige uma ação a cada abertura para visualizar os valores. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar “Ocultar valores” e “Mostrar valores”, com acesso por teclado. Enquanto a ocultação estiver ativa, substituir os montantes por uma indicação neutra, inclusive em rótulos acessíveis e detalhes de gráficos. Ocultar visualizações que revelem os valores pela escala. Preservar as [permissões por recurso](REVIEW.md). O alcance proposto cobre as consultas estruturadas do aplicativo. Formulários, documentos originais, texto livre e arquivos exportados ficam fora desta decisão.
+**Opção B.** Aplicar a ocultação antes de exibir ou anunciar a primeira consulta, inclusive durante o carregamento. Manter a escolha durante a navegação. A questão trata da abertura do aplicativo, sem alterar a regra de atualização da tela após uma queda de conexão.
 
 ## Pauta proposta
 

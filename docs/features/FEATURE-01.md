@@ -1,7 +1,8 @@
 # FEATURE 01 — DASHBOARD FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
 
+- [Ocultar valores pelo cabeçalho](../adr/ADR-265.md) em indicadores, gráficos, tabelas acessíveis e detalhes. Manter a ocultação ao navegar para outras consultas.
 - Saldos por conta e instituição.
 - Saldo consolidado multimoedas.
 - Receitas e despesas por período.
