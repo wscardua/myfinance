@@ -1,6 +1,6 @@
 # Catálogo funcional
 
-**Escopo selecionado** · v1.4 · 26/12/2026 · [Índice](../INDEX.md)
+**Escopo selecionado** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 Das 32 funcionalidades mapeadas, 29 estão selecionadas para a V1.0 (18 fundamentais e 11 diferenciais inteligentes) e três foram adiadas. A profundidade será definida no refinamento. Os itens adiados preservam o escopo futuro. Consulte as [duas questões abertas](PENDING.md).
 
@@ -59,3 +59,7 @@ Das 32 funcionalidades mapeadas, 29 estão selecionadas para a V1.0 (18 fundamen
 
 - [FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS](FEATURE-30.md) · V1.0 · Fundamental
 - [FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA](FEATURE-31.md) · V1.0 · Fundamental
+
+## Melhorias futuras de funcionalidades selecionadas
+
+- [Autenticação multifator (MFA)](../adr/ADR-192.md) adiada nas funcionalidades 15, 28, 30 e 31. Elas permanecem na V1.0 com o escopo ajustado.

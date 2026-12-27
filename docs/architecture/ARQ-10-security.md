@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.18 aprovadas · ARQ-10.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.19 aprovadas · ARQ-10.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -246,22 +246,26 @@ Um projeto de reforma tem dois [editores](../adr/ADR-188.md). Após a [transfer�
 
 Aplicar a regra também à [regularização](../adr/ADR-186.md) e à [sucessão](../adr/ADR-187.md). Enquanto a titularidade estiver pendente, manter o projeto somente para leitura.
 
-## ARQ-10.17 — Quando exigir autenticação multifator na V1.0?
+## Melhoria futura · ARQ-10.17 a ARQ-10.19
 
-A [FEATURE 30](../features/FEATURE-30.md) prevê autenticação multifator (MFA). Uma pessoa que acabou de criar uma conta precisa configurar o segundo fator antes de começar a usar seu espaço pessoal?
+O [ADR-192](../adr/ADR-192.md) adia todo o MFA, inclusive para administradores. As três decisões a seguir preservam o desenho aprovado para retomada futura e ficam fora da V1.0.
+
+## ARQ-10.17 — Quando exigir autenticação multifator?
+
+A [FEATURE 30](../features/FEATURE-30.md) registra a autenticação multifator (MFA) como melhoria futura. Uma pessoa que acabou de criar uma conta precisa configurar o segundo fator antes de começar a usar seu espaço pessoal?
 
 | Opção | Exigência para pessoas | Consequência |
 |---|---|---|
 | A · Desde o primeiro acesso | Exigir MFA de todos antes de acessar qualquer workspace ou a administração da plataforma. | Uniformiza a regra, mas exige configurar o segundo fator já no primeiro acesso. |
 | B · Por tipo de acesso e ação | Exigir MFA no acesso administrativo e em ações sensíveis dos usuários. Deixar a ativação opcional para o acesso cotidiano dos demais usuários. | Permite começar sem configurar o segundo fator, mas exige definir as ações protegidas e deixa consultas comuns disponíveis com apenas um fator. |
 
-### Decisão aprovada · [ADR-190](../adr/ADR-190.md)
+### Decisão aprovada · [ADR-190](../adr/ADR-190.md) · Melhoria futura
 
 **Opção B.** Permitir ativação voluntária para todos os acessos desde o cadastro. Para usuários comuns, manter o MFA opcional nas consultas cotidianas. Exigir MFA para acesso humano à [administração da plataforma](../features/FEATURE-31.md) e antes de concluir ações sensíveis. Se faltar configuração, interromper a ação até que o usuário conclua a configuração e a verificação.
 
 Exportação integral de dados e transferência de titularidade são exemplos propostos. A lista de ações, os métodos aceitos e a recuperação de acesso ficam para decisões específicas. As [identidades de execução das automações](../adr/ADR-086.md) ficam fora desta questão.
 
-## ARQ-10.18 — Quais ações dos usuários exigem MFA na V1.0?
+## ARQ-10.18 — Quais ações dos usuários exigirão MFA quando a melhoria for ativada?
 
 Um usuário pode consultar o próprio saldo sem ter ativado o [MFA para todos os acessos](../adr/ADR-190.md). Se ele decidir compartilhar um extrato privado, deve concluir a verificação antes de liberar o documento?
 
@@ -270,31 +274,44 @@ Um usuário pode consultar o próprio saldo sem ter ativado o [MFA para todos os
 | A · Conta, exportação e titularidade | Exigir MFA para alterar senha, e-mail de acesso ou fatores de autenticação, excluir a conta, exportar todos os dados e transferir titularidade de projeto. | Reduz interrupções, mas permite ampliar o acesso a dados privados com apenas um fator. |
 | B · Incluir ampliações de acesso | Proteger também convites ao workspace, inclusão de leitores, ampliação de visibilidade ou papel, concessão de edição e delegação de compartilhamento. | Acrescenta uma verificação ao conceder acesso ou privilégios a terceiros, com impacto sobre a colaboração frequente. |
 
-### Decisão aprovada · [ADR-191](../adr/ADR-191.md)
+### Decisão aprovada · [ADR-191](../adr/ADR-191.md) · Melhoria futura
 
 **Opção B.** Exigir MFA antes de efetivar as ações das duas linhas, inclusive desativar o MFA ou compartilhar um documento privado. Abranger também a indicação de sucessor e as confirmações que efetivam uma mudança de titularidade. Preservar as verificações de papel, vínculo e recurso. Uma retirada de permissões de terceiros sem ampliação simultânea deve continuar disponível sem exigência adicional de MFA por esta regra.
 
-O cadastro inicial e a consulta cotidiana de saldo seguem o ADR-190. A recuperação de acesso em caso de perda de um fator e a possibilidade de aproveitar uma verificação recente serão tratadas separadamente.
+O cadastro inicial e a consulta cotidiana de saldo seguem o ADR-190. A recuperação de acesso em caso de perda de um fator fica pendente para a retomada. O ADR-192 registra o aproveitamento de uma verificação recente.
 
 ## ARQ-10.19 — Quando aproveitar uma verificação MFA recente?
 
-**Pendente de aprovação.** Uma pessoa acabou de verificar o segundo fator para convidar um familiar e quer convidar outro para o mesmo workspace. O servidor pode aproveitar a verificação anterior para o segundo [convite](../adr/ADR-191.md)?
+Uma pessoa acabou de verificar o segundo fator para convidar um familiar e quer convidar outro para o mesmo workspace. O servidor pode aproveitar a verificação anterior para o segundo [convite](../adr/ADR-191.md)?
 
 | Opção | Verificação | Consequência |
 |---|---|---|
 | A · A cada ação | Solicitar nova verificação MFA em cada operação protegida. | Simplifica a regra, mas repete a solicitação em tarefas semelhantes. |
 | B · Janela limitada para colaboração | Permitir o uso de uma verificação recente para a mesma ação de colaboração na mesma sessão, workspace e recurso aplicável. | Reduz interrupções, mas uma sessão comprometida pode permitir outras concessões durante a janela. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-192](../adr/ADR-192.md) · Melhoria futura
 
 **Opção B.** Limitar o aproveitamento a convites, inclusão de leitores e concessão de edição, sem misturar esses tipos de ação. Confirmar cada operação e revalidar as permissões no servidor. Exigir nova verificação se mudar o contexto ou expirar a janela. Bloquear sessões revogadas. Nunca reutilizar o código de uso único.
 
 Para as demais ações do [ADR-191](../adr/ADR-191.md), exigir nova verificação por operação. A [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html) recomenda reautenticar com um fator já cadastrado antes de substituir fatores. A duração da janela e a recuperação de acesso ficam para decisões posteriores.
 
+## ARQ-10.20 — Como o usuário poderá encerrar sessões na V1.0?
+
+**Pendente de aprovação.** Uma pessoa deixou a conta aberta em um computador compartilhado e quer encerrar aquele acesso pelo celular. A [FEATURE 30](../features/FEATURE-30.md) prevê gestão de sessões e dispositivos.
+
+| Opção | Controle disponível | Consequência |
+|---|---|---|
+| A · Encerramento conjunto | Sair da sessão atual ou encerrar todas as demais. | Simplifica o controle, mas desconecta também os outros dispositivos em uso. |
+| B · Encerramento individual e conjunto | Listar sessões ativas e permitir encerrar uma sessão específica ou todas as demais. | Permite agir com precisão, mas exige distinguir sessões semelhantes e manter a lista atualizada. |
+
+### Recomendação para validação
+
+**Opção B.** Destacar a sessão atual e mostrar o aplicativo, o dispositivo quando identificável e a última atividade. Permitir sair da sessão atual, encerrar outra ou encerrar todas as demais. Validar no servidor que as sessões pertencem ao usuário e impedir novos acessos pelas sessões encerradas.
+
 ## Pauta proposta
 
 - Permissões por ação e efeitos de mudanças de vínculo.
-- Autenticação, recuperação de acesso, múltiplos fatores, sessões e dispositivos.
+- Autenticação, recuperação de acesso, sessões e dispositivos.
 - Privacidade por funcionalidade de IA, proteção contra instruções em documentos e acesso administrativo.
 - Exportação, portabilidade, retenção, desativação e exclusão coordenada de dados e derivados.
 

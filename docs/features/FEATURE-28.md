@@ -1,10 +1,8 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
-
-[Exigir MFA](../adr/ADR-191.md) antes de compartilhar um documento privado ou ampliar seu público. Retirar um leitor sem conceder novo acesso dispensa verificação adicional por essa regra.
 
 O usuário possui muitos documentos pessoais que precisam ser
 organizados. A gestão documental tem valor próprio mesmo fora
@@ -86,5 +84,9 @@ No [reprocessamento](../adr/ADR-124.md), preservar correções humanas compatív
 A [reconstrução de tabelas entre páginas](../adr/ADR-125.md) preserva os cabeçalhos, as movimentações distintas e todas as referências de cada linha. Encaminhar junções ambíguas para revisão. A [segmentação de tabelas extensas](../adr/ADR-126.md) combina blocos de linhas para busca temática com consulta estruturada e referências por movimentação.
 
 Os [vínculos entre cláusulas](../adr/ADR-127.md) permitem recuperar condições e exceções pertinentes, com citações e acesso às páginas originais autorizadas. Ao [vincular contratos e aditivos](../adr/ADR-128.md), mostrar as evidências e permitir confirmar, corrigir ou rejeitar a sugestão. Verificar a vigência separadamente. O [histórico por cláusula e assunto](../adr/ADR-129.md) apresenta alterações com fontes, datas de efeito e indicação de lacunas ou divergências.
+
+## Melhoria futura fora da V1.0
+
+MFA para compartilhar documentos privados e ampliar o público autorizado. Ver [adiamento e desenho aprovado](../adr/ADR-192.md).
 
 [Catálogo](INDEX.md)

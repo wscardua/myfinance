@@ -1,9 +1,8 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.44 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.45 · 27/12/2026 · [Índice](../INDEX.md)
 
-- [MFA obrigatório para o acesso humano à administração](../adr/ADR-190.md), com validação das permissões específicas de cada ação.
-- Aplicar a [regra de ações sensíveis](../adr/ADR-191.md) ao ampliar privilégios. A retirada isolada de permissões preserva a exigência de MFA no acesso administrativo.
+- Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
 - [Fila restrita de revisão de falhas](../adr/ADR-168.md) para tarefas com tentativas esgotadas. Acompanhar execução, rotina, categoria do erro, tentativas, última falha, responsável, situação e justificativa da resolução. Preservar o histórico original e exigir autorização específica para reprocessar.
 - [Reprocessamento seletivo](../adr/ADR-169.md) com prévia das unidades reutilizáveis, pendências e dependências. Vincular a nova execução à revisão e à falha original. Exigir nova autorização antes de ampliar o escopo.
@@ -57,5 +56,9 @@ Manter a rastreabilidade das versões usadas para [preservar correções humanas
 Os perfis orientam a [reconstrução de tabelas entre páginas](../adr/ADR-125.md) conforme a estrutura e o contexto de cada tipo documental. Configurar e versionar por perfil o [tamanho dos blocos de linhas](../adr/ADR-126.md), preservando os limites de documento, tabela, conta e moeda.
 
 Preservar a rastreabilidade dos [vínculos entre cláusulas](../adr/ADR-127.md) ao alterar perfis e reprocessar contratos. A configuração de perfis para [vínculos entre contratos e aditivos](../adr/ADR-128.md) preserva a confirmação humana e o controle de acesso aos dois arquivos. Os perfis contratuais devem distinguir assinatura e data de efeito para o [histórico por cláusula e assunto](../adr/ADR-129.md).
+
+## Melhoria futura fora da V1.0
+
+MFA para acesso humano à administração e ampliação de privilégios. Ver [adiamento e desenho aprovado](../adr/ADR-192.md).
 
 [Catálogo](INDEX.md)
