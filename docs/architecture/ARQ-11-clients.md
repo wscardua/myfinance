@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.73 aprovadas · ARQ-11.74 pendente** · v1.73 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.74 aprovadas · ARQ-11.75 pendente** · v1.74 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1006,16 +1006,29 @@ O usuário enviou um chamado e voltou ao trabalho. Como indicar que há uma resp
 
 ## ARQ-11.74 — Como avisar sobre respostas do suporte com o desktop minimizado?
 
-**Pendente de aprovação.** Além do [indicador na Central](../adr/ADR-308.md), devemos oferecer notificações pelo sistema operacional enquanto o aplicativo estiver em execução?
+Além do [indicador na Central](../adr/ADR-308.md), devemos oferecer notificações pelo sistema operacional enquanto o aplicativo estiver em execução?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Apenas no aplicativo | Manter o indicador e o destaque em “Minhas solicitações”. | Evita avisos na tela do sistema, mas o usuário só percebe a resposta ao voltar ao aplicativo. |
 | B · Notificação nativa opcional | Permitir ativação por usuário e dispositivo, separada dos [alertas financeiros](../adr/ADR-277.md). Exibir uma mensagem genérica. | Avisa mesmo com o aplicativo minimizado, mas pode revelar a existência de uma interação em uma tela compartilhada. |
 
+### Decisão aprovada · [ADR-309](../adr/ADR-309.md)
+
+**Opção B.** Oferecer ativação por usuário e dispositivo, independente dos alertas financeiros. Começar com o canal desativado e respeitar a permissão do sistema. Validar sessão e autoria antes do envio. Exibir “Você tem uma nova resposta no MyFinance.” sem assunto, protocolo ou conteúdo. Ao acionar o aviso, revalidar sessão e autoria no servidor antes de abrir o chamado. Registrar a leitura somente após visualizar a resposta.
+
+## ARQ-11.75 — Como o usuário acompanha uma sugestão de melhoria?
+
+**Pendente de aprovação.** A [Central de Ajuda e Sugestões](../adr/ADR-235.md) já permite acompanhar os próprios envios. Quais informações da triagem pelo administrador geral devem aparecer em “Minhas solicitações”?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Andamento resumido | Mostrar recebimento, análise e conclusão. | Simplifica a triagem, mas deixa dúvidas sobre o destino da sugestão. |
+| B · Andamento com resultado | Distinguir recebimento, análise, planejamento, implementação e decisão de não priorizar no momento. Permitir uma breve mensagem do administrador geral ao autor. | Esclarece o resultado e exige manter as etapas atualizadas sem prometer prazos. |
+
 ### Recomendação para validação
 
-**Opção B.** Começar com o canal desativado e respeitar a permissão do sistema. Exibir “Você tem uma nova resposta no MyFinance.” sem assunto, protocolo ou conteúdo. Ao acionar o aviso, revalidar sessão e autoria no servidor antes de abrir o chamado. Registrar a leitura somente após visualizar a resposta.
+**Opção B.** Mostrar somente ao autor a situação da sugestão e as mensagens destinadas a ele. Manter notas internas e [feedback administrativo](../adr/ADR-234.md) restritos. Indicar que o planejamento pode mudar e que a inclusão no plano não garante data de entrega.
 
 ## Pauta proposta
 
