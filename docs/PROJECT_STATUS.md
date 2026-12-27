@@ -1,10 +1,12 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.187 · 27/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.188 · 27/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-10.20 · Gestão de sessões e dispositivos](architecture/ARQ-10-security.md).
+**Próxima validação** — [ARQ-10.21 · Fluxos abertos após o encerramento da sessão](architecture/ARQ-10-security.md).
 
-**Última aprovação** — A ARQ-10.19 aprovou a opção B para uso futuro. O proprietário adiou o [MFA integralmente, inclusive na administração e em ações sensíveis](adr/ADR-192.md). A melhoria fica fora da V1.0, sem data de retomada.
+**Última aprovação** — A ARQ-10.20 aprovou a [gestão individual e conjunta das sessões ativas](adr/ADR-193.md).
+
+**Melhoria futura** — A ARQ-10.19 aprovou a opção B para uso futuro. O proprietário adiou o [MFA integralmente, inclusive na administração e em ações sensíveis](adr/ADR-192.md). A melhoria fica fora da V1.0, sem data de retomada.
 
 **Histórico de segurança e privacidade** — A ARQ-10.18 aprovou as [ações sensíveis que exigem MFA](adr/ADR-191.md). A ARQ-10.17 aprovou a [autenticação multifator por tipo de acesso e ação](adr/ADR-190.md). A ARQ-10.16 aprovou a [confirmação individual dos editores pelo novo titular](adr/ADR-189.md). A ARQ-10.15 aprovou a [permissão individual para editar o planejamento de um projeto](adr/ADR-188.md). A ARQ-10.14 aprovou a [indicação prévia de sucessor para projeto sem outro aprovador](adr/ADR-187.md). A ARQ-10.13 aprovou a [regularização da titularidade com aprovação de outro participante](adr/ADR-186.md). A ARQ-10.12 aprovou a [consulta a projetos com titularidade pendente](adr/ADR-185.md). A ARQ-10.11 aprovou a [transferência voluntária de projeto com aceite do destinatário](adr/ADR-184.md). A ARQ-10.10 aprovou a [revalidação da consulta após suspensão temporária](adr/ADR-183.md). A ARQ-10.09 aprovou a [nova seleção de membros após retorno ao workspace](adr/ADR-182.md). A ARQ-10.08 aprovou a [substituição de proposta pendente em uma única operação](adr/ADR-181.md). A ARQ-10.07 aprovou a [continuidade da rotina na versão aceita enquanto válida](adr/ADR-180.md). A ARQ-10.06 aprovou a [renovação da aceitação por mudança de escopo da rotina](adr/ADR-179.md). A ARQ-10.05 aprovou a [titularidade explícita em rotinas automáticas](adr/ADR-178.md). A ARQ-10.04 aprovou o [encerramento de delegações por perda de permissão](adr/ADR-177.md). A ARQ-10.03 aprovou a [delegação do compartilhamento por recurso](adr/ADR-176.md). A ARQ-10.02 aprovou a [privacidade por padrão na criação e importação](adr/ADR-175.md). A ARQ-10.01 aprovou a [visibilidade privada, compartilhada ou restrita por recurso](adr/ADR-174.md).
 
@@ -37,7 +39,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Aprovada conceitualmente · 23 de 23 |
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
-| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 a ARQ-10.19 aprovadas · ARQ-10.20 pendente |
+| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 a ARQ-10.20 aprovadas · ARQ-10.21 pendente |
 | ARQ-11 — Arquitetura dos clientes | Pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
@@ -247,3 +249,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 27/12/2026 — ARQ-10.17 aprovada com a opção B. O ADR-190 exige MFA na administração humana e em ações sensíveis, com adesão opcional no acesso cotidiano dos demais usuários. ARQ-10.18 em análise.
 - 27/12/2026 — ARQ-10.18 aprovada com a opção B. O ADR-191 inclui ampliações de acesso e dispensa verificação adicional na retirada isolada de permissões de terceiros. ARQ-10.19 em análise.
 - 27/12/2026 — ARQ-10.19 aprovada com a opção B. O ADR-192 adia o MFA e preserva o desenho das ARQ-10.17 a ARQ-10.19 para melhoria futura. ARQ-10.20 em análise.
+- 27/12/2026 — ARQ-10.20 aprovada com a opção B. O ADR-193 permite consultar e encerrar sessões próprias individualmente ou em conjunto. ARQ-10.21 em análise.

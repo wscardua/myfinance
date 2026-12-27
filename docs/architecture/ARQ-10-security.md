@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.19 aprovadas · ARQ-10.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.20 aprovadas · ARQ-10.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -297,16 +297,31 @@ Para as demais ações do [ADR-191](../adr/ADR-191.md), exigir nova verificaçã
 
 ## ARQ-10.20 — Como o usuário poderá encerrar sessões na V1.0?
 
-**Pendente de aprovação.** Uma pessoa deixou a conta aberta em um computador compartilhado e quer encerrar aquele acesso pelo celular. A [FEATURE 30](../features/FEATURE-30.md) prevê gestão de sessões e dispositivos.
+Uma pessoa deixou a conta aberta em um computador compartilhado e quer encerrar aquele acesso pelo celular. A [FEATURE 30](../features/FEATURE-30.md) prevê gestão de sessões e dispositivos.
 
 | Opção | Controle disponível | Consequência |
 |---|---|---|
 | A · Encerramento conjunto | Sair da sessão atual ou encerrar todas as demais. | Simplifica o controle, mas desconecta também os outros dispositivos em uso. |
 | B · Encerramento individual e conjunto | Listar sessões ativas e permitir encerrar uma sessão específica ou todas as demais. | Permite agir com precisão, mas exige distinguir sessões semelhantes e manter a lista atualizada. |
 
+### Decisão aprovada · [ADR-193](../adr/ADR-193.md)
+
+**Opção B.** Destacar a sessão atual e mostrar o aplicativo, o dispositivo quando identificável e a última atividade. Permitir sair da sessão atual, encerrar outra ou encerrar todas as demais. Validar no servidor que as sessões pertencem ao usuário e impedir novos acessos e renovações pelas sessões encerradas.
+
+## ARQ-10.21 — Como interromper fluxos já abertos quando a sessão é encerrada?
+
+**Pendente de aprovação.** Um computador acompanha uma importação pelo [WatchJob](ARQ-03-grpc.md) e recebe notificações. Pelo celular, o usuário [encerra a sessão do computador](../adr/ADR-193.md). Como impedir a entrega de novas atualizações por conexões já abertas?
+
+| Opção | Tratamento dos fluxos da sessão encerrada | Consequência |
+|---|---|---|
+| A · Verificar antes de enviar | Revalidar a sessão antes de cada envio e interromper o fluxo na primeira tentativa após o encerramento. | Simplifica a coordenação, mas um fluxo ocioso pode permanecer aberto até o próximo envio. |
+| B · Interromper ativamente e verificar antes de enviar | Sinalizar o encerramento aos fluxos da sessão e manter a verificação antes de cada envio. | Libera também fluxos ociosos, mas exige localizar os fluxos da sessão correta e lidar com avisos atrasados. |
+
 ### Recomendação para validação
 
-**Opção B.** Destacar a sessão atual e mostrar o aplicativo, o dispositivo quando identificável e a última atividade. Permitir sair da sessão atual, encerrar outra ou encerrar todas as demais. Validar no servidor que as sessões pertencem ao usuário e impedir novos acessos pelas sessões encerradas.
+**Opção B.** Interromper os fluxos de progresso, notificações e respostas de IA associados à sessão encerrada. Revalidar antes de enviar novos dados mesmo se o aviso atrasar. Preservar as demais sessões e exigir autenticação válida para reconectar.
+
+O encerramento do acompanhamento não equivale a um [pedido de cancelamento](../adr/ADR-154.md) da tarefa persistente. O servidor continua responsável por revalidar as permissões de execução.
 
 ## Pauta proposta
 
