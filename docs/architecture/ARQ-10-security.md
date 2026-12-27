@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.50 aprovadas · ARQ-10.51 pendente** · v1.50 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.51 aprovadas · ARQ-10.52 pendente** · v1.51 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -748,16 +748,29 @@ A confirmação final ficou disponível na sexta-feira à tarde. O solicitante s
 
 ## ARQ-10.51 — Quem pode ler um trecho compartilhado no feedback da IA?
 
-**Pendente de aprovação.** Após avaliar uma resposta com 👎, o usuário revisa um trecho e escolhe compartilhá-lo explicitamente para investigação. Pelo [ADR-090](../adr/ADR-090.md), o voto sozinho não compartilha conteúdo privado. Quem pode consultar o trecho enviado?
+Após avaliar uma resposta com 👎, o usuário revisa um trecho e escolhe compartilhá-lo explicitamente para investigação. Pelo [ADR-090](../adr/ADR-090.md), o voto sozinho não compartilha conteúdo privado. Quem pode consultar o trecho enviado?
 
 | Opção | Acesso | Consequência |
 |---|---|---|
 | A · Equipe de revisão | Permitir a leitura a todos os revisores autorizados para aquela fila. | Agiliza a triagem, mas expõe o trecho a pessoas que talvez não participem da investigação. |
 | B · Responsável pelo caso | Exibir apenas dados mínimos na fila e liberar o trecho ao revisor autorizado designado para o caso. | Restringe a exposição, mas exige atribuir o caso e atualizar permissões nas trocas de responsável. |
 
+### Decisão aprovada · [ADR-224](../adr/ADR-224.md)
+
+**Opção B com definição do proprietário.** Reservar a revisão ao administrador geral da plataforma responsável pelo caso. Exibir apenas dados mínimos na fila, sem prévia do trecho. Revalidar no servidor o compartilhamento explícito, o papel, a autorização e a atribuição vigente a cada consulta. Registrar o acesso sem copiar o trecho para a auditoria. Ao trocar o responsável, encerrar o acesso anterior. Limitar a leitura ao trecho compartilhado, sem abrir a conversa completa, documentos ou outros recursos do workspace. Manter os [indicadores administrativos](../features/FEATURE-31.md) agregados. Retenção e exclusão do trecho ficam para decisões próprias.
+
+## ARQ-10.52 — Como retirar a autorização de leitura de um trecho de feedback?
+
+**Pendente de aprovação.** O usuário compartilhou um trecho com o [administrador geral responsável](../adr/ADR-224.md) e depois percebeu que incluiu uma informação pessoal. Ele quer interromper o acesso e manter a avaliação negativa da resposta.
+
+| Opção | Como retirar a autorização | Consequência |
+|---|---|---|
+| A · Junto com o voto | Retirar o voto também encerra o compartilhamento. Para manter a avaliação, o usuário precisa votar novamente. | Simplifica a interface, mas pode causar a perda de uma avaliação que continua válida. |
+| B · Controle separado | Permitir encerrar o compartilhamento preservando o voto. Ao retirar o voto, encerrar também o compartilhamento vinculado. | Preserva a avaliação e exige explicar os efeitos das duas ações. |
+
 ### Recomendação para validação
 
-**Opção B.** Revalidar no servidor a autorização e a atribuição vigente a cada consulta. Registrar o acesso sem copiar o trecho para a auditoria. Ao trocar o responsável, encerrar o acesso anterior. Limitar a leitura ao trecho compartilhado, sem abrir a conversa completa, documentos ou outros recursos do workspace. Manter os [indicadores administrativos](../features/FEATURE-31.md) agregados. Retenção e exclusão do trecho ficam para decisões próprias.
+**Opção B.** Oferecer a ação “Parar de compartilhar” no feedback. Após a revogação, bloquear novas leituras pelo administrador geral, inclusive em um caso aberto. Preservar a avaliação se o usuário retirou apenas a autorização. Uma nova avaliação não restabelece o compartilhamento. A revogação não desfaz leituras anteriores. A eliminação do trecho armazenado depende de decisão própria.
 
 ## Pauta proposta
 

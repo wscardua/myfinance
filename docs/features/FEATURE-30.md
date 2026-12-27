@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.53 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.54 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -61,7 +61,7 @@
 
 **Papéis inicialmente considerados**
 
-- Superadministrador.
+- Superadministrador (administrador geral da plataforma). A [revisão de trechos de feedback](../adr/ADR-224.md) exige autorização e atribuição vigente ao caso.
 - Administrador.
 - Suporte.
 - Proprietário de workspace.

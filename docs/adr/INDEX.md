@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**223 ADRs consolidados** · v1.215 · 27/12/2026 · [Índice](../INDEX.md)
+**224 ADRs consolidados** · v1.216 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.50. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.51. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -227,3 +227,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-221 — Confirmação final da exclusão da conta](ADR-221.md) · ARQ-10.48
 - [ADR-222 — Vencimento do pedido de exclusão da conta na confirmação final](ADR-222.md) · ARQ-10.49
 - [ADR-223 — Sete dias para confirmar a exclusão da conta](ADR-223.md) · ARQ-10.50
+- [ADR-224 — Revisão de feedback pelo administrador geral responsável pelo caso](ADR-224.md) · ARQ-10.51
