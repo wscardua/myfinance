@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -48,6 +48,6 @@ Manter a rastreabilidade das versões usadas para [preservar correções humanas
 
 Os perfis orientam a [reconstrução de tabelas entre páginas](../adr/ADR-125.md) conforme a estrutura e o contexto de cada tipo documental. Configurar e versionar por perfil o [tamanho dos blocos de linhas](../adr/ADR-126.md), preservando os limites de documento, tabela, conta e moeda.
 
-Preservar a rastreabilidade dos [vínculos entre cláusulas](../adr/ADR-127.md) ao alterar perfis e reprocessar contratos. A [ARQ-08.15](../architecture/ARQ-08-documents.md) avalia vínculos entre contratos e aditivos em arquivos distintos.
+Preservar a rastreabilidade dos [vínculos entre cláusulas](../adr/ADR-127.md) ao alterar perfis e reprocessar contratos. A configuração de perfis para [vínculos entre contratos e aditivos](../adr/ADR-128.md) preserva a confirmação humana e o controle de acesso aos dois arquivos. A [ARQ-08.16](../architecture/ARQ-08-documents.md) avalia o histórico de alterações contratuais por cláusula.
 
 [Catálogo](INDEX.md)

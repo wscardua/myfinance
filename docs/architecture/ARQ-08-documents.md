@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.14 aprovadas · ARQ-08.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.15 aprovadas · ARQ-08.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -215,18 +215,31 @@ Em um contrato fictício, a cláusula 8 descreve uma multa e remete às exceçõ
 
 ## ARQ-08.15 — Como vincular um contrato a aditivos em arquivos distintos?
 
-**Pendente de aprovação.** Um aditivo menciona o número de um contrato e altera uma cláusula. Os arquivos foram enviados separadamente. O [ADR-127](../adr/ADR-127.md) cobre referências internas à mesma versão. Aqui a questão é como estabelecer um vínculo persistente entre documentos distintos.
+Um aditivo menciona o número de um contrato e altera uma cláusula. Os arquivos foram enviados separadamente. O [ADR-127](../adr/ADR-127.md) cobre referências internas à mesma versão. Aqui a questão é como estabelecer um vínculo persistente entre documentos distintos.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Vínculo manual | O usuário autorizado localiza os dois arquivos e registra a relação. | Simplifica a implementação, mas exige que o usuário encontre cada aditivo. |
 | B · Sugestão com confirmação | Identificar possíveis relações por referências explícitas, apresentar as evidências e permitir confirmar, corrigir ou rejeitar a sugestão. | Facilita localizar aditivos, mas exige evitar associações incorretas e proteger documentos privados. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-128](../adr/ADR-128.md)
 
-**Opção B.** Verificar o acesso aos dois documentos no mesmo workspace antes de sugerir, confirmar ou consultar o vínculo. Conferir o identificador citado, as partes e o objeto do contrato. Exigir confirmação para salvar a relação. Reavaliar o vínculo se a origem mudar.
+**Opção B.** Sugerir a relação com base em referências explícitas, apresentar as evidências e permitir confirmar, corrigir ou rejeitar a sugestão. Verificar o acesso aos dois documentos no mesmo workspace antes de sugerir, confirmar ou consultar o vínculo. Conferir o identificador citado, as partes e o objeto do contrato. Exigir confirmação para salvar a relação. Reavaliar o vínculo se a origem mudar.
 
 A confirmação indica que os documentos estão relacionados. Para determinar qual informação se aplica, verificar o período e o conteúdo pertinente. Se persistir dúvida, apresentar a [divergência entre fontes autorizadas](../adr/ADR-080.md) com as respectivas páginas. A data de envio isolada não determina a vigência.
+
+## ARQ-08.16 — Como apresentar o histórico de alterações de um contrato?
+
+**Pendente de aprovação.** Um contrato tem três [aditivos vinculados](../adr/ADR-128.md). O primeiro altera o valor mensal, o segundo prorroga o prazo e o terceiro muda as condições de cancelamento. O usuário quer saber como o valor mensal mudou ao longo do tempo.
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Histórico por documento | Listar os arquivos relacionados com as datas identificadas e as respectivas fontes. | Facilita consultar os originais, mas exige localizar a cláusula relevante em cada arquivo. |
+| B · Histórico por cláusula | Agrupar as alterações explicitamente identificadas por cláusula ou assunto, com o trecho anterior, a alteração, a data de efeito e a fonte quando disponíveis. | Facilita acompanhar uma condição específica, mas exige conferir correspondências e sinalizar lacunas ou conflitos. |
+
+### Recomendação para validação
+
+**Opção B.** Distinguir a data de assinatura da data de efeito declarada. Quando a correspondência ou a data for incerta, manter a informação sinalizada sem inventar uma sequência. Preservar o acesso aos originais e às [referências por página](../adr/ADR-079.md). Limitar o histórico às fontes autorizadas e aplicar o [tratamento de divergências](../adr/ADR-080.md). A apresentação do histórico não altera registros financeiros.
 
 ## Pauta proposta para as próximas decisões
 

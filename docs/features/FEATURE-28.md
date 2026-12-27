@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -78,6 +78,6 @@ No [reprocessamento](../adr/ADR-124.md), preservar correções humanas compatív
 
 A [reconstrução de tabelas entre páginas](../adr/ADR-125.md) preserva os cabeçalhos, as movimentações distintas e todas as referências de cada linha. Encaminhar junções ambíguas para revisão. A [segmentação de tabelas extensas](../adr/ADR-126.md) combina blocos de linhas para busca temática com consulta estruturada e referências por movimentação.
 
-Os [vínculos entre cláusulas](../adr/ADR-127.md) permitem recuperar condições e exceções pertinentes, com citações e acesso às páginas originais autorizadas. A [ARQ-08.15](../architecture/ARQ-08-documents.md) avalia vínculos entre contratos e aditivos em arquivos distintos.
+Os [vínculos entre cláusulas](../adr/ADR-127.md) permitem recuperar condições e exceções pertinentes, com citações e acesso às páginas originais autorizadas. Ao [vincular contratos e aditivos](../adr/ADR-128.md), mostrar as evidências e permitir confirmar, corrigir ou rejeitar a sugestão. Verificar a vigência separadamente. A [ARQ-08.16](../architecture/ARQ-08-documents.md) avalia o histórico de alterações contratuais por cláusula.
 
 [Catálogo](INDEX.md)
