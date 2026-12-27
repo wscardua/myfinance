@@ -1,13 +1,13 @@
 # Lacunas transversais
 
-**15 abertas** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
 | ID | Tema | Etapa sugerida | Evidência proposta para fechamento |
 |---|---|---|---|
 | L01 | Funcionamento sem IA externa | ARQ-06 | Teste de funções determinísticas e [continuidade manual](../adr/ADR-069.md) com LLM indisponível |
-| L02 | Governança dos recursos computacionais | [ARQ-09](ARQ-09-events.md) e ARQ-12 | Teste de saturação com filas concorrentes, medição da [contenção no estado do disjuntor](../adr/ADR-151.md) e do [custo das renovações de reservas](../adr/ADR-152.md) |
+| L02 | Governança dos recursos computacionais | [ARQ-09](ARQ-09-events.md) e ARQ-12 | Teste de saturação com filas concorrentes, [espera por classe e latência financeira](../adr/ADR-156.md), medição da [contenção no estado do disjuntor](../adr/ADR-151.md) e do [custo das renovações de reservas](../adr/ADR-152.md) |
 | L03 | Permissões por recurso individual | ARQ-10 | Acesso revogado também em buscas e indicadores |
 | L04 | Versionamento de configurações críticas | ARQ-06 e ARQ-08 | Rastreio de execução até as versões usadas, incluindo [mudança e reversão da estratégia de busca](../adr/ADR-143.md) com índice compatível |
 | L05 | Proteção contra instruções maliciosas contidas nos documentos processados pela IA | ARQ-08 e ARQ-10 | Testar os [guardrails](../adr/ADR-089.md) em [pares sintéticos com e sem instruções indevidas](../adr/ADR-142.md), verificando separadamente segurança e qualidade do resumo autorizado |

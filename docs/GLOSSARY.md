@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.77 · 27/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.78 · 27/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -95,6 +95,7 @@
 | Controle híbrido de concorrência | Combinação de versões para detectar edições desatualizadas e bloqueios transacionais curtos para proteger recursos financeiros compartilhados. |
 | RLS | Políticas do PostgreSQL que restringem leitura e escrita de linhas conforme o contexto autorizado. |
 | [Circuit breaker (disjuntor)](adr/ADR-150.md) | Controle que pausa chamadas à operação externa afetada por falhas recorrentes e limita as chamadas de teste durante a recuperação. O [estado compartilhado](adr/ADR-151.md) preserva a pausa após reinícios. |
+| [Aging](adr/ADR-156.md) | Aumento gradual da prioridade efetiva de uma tarefa pelo tempo em que esteve apta a disputar uma vaga compartilhada, até o teto da classe. |
 | [Lease](adr/ADR-152.md) | Reserva temporária que identifica qual worker pode executar uma tarefa enquanto a reserva estiver válida. |
 | [Heartbeat](adr/ADR-152.md) | Sinal periódico de atividade usado para solicitar a renovação da reserva. O progresso da tarefa é verificado separadamente. |
 | [Checkpoint (ponto de retomada)](adr/ADR-153.md) | Registro de uma unidade ou lote concluído com referência ao resultado persistido e às dependências necessárias para validar seu reaproveitamento. |

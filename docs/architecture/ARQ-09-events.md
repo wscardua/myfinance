@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.12 aprovadas · ARQ-09.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.13 aprovadas · ARQ-09.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -201,18 +201,33 @@ Restringir o reaproveitamento a resultados intermediários de leitura. Excluir r
 
 ## ARQ-09.13 — Como tratar tarefas elegíveis que esperam por muito tempo?
 
-**Pendente de aprovação.** Uma reindexação em segundo plano aguarda uma vaga na fila documental. Novos pedidos de processamento com prioridade maior chegam continuamente. Como permitir que a reindexação avance preservando a capacidade reservada às operações prioritárias pelas [REV-01 e REV-06](REVIEW.md)?
+Uma reindexação em segundo plano aguarda uma vaga na fila documental. Novos pedidos de processamento com prioridade maior chegam continuamente. Como permitir que a reindexação avance preservando a capacidade reservada às operações prioritárias pelas [REV-01 e REV-06](REVIEW.md)?
 
 | Opção | Ordem de atendimento | Consequência |
 |---|---|---|
 | A · Prioridade fixa | Atender primeiro a maior prioridade e usar o tempo de espera para desempatar. | Simplifica a previsão da ordem, mas uma demanda contínua pode adiar indefinidamente as tarefas de prioridade menor. |
 | B · Aumento gradual com teto | Elevar a prioridade efetiva de tarefas elegíveis conforme o tempo em espera, até um limite por classe. | Reduz o risco de espera excessiva, mas exige calibrar os limites e medir o impacto nas tarefas recentes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-156](../adr/ADR-156.md)
 
 **Opção B.** Aplicar o ajuste apenas na disputa pela capacidade compartilhada. Preservar a prioridade das operações financeiras, as vagas reservadas e os limites por fila e workspace. Entre tarefas de mesma prioridade efetiva, atender primeiro a que acumula mais tempo de espera elegível.
 
 Excluir da contagem o período anterior ao agendamento, os intervalos obrigatórios entre tentativas e as pausas pelo [circuit breaker](../adr/ADR-150.md). O ajuste não libera tarefas canceladas, expiradas ou com [dependências pendentes](../adr/ADR-145.md). Avaliar espera por classe, uso de recursos e latência das operações financeiras sob carga contínua conforme a [L02](GAPS.md). Tetos e intervalos ficam para especificação.
+
+## ARQ-09.14 — Como distribuir a capacidade de execução entre filas?
+
+**Pendente de aprovação.** A fila de importações está vazia, mas vários documentos aguardam OCR. As [REV-01 e REV-06](REVIEW.md) já exigem capacidade reservada para tarefas prioritárias, limites de concorrência e proteção das operações financeiras. Como distribuir a capacidade restante do worker consolidado?
+
+| Opção | Distribuição das vagas não reservadas | Consequência |
+|---|---|---|
+| A · Cotas fixas por fila | Dividir as vagas entre as filas e manter cada parcela exclusiva. | Facilita prever a capacidade de cada fila, mas vagas podem ficar ociosas enquanto outra fila acumula trabalho. |
+| B · Vagas compartilhadas com limites | Permitir que filas com demanda disputem as vagas disponíveis até seus limites individuais e globais. | Pode reduzir a ociosidade, mas uma fila que volte a receber trabalho pode precisar aguardar a liberação de uma vaga. |
+
+### Recomendação para validação
+
+**Opção B.** Manter as vagas reservadas fora da disputa. A cada liberação de capacidade, selecionar entre tarefas elegíveis pelo [critério de prioridade e espera](../adr/ADR-156.md). Conferir os limites da fila e do workspace, além da disponibilidade de CPU, memória e conexões. Uma vaga de importação ociosa, por si só, não garante recursos suficientes para mais um OCR.
+
+Evitar interromper tarefas em andamento apenas para redistribuir vagas. Comparar, nos testes da [L02](GAPS.md), a utilização de recursos, a espera de uma fila que volta a receber trabalho e a latência financeira. Quantidades e limites dependem de medição.
 
 ## Pauta proposta para as próximas decisões
 
