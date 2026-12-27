@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.11 aprovadas · ARQ-11.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.12 aprovadas · ARQ-11.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -184,16 +184,29 @@ Manter a administração da plataforma (FEATURE 31) no portal web. As funcionali
 
 ## ARQ-11.12 — Como expandir os grupos da barra lateral?
 
-**Pendente de aprovação.** Uma pessoa alterna entre Cartões de crédito, em Financeiro, e Fluxo de caixa, em Planejamento. Ao abrir Planejamento na [barra lateral](../adr/ADR-246.md), o que acontece com Financeiro?
+Uma pessoa alterna entre Cartões de crédito, em Financeiro, e Fluxo de caixa, em Planejamento. Ao abrir Planejamento na [barra lateral](../adr/ADR-246.md), o que acontece com Financeiro?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Um grupo por vez | Recolher o grupo anterior ao abrir outro. | Reduz a rolagem, mas exige reabrir o grupo a cada troca. |
 | B · Grupos independentes | Permitir expandir e recolher cada grupo separadamente. | Facilita alternar entre destinos frequentes, mas pode exigir rolagem em janelas menores. |
 
+### Decisão aprovada · [ADR-247](../adr/ADR-247.md)
+
+**Opção B.** Permitir expandir vários grupos simultaneamente e recolher cada um de forma independente. Permitir rolar a lista central, preservando os acessos diretos e o rodapé. Se o grupo da tela atual for recolhido, indicar nele a localização ativa. Permitir operar os grupos pelo teclado e informar o estado expandido ou recolhido aos leitores de tela. A persistência entre sessões fica fora desta decisão.
+
+## ARQ-11.13 — Como preservar as preferências da barra lateral entre sessões?
+
+**Pendente de aprovação.** Uma pessoa deixa Financeiro e Planejamento abertos no espaço familiar. Em outro workspace, usa principalmente Importação e documentos. Ao reabrir o desktop, como encontrar os [grupos da barra lateral](../adr/ADR-247.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Estado inicial fixo | Aplicar a configuração padrão ao iniciar cada sessão. | Simplifica a inicialização, mas exige reorganizar a barra a cada acesso. |
+| B · Restaurar a última configuração | Lembrar no dispositivo o estado da barra e dos grupos por usuário e workspace. | Preserva a organização de cada espaço, mas exige isolar as preferências e verificar as permissões atuais. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter os grupos abertos até o usuário recolhê-los. Permitir rolar a lista central, preservando os acessos diretos e o rodapé. Se o grupo da tela atual for recolhido, indicar nele a localização ativa. Permitir operar os grupos pelo teclado e informar o estado expandido ou recolhido aos leitores de tela. A persistência entre sessões fica fora desta decisão.
+**Opção B.** Salvar localmente apenas o estado expandido ou recolhido da barra e dos grupos. Restaurar após autenticação e validação do workspace, ignorando destinos sem permissão. Manter as escolhas isoladas por usuário e espaço, sem guardar dados financeiros. Essa preferência de layout seria específica do dispositivo, preservando a [sincronização do tema](../adr/ADR-239.md) entre computadores.
 
 ## Pauta proposta
 
