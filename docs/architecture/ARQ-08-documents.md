@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.08 aprovadas · ARQ-08.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.09 aprovadas · ARQ-08.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -137,16 +137,29 @@ Em ambas as opções, interromper a expansão, retirar de uso os resultados comp
 
 ## ARQ-08.09 — Como selecionar páginas para OCR em PDFs mistos?
 
-**Pendente de aprovação.** Um contrato de 40 páginas contém 35 páginas com texto digital legível e cinco anexos digitalizados como imagem. O [perfil documental](../ai/PROFILES.md) permite configurar a extração e o reconhecimento de texto. A questão é como decidir quais páginas precisam de OCR.
+Um contrato de 40 páginas contém 35 páginas com texto digital legível e cinco anexos digitalizados como imagem. O [perfil documental](../ai/PROFILES.md) permite configurar a extração e o reconhecimento de texto. A questão é como decidir quais páginas precisam de OCR.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Decidir por arquivo | Quando a extração direta for insuficiente em parte do PDF, executar OCR no documento inteiro. | Simplifica a decisão, mas pode repetir trabalho e introduzir erros em páginas já legíveis. |
 | B · Decidir por página | Avaliar a qualidade e a cobertura do texto extraído em cada página e aplicar OCR somente onde necessário. | Pode reduzir processamento e preservar o texto digital, mas exige detectar páginas parcialmente legíveis e evitar texto duplicado. |
 
+### Decisão aprovada · [ADR-122](../adr/ADR-122.md)
+
+**Opção B.** Avaliar a qualidade e a cobertura do texto de cada página segundo critérios versionados por perfil. Aplicar OCR somente onde necessário e combinar as fontes em páginas mistas. Uma página com cabeçalho digital e tabela em imagem pode exigir OCR mesmo que a extração direta encontre algum texto. Preservar a origem e a numeração da página, reconciliar o texto sobreposto e indicar trechos cuja leitura continuar incerta. Respeitar as restrições do [perfil provisório](../adr/ADR-114.md). Os limites de qualidade e os ganhos de desempenho dependem de avaliação.
+
+## ARQ-08.10 — Como revisar campos com leitura incerta após OCR?
+
+**Pendente de aprovação.** Em uma nota fiscal de tipo confirmado, o [OCR seletivo](../adr/ADR-122.md) recuperou o fornecedor e a data, mas um dígito do valor total está ilegível. Em ambas as opções, preservar o original, sinalizar a incerteza e impedir que o dado duvidoso seja usado como fato confirmado.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Revisão da página inteira | Suspender o uso dos campos extraídos daquela página até a revisão humana. | Simplifica o controle, mas pode atrasar o uso de informações independentes e legíveis. |
+| B · Revisão por campo | Permitir o uso dos campos confiáveis e isolar o campo incerto e os resultados que dependem dele. | Concentra a revisão no problema, mas exige rastrear a origem e as dependências de cada campo. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar critérios versionados por perfil. Uma página com cabeçalho digital e tabela em imagem pode exigir OCR mesmo que a extração direta encontre algum texto. Preservar a origem e a numeração da página, reconciliar o texto sobreposto e indicar trechos cuja leitura continuar incerta. Respeitar as restrições do [perfil provisório](../adr/ADR-114.md). Os limites de qualidade e os ganhos de desempenho dependem de avaliação.
+**Opção B.** Mostrar ao usuário autorizado a leitura sugerida, quando disponível, junto ao trecho da página original. Permitir confirmar, corrigir ou manter a pendência. Se não for possível delimitar a incerteza, ampliar a revisão para a página afetada. Preservar a leitura original e registrar a correção documental. Uma mudança financeira continua sujeita à [prévia e confirmação explícita](../adr/ADR-046.md).
 
 ## Pauta proposta para as próximas decisões
 

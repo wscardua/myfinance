@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -72,7 +72,7 @@ os documentos.
 - Idiomas.
 - Reconhecimento de tabelas.
 
-A [ARQ-08.09](../architecture/ARQ-08-documents.md) avalia a seleção de páginas para OCR em PDFs mistos.
+O [OCR seletivo por página](../adr/ADR-122.md) usa critérios versionados de qualidade e cobertura. Em páginas mistas, combinar texto digital e OCR, reconciliar sobreposições e sinalizar leitura incerta. A [ARQ-08.10](../architecture/ARQ-08-documents.md) avalia a revisão de campos com leitura incerta após OCR.
 
 **Chunking**
 

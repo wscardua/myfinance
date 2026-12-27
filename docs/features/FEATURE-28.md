@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -70,6 +70,8 @@ Ao [corrigir o tipo documental](../adr/ADR-117.md), preservar o original e o his
 
 O [plano de atualização do acervo](../adr/ADR-118.md) preserva as permissões e o histórico durante o reprocessamento gradual. O [lote piloto](../adr/ADR-119.md) condiciona a expansão de atualizações de grande impacto à qualidade e aos limites operacionais aprovados.
 
-O [isolamento do piloto](../adr/ADR-120.md) mantém os resultados em avaliação fora das consultas dos usuários. A busca e o RAG usam apenas a geração vigente, válida e autorizada. Na [reversão documental](../adr/ADR-121.md), preservar as permissões atuais e impedir a restauração de conteúdo excluído ou substituído. A [ARQ-08.09](../architecture/ARQ-08-documents.md) avalia a seleção de páginas para OCR em PDFs mistos.
+O [isolamento do piloto](../adr/ADR-120.md) mantém os resultados em avaliação fora das consultas dos usuários. A busca e o RAG usam apenas a geração vigente, válida e autorizada. Na [reversão documental](../adr/ADR-121.md), preservar as permissões atuais e impedir a restauração de conteúdo excluído ou substituído.
+
+O [OCR seletivo](../adr/ADR-122.md) preserva o texto digital legível, combina fontes em páginas mistas e sinaliza trechos incertos com a página de origem. A [ARQ-08.10](../architecture/ARQ-08-documents.md) avalia a revisão de campos com leitura incerta após OCR.
 
 [Catálogo](INDEX.md)

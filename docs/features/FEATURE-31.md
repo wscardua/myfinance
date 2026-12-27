@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -40,6 +40,8 @@ Rastrear versões e dependências de cada etapa no [reprocessamento seletivo ap�
 
 Revisar e aprovar o [plano de atualização por impacto](../adr/ADR-118.md) separadamente da ativação do perfil. Acompanhar progresso, custos, desempenho, falhas e novas tentativas, com pausa e retomada de lotes sem expor conteúdo privado. Definir os critérios de avanço do [lote piloto](../adr/ADR-119.md) no plano de grande impacto. Exibir resultados agregados e o motivo da pausa quando faltarem evidências ou algum critério obrigatório falhar.
 
-O [piloto isolado](../adr/ADR-120.md) permite comparar gerações em testes autorizados. Resultados inconclusivos ou reprovados ficam impedidos de publicação. Permitir a [restauração administrativa da geração anterior](../adr/ADR-121.md) enquanto disponível e válida, com revalidação de versões e permissões e reprocessamento seletivo quando necessário. A [ARQ-08.09](../architecture/ARQ-08-documents.md) avalia a seleção de páginas para OCR em PDFs mistos.
+O [piloto isolado](../adr/ADR-120.md) permite comparar gerações em testes autorizados. Resultados inconclusivos ou reprovados ficam impedidos de publicação. Permitir a [restauração administrativa da geração anterior](../adr/ADR-121.md) enquanto disponível e válida, com revalidação de versões e permissões e reprocessamento seletivo quando necessário.
+
+Configurar e versionar por perfil os critérios de qualidade e cobertura para o [OCR seletivo por página](../adr/ADR-122.md). A [ARQ-08.10](../architecture/ARQ-08-documents.md) avalia a revisão de campos com leitura incerta após OCR.
 
 [Catálogo](INDEX.md)
