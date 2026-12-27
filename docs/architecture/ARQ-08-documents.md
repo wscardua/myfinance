@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.07 aprovadas · ARQ-08.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.08 aprovadas · ARQ-08.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -122,7 +122,7 @@ Se o acesso tiver sido revogado ou a representação anterior estiver [desatuali
 
 ## ARQ-08.08 — Como reverter uma atualização documental após a publicação?
 
-**Pendente de aprovação.** Uma nova segmentação de contratos passou pelo [piloto isolado](../adr/ADR-120.md). Após a publicação, a equipe identifica que certos anexos perderam a associação com as cláusulas citadas. Como recuperar a busca e as citações afetadas?
+Uma nova segmentação de contratos passou pelo [piloto isolado](../adr/ADR-120.md). Após a publicação, a equipe identifica que certos anexos perderam a associação com as cláusulas citadas. Como recuperar a busca e as citações afetadas?
 
 Em ambas as opções, interromper a expansão, retirar de uso os resultados comprometidos e preservar as permissões atuais. A [reversão do perfil](../ai/PROFILES.md) para novos processamentos e a recuperação dos documentos já publicados têm escopos distintos.
 
@@ -131,9 +131,22 @@ Em ambas as opções, interromper a expansão, retirar de uso os resultados comp
 | A · Reconstruir sob demanda | Reprocessar os documentos afetados com o perfil anterior validado, reaproveitando etapas compatíveis. | Reduz o armazenamento adicional, mas a recuperação pode demorar em lotes grandes. |
 | B · Preservar temporariamente a geração anterior | Manter uma geração anterior por prazo limitado e permitir que a administração restaure os resultados ainda válidos e autorizados. | Pode acelerar a recuperação, mas exige armazenamento adicional, controle de versões e descarte seguro. |
 
+### Decisão aprovada · [ADR-121](../adr/ADR-121.md)
+
+**Opção B.** Preservar temporariamente a geração anterior para restauração administrativa. Antes de restaurar, conferir a integridade do índice, a versão de origem, as permissões atuais, a compatibilidade do índice e a validade do perfil anterior. Impedir a restauração de conteúdo excluído ou substituído. Se a geração anterior estiver indisponível ou incompatível, aplicar o [reprocessamento seletivo](../adr/ADR-117.md) ao escopo autorizado. O prazo de retenção e os limites de armazenamento ficam para especificação com as ARQ-10 e ARQ-12.
+
+## ARQ-08.09 — Como selecionar páginas para OCR em PDFs mistos?
+
+**Pendente de aprovação.** Um contrato de 40 páginas contém 35 páginas com texto digital legível e cinco anexos digitalizados como imagem. O [perfil documental](../ai/PROFILES.md) permite configurar a extração e o reconhecimento de texto. A questão é como decidir quais páginas precisam de OCR.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Decidir por arquivo | Quando a extração direta for insuficiente em parte do PDF, executar OCR no documento inteiro. | Simplifica a decisão, mas pode repetir trabalho e introduzir erros em páginas já legíveis. |
+| B · Decidir por página | Avaliar a qualidade e a cobertura do texto extraído em cada página e aplicar OCR somente onde necessário. | Pode reduzir processamento e preservar o texto digital, mas exige detectar páginas parcialmente legíveis e evitar texto duplicado. |
+
 ### Recomendação para validação
 
-**Opção B.** Antes de restaurar, conferir a versão de origem, as permissões atuais, a compatibilidade do índice e a validade do perfil anterior. Impedir a restauração de conteúdo excluído ou substituído. Se a geração anterior estiver indisponível ou incompatível, aplicar o [reprocessamento seletivo](../adr/ADR-117.md) ao escopo autorizado. O prazo de retenção e os limites de armazenamento ficam para especificação com as ARQ-10 e ARQ-12.
+**Opção B.** Usar critérios versionados por perfil. Uma página com cabeçalho digital e tabela em imagem pode exigir OCR mesmo que a extração direta encontre algum texto. Preservar a origem e a numeração da página, reconciliar o texto sobreposto e indicar trechos cuja leitura continuar incerta. Respeitar as restrições do [perfil provisório](../adr/ADR-114.md). Os limites de qualidade e os ganhos de desempenho dependem de avaliação.
 
 ## Pauta proposta para as próximas decisões
 

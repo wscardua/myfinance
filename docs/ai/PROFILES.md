@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -71,6 +71,8 @@ os documentos.
 - OCR.
 - Idiomas.
 - Reconhecimento de tabelas.
+
+A [ARQ-08.09](../architecture/ARQ-08-documents.md) avalia a seleção de páginas para OCR em PDFs mistos.
 
 **Chunking**
 
@@ -157,7 +159,7 @@ Na [correção do tipo documental](../adr/ADR-117.md), verificar a compatibilida
 
 A ativação vale para novos processamentos. Para o acervo existente, o [plano de atualização por impacto](../adr/ADR-118.md) identifica etapas afetadas e propõe lotes para execução gradual após aprovação administrativa explícita. Para atualizações de grande impacto, o [lote piloto](../adr/ADR-119.md) compara uma amostra representativa com a versão anterior segundo as métricas e os limites do plano aprovado.
 
-O [ADR-120](../adr/ADR-120.md) separa a geração vigente da geração em avaliação. Publicar os resultados do piloto somente após aprovação e revalidação de versões e permissões. A [ARQ-08.08](../architecture/ARQ-08-documents.md) avalia a reversão após a publicação.
+O [ADR-120](../adr/ADR-120.md) separa a geração vigente da geração em avaliação. Publicar os resultados do piloto somente após aprovação e revalidação de versões e permissões. O [ADR-121](../adr/ADR-121.md) distingue a reversão do perfil para novos processamentos da restauração do acervo com a geração anterior temporariamente retida.
 
 **O administrador poderá**
 
