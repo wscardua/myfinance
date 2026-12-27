@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.09 aprovadas · ARQ-10.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.10 aprovadas · ARQ-10.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -141,7 +141,7 @@ Esta questão trata da consulta a recursos restritos de terceiros após o encerr
 
 ## ARQ-10.10 — Como tratar a consulta a recursos restritos após suspensão temporária?
 
-**Pendente de aprovação.** Uma pessoa teve o vínculo suspenso temporariamente, sem sair do workspace. Durante a suspensão, o titular retirou seu acesso a um dos dois documentos restritos que ela podia consultar. O que acontece com o segundo documento ao reativar o mesmo vínculo?
+Uma pessoa teve o vínculo suspenso temporariamente, sem sair do workspace. Durante a suspensão, o titular retirou seu acesso a um dos dois documentos restritos que ela podia consultar. O que acontece com o segundo documento ao reativar o mesmo vínculo?
 
 Durante a suspensão, o membro não tem acesso ao workspace. O [ADR-182](../adr/ADR-182.md) continua valendo quando o vínculo é encerrado e há novo convite.
 
@@ -150,11 +150,26 @@ Durante a suspensão, o membro não tem acesso ao workspace. O [ADR-182](../adr/
 | A · Exigir nova seleção | Encerrar as seleções de consulta ao suspender o vínculo. | Exige revisão de todos os acessos, inclusive após pausas breves. |
 | B · Revalidar seleções mantidas | Preservar as seleções durante a suspensão e conferir as permissões atuais na reativação. | Reduz o trabalho de reconfiguração, mas pode restabelecer uma seleção antiga que o titular esqueceu de remover. |
 
+### Decisão aprovada · [ADR-183](../adr/ADR-183.md)
+
+**Opção B.** Preservar as seleções e permitir ao titular revisá-las ou retirá-las durante a suspensão. Na reativação, verificar o mesmo vínculo, o papel atual e a lista vigente de cada recurso conforme o [ADR-174](../adr/ADR-174.md). No exemplo, liberar apenas o segundo documento se todos os requisitos continuarem atendidos.
+
+Esta decisão trata apenas da consulta a recursos restritos de terceiros. As [delegações encerradas por perda de permissão](../adr/ADR-177.md) continuam exigindo nova concessão.
+
+## ARQ-10.11 — Como transferir a titularidade de um projeto antes de sair do workspace?
+
+**Pendente de aprovação.** A pessoa responsável por um [projeto de reforma](../features/FEATURE-15.md) vai sair do espaço familiar e quer transferir a titularidade do projeto a outro participante. Como confirmar a troca?
+
+| Opção | Transferência voluntária | Consequência |
+|---|---|---|
+| A · Indicação direta | O titular escolhe um participante elegível e confirma a transferência. | Conclui a troca em uma etapa, mas o destinatário pode assumir a gestão sem concordar. |
+| B · Aceitação pelo destinatário | O titular indica um participante elegível e a transferência só se efetiva após o aceite dele. | Evita atribuir a gestão sem concordância, mas a solicitação pode ficar pendente até a saída. |
+
 ### Recomendação para validação
 
-**Opção B.** Permitir ao titular revisar e retirar seleções durante a suspensão. Na reativação, verificar o mesmo vínculo, o papel atual e a lista vigente de cada recurso conforme o [ADR-174](../adr/ADR-174.md). No exemplo, liberar apenas o segundo documento se todos os requisitos continuarem atendidos.
+**Opção B.** Manter a titularidade atual enquanto a proposta estiver pendente. No aceite, revalidar no servidor a autoridade do titular e a elegibilidade do destinatário no mesmo workspace. Se o titular sair antes do aceite, invalidar a solicitação. A transferência deve abranger apenas o projeto, preservando a titularidade e as permissões próprias de contas, carteiras e documentos vinculados.
 
-Esta proposta trata apenas da consulta a recursos restritos de terceiros. As [delegações encerradas por perda de permissão](../adr/ADR-177.md) continuam exigindo nova concessão.
+A destinação de projetos sem transferência concluída e a saída involuntária ficam para decisão separada.
 
 ## Pauta proposta
 
