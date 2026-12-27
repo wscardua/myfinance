@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**217 ADRs consolidados** · v1.209 · 27/12/2026 · [Índice](../INDEX.md)
+**218 ADRs consolidados** · v1.210 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.44. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.45. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -221,3 +221,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-215 — Verificação da exclusão por domínio e etapa](ADR-215.md) · ARQ-10.42
 - [ADR-216 — Retenção por categoria e finalidade após exclusão](ADR-216.md) · ARQ-10.43
 - [ADR-217 — Verificação automática de exclusões ao restaurar backups](ADR-217.md) · ARQ-10.44
+- [ADR-218 — Retenção do registro de exclusões vinculada às cópias recuperáveis](ADR-218.md) · ARQ-10.45

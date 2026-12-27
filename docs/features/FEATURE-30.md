@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.47 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.48 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -53,6 +53,7 @@
 - [Verificar a exclusão por domínio e etapa](../adr/ADR-215.md), mantendo o acesso bloqueado. Repetir apenas as pendências elegíveis. Informar retenções previstas em política separadamente das falhas, sem declarar remoção integral enquanto houver dados retidos.
 - [Retenção por categoria e finalidade após exclusão](../adr/ADR-216.md). Remover dados sem finalidade de retenção aprovada. Documentar justificativa, escopo mínimo, acesso, término e procedimento de eliminação de cada retenção. Verificar a remoção ao término.
 - [Verificar automaticamente exclusões ao restaurar backups](../adr/ADR-217.md). Reaplicar exclusões e restrições antes de liberar o ambiente. Manter o isolamento se houver divergências ou faltar o registro atualizado. Auditar a recuperação.
+- [Manter a entrada mínima de exclusão](../adr/ADR-218.md) enquanto uma cópia recuperável ou restauração em curso puder reintroduzir os dados. Se faltar evidência, preservar a entrada para revisão. Tratar a auditoria separadamente.
 - Exclusão de conta.
 
 **Papéis inicialmente considerados**

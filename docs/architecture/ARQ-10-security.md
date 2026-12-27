@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.44 aprovadas · ARQ-10.45 pendente** · v1.44 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.45 aprovadas · ARQ-10.46 pendente** · v1.45 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -668,16 +668,31 @@ Preservar a recuperação coordenada da [ARQ-04](ARQ-04-data.md) e a proteção 
 
 ## ARQ-10.45 — Até quando manter cada entrada no registro de exclusões para recuperação?
 
-**Pendente de aprovação.** Um backup antigo foi preservado por mais tempo que o previsto. Se a entrada de exclusão expirar antes dele, a verificação do [ADR-217](../adr/ADR-217.md) pode ficar sem o histórico necessário para liberar a restauração.
+Um backup antigo foi preservado por mais tempo que o previsto. Se a entrada de exclusão expirar antes dele, a verificação do [ADR-217](../adr/ADR-217.md) pode ficar sem o histórico necessário para liberar a restauração.
 
 | Opção | Critério de remoção | Consequência |
 |---|---|---|
 | A · Prazo fixo | Definir um prazo que cubra a janela planejada de recuperação. Bloquear a liberação de cópias sem cobertura comprovada. | Simplifica a expiração, mas uma cópia excepcionalmente antiga pode ficar inutilizável. |
 | B · Cópias recuperáveis | Manter a entrada enquanto algum ponto de recuperação ou restauração em curso puder reintroduzir o conteúdo excluído. | Acompanha mudanças na retenção dos backups, mas exige inventário atualizado das cópias e versões. |
 
+### Decisão aprovada · [ADR-218](../adr/ADR-218.md)
+
+**Opção B.** Antes de remover a entrada, consultar o inventário atualizado e confirmar que nenhuma cópia recuperável, versão de objeto ou restauração em andamento ainda depende dela. Se faltar evidência, preservar a entrada mínima e sinalizar a pendência para revisão. Encerrada essa finalidade, remover a entrada conforme o [ADR-216](../adr/ADR-216.md). Tratar a retenção de auditoria separadamente.
+
+## ARQ-10.46 — Como tratar os workspaces compartilhados ao excluir a conta do proprietário?
+
+**Pendente de aprovação.** Uma pessoa quer excluir sua conta e deixar o espaço familiar em funcionamento. Ela também é proprietária de outro espaço compartilhado que pretende encerrar. Como resolver o destino de cada espaço antes de concluir a exclusão da conta?
+
+| Opção | Fluxo | Consequência |
+|---|---|---|
+| A · Resolver em cada espaço | Listar os espaços pendentes e direcionar o proprietário às configurações de cada um para transferir a titularidade ou solicitar a exclusão definitiva. | Reaproveita fluxos separados, mas exige acompanhar as pendências em várias telas. |
+| B · Orientar no fluxo da conta | Listar os espaços e permitir iniciar cada transferência ou acessar a confirmação própria de exclusão, acompanhando o andamento em um só lugar. | Facilita acompanhar vários espaços, mas exige sincronizar os estados e revalidar a titularidade. |
+
 ### Recomendação para validação
 
-**Opção B.** Antes de remover a entrada, confirmar que nenhuma cópia recuperável, versão de objeto ou restauração em andamento ainda depende dela. Se faltar evidência, preservar a entrada mínima e sinalizar a pendência para revisão. Encerrada essa finalidade, remover a entrada conforme o [ADR-216](../adr/ADR-216.md). Tratar a retenção de auditoria separadamente.
+**Opção B.** Para preservar o espaço, propor a transferência a um membro elegível e aguardar o aceite, seguindo o exemplo dos [projetos](../adr/ADR-184.md). Para encerrar o espaço, exigir a [confirmação individual do proprietário](../adr/ADR-214.md). Não escolher sucessor nem excluir espaços automaticamente.
+
+Enquanto houver titularidade pendente, manter a exclusão da conta em aberto. Antes de concluí-la, revalidar no servidor a situação de todos os espaços compartilhados, inclusive inativos. A transferência não concede acesso automático a recursos privados.
 
 ## Pauta proposta
 
