@@ -1,12 +1,14 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo preliminar** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
 
 Cada projeto admite [consulta privada, compartilhada ou restrita a membros selecionados](../adr/ADR-174.md). Com titular identificado, o novo projeto começa [privado por padrão](../adr/ADR-175.md).
 
 A [transferência voluntária do projeto](../adr/ADR-184.md) depende do aceite do destinatário. Durante a espera ou em caso de recusa, o titular permanece o mesmo. A troca preserva a titularidade e as permissões de contas, carteiras e documentos vinculados.
+
+Com a [titularidade pendente após a saída](../adr/ADR-185.md), permitir somente a consulta ao projeto, orçamento e histórico autorizado por participantes anteriores ainda elegíveis. Bloquear edição, exclusão e novas concessões. Projetos privados permanecem inacessíveis aos demais membros.
 
 **Exemplos**
 

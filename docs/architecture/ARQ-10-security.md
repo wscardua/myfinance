@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.11 aprovadas · ARQ-10.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.12 aprovadas · ARQ-10.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -173,18 +173,33 @@ A destinação de projetos sem transferência concluída e a saída involuntári
 
 ## ARQ-10.12 — O que acontece com o projeto se o titular sair sem concluir a transferência?
 
-**Pendente de aprovação.** O titular de um projeto de reforma sai do workspace antes de o destinatário aceitar a [transferência](../adr/ADR-184.md). A solicitação foi invalidada. Os demais participantes podem continuar consultando o orçamento já compartilhado?
+O titular de um projeto de reforma sai do workspace antes de o destinatário aceitar a [transferência](../adr/ADR-184.md). A solicitação foi invalidada. Os demais participantes podem continuar consultando o orçamento já compartilhado?
 
 | Opção | Consulta após a saída | Consequência |
 |---|---|---|
 | A · Bloqueio integral | Suspender a consulta e a edição até regularizar a titularidade. | Evita acesso durante a pendência, mas interrompe consultas que o titular já havia autorizado. |
 | B · Somente leitura para participantes autorizados | Preservar a consulta de quem já tinha acesso e continua elegível. Bloquear alterações e novas concessões. | Mantém o orçamento disponível, mas exige distinguir os participantes anteriores dos novos membros. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-185](../adr/ADR-185.md)
 
-**Opção B.** Após o encerramento do vínculo, voluntário ou involuntário, preservar o projeto sem atribuir automaticamente um novo titular. Limitar a consulta a quem já podia acessar o projeto antes da saída e ainda atende às [permissões atuais](../adr/ADR-174.md). Respeitar revogações e impedir que um [novo vínculo](../adr/ADR-182.md) herde o acesso anterior.
+**Opção B.** Após o encerramento do vínculo, voluntário ou involuntário, preservar o projeto com titularidade pendente, sem atribuir automaticamente um novo titular. Permitir somente leitura e bloquear edição, exclusão e novas concessões. Limitar a consulta a quem já podia acessar o projeto antes da saída e ainda atende às [permissões atuais](../adr/ADR-174.md). Respeitar revogações e impedir que um [novo vínculo](../adr/ADR-182.md) herde o acesso anterior.
 
 Um projeto privado permanece inacessível aos demais membros. Contas, carteiras e documentos vinculados seguem suas próprias permissões. A definição de quem poderá regularizar a titularidade fica para decisão posterior.
+
+## ARQ-10.13 — Quem pode assumir um projeto com titularidade pendente?
+
+**Pendente de aprovação.** Duas pessoas ainda podem consultar um [projeto de reforma com titularidade pendente](../adr/ADR-185.md). Uma delas quer assumir a gestão para atualizar o cronograma. Quem deve confirmar essa mudança?
+
+| Opção | Regularização | Consequência |
+|---|---|---|
+| A · Solicitação individual | Permitir que um participante elegível assuma o projeto após confirmar a solicitação e passar pela validação do servidor. | Agiliza a retomada, mas permite que uma pessoa assuma a gestão sem consultar os demais. |
+| B · Confirmação por outra pessoa | Exigir a solicitação de um participante elegível e a aprovação de outro participante autorizado a confirmar a troca. | Evita uma decisão unilateral, mas pode prolongar a pendência se faltar um segundo participante habilitado. |
+
+### Recomendação para validação
+
+**Opção B.** Exigir que ambos já tenham acesso válido ao projeto e que seus papéis permitam as respectivas ações. O servidor deve revalidar os dois vínculos e a pendência antes de registrar a troca. Preservar o histórico e as permissões próprias dos recursos vinculados. Até a confirmação, manter as restrições do [ADR-185](../adr/ADR-185.md).
+
+A proposta não concede acesso a administradores externos ao projeto. Projetos privados e situações sem uma segunda pessoa habilitada exigem decisão separada.
 
 ## Pauta proposta
 
