@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.22 aprovadas · ARQ-07.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
+**ARQ-07.01 a ARQ-07.23 aprovadas · encerramento pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -332,22 +332,17 @@ Um usuário incluiu dez compras compartilhadas no aprendizado pessoal. Todas pod
 
 ## ARQ-07.23 — Como comparar médias pessoais de períodos com coberturas diferentes?
 
-**Pendente de aprovação.** Em janeiro, 9 de 10 compras contribuíram para a média pessoal. Em fevereiro, foram 6 de 10. Uma diferença entre as médias pode refletir quais compras tinham valor individual disponível. O [ADR-112](../adr/ADR-112.md) define como apresentar a cobertura de cada período. O [ADR-085](../adr/ADR-085.md) trata de atualizações do mesmo período.
+Em janeiro, 9 de 10 compras contribuíram para a média pessoal. Em fevereiro, foram 6 de 10. Uma diferença entre as médias pode refletir quais compras tinham valor individual disponível. O [ADR-112](../adr/ADR-112.md) define como apresentar a cobertura de cada período. O [ADR-085](../adr/ADR-085.md) trata de atualizações do mesmo período.
 
 | Opção | Critério | Consequência |
 |---|---|---|
 | A · Exibir os períodos separadamente | Sempre que as coberturas diferirem, mostrar apenas as médias válidas e suas respectivas coberturas. | Evita comparações frágeis, mas pode omitir variações úteis mesmo quando as bases são compatíveis. |
 | B · Comparar após validação | Apresentar a variação somente se o servidor verificar a comparabilidade das bases e a suficiência das evidências. | Permite comparações úteis, mas exige critérios verificáveis para avaliar o efeito das compras ausentes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-113](../adr/ADR-113.md)
 
-**Opção B.** Conferir permissões, período, moeda, filtros, método e composição das compras consideradas. Se a ausência de valores puder distorcer a conclusão e não houver como avaliar o efeito, apresentar os resultados válidos separadamente e explicar a limitação. Quando a comparação for válida, solicitar a variação ao motor financeiro e indicar a cobertura de cada período. Evitar inferir mudança de hábito apenas pela diferença entre duas médias.
+**Opção B.** Exigir bases comparáveis e evidências suficientes para apresentar a variação. Conferir permissões, período, moeda, filtros, método e composição das compras consideradas. Se a ausência de valores puder distorcer a conclusão e não houver como avaliar o efeito, apresentar os resultados válidos separadamente e explicar a limitação. Quando a comparação for válida, solicitar a variação ao motor financeiro e indicar a cobertura de cada período. Evitar inferir mudança de hábito apenas pela diferença entre duas médias.
 
-## Pauta proposta para as próximas decisões
+## Encerramento pendente
 
-- Separação entre contexto temporário, memória persistente e registros oficiais dos domínios.
-- Resolução de conflitos entre padrões, preferências e correções.
-- Visibilidade individual e compartilhada, correção, exclusão e tratamento de dados derivados.
-- Seleção de contexto por tarefa, personalização proativa e limites de consumo.
-
-As regras detalhadas, os limites numéricos e a forma de persistência ainda dependem de especificação. A abertura desta arquitetura não autoriza implementar software.
+A [revisão das 23 decisões](ARQ-07-review.md) reúne as decisões aprovadas, os riscos e as verificações propostas. O encerramento conceitual e a abertura da ARQ-08 aguardam validação do proprietário. A implementação aguarda a conclusão da arquitetura e da especificação.
