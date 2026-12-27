@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.16 aprovadas · ARQ-09.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.17 aprovadas · ARQ-09.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -261,18 +261,33 @@ Se nem o lote mínimo couber, aguardar nova disponibilidade sem ocupar uma vaga 
 
 ## ARQ-09.17 — Como tratar falhas parciais em lotes divisíveis?
 
-**Pendente de aprovação.** Em um lote de dez páginas independentes, nove têm resultados de OCR persistidos e válidos. A leitura da décima falha. Outras páginas do documento ainda aguardam processamento. Como tratar o trabalho que independe da página com falha?
+Em um lote de dez páginas independentes, nove têm resultados de OCR persistidos e válidos. A leitura da décima falha. Outras páginas do documento ainda aguardam processamento. Como tratar o trabalho que independe da página com falha?
 
 | Opção | Tratamento da etapa | Consequência |
 |---|---|---|
 | A · Pausar a etapa | Preservar as nove páginas válidas e aguardar a resolução da falha antes de iniciar o próximo lote. | Simplifica a consolidação, mas uma falha localizada pode atrasar todo o restante. |
 | B · Isolar a unidade afetada | Preservar as nove páginas válidas, registrar a pendência e permitir que outras unidades independentes avancem. | Evita bloquear trabalho independente, mas exige rastrear dependências e distinguir resultados parciais de uma etapa completa. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-160](../adr/ADR-160.md)
 
 **Opção B.** Em falhas comprovadamente locais, repetir apenas a unidade afetada quando a causa admitir nova tentativa, respeitando os limites acumulados. Manter pendentes as etapas que dependem dela. Se a falha for compartilhada ou o impacto for incerto, suspender o escopo afetado para avaliação. Respeitar os [pontos de retomada](../adr/ADR-153.md) e as regras para [resultados externos incertos](../adr/ADR-149.md).
 
 Indicar as lacunas ao usuário autorizado. Não declarar a etapa completa enquanto faltar uma unidade obrigatória. Aplicar a [revisão de campos incertos](../adr/ADR-123.md) quando houver dúvida de leitura. Preservar a indivisibilidade das operações atômicas.
+
+## ARQ-09.18 — Como representar a espera por revisão humana?
+
+**Pendente de aprovação.** O OCR terminou o trabalho independente. Uma tabela ainda depende da confirmação de um campo pelo usuário. A [revisão por campo](../adr/ADR-123.md) já permite adiar essa decisão. Como manter a pendência visível e liberar o worker durante a espera?
+
+| Opção | Representação da espera | Consequência |
+|---|---|---|
+| A · Estado próprio na fila | Acrescentar um estado de espera por revisão humana aos [estados da fila](ARQ-04-data.md). | Facilita identificar a espera diretamente na fila, mas exige alterar o ciclo de vida das tarefas e os contratos que expõem esses estados. |
+| B · Pendência vinculada à tarefa | O domínio responsável mantém a revisão e a tarefa fica pendente, fora da seleção pelos workers, até a resolução. | Preserva os estados atuais, mas exige sincronizar a decisão humana com a liberação do trabalho dependente. |
+
+### Recomendação para validação
+
+**Opção B.** Mostrar “Aguardando revisão” no [progresso da tarefa](ARQ-03-grpc.md), sem manter reserva de execução nem consumir tentativas automáticas. Excluir o intervalo da [espera elegível para prioridade](../adr/ADR-156.md). Manter os limites originais da execução.
+
+Ao receber a decisão, conferir a autorização, a versão da fonte e a situação da tarefa. Só liberar uma vez as etapas cujas dependências tenham sido resolvidas. Uma revisão tardia não reabre uma tarefa cancelada ou expirada. Aplicar as regras de [cancelamento](../adr/ADR-154.md) e de [retomada validada](../adr/ADR-153.md).
 
 ## Pauta proposta para as próximas decisões
 
