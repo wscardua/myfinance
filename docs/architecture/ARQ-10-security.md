@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.55 aprovadas · ARQ-10.56 pendente** · v1.55 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.56 aprovadas · ARQ-10.57 pendente** · v1.56 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -813,16 +813,29 @@ O usuário escolheu organizar gastos e cadastrou uma conta com saldo inicial. O 
 
 ## ARQ-10.56 — Como explicar variações de gastos sem expor detalhes das movimentações?
 
-**Pendente de aprovação.** O usuário pergunta por que gastou mais neste mês. O motor financeiro compara as despesas efetivas de dois períodos equivalentes na mesma moeda e identifica as categorias que mais contribuíram para a variação. Quais dados a [matriz de privacidade](../adr/ADR-067.md) deve permitir na geração externa da explicação?
+O usuário pergunta por que gastou mais neste mês. O motor financeiro compara as despesas efetivas de dois períodos equivalentes na mesma moeda e identifica as categorias que mais contribuíram para a variação. Quais dados a [matriz de privacidade](../adr/ADR-067.md) deve permitir na geração externa da explicação?
 
 | Opção | Dados enviados ao provedor autorizado | Consequência |
 |---|---|---|
 | A · Totais agregados | Totais por período e categoria, com referências temporárias no lugar dos nomes. | Facilita redigir uma comparação detalhada, mas expõe valores financeiros exatos. |
 | B · Tendências e referências | Direção da variação, ordem de contribuição e referências temporárias às categorias. | Mantém os valores no servidor, mas exige associar a explicação aos números na apresentação. |
 
+### Decisão aprovada · [ADR-229](../adr/ADR-229.md)
+
+**Opção B.** O servidor associa as [referências temporárias](../adr/ADR-068.md) aos nomes autorizados e mostra os valores exatos calculados pelo motor financeiro. O provedor recebe apenas a direção da variação, a ordem de contribuição e referências temporárias às categorias, sem nomes, valores, percentuais, lançamentos, documentos ou texto livre. Restringir a explicação às contribuições demonstradas pelos cálculos. Se a geração externa falhar, mostrar a comparação calculada.
+
+## ARQ-10.57 — Como explicar um total parcial da carteira de criptoativos?
+
+**Pendente de aprovação.** O usuário pergunta por que o total da [carteira](../features/FEATURE-32.md) está parcial. Falta a cotação de um ativo e a taxa de câmbio para converter outro. Quais dados são necessários para gerar a explicação externa?
+
+| Opção | Dados enviados ao provedor autorizado | Consequência |
+|---|---|---|
+| A · Por ativo | Referência temporária e motivo da pendência de cada ativo afetado. | Permite organizar a explicação por ativo, mas revela quantas posições apresentam pendências. |
+| B · Por motivo | Apenas os tipos de pendência presentes, sem contagens ou referências por ativo. | Reduz a exposição da composição da carteira, mas o servidor precisa apresentar os detalhes por ativo. |
+
 ### Recomendação para validação
 
-**Opção B.** O servidor associa as [referências temporárias](../adr/ADR-068.md) aos nomes autorizados e mostra os valores exatos calculados pelo motor financeiro. O provedor recebe apenas tendências e referências, sem nomes, valores, lançamentos, documentos ou texto livre. Restringir a explicação às contribuições demonstradas pelos cálculos. Se a geração externa falhar, mostrar a comparação calculada.
+**Opção B.** Enviar apenas motivos predefinidos, como “cotação ausente” e “câmbio indisponível”. O servidor apresenta os ativos autorizados, quantidades e valores originais disponíveis. Preservar o total parcial calculado pelo motor, sem atribuir valor zero a uma posição sem preço. Se a explicação externa estiver indisponível, exibir os motivos diretamente na interface.
 
 ## Pauta proposta
 
