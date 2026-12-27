@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -68,6 +68,8 @@ A [busca textual provisória](../adr/ADR-114.md) sinaliza a classificação pend
 
 Ao [corrigir o tipo documental](../adr/ADR-117.md), preservar o original e o histórico, reprocessar as etapas afetadas e impedir o uso de resultados desatualizados na busca e no RAG.
 
-O [plano de atualização do acervo](../adr/ADR-118.md) preserva as permissões e o histórico durante o reprocessamento gradual. O [lote piloto](../adr/ADR-119.md) condiciona a expansão de atualizações de grande impacto à qualidade e aos limites operacionais aprovados. A [ARQ-08.07](../architecture/ARQ-08-documents.md) avalia a visibilidade dos resultados do piloto na busca e no RAG.
+O [plano de atualização do acervo](../adr/ADR-118.md) preserva as permissões e o histórico durante o reprocessamento gradual. O [lote piloto](../adr/ADR-119.md) condiciona a expansão de atualizações de grande impacto à qualidade e aos limites operacionais aprovados.
+
+O [isolamento do piloto](../adr/ADR-120.md) mantém os resultados em avaliação fora das consultas dos usuários. A busca e o RAG usam apenas a geração vigente, válida e autorizada. A [ARQ-08.08](../architecture/ARQ-08-documents.md) avalia a reversão após a publicação.
 
 [Catálogo](INDEX.md)

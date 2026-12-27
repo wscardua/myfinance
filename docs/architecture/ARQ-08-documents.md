@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.06 aprovadas · ARQ-08.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.07 aprovadas · ARQ-08.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -107,18 +107,33 @@ Se todos os critérios obrigatórios forem atendidos, prosseguir automaticamente
 
 ## ARQ-08.07 — Quando os resultados do piloto podem aparecer na busca e no RAG?
 
-**Pendente de aprovação.** O [ADR-119](../adr/ADR-119.md) condiciona a expansão do reprocessamento ao resultado do piloto. Resta definir qual versão dos trechos e índices da amostra atende às consultas dos usuários durante a avaliação.
+O [ADR-119](../adr/ADR-119.md) condiciona a expansão do reprocessamento ao resultado do piloto.
 
 | Opção | Durante o piloto | Consequência |
 |---|---|---|
 | A · Publicar por documento | Disponibilizar cada documento reprocessado após suas verificações individuais, antes de concluir a avaliação do lote. | Antecipa o acesso à atualização, mas uma regressão descoberta no piloto já pode ter afetado buscas e citações. |
 | B · Isolar os resultados em avaliação | Reservar os novos trechos e índices para a avaliação e manter nas consultas apenas a versão vigente, válida e autorizada. | Evita expor resultados ainda em avaliação, mas requer armazenamento temporário e controle de publicação. |
 
+### Decisão aprovada · [ADR-120](../adr/ADR-120.md)
+
+**Opção B.** Distinguir as gerações do índice conforme a [ARQ-04](ARQ-04-data.md). Reservar a geração em avaliação aos testes e manter apenas a vigente, válida e autorizada na busca e no RAG dos usuários. Após o piloto atender aos critérios, revalidar as permissões e a versão de origem antes de publicar os resultados da amostra. Evitar duplicações e a mistura de vetores incompatíveis. Se o piloto for inconclusivo ou reprovado, manter os resultados em avaliação fora das consultas dos usuários.
+
+Se o acesso tiver sido revogado ou a representação anterior estiver [desatualizada](../adr/ADR-117.md), omitir o conteúdo afetado. O isolamento vale para os documentos do piloto e preserva a ativação do perfil para novos processamentos conforme o [ADR-118](../adr/ADR-118.md).
+
+## ARQ-08.08 — Como reverter uma atualização documental após a publicação?
+
+**Pendente de aprovação.** Uma nova segmentação de contratos passou pelo [piloto isolado](../adr/ADR-120.md). Após a publicação, a equipe identifica que certos anexos perderam a associação com as cláusulas citadas. Como recuperar a busca e as citações afetadas?
+
+Em ambas as opções, interromper a expansão, retirar de uso os resultados comprometidos e preservar as permissões atuais. A [reversão do perfil](../ai/PROFILES.md) para novos processamentos e a recuperação dos documentos já publicados têm escopos distintos.
+
+| Opção | Recuperação do acervo afetado | Consequência |
+|---|---|---|
+| A · Reconstruir sob demanda | Reprocessar os documentos afetados com o perfil anterior validado, reaproveitando etapas compatíveis. | Reduz o armazenamento adicional, mas a recuperação pode demorar em lotes grandes. |
+| B · Preservar temporariamente a geração anterior | Manter uma geração anterior por prazo limitado e permitir que a administração restaure os resultados ainda válidos e autorizados. | Pode acelerar a recuperação, mas exige armazenamento adicional, controle de versões e descarte seguro. |
+
 ### Recomendação para validação
 
-**Opção B.** Distinguir as gerações do índice conforme a [ARQ-04](ARQ-04-data.md). Após o piloto atender aos critérios, revalidar as permissões e a versão de origem antes de publicar os resultados da amostra. Evitar duplicações e a mistura de vetores incompatíveis. Se a expansão for pausada, manter os resultados em avaliação fora das consultas dos usuários.
-
-Se o acesso tiver sido revogado ou a representação anterior estiver [desatualizada](../adr/ADR-117.md), omitir o conteúdo afetado. O isolamento proposto vale para os documentos do piloto e preserva a ativação do perfil para novos processamentos conforme o [ADR-118](../adr/ADR-118.md).
+**Opção B.** Antes de restaurar, conferir a versão de origem, as permissões atuais, a compatibilidade do índice e a validade do perfil anterior. Impedir a restauração de conteúdo excluído ou substituído. Se a geração anterior estiver indisponível ou incompatível, aplicar o [reprocessamento seletivo](../adr/ADR-117.md) ao escopo autorizado. O prazo de retenção e os limites de armazenamento ficam para especificação com as ARQ-10 e ARQ-12.
 
 ## Pauta proposta para as próximas decisões
 
