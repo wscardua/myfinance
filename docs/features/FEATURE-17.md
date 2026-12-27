@@ -1,6 +1,6 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Arquivos OFX.
 - CSV.
@@ -16,5 +16,7 @@
 - Validação.
 - Histórico de importações.
 - Reversão controlada de lotes.
+
+Para o [aprendizado pessoal](../adr/ADR-106.md), preservar a data da compra e a do primeiro registro no workspace ao reprocessar a mesma compra identificada. A suspensão em qualquer dessas datas exclui a compra apenas das inferências pessoais do usuário.
 
 [Catálogo](INDEX.md)

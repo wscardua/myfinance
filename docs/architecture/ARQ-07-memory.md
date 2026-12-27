@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.15 aprovadas · ARQ-07.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.16 aprovadas · ARQ-07.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -241,16 +241,29 @@ A [pausa das sugestões](../adr/ADR-104.md) controla o que o assistente apresent
 
 ## ARQ-07.16 — Como tratar compras registradas fora da data de ocorrência?
 
-**Pendente de aprovação.** Uma compra feita durante a suspensão pode ser [importada](../features/FEATURE-17.md) após a retomada. Também é possível registrar durante a suspensão uma compra anterior. A [ARQ-05](ARQ-05-financial.md) distingue a data da compra da data de processamento. A questão aqui é a elegibilidade para aprendizado pessoal.
+Uma compra feita durante a suspensão pode ser [importada](../features/FEATURE-17.md) após a retomada. Também é possível registrar durante a suspensão uma compra anterior. A [ARQ-05](ARQ-05-financial.md) distingue a data da compra da data de processamento. A questão aqui é a elegibilidade para aprendizado pessoal.
 
 | Opção | Critério | Consequência |
 |---|---|---|
 | A · Data da compra | Excluir compras ocorridas durante a suspensão, mesmo se registradas depois. | Preserva o histórico anterior, mas uma compra antiga inserida durante a pausa pode influenciar os padrões. |
 | B · Data da compra e primeiro registro | Excluir se a compra ocorreu ou foi registrada pela primeira vez no workspace durante a suspensão. | Cobre os dois casos, mas pode excluir compras habituais de um extrato antigo importado durante a pausa. |
 
+### Decisão aprovada · [ADR-106](../adr/ADR-106.md)
+
+**Opção B.** Excluir a compra do aprendizado pessoal se a ocorrência ou o primeiro registro no workspace cair em um período de suspensão do usuário. Preservar a data do primeiro registro em reprocessamentos. Se faltar informação para determinar a elegibilidade, manter a compra fora do aprendizado até esclarecer as datas. Preservar os valores, as datas financeiras e os relatórios.
+
+## ARQ-07.17 — Qual etapa da importação define o primeiro registro de uma compra?
+
+**Pendente de aprovação.** Uma compra anterior à suspensão aparece na [prévia de importação](../features/FEATURE-17.md) durante a pausa. O usuário confirma o lote após retomar o aprendizado. A escolha da data do primeiro registro muda o resultado do [filtro de suspensão](../adr/ADR-106.md).
+
+| Opção | Data de referência | Consequência |
+|---|---|---|
+| A · Primeira prévia | Para uma compra posteriormente registrada, usar a data da primeira prévia que a identificou. | Abrange a revisão feita durante a pausa, mas exige vincular versões da prévia ao registro final. |
+| B · Primeiro registro efetivo | Usar a data em que a compra confirmada entrou pela primeira vez nos registros financeiros do workspace. | Evita que rascunhos determinem a data, mas uma compra antiga revisada na pausa pode ficar elegível após a retomada. |
+
 ### Recomendação para validação
 
-**Opção B.** Considerar suficiente que uma das datas esteja no período de suspensão. Preservar a data do primeiro registro em reprocessamentos. Se faltar informação para determinar a elegibilidade, manter a compra fora do aprendizado até esclarecer as datas. Preservar os valores, as datas financeiras e os relatórios em ambas as opções.
+**Opção B.** Considerar cada compra efetivamente registrada. Ignorar linhas rejeitadas ou canceladas. Ao conciliar com uma compra já existente, preservar o primeiro registro original. Em ambas as opções, a prévia isolada não alimenta padrões e uma compra ocorrida durante a pausa continua excluída.
 
 ## Pauta proposta para as próximas decisões
 
