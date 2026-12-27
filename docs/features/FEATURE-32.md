@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.9 · 27/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.10 · 27/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
@@ -13,13 +13,13 @@ Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, 
 | A · Junto com investimentos | Refinar o controle de criptoativos ao retomar a [FEATURE 11](FEATURE-11.md). | Permite desenhar as posições de diferentes ativos em conjunto, mas adia o controle de criptomoedas. |
 | B · Controle patrimonial na V1.0 | Oferecer acompanhamento manual independente, com fundamentos reutilizáveis pela FEATURE 11. | Antecipa o benefício e exige tratar precisão por ativo, transferências, taxas e avaliação patrimonial nesta versão. |
 
-**Decisão aprovada · opção B.** A carteira é de acompanhamento manual e sem custódia. O usuário movimenta os ativos fora do MyFinance. Custódia, chaves privadas, frases de recuperação, assinatura de transações, execução de negociações e saques ficam fora do escopo.
+**Decisão aprovada · opção B.** A carteira mantém registro manual das movimentações e funciona sem custódia. O usuário movimenta os ativos fora do MyFinance. Custódia, chaves privadas, frases de recuperação, assinatura de transações, execução de negociações e saques ficam fora do escopo.
 
 ## Escopo funcional da V1.0
 
 - Cadastrar locais de guarda, como uma corretora e uma carteira pessoal. Registrar saldo inicial por ativo sem criar receita. Permitir custo de aquisição desconhecido e indicá-lo como tal.
 - Registrar manualmente compras, vendas, trocas entre ativos, entradas, saídas e transferências próprias. Distinguir quantidade, preço, moeda de liquidação e taxa, inclusive quando paga em outro ativo.
-- Consultar extrato, quantidade por carteira e posição consolidada por ativo. Registrar preço manual com fonte, moeda e instante de referência. Exibir valor estimado na moeda do workspace e destacar preços ausentes ou defasados. Não tratar posição sem preço como patrimônio zero.
+- Consultar extrato, quantidade por carteira e posição consolidada por ativo. Aceitar preços manuais e automáticos com fonte, moeda e instante de referência. Exibir valor estimado na moeda do workspace e destacar preços ausentes ou defasados. Não tratar posição sem preço como patrimônio zero.
 - Vincular compras e vendas às movimentações da conta financeira, inclusive às já importadas, sem duplicar o caixa. Separar avaliação patrimonial de [saldo livre](../adr/ADR-041.md). Uma variação de preço não constitui entrada ou saída de dinheiro.
 
 ## Exemplo de conferência
@@ -62,10 +62,10 @@ Aceitar [preços manuais em moedas fiduciárias](../adr/ADR-054.md), com histór
 
 - Vincular [partidas auxiliares de quantidade](../adr/ADR-055.md) aos efeitos monetários da operação. Balancear por ativo e por moeda separadamente. Consolidar uma única avaliação por posição sem somar seu custo novamente.
 - Preservar os contratos de Financial, a rastreabilidade e os vínculos do [ADR-047](../adr/ADR-047.md). Aplicar permissões de workspace e carteira aos registros e totais. Manter cálculos no motor e exigir validação do servidor e confirmação de propostas da IA.
-- A inclusão antecipa o acompanhamento de posições e preços manuais exclusivamente para criptoativos. A FEATURE 11 permanece adiada. A aprovação final da ARQ-05 inclui as sete questões de criptoativos.
+- A inclusão antecipa o acompanhamento de posições e preços exclusivamente para criptoativos. A FEATURE 11 permanece adiada. A aprovação final da ARQ-05 inclui as sete questões de criptoativos.
 
-Coleta automática de preços de criptoativos, sincronização de corretoras ou endereços públicos, rentabilidade, staking e apuração tributária ficam para avaliação futura. Nenhum provedor ou serviço adicional foi escolhido.
+Sincronização de corretoras ou endereços públicos, rentabilidade, staking e apuração tributária ficam para avaliação futura. Nenhum provedor ou serviço adicional foi escolhido.
 
-## Proposta pendente · 27/12/2026
+## Ampliação aprovada · 27/12/2026
 
-[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.32 — avaliar a inclusão de preços automáticos diários na V1.0, preservando as referências manuais. O ADR-054 permanece vigente até aprovação específica.
+[ADR-087](../adr/ADR-087.md) · ARQ-06.32 — incluir coleta diária configurável de preços de referência na V1.0. Priorizar preços manuais válidos do workspace. Usar preços automáticos elegíveis para ativos identificados quando faltar referência manual aplicável. Preservar histórico, autoria e liquidações anteriores.

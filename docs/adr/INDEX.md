@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**86 ADRs consolidados** · v1.76 · 27/12/2026 · [Índice](../INDEX.md)
+**87 ADRs consolidados** · v1.77 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questões ARQ-06.01 a ARQ-06.31. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questões ARQ-06.01 a ARQ-06.32. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -57,7 +57,7 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questõe
 - [ADR-051 — Escala decimal por criptoativo](ADR-051.md) · ARQ-05.32
 - [ADR-052 — Compras, vendas e trocas de criptoativos como operações compostas](ADR-052.md) · ARQ-05.33
 - [ADR-053 — Transferências de criptoativos com taxas discriminadas](ADR-053.md) · ARQ-05.34
-- [ADR-054 — Cotações manuais multimoedas para criptoativos](ADR-054.md) · ARQ-05.35
+- [ADR-054 — Cotações manuais multimoedas para criptoativos](ADR-054.md) · ARQ-05.35 · escopo ampliado pelo [ADR-087](ADR-087.md)
 - [ADR-055 — Partidas auxiliares de quantidade e consolidação patrimonial](ADR-055.md) · ARQ-05.36
 - [ADR-056 — Orquestração híbrida de pedidos de IA](ADR-056.md) · ARQ-06.01
 - [ADR-057 — Roteamento de modelos generativos por tarefa](ADR-057.md) · ARQ-06.02
@@ -90,3 +90,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-05 e nas questõe
 - [ADR-084 — Reaproveitamento seletivo na atualização de análises](ADR-084.md) · ARQ-06.29
 - [ADR-085 — Resumo das mudanças entre análises](ADR-085.md) · ARQ-06.30
 - [ADR-086 — Interfaces MCP segregadas para administração e usuários](ADR-086.md) · ARQ-06.31
+- [ADR-087 — Cotações diárias de moedas e criptoativos](ADR-087.md) · ARQ-06.32

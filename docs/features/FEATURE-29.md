@@ -1,6 +1,6 @@
 # FEATURE 29 — GESTÃO MULTIMOEDAS
 
-**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 Capacidade estrutural obrigatória desde a primeira versão.
 
@@ -36,6 +36,6 @@ o valor efetivamente liquidado em uma operação histórica.
 
 [Catálogo](INDEX.md)
 
-## Proposta pendente · 27/12/2026
+## Decisão aprovada · 27/12/2026
 
-[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.32 — agendamento diário e supervisão administrativa das coletas cambiais já previstas.
+[ADR-087](../adr/ADR-087.md) · ARQ-06.32 — agendamento diário e supervisão administrativa das coletas cambiais já previstas.

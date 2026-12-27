@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**ARQ-06.01 a ARQ-06.31 aprovadas · ARQ-06.32 a ARQ-06.35 pendentes** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
+**ARQ-06.01 a ARQ-06.32 aprovadas · ARQ-06.33 a ARQ-06.35 pendentes** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -526,7 +526,7 @@ Comparar apenas itens com escopo, moeda e critérios compatíveis. Solicitar os 
 
 ## Propostas adicionais de 27/12/2026
 
-O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. A segregação das interfaces MCP foi aprovada. As quatro questões seguintes permanecem em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 requer revisão específica do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
+O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. A segregação das interfaces MCP e as cotações diárias foram aprovadas. As três questões seguintes permanecem em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 revisa o escopo do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
 
 ## ARQ-06.31 — Como separar as ferramentas MCP administrativas e de usuário?
 
@@ -552,20 +552,22 @@ Identity verifica a identidade e o destino da credencial. O servidor filtra a de
 
 ## ARQ-06.32 — Como automatizar as cotações diárias de moedas e criptoativos?
 
-**Pendente de aprovação.** O [ADR-031](../adr/ADR-031.md) já permite câmbio automático. A [FEATURE 32](../features/FEATURE-32.md) prevê preços manuais de criptoativos na V1.0. A ampliação proposta afeta somente preços de referência.
+O [ADR-031](../adr/ADR-031.md) já permite câmbio automático. A [FEATURE 32](../features/FEATURE-32.md) prevê preços manuais de criptoativos na V1.0. A ampliação proposta afeta somente preços de referência.
 
 | Opção | Escopo da V1.0 | Consequência |
 |---|---|---|
 | A | Agendar câmbio, por exemplo USD/BRL, e manter criptoativos manuais. | Preserva o escopo atual. A atualização da carteira depende do usuário. |
 | B | Agendar também preços de criptoativos identificados e cobertos por fontes habilitadas. | Reduz trabalho manual. Exige mapear ativos e verificar licenças, cobertura, limites e custos. |
 
-**Recomendação B.** Administration habilita fontes e políticas. Automation agenda as coletas nos workers previstos, conforme calendário, horário e fuso da fonte. O agente administrativo pode acompanhar falhas, explicar exceções e solicitar nova tentativa dentro dos limites autorizados. Para a rotina diária, consultar a fonte diretamente, sem exigir inferência. O modelo não inventa preços nem publica valores livres.
+### Decisão aprovada · [ADR-087](../adr/ADR-087.md)
+
+**Opção B.** Incluir cotações automáticas de moedas e criptoativos na V1.0, com frequência inicial diária configurável. Administration habilita fontes e políticas. Automation agenda as coletas nos workers previstos, conforme calendário, horário e fuso da fonte. O agente administrativo pode acompanhar falhas, explicar exceções e solicitar nova tentativa dentro dos limites autorizados. Para a rotina diária, consultar a fonte diretamente, sem exigir inferência. O modelo não inventa preços nem publica valores livres.
 
 - Financial valida fonte, par e sentido, ativo, unidade, precisão decimal, instante de referência e de coleta. Preservar histórico e impedir duplicação em repetições. Para câmbio, respeitar a prioridade e a contingência do [ADR-036](../adr/ADR-036.md).
-- Para criptoativos, mapear identificadores inequívocos conforme o [ADR-049](../adr/ADR-049.md). Não enviar posições privadas ao provedor. Preservar preços manuais válidos com prioridade proposta sobre os automáticos. Avaliar stablecoins por preço próprio. Submeter mapeamentos ambíguos ou dados inconsistentes a revisão.
+- Para criptoativos, mapear identificadores inequívocos conforme o [ADR-049](../adr/ADR-049.md). Não enviar posições privadas ao provedor. Preservar preços manuais válidos com prioridade sobre os automáticos. Avaliar stablecoins por preço próprio. Submeter mapeamentos ambíguos ou dados inconsistentes a revisão.
 - Informar fonte e defasagem. Sem preço elegível, manter a quantidade e sinalizar avaliação parcial. Uma coleta não altera caixa, quantidades ou liquidações anteriores. Custódia, negociação e sincronização de corretoras continuam fora desta proposta.
 
-**Verificação proposta.** Repetir a mesma coleta, simular indisponibilidade e testar ativos com símbolos iguais em redes diferentes. Conferir que nenhum preço indevido substitui uma referência válida. Provedores, horários, custos e tolerâncias seguem pendentes. Se aprovada a opção B, registrar a mudança de escopo do ADR-054 preservando a decisão anterior.
+**Verificação proposta.** Repetir a mesma coleta, simular indisponibilidade e testar ativos com símbolos iguais em redes diferentes. Conferir que nenhum preço indevido substitui uma referência válida. Provedores, horários, custos e tolerâncias seguem pendentes. O ADR-087 substitui a exclusão anterior da coleta automática no ADR-054.
 
 ## ARQ-06.33 — Como orientar a configuração inicial do espaço?
 
@@ -626,7 +628,7 @@ Usar padrões recorrentes para propor casos sintéticos de regressão e submetê
 
 ## Pendências para a especificação e a verificação
 
-A [revisão de encerramento](ARQ-06-review.md) reúne as 31 decisões aprovadas. O fechamento depende da validação das quatro propostas restantes e do conjunto pelo proprietário.
+A [revisão de encerramento](ARQ-06-review.md) reúne as 32 decisões aprovadas. O fechamento depende da validação das três propostas restantes e do conjunto pelo proprietário.
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Verificação das políticas de privacidade nas integrações.

@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.45 · 26/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.46 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -14,7 +14,7 @@ O proprietário aprovou o encerramento conceitual do conjunto em 26/12/2026. A [
 
 ### Extensão de escopo aprovada · FEATURE 32
 
-A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. O [ADR-052](../adr/ADR-052.md) reúne os efeitos de cada negociação. O [ADR-053](../adr/ADR-053.md) trata das transferências e taxas. O [ADR-054](../adr/ADR-054.md) define as cotações manuais e a avaliação. O [ADR-055](../adr/ADR-055.md) vincula partidas auxiliares de quantidade aos efeitos monetários e define a consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
+A [carteira de criptoativos](../features/FEATURE-32.md) foi incluída na V1.0 após as 29 decisões originais. O acompanhamento manual sem custódia e a [identidade dos ativos](../adr/ADR-049.md) foram aprovados. O [ADR-050](../adr/ADR-050.md) define a organização por local de guarda. O [ADR-051](../adr/ADR-051.md) define a precisão por ativo. O [ADR-052](../adr/ADR-052.md) reúne os efeitos de cada negociação. O [ADR-053](../adr/ADR-053.md) trata das transferências e taxas. O [ADR-054](../adr/ADR-054.md) define as cotações manuais e a avaliação. O [ADR-087](../adr/ADR-087.md) acrescenta preços automáticos. O [ADR-055](../adr/ADR-055.md) vincula partidas auxiliares de quantidade aos efeitos monetários e define a consolidação. A [integração futura de investimentos](../adr/ADR-047.md) continua adiada.
 
 ## ARQ-05.01 — Como registrar os efeitos de uma operação?
 
@@ -928,7 +928,7 @@ A [FEATURE 32](../features/FEATURE-32.md) prevê entrada manual do preço de cad
 
 **Opção B.** Financial prioriza o preço manual direto válido do ativo confirmado. Na ausência dele, utiliza a referência manual em moeda estrangeira indicada para a avaliação e o [câmbio aplicável](../adr/ADR-036.md). Preservar versões, autoria, origem, instante de referência e de conhecimento. Não usar observações posteriores ao corte nem presumir paridade entre stablecoins e moedas fiduciárias.
 
-Somar as quantidades autorizadas do mesmo ativo, incluindo o [trânsito](../adr/ADR-053.md) uma só vez. Multiplicar pelo preço unitário e converter quando necessário com [precisão decimal](../adr/ADR-051.md). Identificar referências defasadas. Se faltar preço ou câmbio elegível, mostrar a quantidade e indicar o [subtotal parcial](../adr/ADR-035.md), sem atribuir zero à posição. A avaliação não altera caixa, saldo livre ou liquidações históricas. A tolerância de defasagem fica para especificação. A coleta automática de preços de criptoativos permanece fora da V1.0.
+Somar as quantidades autorizadas do mesmo ativo, incluindo o [trânsito](../adr/ADR-053.md) uma só vez. Multiplicar pelo preço unitário e converter quando necessário com [precisão decimal](../adr/ADR-051.md). Identificar referências defasadas. Se faltar preço ou câmbio elegível, mostrar a quantidade e indicar o [subtotal parcial](../adr/ADR-035.md), sem atribuir zero à posição. A avaliação não altera caixa, saldo livre ou liquidações históricas. A tolerância de defasagem fica para especificação. Em 27/12/2026, o [ADR-087](../adr/ADR-087.md) substituiu a exclusão inicial da coleta automática na V1.0. Usar preços automáticos elegíveis na ausência de preço manual aplicável.
 
 ### Exemplo hipotético
 

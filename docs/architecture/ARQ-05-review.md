@@ -1,6 +1,6 @@
 # ARQ-05 — Revisão de encerramento
 
-**Conjunto aprovado conceitualmente · 36 questões** · v1.1 · 26/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 36 questões** · v1.2 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura do motor financeiro](ARQ-05-financial.md) reúne as 29 questões originais e sete da [FEATURE 32](../features/FEATURE-32.md). As subdivisões de 05.06 e 05.17 explicam os 43 registros de decisão.
 
@@ -40,7 +40,7 @@ A [arquitetura do motor financeiro](ARQ-05-financial.md) reúne as 29 questões 
 | ARQ-05.32 | [ADR-051 — Escala decimal por criptoativo](../adr/ADR-051.md) |
 | ARQ-05.33 | [ADR-052 — Compras, vendas e trocas de criptoativos como operações compostas](../adr/ADR-052.md) |
 | ARQ-05.34 | [ADR-053 — Transferências de criptoativos com taxas discriminadas](../adr/ADR-053.md) |
-| ARQ-05.35 | [ADR-054 — Cotações manuais multimoedas para criptoativos](../adr/ADR-054.md) |
+| ARQ-05.35 | [ADR-054 — Cotações manuais multimoedas para criptoativos](../adr/ADR-054.md) · coleta automática incluída posteriormente pelo [ADR-087](../adr/ADR-087.md) |
 | ARQ-05.36 | [ADR-055 — Partidas auxiliares de quantidade e consolidação patrimonial](../adr/ADR-055.md) |
 
 ## Pontos de controle para a especificação
