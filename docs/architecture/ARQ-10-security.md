@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.29 aprovadas · ARQ-10.30 pendente** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.30 aprovadas · ARQ-10.31 pendente** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -445,18 +445,33 @@ Validar no servidor as permissões de exportação por workspace e recurso confo
 
 ## ARQ-10.30 — Quem pode exportar dados compartilhados por outra pessoa?
 
-**Pendente de aprovação.** Um membro do espaço familiar pode [consultar um extrato restrito](../adr/ADR-174.md). Ele seleciona o documento para [exportação](../adr/ADR-202.md). A permissão de consulta e um papel que permite exportar são suficientes?
+Um membro do espaço familiar pode [consultar um extrato restrito](../adr/ADR-174.md). Ele seleciona o documento para [exportação](../adr/ADR-202.md). A permissão de consulta e um papel que permite exportar são suficientes?
 
 | Opção | Regra para recursos de terceiros | Consequência |
 |---|---|---|
 | A · Papel e consulta | Permitir a exportação se o papel autorizar essa ação e o membro puder consultar o recurso. | Simplifica a configuração, mas o titular pode compartilhar para leitura sem perceber que o arquivo poderá ser exportado. |
 | B · Autorização específica | Exigir também uma concessão explícita do titular ao membro para exportar aquele recurso. | Dá ao titular controle sobre a inclusão em pacotes, mas exige gerenciar uma permissão adicional. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-203](../adr/ADR-203.md)
 
-**Opção B.** Separar a permissão de exportação da consulta e da edição. Exigir vínculo ativo, papel compatível, acesso de consulta vigente e concessão do titular para o recurso de terceiro. Permitir revogar a exportação mantendo a consulta. Aplicar a mesma regra aos dois modos de exportação.
+**Opção B.** Separar a permissão de exportação da consulta, da edição e da gestão de participantes. Exigir vínculo ativo, papel compatível, acesso de consulta vigente e concessão do titular para o recurso de terceiro. Permitir revogar a exportação mantendo a consulta. Aplicar a mesma regra aos dois modos de exportação.
 
 Esta questão trata dos pacotes de dados do workspace. O acesso do titular aos próprios dados, os formatos e a entrega do pacote ficam para decisões separadas.
+
+## ARQ-10.31 — Como definir a exportação de recursos próprios no workspace?
+
+**Pendente de aprovação.** Uma pessoa é titular de uma conta no espaço familiar e também pode consultar uma conta de outro membro. O papel dela deve permitir exportar a própria conta sem habilitar a exportação de recursos de terceiros?
+
+| Opção | Permissão pelo papel | Consequência |
+|---|---|---|
+| A · Permissão única | Usar uma permissão geral de exportação. Para recursos de terceiros, exigir também as condições do [ADR-203](../adr/ADR-203.md). | Simplifica os papéis, mas impede liberar somente a exportação de recursos próprios no nível do papel. |
+| B · Permissões separadas | Distinguir no papel a exportação de recursos próprios da exportação de recursos de terceiros. | Permite limitar um papel aos recursos próprios, mas exige configurar e testar as duas permissões. |
+
+### Recomendação para validação
+
+**Opção B.** Para recursos próprios, exigir vínculo ativo, consulta vigente, titularidade atual e permissão de exportar recursos próprios, sem solicitar uma concessão do usuário a si mesmo. Para cada recurso de terceiro, aplicar o ADR-203. Conferir os vínculos separadamente, inclusive quando um documento de terceiro estiver associado à conta do solicitante.
+
+A proposta trata apenas dos [pacotes do workspace](../adr/ADR-202.md). A titularidade do espaço não torna o usuário titular de todos os recursos nele cadastrados.
 
 ## Pauta proposta
 

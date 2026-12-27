@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -38,6 +38,7 @@
 - Papéis e permissões, inclusive para consultar, publicar, alterar e desativar [regras compartilhadas de classificação](../adr/ADR-096.md).
 - Isolamento.
 - [Exportação integral ou seletiva](../adr/ADR-202.md) de um workspace por solicitação, com filtros por categoria, recurso e período aplicável. Mostrar resumo antes da confirmação e validar permissões no servidor. Documentos e anexos exigem seleção explícita nos dois modos.
+- [Exportação de recursos de terceiros](../adr/ADR-203.md) condicionada a vínculo ativo, papel compatível, consulta vigente e concessão explícita do titular por membro e recurso. Permitir revogar a exportação separadamente.
 - Exclusão de conta.
 
 **Papéis inicialmente considerados**

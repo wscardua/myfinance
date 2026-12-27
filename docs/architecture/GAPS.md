@@ -1,6 +1,6 @@
 # Lacunas transversais
 
-**15 abertas** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
@@ -14,7 +14,7 @@ Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretr
 | L06 | Políticas de privacidade por funcionalidade de IA | ARQ-06 e [ARQ-10](ARQ-10-security.md) | Detalhar a [matriz aprovada](../adr/ADR-067.md) por recurso, tarefa, ferramenta e provedor e verificar os envios e [controles](../adr/ADR-089.md) inclusive em rotas alternativas |
 | L07 | Fusos horários e localização | ARQ-05 | Verificar no produto os [casos do ADR-048](../adr/ADR-048.md) de virada de mês, mudança de fuso e horário de verão |
 | L08 | Internacionalização | ARQ-11 | Formatação por região e idioma |
-| L09 | Exportação e portabilidade dos dados dos usuários | [ARQ-10](ARQ-10-security.md) | Comparar resumo e pacote da [exportação integral ou seletiva](../adr/ADR-202.md), verificando isolamento por workspace, autorização por recurso, filtros e seleção explícita de documentos e anexos. [MFA na exportação integral](../adr/ADR-192.md) adiado para melhoria futura, fora do critério da V1.0 |
+| L09 | Exportação e portabilidade dos dados dos usuários | [ARQ-10](ARQ-10-security.md) | Comparar resumo e pacote da [exportação integral ou seletiva](../adr/ADR-202.md), verificando isolamento por workspace, autorização por recurso, filtros e seleção explícita de documentos e anexos. Testar a [concessão e revogação da exportação de recursos de terceiros](../adr/ADR-203.md) sem alterar a consulta. [MFA na exportação integral](../adr/ADR-192.md) adiado para melhoria futura, fora do critério da V1.0 |
 | L10 | Distribuição e atualização do aplicativo Electron | ARQ-11 e ARQ-12 | Atualização e recuperação do cliente |
 | L11 | Controle de versão dos modelos de IA | ARQ-06 | Inventário de revisões por execução e verificação das [exceções por tarefa](../adr/ADR-071.md) e da [vigência](../adr/ADR-072.md) em cada tentativa |
 | L12 | Indisponibilidade de dependências externas | [ARQ-09](ARQ-09-events.md) e ARQ-12 | Cenários de falha e recuperação por integração, incluindo [resultados incertos e prevenção de reenvios indevidos](../adr/ADR-149.md) e [pausa seletiva e retomada gradual](../adr/ADR-150.md), com [reinícios e respostas tardias](../adr/ADR-151.md) |
