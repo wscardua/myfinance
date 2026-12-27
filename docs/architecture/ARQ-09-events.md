@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.28 aprovadas · ARQ-09.29 pendente** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.29 aprovadas · ARQ-09.30 pendente** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -443,18 +443,31 @@ Usar um motivo principal por tarefa para reconciliar os totais, preservando bloq
 
 ## ARQ-09.29 — Quando alertar a administração sobre espera prolongada nas filas?
 
-**Pendente de aprovação.** Após um lote de importações, a [espera elegível máxima](../adr/ADR-171.md) pode ultrapassar o limite por pouco tempo e voltar ao normal sem intervenção. Como distinguir esse pico de uma demora que exige atenção?
+Após um lote de importações, a [espera elegível máxima](../adr/ADR-171.md) pode ultrapassar o limite por pouco tempo e voltar ao normal sem intervenção. Como distinguir esse pico de uma demora que exige atenção?
 
 | Opção | Gatilho por fila e classe | Consequência |
 |---|---|---|
 | A · Imediato | Alertar na primeira leitura acima do limite. | Resposta rápida, com risco de alertas frequentes por picos breves. |
 | B · Persistência com exceção crítica | Alertar se a espera permanecer acima do limite durante uma janela configurável ou atingir o patamar crítico em uma leitura. | Reduz avisos por oscilações, mas pode atrasar a identificação de uma demora moderada. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-172](../adr/ADR-172.md)
 
 **Opção B.** Agrupar avisos repetidos do mesmo episódio por fila e classe, sinalizar agravamento crítico imediatamente e comunicar a normalização. Usar apenas dados operacionais autorizados. O alerta orienta a investigação sem alterar automaticamente a capacidade.
 
 Calibrar limites e janelas nos testes da [L02](GAPS.md), considerando a latência das operações financeiras.
+
+## ARQ-09.30 — Como tratar falhas na coleta dos indicadores de fila?
+
+**Pendente de aprovação.** Uma fila está em [alerta crítico](../adr/ADR-172.md) quando o painel deixa de receber leituras. Como informar a administração sem confundir perda de visibilidade com recuperação?
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Última leitura com horário | Manter o alerta e exibir o horário da última leitura até a próxima atualização. | Simples, mas a falha pode passar despercebida. |
+| B · Sinalização de dados desatualizados | Após uma tolerância configurável, sinalizar a falha de coleta separadamente e preservar o alerta em aberto. | Torna a perda de visibilidade explícita, mas exige calibrar a tolerância para evitar avisos excessivos. |
+
+### Recomendação para validação
+
+**Opção B.** Mostrar a última leitura válida com horário. Ao retornar a coleta, avaliar novamente a fila antes de comunicar normalização. Uma leitura válida com zero tarefas elegíveis permite identificar que a espera cessou. A ausência de leitura deixa a situação desconhecida.
 
 ## Pauta proposta para as próximas decisões
 
