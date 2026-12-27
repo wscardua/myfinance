@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.7 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - Usuários.
@@ -32,3 +32,7 @@
 [Perfis documentais especializados](../ai/PROFILES.md)
 
 [Catálogo](INDEX.md)
+
+## Proposta pendente · 27/12/2026
+
+[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.31 a ARQ-06.35 — ferramentas MCP restritas, supervisão de cotações, governança de uso e indicadores agregados de feedback.

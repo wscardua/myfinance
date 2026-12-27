@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -31,3 +31,7 @@ Um administrador da plataforma não terá automaticamente acesso
 aos documentos e dados financeiros privados dos usuários.
 
 [Catálogo](INDEX.md)
+
+## Proposta pendente · 27/12/2026
+
+[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.33 — assistente opcional e retomável para configurar o espaço pessoal já criado, com alternativa manual.

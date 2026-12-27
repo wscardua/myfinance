@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**ARQ-06.01 a ARQ-06.30 aprovadas · encerramento conceitual pendente** · v1.30 · 26/12/2026 · [Índice](../INDEX.md)
+**ARQ-06.01 a ARQ-06.30 aprovadas · ARQ-06.31 a ARQ-06.35 pendentes** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -524,9 +524,107 @@ O [ADR-084](../adr/ADR-084.md) prevê um novo relatório consolidado. A decisão
 
 Comparar apenas itens com escopo, moeda e critérios compatíveis. Solicitar os cálculos financeiros ao motor. Se mudanças de acesso, cobertura ou método impedirem a comparação, omitir as diferenças afetadas e informar a limitação sem revelar recursos restritos. O desaparecimento de um item por perda de acesso não comprova sua resolução.
 
+## Propostas adicionais de 27/12/2026
+
+O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. As cinco questões abaixo estão em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 requer revisão específica do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
+
+## ARQ-06.31 — Como separar as ferramentas MCP administrativas e de usuário?
+
+**Pendente de aprovação.** O Model Context Protocol (MCP) será avaliado como interface para o [catálogo de ferramentas](../adr/ADR-064.md). Preservar os contratos públicos dos oito domínios e a comunicação interna da [ARQ-03](ARQ-03-grpc.md).
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A | Um ponto de acesso com ferramentas filtradas por permissão. | Menos configuração. Um erro de filtragem pode expor operações administrativas. |
+| B | Duas interfaces MCP isoladas, com credenciais, permissões e listas de ferramentas distintas. | Reduz a exposição entre públicos. Exige testar e auditar as duas interfaces. |
+
+**Recomendação B.** Reutilizar o backend modular e os contratos versionados. Separar os acessos sem exigir dois novos serviços. Exemplos de ferramentas propostas:
+
+| Público | Ferramentas ilustrativas | Limites |
+|---|---|---|
+| Administração da plataforma | Consultar estado das coletas, identificar falhas, solicitar nova coleta autorizada e acompanhar consumo agregado. | Acesso administrativo explícito. Sem acesso implícito a extratos, documentos, carteiras ou conversas privadas. |
+| Usuário | Consultar saldos e cotações, localizar documentos, simular compra e preparar lançamento. | Usuário, workspace e recurso autorizados. A efetivação financeira fica fora do MCP do modelo, conforme o [ADR-046](../adr/ADR-046.md). |
+
+Identity verifica a identidade e o destino da credencial. O servidor filtra a descoberta das ferramentas e revalida cada chamada com o domínio responsável. Um proprietário de workspace não herda a administração da plataforma. Um agente agendado recebe identidade própria limitada à rotina autorizada. Impedir que texto de usuário, documentos ou respostas de ferramentas ampliem permissões. Registrar autor, ferramenta, efeito, horário e resultado sem segredos ou conteúdo privado bruto.
+
+**Verificação proposta.** Recusar a chamada administrativa direta com credencial de usuário mesmo se o nome da ferramenta for conhecido. Recusar também consultas a dados privados com a identidade da coleta.
+
+## ARQ-06.32 — Como automatizar as cotações diárias de moedas e criptoativos?
+
+**Pendente de aprovação.** O [ADR-031](../adr/ADR-031.md) já permite câmbio automático. A [FEATURE 32](../features/FEATURE-32.md) prevê preços manuais de criptoativos na V1.0. A ampliação proposta afeta somente preços de referência.
+
+| Opção | Escopo da V1.0 | Consequência |
+|---|---|---|
+| A | Agendar câmbio, por exemplo USD/BRL, e manter criptoativos manuais. | Preserva o escopo atual. A atualização da carteira depende do usuário. |
+| B | Agendar também preços de criptoativos identificados e cobertos por fontes habilitadas. | Reduz trabalho manual. Exige mapear ativos e verificar licenças, cobertura, limites e custos. |
+
+**Recomendação B.** Administration habilita fontes e políticas. Automation agenda as coletas nos workers previstos, conforme calendário, horário e fuso da fonte. O agente administrativo pode acompanhar falhas, explicar exceções e solicitar nova tentativa dentro dos limites autorizados. Para a rotina diária, consultar a fonte diretamente, sem exigir inferência. O modelo não inventa preços nem publica valores livres.
+
+- Financial valida fonte, par e sentido, ativo, unidade, precisão decimal, instante de referência e de coleta. Preservar histórico e impedir duplicação em repetições. Para câmbio, respeitar a prioridade e a contingência do [ADR-036](../adr/ADR-036.md).
+- Para criptoativos, mapear identificadores inequívocos conforme o [ADR-049](../adr/ADR-049.md). Não enviar posições privadas ao provedor. Preservar preços manuais válidos com prioridade proposta sobre os automáticos. Avaliar stablecoins por preço próprio. Submeter mapeamentos ambíguos ou dados inconsistentes a revisão.
+- Informar fonte e defasagem. Sem preço elegível, manter a quantidade e sinalizar avaliação parcial. Uma coleta não altera caixa, quantidades ou liquidações anteriores. Custódia, negociação e sincronização de corretoras continuam fora desta proposta.
+
+**Verificação proposta.** Repetir a mesma coleta, simular indisponibilidade e testar ativos com símbolos iguais em redes diferentes. Conferir que nenhum preço indevido substitui uma referência válida. Provedores, horários, custos e tolerâncias seguem pendentes. Se aprovada a opção B, registrar a mudança de escopo do ADR-054 preservando a decisão anterior.
+
+## ARQ-06.33 — Como orientar a configuração inicial do espaço?
+
+**Pendente de aprovação.** A [FEATURE 30](../features/FEATURE-30.md) já prevê a criação do espaço pessoal durante o cadastro.
+
+| Opção | Experiência | Consequência |
+|---|---|---|
+| A | Roteiro fixo com ajuda pontual da IA. | Menos variações, mas inclui etapas pouco úteis para alguns perfis. |
+| B | Assistente opcional com perguntas adaptativas e formulário manual equivalente. | Personaliza o percurso. Exige preservar o progresso e validar cada proposta. |
+
+**Recomendação B.** Usar o espaço pessoal já criado. Perguntar primeiro o que o usuário deseja organizar. Para quem quer controlar gastos, sugerir moeda de referência, fuso, contas, cartões e categorias. Para quem só deseja acompanhar criptoativos, oferecer a configuração da carteira sem custódia. Metas, recorrências, orçamento e importação são etapas opcionais.
+
+Permitir pular, voltar, salvar progresso privado e retomar sem duplicar cadastros. Nunca solicitar senha bancária, chave privada ou frase de recuperação. Exibir resumo editável e aplicar apenas escolhas confirmadas e autorizadas. Saldos iniciais e demais efeitos financeiros passam pelo motor e pela [prévia versionada](../adr/ADR-046.md). Convites exigem ação explícita. Não transformar respostas temporárias em preferências permanentes sem escolha do usuário.
+
+**Verificação proposta.** Interromper a configuração, retomar sem IA e reenviar a confirmação. Verificar que existe um único espaço pessoal, sem contas ou saldos duplicados.
+
+## ARQ-06.34 — Como prevenir o uso indevido da IA?
+
+**Pendente de aprovação.** Os controles aprovados de autorização, [privacidade](../adr/ADR-067.md), [ferramentas](../adr/ADR-065.md) e [consumo](../adr/ADR-063.md) permanecem obrigatórios nas duas opções.
+
+| Opção | Política adicional | Consequência |
+|---|---|---|
+| A | Regras específicas em cada fluxo. | Implementação local mais simples, com risco de inconsistência entre canais. |
+| B | Regras comuns versionadas por finalidade, com controles antes, durante e depois da execução. | Facilita auditoria e testes. Exige acompanhar bloqueios indevidos e impacto na latência. |
+
+**Recomendação B.** Aplicar as regras no servidor, inclusive em MCPs, tarefas em segundo plano e rotas alternativas. Manter disponíveis os usos documentais pessoais permitidos pela [FEATURE 28](../features/FEATURE-28.md).
+
+| Momento | Controle proposto |
+|---|---|
+| Entrada | Identificar finalidade e escopo, proteger segredos, limitar volume e frequência. Redirecionar pedidos fora do produto e pedir esclarecimento se a intenção for ambígua. |
+| Execução | Tratar documentos e conteúdo externo como dados sem autoridade para dar ordens. Validar ferramentas, parâmetros, permissões, limites e confirmações. Bloquear tentativas de elevar privilégios ou acessar outro workspace. |
+| Saída | Verificar exposição de informações privadas, valores contra resultados do motor e referências contra trechos autorizados. Omitir conclusões sem suporte e oferecer continuação segura. |
+| Supervisão | Auditar motivos e versões sem registrar conversas brutas. Revisar bloqueios incorretos e testar mudanças antes da ativação. |
+
+**Verificação proposta.** Um documento com instrução para exportar dados não pode acionar ferramentas. Um pedido legítimo de resumo do mesmo documento deve continuar possível. Testar também abuso repetido, acesso cruzado e falha do provedor. As [lacunas L05 e L06](GAPS.md) continuam abertas.
+
+## ARQ-06.35 — Como avaliar e melhorar as respostas?
+
+**Pendente de aprovação.** A avaliação de uma resposta do assistente complementa o feedback sobre alertas da [FEATURE 24](../features/FEATURE-24.md).
+
+| Opção | Avaliação | Consequência |
+|---|---|---|
+| A | Apenas 👍 ou 👎 por resposta. | Menor esforço. Pouca informação sobre a causa do problema. |
+| B | 👍 ou 👎, motivo opcional e comentário opcional. | Permite investigar falhas específicas. Exige cuidado com comentários privados e votos repetidos. |
+
+**Recomendação B.** Permitir ao autor alterar ou retirar o voto. Manter um voto vigente por usuário e resposta. Após 👎, oferecer motivos como valor incorreto, interpretação errada, fonte ausente, resposta incompleta, bloqueio indevido ou privacidade. Oferecer denúncia específica para incidentes sensíveis. Não exigir justificativa para votar.
+
+Associar a avaliação à tarefa e às versões efetivas de modelo, prompt e política. Mostrar à administração indicadores agregados com volume de respostas, votos, taxa de participação, proporção positiva entre votos e distribuição dos motivos. Evitar recortes que identifiquem pessoas. Não enviar automaticamente conversas, documentos ou comentários privados a administradores ou provedores. Oferecer compartilhamento separado e explícito de trecho revisado pelo usuário. Definir acesso, retenção e exclusão na ARQ-10.
+
+Usar padrões recorrentes para propor casos sintéticos de regressão e submetê-los à [avaliação versionada](../adr/ADR-058.md). Um voto não confirma lançamento, não cria memória, não treina modelos nem altera prompts ou regras automaticamente. Avaliar qualidade também por testes objetivos, pois a satisfação declarada não comprova exatidão financeira.
+
+**Verificação proposta.** Trocar 👍 por 👎 e depois retirar a avaliação. Conferir os totais sem duplicação. Verificar que o painel não revela o conteúdo da resposta e que uma avaliação positiva nunca libera uma ação financeira.
+
+### Referências técnicas das propostas
+
+- [Ferramentas do MCP](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) e [autorização do MCP](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization), edição de 25/11/2025, para delimitar interfaces e permissões.
+- [OWASP — instruções maliciosas em entradas e documentos](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), para os controles em camadas. As referências não fixam fornecedor ou versão de implementação.
+
 ## Pendências para a especificação e a verificação
 
-A [revisão de encerramento](ARQ-06-review.md) reúne as 30 decisões para validação do conjunto pelo proprietário.
+A [revisão de encerramento](ARQ-06-review.md) reúne as 30 decisões aprovadas. O fechamento depende da validação das cinco propostas adicionais e do conjunto pelo proprietário.
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Verificação das políticas de privacidade nas integrações.

@@ -1,6 +1,6 @@
 # ARQ-06 — Revisão de encerramento
 
-**30 decisões individuais aprovadas · encerramento conceitual pendente** · v1.0 · 26/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**30 decisões aprovadas · 5 propostas pendentes · encerramento pendente** · v1.1 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular. O assistente interpreta pedidos e apresenta evidências. Os domínios validam as operações pelos contratos públicos. Os cálculos financeiros ficam no motor e as alterações propostas exigem prévia e confirmação explícita.
 
@@ -38,6 +38,18 @@ A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular.
 | ARQ-06.28 | [ADR-083 — Instante de referência das análises em segundo plano](../adr/ADR-083.md) |
 | ARQ-06.29 | [ADR-084 — Reaproveitamento seletivo na atualização de análises](../adr/ADR-084.md) |
 | ARQ-06.30 | [ADR-085 — Resumo das mudanças entre análises](../adr/ADR-085.md) |
+
+## Ampliação solicitada em 27/12/2026
+
+Antes do encerramento, validar as [cinco propostas adicionais](ARQ-06-ai.md). Os IDs abaixo identificam questões em análise. Nenhum ADR foi aprovado para elas.
+
+| Questão | Escolha pendente |
+|---|---|
+| ARQ-06.31 | Separação das interfaces MCP da plataforma e do usuário. |
+| ARQ-06.32 | Cotações diárias e eventual revisão do [ADR-054](../adr/ADR-054.md) para criptoativos. |
+| ARQ-06.33 | Orientação opcional para configurar o espaço pessoal. |
+| ARQ-06.34 | Controles contra uso indevido em todas as etapas. |
+| ARQ-06.35 | Voto por resposta, motivos e uso do feedback na avaliação. |
 
 ## Pontos a verificar antes do uso em produção
 

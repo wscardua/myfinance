@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.55 · 26/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.56 · 27/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -106,6 +106,8 @@
 | [Esclarecimento guiado](adr/ADR-066.md) | Interação que completa ou corrige um pedido por escolha entre opções autorizadas ou por texto livre. A confirmação financeira ocorre em uma etapa separada. |
 | [Matriz de privacidade](adr/ADR-067.md) | Política versionada que define quais dados podem ser usados, transformados ou bloqueados por tarefa, ferramenta e destino. |
 | [Referência temporária](adr/ADR-068.md) | Identificador de curta duração que o servidor associa a um recurso no escopo de um pedido, usuário, workspace, finalidade e provedor. Seu uso exige nova verificação de acesso. |
+| [MCP](architecture/ARQ-06-ai.md) | Model Context Protocol. Protocolo para disponibilizar ferramentas e contexto a aplicações de IA. A separação dos acessos administrativos e de usuário está em análise. |
+| [Guardrails](architecture/ARQ-06-ai.md) | Controles que delimitam o uso da IA, validam entradas e saídas e impedem ações fora das permissões. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |
 | RAG | Geração de uma resposta a partir de trechos autorizados, com referências à origem. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |
