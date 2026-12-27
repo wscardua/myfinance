@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.27 aprovadas · ARQ-10.28 pendente** · v1.27 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.28 aprovadas · ARQ-10.29 pendente** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -415,7 +415,7 @@ Sem um canal previamente verificado ou o código, manter a troca bloqueada. A se
 
 ## ARQ-10.28 — Como substituir ou remover o e-mail alternativo?
 
-**Pendente de aprovação.** Uma pessoa ainda controla a caixa principal, mas perdeu o acesso ao [e-mail alternativo](../adr/ADR-200.md). Deve conseguir removê-lo ou substituí-lo sem confirmar pela caixa perdida?
+Uma pessoa ainda controla a caixa principal, mas perdeu o acesso ao [e-mail alternativo](../adr/ADR-200.md). Deve conseguir removê-lo ou substituí-lo sem confirmar pela caixa perdida?
 
 Nas duas opções, exigir sessão válida, senha atual e confirmação pelo e-mail principal. Para substituição, verificar também o novo endereço alternativo antes de ativá-lo.
 
@@ -424,9 +424,24 @@ Nas duas opções, exigir sessão válida, senha atual e confirmação pelo e-ma
 | A · Exigir confirmação | Exigir também a aprovação pelo alternativo anterior. | Acrescenta uma confirmação, mas impede retirar uma caixa perdida por esse fluxo. |
 | B · Enviar aviso | Avisar o alternativo anterior sem depender da aprovação por esse canal. | Permite retirar uma caixa inacessível, mas concentra a autorização na senha e no e-mail principal. |
 
+### Decisão aprovada · [ADR-201](../adr/ADR-201.md)
+
+**Opção B.** Dispensar a confirmação pela caixa alternativa anterior. Permitir remover o alternativo sem indicar um substituto. Ao concluir a remoção ou troca, invalidar códigos de recuperação temporários enviados ao endereço retirado. Avisar o principal e o alternativo anterior sem revelar o novo endereço ou códigos. Manter o código guardado do [ADR-199](../adr/ADR-199.md) independente dessa alteração.
+
+## ARQ-10.29 — Como selecionar os dados para exportação por workspace?
+
+**Pendente de aprovação.** Uma pessoa participa de um espaço pessoal e de um familiar. Ela quer exportar apenas as movimentações do último ano de uma conta do espaço familiar. Quais opções oferecer na [FEATURE 30](../features/FEATURE-30.md)?
+
+| Opção | Conteúdo da exportação | Consequência |
+|---|---|---|
+| A · Integral por workspace | Gerar um pacote com todos os dados que o usuário pode exportar no espaço escolhido. | Simplifica a seleção, mas inclui informações além do necessário para pedidos específicos. |
+| B · Integral ou seletiva | Permitir o pacote integral ou a seleção de categorias, recursos e períodos aplicáveis dentro de um único espaço. | Reduz o volume de dados desnecessários, mas exige tratar vínculos entre registros e explicar o que foi incluído. |
+
 ### Recomendação para validação
 
-**Opção B.** Permitir remover o alternativo sem indicar um substituto. Ao concluir a remoção ou troca, invalidar códigos de recuperação temporários enviados ao endereço retirado. Avisar o principal e o alternativo anterior sem revelar o novo endereço ou códigos. Manter o código guardado do [ADR-199](../adr/ADR-199.md) independente dessa alteração.
+**Opção B.** Mostrar o workspace, os recursos e os filtros escolhidos antes da confirmação. No exemplo, incluir apenas as movimentações autorizadas da conta e do período selecionados. Não incluir automaticamente documentos vinculados nem dados de outro espaço.
+
+Em ambas as opções, validar no servidor as permissões de exportação por workspace e recurso conforme a [REV-04](REVIEW.md). A definição de quem poderá exportar, os formatos e a entrega do arquivo ainda exigem decisões próprias. A [L09](GAPS.md) permanece aberta.
 
 ## Pauta proposta
 

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.195 · 27/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.196 · 27/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-10.28 · Substituição ou remoção do e-mail alternativo](architecture/ARQ-10-security.md).
+**Próxima validação** — [ARQ-10.29 · Escopo da exportação de dados por workspace](architecture/ARQ-10-security.md).
 
-**Última aprovação** — A ARQ-10.27 aprovou o [e-mail alternativo pré-verificado para recuperação de acesso](adr/ADR-200.md). A ARQ-10.26 aprovou o [código de recuperação para troca de e-mail](adr/ADR-199.md). A ARQ-10.25 aprovou a [confirmação da troca nos dois endereços de e-mail](adr/ADR-198.md). A ARQ-10.24 aprovou os [avisos privados de mudança de senha por e-mail e no aplicativo](adr/ADR-197.md). A ARQ-10.23 aprovou a [nova sessão após troca voluntária de senha](adr/ADR-196.md). A ARQ-10.22 aprovou o [encerramento das sessões após recuperação de senha](adr/ADR-195.md). A ARQ-10.21 aprovou a [interrupção dos fluxos da sessão encerrada](adr/ADR-194.md). A ARQ-10.20 aprovou a [gestão individual e conjunta das sessões ativas](adr/ADR-193.md).
+**Última aprovação** — A ARQ-10.28 aprovou a [substituição e remoção do e-mail alternativo](adr/ADR-201.md). A ARQ-10.27 aprovou o [e-mail alternativo pré-verificado para recuperação de acesso](adr/ADR-200.md). A ARQ-10.26 aprovou o [código de recuperação para troca de e-mail](adr/ADR-199.md). A ARQ-10.25 aprovou a [confirmação da troca nos dois endereços de e-mail](adr/ADR-198.md). A ARQ-10.24 aprovou os [avisos privados de mudança de senha por e-mail e no aplicativo](adr/ADR-197.md). A ARQ-10.23 aprovou a [nova sessão após troca voluntária de senha](adr/ADR-196.md). A ARQ-10.22 aprovou o [encerramento das sessões após recuperação de senha](adr/ADR-195.md). A ARQ-10.21 aprovou a [interrupção dos fluxos da sessão encerrada](adr/ADR-194.md). A ARQ-10.20 aprovou a [gestão individual e conjunta das sessões ativas](adr/ADR-193.md).
 
 **Melhoria futura** — A ARQ-10.19 aprovou a opção B para uso futuro. O proprietário adiou o [MFA integralmente, inclusive na administração e em ações sensíveis](adr/ADR-192.md). A melhoria fica fora da V1.0, sem data de retomada.
 
@@ -39,7 +39,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Aprovada conceitualmente · 23 de 23 |
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
-| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 a ARQ-10.27 aprovadas · ARQ-10.28 pendente |
+| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 a ARQ-10.28 aprovadas · ARQ-10.29 pendente |
 | ARQ-11 — Arquitetura dos clientes | Pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
@@ -257,3 +257,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 27/12/2026 — ARQ-10.25 aprovada com a opção B. O ADR-198 preserva o e-mail atual para login e recuperação até as duas confirmações válidas da mesma solicitação. ARQ-10.26 em análise.
 - 27/12/2026 — ARQ-10.26 aprovada com a opção B. O ADR-199 permite substituir a confirmação do endereço anterior por código prévio de uso único, mantendo a senha atual e a confirmação do novo endereço. ARQ-10.27 em análise.
 - 27/12/2026 — ARQ-10.27 aprovada com a opção B. O ADR-200 prevê código temporário pelo e-mail alternativo previamente verificado quando faltarem a caixa principal e o código guardado. ARQ-10.28 em análise.
+- 27/12/2026 — ARQ-10.28 aprovada com a opção B. O ADR-201 dispensa confirmação pela caixa alternativa anterior e invalida os códigos temporários enviados a ela, preservando o código guardado. ARQ-10.29 em análise.
