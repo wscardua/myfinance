@@ -1,13 +1,13 @@
 # Lacunas transversais
 
-**15 abertas** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
 | ID | Tema | Etapa sugerida | Evidência proposta para fechamento |
 |---|---|---|---|
 | L01 | Funcionamento sem IA externa | ARQ-06 | Teste de funções determinísticas e [continuidade manual](../adr/ADR-069.md) com LLM indisponível |
-| L02 | Governança dos recursos computacionais | ARQ-09 e ARQ-12 | Teste de saturação com filas concorrentes |
+| L02 | Governança dos recursos computacionais | [ARQ-09](ARQ-09-events.md) e ARQ-12 | Teste de saturação com filas concorrentes |
 | L03 | Permissões por recurso individual | ARQ-10 | Acesso revogado também em buscas e indicadores |
 | L04 | Versionamento de configurações críticas | ARQ-06 e ARQ-08 | Rastreio de execução até as versões usadas, incluindo [mudança e reversão da estratégia de busca](../adr/ADR-143.md) com índice compatível |
 | L05 | Proteção contra instruções maliciosas contidas nos documentos processados pela IA | ARQ-08 e ARQ-10 | Testar os [guardrails](../adr/ADR-089.md) em [pares sintéticos com e sem instruções indevidas](../adr/ADR-142.md), verificando separadamente segurança e qualidade do resumo autorizado |
@@ -17,7 +17,7 @@ Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretr
 | L09 | Exportação e portabilidade dos dados dos usuários | ARQ-10 | Exportação validada por workspace |
 | L10 | Distribuição e atualização do aplicativo Electron | ARQ-11 e ARQ-12 | Atualização e recuperação do cliente |
 | L11 | Controle de versão dos modelos de IA | ARQ-06 | Inventário de revisões por execução e verificação das [exceções por tarefa](../adr/ADR-071.md) e da [vigência](../adr/ADR-072.md) em cada tentativa |
-| L12 | Indisponibilidade de dependências externas | ARQ-09 e ARQ-12 | Cenários de falha e recuperação por integração |
+| L12 | Indisponibilidade de dependências externas | [ARQ-09](ARQ-09-events.md) e ARQ-12 | Cenários de falha e recuperação por integração |
 | L13 | Testes de carga | ARQ-12 | Medições com cargas mistas |
 | L14 | Exclusão e desativação coordenada de workspaces | ARQ-10 | Verificação de arquivos, índices e memórias derivados |
 | L15 | Orçamento operacional de infraestrutura e IA | ARQ-12 | Estimativa por volume e limites de consumo |

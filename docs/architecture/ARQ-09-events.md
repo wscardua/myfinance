@@ -1,0 +1,44 @@
+# ARQ-09 — Eventos e processamento assíncrono
+
+**Em análise · ARQ-09.01 pendente** · v1.0 · 27/12/2026 · [Índice](../INDEX.md)
+
+## Ponto de partida aprovado
+
+O proprietário aprovou o [encerramento da ARQ-08](ARQ-08-review.md) e autorizou a abertura desta arquitetura em 27/12/2026.
+
+- A [ARQ-04, seções 9.8 e 9.9](ARQ-04-data.md), o [ADR-008](../adr/ADR-008.md) e o [ADR-009](../adr/ADR-009.md) estabelecem a fila persistente no PostgreSQL e o Transactional Outbox. A operação e o evento crítico são gravados na mesma transação. O dispatcher encaminha os eventos posteriormente. Pode haver reentrega. Cada consumidor deve evitar repetir o efeito de um evento já aplicado, conforme a [REV-08](REVIEW.md).
+- A [REV-01](REVIEW.md) prevê inicialmente um worker consolidado com filas lógicas para documentos, importações, IA, automações, eventos e notificações. Limitar a concorrência por fila e reservar capacidade para tarefas prioritárias. Servidor, agendador e serviço de embeddings permanecem separados. A reserva de trabalho usa transações curtas e prazo de posse da tarefa. Evitar bloqueios durante operações demoradas.
+- A [ARQ-03, seção 8.8](ARQ-03-grpc.md) preserva tarefas aceitas após a desconexão do cliente e prevê consulta, acompanhamento, cancelamento e nova tentativa. Distinguir o histórico de progresso de uma tarefa dos eventos de negócio da [ARQ-01](ARQ-01-solution.md).
+- Respeitar os contratos públicos dos oito domínios e as [REV-03 e REV-04](REVIEW.md). Revalidar no servidor o acesso ao workspace e ao recurso, inclusive nos workers. Preservar a separação entre [MCPs administrativos e do usuário](../adr/ADR-086.md). Cálculos e efeitos financeiros seguem a [ARQ-05](ARQ-05-financial.md). Propostas financeiras da IA continuam sujeitas à [confirmação do usuário](../adr/ADR-046.md).
+
+## ARQ-09.01 — Quais eventos precisam ser processados em ordem?
+
+**Pendente de aprovação.** Um lançamento é alterado e depois estornado. Um consumidor recebe primeiro o estorno e, mais tarde, a alteração ainda inédita para ele. Eliminar duplicatas não impede que ele aplique uma alteração antiga sobre o estado estornado. Enquanto isso, há eventos de outros lançamentos prontos para processamento.
+
+| Opção | Escopo da ordem | Consequência |
+|---|---|---|
+| A · Por workspace | Cada consumidor aplica em sequência os eventos do workspace que lhe dizem respeito. | Simplifica o acompanhamento da ordem, mas uma falha pode atrasar recursos independentes do mesmo workspace. |
+| B · Por recurso e consumidor | O domínio identifica a sequência de mudanças que precisam manter ordem entre si. Cada consumidor respeita essa sequência por recurso dentro do escopo autorizado. | Permite processar recursos independentes em paralelo. Exige identificar dependências, versões e lacunas. |
+
+### Recomendação para validação
+
+**Opção B.** Para mudanças de um lançamento, usar o workspace, o domínio, o tipo e o identificador do recurso para delimitar a sequência. O domínio registra a posição da mudança junto com o evento na transação de origem. O consumidor distingue a identidade do evento, usada para reconhecer reentregas, da posição na sequência, usada para evitar regressões. A ordem de chegada e o horário de recebimento não determinam a ordem de negócio.
+
+Se o consumidor precisa de cada transição, aguardar ou recuperar o antecedente necessário antes de aplicar a mudança seguinte. Se precisa apenas do estado atual, permitir a consulta ao estado autorizado no domínio de origem, sem substituir uma versão mais recente por uma anterior. Considerar apenas as dependências relevantes para aquele consumidor. Uma assinatura parcial pode omitir eventos por definição.
+
+Para uma operação indivisível que afete vários recursos, como uma transferência, preservar a atomicidade no domínio de origem e usar o evento da operação concluída. A ordem por recurso, sozinha, não garante consistência entre contas. A proposta mantém a infraestrutura aprovada e não exige um novo serviço.
+
+### Verificações propostas
+
+- Entregar alteração e estorno fora de ordem e repetir a entrega. Verificar a sequência exigida, a ausência de efeito duplicado e a preservação do estado estornado.
+- Interromper o processamento de um lançamento e verificar se outro lançamento independente no mesmo workspace continua avançando.
+- Conferir que dois consumidores do mesmo evento controlam seu progresso separadamente e que um evento fora da assinatura não causa espera indefinida.
+
+## Pauta proposta para as próximas decisões
+
+- Tratamento de lacunas, reentrega, idempotência por consumidor e recuperação de falhas.
+- Reserva de tarefas, renovação, cancelamento, tentativas, prioridades e concorrência entre filas.
+- Agendamentos, recorrências, [cotações diárias](../adr/ADR-087.md), processamento documental e [análises extensas](../adr/ADR-082.md).
+- Indicadores operacionais e verificação das [lacunas L02 e L12](GAPS.md) com a ARQ-12, incluindo saturação e indisponibilidade de dependências.
+
+Os mecanismos físicos, os limites e os testes de carga permanecem pendentes. A abertura da ARQ-09 não autoriza implementar software.

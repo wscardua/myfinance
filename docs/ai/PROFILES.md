@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · ARQ-08 aprovada conceitualmente** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.

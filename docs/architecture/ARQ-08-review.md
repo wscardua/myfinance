@@ -1,6 +1,6 @@
 # ARQ-08 — Revisão de encerramento
 
-**30 decisões aprovadas individualmente · encerramento pendente** · v1.0 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 30 decisões** · v1.1 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura documental e RAG](ARQ-08-documents.md) cobre a [gestão documental](../features/FEATURE-28.md) e a [administração dos perfis](../features/FEATURE-31.md). Documents responde pelos arquivos, pela extração e pelos índices. Intelligence coordena a recuperação e a resposta usando os contratos públicos. O servidor revalida o acesso ao workspace e aos recursos em cada etapa, inclusive nos workers. Os cálculos permanecem no motor financeiro e mudanças financeiras propostas exigem confirmação.
 
@@ -55,4 +55,4 @@ A [arquitetura documental e RAG](ARQ-08-documents.md) cobre a [gestão documenta
 
 As [lacunas L04 e L05](GAPS.md) permanecem abertas. As verificações acima ainda não foram executadas. A especificação detalhará os limites por [perfil documental](../ai/PROFILES.md), os critérios quantitativos, a retenção de gerações e os mecanismos de reindexação. Seguem pendentes as medições de qualidade, concorrência, latência e custo da [REV-09](REVIEW.md), incluindo a avaliação do BGE-M3. A escolha de índices aproximados depende de medições conforme a [ARQ-04](ARQ-04-data.md).
 
-**Validação solicitada** — Aprovar o encerramento conceitual da ARQ-08 e autorizar a abertura da ARQ-09, dedicada a eventos e processamento assíncrono. A ARQ-10 aprofundará permissões, retenção e exclusão técnica. A implementação aguarda a conclusão da arquitetura e da especificação.
+**Aprovação** — Em 27/12/2026, o proprietário aprovou o encerramento conceitual da ARQ-08 e autorizou a abertura da [ARQ-09](ARQ-09-events.md), dedicada a eventos e processamento assíncrono. A ARQ-10 aprofundará permissões, retenção e exclusão técnica. A implementação aguarda a conclusão da arquitetura e da especificação.

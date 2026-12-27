@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**30 decisões aprovadas · encerramento conceitual pendente** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -431,4 +431,4 @@ A [REV-07](REVIEW.md) exige associar cada execução às versões efetivas. Um d
 
 ## Revisão de encerramento
 
-A [revisão das 30 decisões](ARQ-08-review.md) consolida os riscos, as verificações propostas e as pendências de especificação. O encerramento conceitual da ARQ-08 e a abertura da ARQ-09 aguardam validação do proprietário.
+A [revisão das 30 decisões](ARQ-08-review.md) consolida os riscos, as verificações propostas e as pendências de especificação. Em 27/12/2026, o proprietário aprovou o encerramento conceitual da ARQ-08 e autorizou a abertura da [ARQ-09](ARQ-09-events.md).
