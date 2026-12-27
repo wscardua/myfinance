@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.65 aprovadas · ARQ-11.66 pendente** · v1.65 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.66 aprovadas · ARQ-11.67 pendente** · v1.66 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -902,16 +902,29 @@ Tanto na primeira instalação quanto na [reinstalação manual](../adr/ADR-299.
 
 ## ARQ-11.66 — Quais sistemas e arquiteturas receberão instaladores na V1.0?
 
-**Pendente de aprovação.** O [ADR-277](../adr/ADR-277.md) contempla notificações nativas em Windows, macOS e Linux. Quais pacotes devem integrar a [página de downloads](../adr/ADR-300.md) no lançamento?
+O [ADR-277](../adr/ADR-277.md) contempla notificações nativas em Windows, macOS e Linux. Quais pacotes devem integrar a [página de downloads](../adr/ADR-300.md) no lançamento?
 
 | Opção | Instaladores propostos | Consequência |
 |---|---|---|
 | A · Quatro combinações | Windows x64, macOS Intel e Apple Silicon, Linux x64. | Reduz o conjunto de testes, mas adia o instalador nativo para Windows ARM64. |
 | B · Cinco combinações | As quatro da opção A e Windows ARM64. | Amplia a cobertura nativa e exige validar mais um pacote em cada lançamento. |
 
+### Decisão aprovada · [ADR-301](../adr/ADR-301.md)
+
+**Opção B.** Incluir Windows x64 e ARM64, macOS Intel e Apple Silicon e Linux x64 na V1.0. Para cada combinação, testar instalação, desinstalação, compatibilidade dos componentes, notificações, atualização e recuperação antes da publicação. Detalhar versões mínimas dos sistemas, distribuições Linux e infraestrutura de publicação separadamente.
+
+## ARQ-11.67 — Como manter a lista de versões dos sistemas operacionais suportadas?
+
+**Pendente de aprovação.** Para as [cinco combinações aprovadas](../adr/ADR-301.md), como comunicar quais versões dos sistemas são compatíveis com cada lançamento do desktop?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Requisitos fixos na V1.0 | Definir os requisitos no lançamento e mantê-los durante toda a V1.0. | Facilita o planejamento do usuário, mas pode limitar a atualização dos componentes. |
+| B · Compatibilidade por lançamento | Publicar as versões validadas por sistema e arquitetura a cada lançamento, com aviso prévio de retirada de suporte. | Permite acompanhar mudanças de compatibilidade e exige manter os testes e a documentação em dia. |
+
 ### Recomendação para validação
 
-**Opção B.** Incluir Windows ARM64 no escopo de validação desde a V1.0. Para cada combinação, testar instalação, notificações, atualização e recuperação antes da publicação. Detalhar versões mínimas dos sistemas, distribuições Linux e infraestrutura de publicação separadamente.
+**Opção B.** Exibir os requisitos na página de downloads e avisar os usuários afetados antes de retirar o suporte. Evitar oferecer um pacote incompatível como atualização. Definir as versões mínimas e distribuições Linux após validar os componentes. A [versão mínima do aplicativo](../adr/ADR-298.md) continua sob controle do servidor.
 
 ## Pauta proposta
 
