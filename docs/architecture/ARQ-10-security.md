@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.26 aprovadas · ARQ-10.27 pendente** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.27 aprovadas · ARQ-10.28 pendente** · v1.27 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -400,18 +400,33 @@ O [NIST SP 800-63B-4, seção 4.2.1.1](https://pages.nist.gov/800-63-4/sp800-63b
 
 ## ARQ-10.27 — Como proceder sem o código e sem acesso ao e-mail anterior?
 
-**Pendente de aprovação.** A pessoa sabe a senha atual, mas perdeu o [código de recuperação](../adr/ADR-199.md) e a empresa desativou sua caixa de entrada. Que alternativa oferecer na V1.0?
+A pessoa sabe a senha atual, mas perdeu o [código de recuperação](../adr/ADR-199.md) e a empresa desativou sua caixa de entrada. Que alternativa oferecer na V1.0?
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Manter os caminhos aprovados | Exigir acesso ao endereço anterior ou o código guardado previamente. | Reduz o número de canais de recuperação, mas pode impedir a mudança de endereço definitivamente. |
 | B · E-mail alternativo pré-verificado | Permitir cadastrar antecipadamente um endereço de recuperação opcional. Enviar a ele uma confirmação temporária quando faltar o código guardado. | Oferece outra saída, mas uma caixa alternativa desatualizada ou comprometida também representa risco. |
 
+### Decisão aprovada · [ADR-200](../adr/ADR-200.md)
+
+**Opção B.** Exigir controle do endereço principal e confirmação do alternativo durante o cadastro prévio. Para trocar o e-mail de acesso, exigir sessão válida, senha atual, código temporário enviado ao canal alternativo previamente verificado e confirmação do novo endereço. Limitar as tentativas, confirmar a conclusão ao usuário e avisar o endereço anterior.
+
+Sem um canal previamente verificado ou o código, manter a troca bloqueada. A senha e um novo e-mail informado durante a solicitação são insuficientes. O [NIST SP 800-63B-4, seção 4.2.1.2](https://pages.nist.gov/800-63-4/sp800-63b.html) descreve códigos temporários enviados a endereços de recuperação. A aplicação desse mecanismo à troca de e-mail é uma decisão do produto.
+
+## ARQ-10.28 — Como substituir ou remover o e-mail alternativo?
+
+**Pendente de aprovação.** Uma pessoa ainda controla a caixa principal, mas perdeu o acesso ao [e-mail alternativo](../adr/ADR-200.md). Deve conseguir removê-lo ou substituí-lo sem confirmar pela caixa perdida?
+
+Nas duas opções, exigir sessão válida, senha atual e confirmação pelo e-mail principal. Para substituição, verificar também o novo endereço alternativo antes de ativá-lo.
+
+| Opção | Papel do alternativo anterior | Consequência |
+|---|---|---|
+| A · Exigir confirmação | Exigir também a aprovação pelo alternativo anterior. | Acrescenta uma confirmação, mas impede retirar uma caixa perdida por esse fluxo. |
+| B · Enviar aviso | Avisar o alternativo anterior sem depender da aprovação por esse canal. | Permite retirar uma caixa inacessível, mas concentra a autorização na senha e no e-mail principal. |
+
 ### Recomendação para validação
 
-**Opção B.** Exigir controle do endereço principal e confirmação do alternativo durante o cadastro prévio. Para trocar o e-mail de acesso, exigir sessão válida, senha atual, confirmação temporária pelo canal alternativo e confirmação do novo endereço. Limitar as tentativas e avisar o endereço anterior.
-
-Sem um canal previamente verificado ou o código, manter a troca bloqueada. A senha e um novo e-mail informado durante a solicitação são insuficientes. O [NIST SP 800-63B-4, seção 4.2.1.2](https://pages.nist.gov/800-63-4/sp800-63b.html) descreve códigos temporários enviados a endereços de recuperação. A aplicação desse mecanismo à troca de e-mail é uma proposta do produto.
+**Opção B.** Permitir remover o alternativo sem indicar um substituto. Ao concluir a remoção ou troca, invalidar códigos de recuperação temporários enviados ao endereço retirado. Avisar o principal e o alternativo anterior sem revelar o novo endereço ou códigos. Manter o código guardado do [ADR-199](../adr/ADR-199.md) independente dessa alteração.
 
 ## Pauta proposta
 

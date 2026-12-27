@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**199 ADRs consolidados** · v1.191 · 27/12/2026 · [Índice](../INDEX.md)
+**200 ADRs consolidados** · v1.192 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.26. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.27. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -203,3 +203,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-197 — Avisos privados após alteração ou recuperação de senha](ADR-197.md) · ARQ-10.24
 - [ADR-198 — Confirmação da troca nos dois endereços de e-mail](ADR-198.md) · ARQ-10.25
 - [ADR-199 — Código de recuperação para substituir a confirmação do e-mail anterior](ADR-199.md) · ARQ-10.26
+- [ADR-200 — E-mail alternativo pré-verificado para recuperação de acesso](ADR-200.md) · ARQ-10.27
