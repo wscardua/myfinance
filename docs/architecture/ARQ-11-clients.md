@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.16 aprovadas · ARQ-11.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.17 aprovadas · ARQ-11.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -249,16 +249,29 @@ O usuário escolheu [salvar na origem e trocar](../adr/ADR-250.md). A conexão c
 
 ## ARQ-11.17 — Como verificar um salvamento pendente ao reabrir o desktop?
 
-**Pendente de aprovação.** O usuário fecha o aplicativo antes de recuperar a conexão. Ao reabrir, quer saber se a despesa foi registrada. Como preservar a possibilidade de [verificar o resultado](../adr/ADR-251.md) sem armazenar a despesa no dispositivo?
+O usuário fecha o aplicativo antes de recuperar a conexão. Ao reabrir, quer saber se a despesa foi registrada. Como preservar a possibilidade de [verificar o resultado](../adr/ADR-251.md) sem armazenar a despesa no dispositivo?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Verificação limitada à sessão | Manter a referência apenas em memória. Após reiniciar, o usuário confere os lançamentos no espaço de origem. | Evita persistência local, mas dificulta distinguir duas despesas semelhantes. |
 | B · Referência local temporária | Guardar no dispositivo apenas a referência técnica da operação pendente e o vínculo mínimo com usuário e espaço. Após autenticação e autorização, consultar o resultado original. | Permite verificar a operação exata, mas exige proteger, isolar e remover as referências locais. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-252](../adr/ADR-252.md)
 
 **Opção B.** No mesmo dispositivo, preservar apenas a referência necessária para consultar a operação, sem valores, descrições, credenciais ou campos do formulário. Restringir a recuperação ao usuário original autorizado no workspace de origem. Remover a referência após resultado conclusivo ou expiração. Não reenviar a gravação nem retomar automaticamente uma troca de espaço de uma sessão anterior. A duração e a proteção do armazenamento ficam para especificação.
+
+## ARQ-11.18 — O que fazer com as referências pendentes ao sair da conta?
+
+**Pendente de aprovação.** O usuário escolhe “Sair” em um computador compartilhado enquanto há um salvamento sem confirmação. Diferentemente de apenas [fechar o aplicativo](../adr/ADR-252.md), essa ação encerra a sessão. Em ambas as opções, [interromper as consultas da sessão encerrada](../adr/ADR-194.md) e preservar a operação no servidor.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Preservar até expirar | Manter a referência protegida para consulta após novo acesso autorizado da mesma conta. | Facilita a conferência posterior, mas deixa um vínculo local após a saída explícita. |
+| B · Apagar ao sair | Avisar sobre a pendência e remover as referências locais da conta ao sair, mesmo sem conexão. | Reduz os dados deixados no dispositivo, mas o usuário terá de conferir os lançamentos na origem ao voltar. |
+
+### Recomendação para validação
+
+**Opção B.** Informar que a despesa pode ter sido registrada e orientar a conferência antes de lançá-la novamente. Permitir sair sem esperar pela conexão. Apagar somente as referências da conta que saiu. A saída não cancela nem reenvia a gravação.
 
 ## Pauta proposta
 

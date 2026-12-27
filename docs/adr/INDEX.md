@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**251 ADRs consolidados** · v1.243 · 27/12/2026 · [Índice](../INDEX.md)
+**252 ADRs consolidados** · v1.244 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -255,3 +255,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-249 — Continuidade da seção autorizada ao trocar de workspace](ADR-249.md) · ARQ-11.14
 - [ADR-250 — Alterações não salvas ao trocar de workspace](ADR-250.md) · ARQ-11.15
 - [ADR-251 — Verificação automática de salvamento após reconexão](ADR-251.md) · ARQ-11.16
+- [ADR-252 — Verificação de salvamentos pendentes ao reabrir o desktop](ADR-252.md) · ARQ-11.17
