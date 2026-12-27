@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.49 aprovadas · ARQ-10.50 pendente** · v1.49 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.50 aprovadas · ARQ-10.51 pendente** · v1.50 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -731,20 +731,33 @@ O solicitante recebeu o [aviso de confirmação final](../adr/ADR-221.md) e volt
 
 ### Decisão aprovada · [ADR-222](../adr/ADR-222.md)
 
-**Opção B.** Contar o prazo a partir da disponibilização da confirmação final. Informar o vencimento no aviso e na tela de confirmação. Conferir a validade no servidor, inclusive para uma tela já aberta. Ao vencer, manter a conta ativa e preservar transferências concluídas e exclusões definitivas já confirmadas. Encerrar automaticamente apenas o pedido sem confirmação e exigir nova solicitação para excluir a conta. A duração do prazo fica para a ARQ-10.50.
+**Opção B.** Contar o prazo a partir da disponibilização da confirmação final. Informar o vencimento no aviso e na tela de confirmação. Conferir a validade no servidor, inclusive para uma tela já aberta. Ao vencer, manter a conta ativa e preservar transferências concluídas e exclusões definitivas já confirmadas. Encerrar automaticamente apenas o pedido sem confirmação e exigir nova solicitação para excluir a conta. A ARQ-10.50 definiu a duração no [ADR-223](../adr/ADR-223.md).
 
 ## ARQ-10.50 — Qual deve ser o prazo para confirmar a exclusão da conta?
 
-**Pendente de aprovação.** A confirmação final ficou disponível na sexta-feira à tarde. O solicitante só volta à plataforma na segunda-feira à noite. Qual prazo adotar a partir do instante definido no [ADR-222](../adr/ADR-222.md)?
+A confirmação final ficou disponível na sexta-feira à tarde. O solicitante só volta à plataforma na segunda-feira à noite. Qual prazo adotar a partir do instante definido no [ADR-222](../adr/ADR-222.md)?
 
 | Opção | Prazo corrido | Consequência |
 |---|---|---|
 | A · 72 horas | Três dias | Encerra pedidos sem resposta mais cedo, mas no exemplo o usuário precisaria iniciar outro pedido. |
 | B · 168 horas | Sete dias | Permite retornar no mesmo dia da semana seguinte antes do horário limite, mas mantém o pedido pendente por mais quatro dias. |
 
+### Decisão aprovada · [ADR-223](../adr/ADR-223.md)
+
+**Opção B.** Contar sete dias corridos (168 horas) desde a disponibilização da confirmação final. A entrega ou leitura do aviso não altera o vencimento. Se a confirmação ficar disponível na sexta-feira às 15h, em um fuso sem mudança de horário, o pedido vence na sexta-feira seguinte às 15h. O vencimento mantém a conta ativa.
+
+## ARQ-10.51 — Quem pode ler um trecho compartilhado no feedback da IA?
+
+**Pendente de aprovação.** Após avaliar uma resposta com 👎, o usuário revisa um trecho e escolhe compartilhá-lo explicitamente para investigação. Pelo [ADR-090](../adr/ADR-090.md), o voto sozinho não compartilha conteúdo privado. Quem pode consultar o trecho enviado?
+
+| Opção | Acesso | Consequência |
+|---|---|---|
+| A · Equipe de revisão | Permitir a leitura a todos os revisores autorizados para aquela fila. | Agiliza a triagem, mas expõe o trecho a pessoas que talvez não participem da investigação. |
+| B · Responsável pelo caso | Exibir apenas dados mínimos na fila e liberar o trecho ao revisor autorizado designado para o caso. | Restringe a exposição, mas exige atribuir o caso e atualizar permissões nas trocas de responsável. |
+
 ### Recomendação para validação
 
-**Opção B.** Propor sete dias corridos para acomodar quem consulta a plataforma semanalmente. Se a confirmação ficar disponível na sexta-feira às 15h, em um fuso sem mudança de horário, o pedido vence na sexta-feira seguinte às 15h. O vencimento mantém a conta ativa.
+**Opção B.** Revalidar no servidor a autorização e a atribuição vigente a cada consulta. Registrar o acesso sem copiar o trecho para a auditoria. Ao trocar o responsável, encerrar o acesso anterior. Limitar a leitura ao trecho compartilhado, sem abrir a conversa completa, documentos ou outros recursos do workspace. Manter os [indicadores administrativos](../features/FEATURE-31.md) agregados. Retenção e exclusão do trecho ficam para decisões próprias.
 
 ## Pauta proposta
 

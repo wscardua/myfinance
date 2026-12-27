@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.52 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.53 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -57,7 +57,7 @@
 - [Exclusão guiada da conta](../adr/ADR-219.md). Listar os espaços compartilhados do proprietário, inclusive inativos. Permitir transferir cada espaço mediante aceite, confirmar separadamente sua exclusão ou cancelar o pedido da conta. Revalidar as titularidades no servidor antes de concluir. Bloquear a conclusão enquanto houver pendências e preservar a privacidade dos recursos.
 - [Ao cancelar a exclusão da conta](../adr/ADR-220.md), mostrar previamente e invalidar apenas os convites de transferência ainda pendentes daquele pedido. Preservar convites independentes e decisões já efetivadas. Em caso de concorrência, prevalece a primeira operação efetivada no servidor.
 - [Confirmação final da exclusão da conta](../adr/ADR-221.md). Avisar o solicitante após resolver as pendências. Mostrar as transferências concluídas, espaços excluídos e dados a eliminar ou reter. Permitir confirmar ou cancelar. Revalidar o pedido e as titularidades no servidor e voltar ao fluxo guiado se surgir nova pendência.
-- [Vencimento do pedido de exclusão da conta](../adr/ADR-222.md). Contar o prazo desde a disponibilização da confirmação final. Exibir o vencimento no aviso e na tela e validá-lo no servidor. Ao vencer, encerrar apenas o pedido, manter a conta ativa e preservar ações concluídas. Exigir nova solicitação para excluir a conta.
+- [Vencimento do pedido de exclusão da conta](../adr/ADR-222.md). Contar [sete dias corridos (168 horas)](../adr/ADR-223.md) desde a disponibilização da confirmação final. Exibir o vencimento no aviso e na tela e validá-lo no servidor. Ao vencer, encerrar apenas o pedido, manter a conta ativa e preservar ações concluídas. Exigir nova solicitação para excluir a conta.
 
 **Papéis inicialmente considerados**
 
