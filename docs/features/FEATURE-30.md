@@ -1,9 +1,10 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.96 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.97 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
+- [Escolher o formato regional](../adr/ADR-282.md) entre Brasil (padrão) e Estados Unidos, com exemplos antes da alteração. Preservar idioma, moedas, precisão, fuso financeiro e formatos de exportação.
 - Autenticação.
 - [Troca de e-mail de acesso](../adr/ADR-198.md) com sessão válida, senha atual e confirmações separadas no endereço atual e no novo. Preservar o endereço anterior para login e recuperação enquanto houver pendência ou se a solicitação expirar ou for cancelada.
 - [Código de recuperação de uso único](../adr/ADR-199.md) emitido após verificação do e-mail cadastrado. Em caso de perda da caixa anterior, exigir a senha atual, o código e a confirmação do novo endereço. Limitar tentativas, invalidar o código usado, fornecer um substituto e avisar o endereço anterior sem incluir códigos.

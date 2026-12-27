@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.46 aprovadas · ARQ-11.47 pendente** · v1.46 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.47 aprovadas · ARQ-11.48 pendente** · v1.47 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -651,16 +651,29 @@ A [L08](GAPS.md) trata de idioma e formatação regional. Para o desktop e o por
 
 ## ARQ-11.47 — Como escolher o formato regional na V1.0?
 
-**Pendente de aprovação.** Uma pessoa usa o MyFinance em português brasileiro e trabalha com planilhas no formato dos Estados Unidos. Como apresentar datas e números no desktop e no portal? Nas duas opções, o [idioma da interface](../adr/ADR-281.md) continua em português brasileiro.
+Uma pessoa usa o MyFinance em português brasileiro e trabalha com planilhas no formato dos Estados Unidos. Como apresentar datas e números no desktop e no portal? Nas duas opções, o [idioma da interface](../adr/ADR-281.md) continua em português brasileiro.
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Formato brasileiro fixo | Usar 27/12/2026 e 1.234,56 em ambos os clientes. | Simplifica a conferência e os testes, mas exige adaptar a leitura ao comparar dados com outras convenções. |
 | B · Formato regional selecionável | Começar no formato brasileiro e permitir escolher o formato dos Estados Unidos, com 12/27/2026 e 1,234.56. | Facilita comparar dados com planilhas externas, mas exige prevenir ambiguidades de datas e separadores. |
 
+### Decisão aprovada · [ADR-282](../adr/ADR-282.md)
+
+**Opção B.** Oferecer Brasil e Estados Unidos no desktop e no portal. Mostrar exemplos de data e número antes da escolha. Manter o padrão brasileiro até uma alteração explícita. Limitar a preferência à apresentação, preservando o idioma, as moedas, a precisão decimal, o fuso financeiro e os [formatos de exportação](../adr/ADR-206.md). A interpretação de entradas digitadas ou importadas fica para decisão própria.
+
+## ARQ-11.48 — Como interpretar números digitados ou colados com separadores ambíguos?
+
+**Pendente de aprovação.** O usuário cola `1.234` em um campo de quantidade de BTC. No formato brasileiro, isso representa 1 234 BTC. No formato dos Estados Unidos, representa um inteiro e 234 milésimos de BTC. As duas leituras podem respeitar a [escala do ativo](../adr/ADR-051.md).
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Usar o formato escolhido | Interpretar conforme o [formato regional ativo](../adr/ADR-282.md), indicar a convenção e rejeitar entradas incompatíveis. | Agiliza o preenchimento, mas um valor colado de outra região pode ser válido e ter significado diferente. |
+| B · Esclarecer ambiguidades | Se as duas convenções produzirem valores válidos e diferentes, exibir ambas as leituras e exigir uma escolha antes de salvar. | Evita assumir uma quantidade incorreta, mas adiciona uma ação em entradas ambíguas. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar exemplos de data e número antes da escolha. Manter o padrão brasileiro até uma alteração explícita. Limitar a preferência à apresentação, preservando o idioma, as moedas, o fuso financeiro e os [formatos de exportação](../adr/ADR-206.md). A interpretação de entradas digitadas ou importadas fica para decisão própria.
+**Opção B.** Mostrar as duas leituras na convenção de exibição do usuário, com a unidade e sem pré-seleção. Manter a gravação bloqueada até a escolha. Rejeitar entradas inválidas nos dois formatos e preservar a [validação decimal no servidor](../adr/ADR-037.md). A proposta trata de números digitados ou colados em campos individuais. Datas e importação de arquivos ficam para decisões próprias.
 
 ## Pauta proposta
 

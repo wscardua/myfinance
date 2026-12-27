@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**281 ADRs consolidados** · v1.273 · 27/12/2026 · [Índice](../INDEX.md)
+**282 ADRs consolidados** · v1.274 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -285,3 +285,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-279 — Privacidade ao reabrir a janela pela bandeja ou barra de menus](ADR-279.md) · ARQ-11.44
 - [ADR-280 — Privacidade ao restaurar uma janela minimizada](ADR-280.md) · ARQ-11.45
 - [ADR-281 — Internacionalização do desktop e do portal administrativo](ADR-281.md) · ARQ-11.46
+- [ADR-282 — Formato regional selecionável na V1.0](ADR-282.md) · ARQ-11.47
