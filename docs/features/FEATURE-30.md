@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.92 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.93 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -28,6 +28,7 @@
 - [Revisar apenas a proposta selecionada](../adr/ADR-275.md) com a privacidade ativa. Permitir cancelar sem revelar detalhes. Exigir a prévia completa e atual aberta para confirmar e nova confirmação se os efeitos mudarem.
 - [Ver alerta](../adr/ADR-276.md) com a privacidade ativa. Informar apenas a prioridade do alerta financeiro, inclusive para leitores de tela. Revalidar o acesso antes de exibir detalhes e ocultá-los ao fechar. Manter os avisos de segurança independentes.
 - [Ativar notificações nativas](../adr/ADR-277.md) por usuário e dispositivo, desativadas por padrão. Ao abrir o aplicativo pelo aviso genérico, revalidar a sessão e as permissões antes de consultar o alerta.
+- [Continuar executando em segundo plano ao fechar a janela](../adr/ADR-278.md) somente por escolha local, independente das notificações. Encerrar por padrão e sempre que faltar controle acessível para abrir e encerrar o aplicativo.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [A cada troca de workspace](../adr/ADR-267.md), ocultar os valores antes de exibir ou anunciar o destino. Ao cancelar a troca, manter a visibilidade da origem.
 - [Mostrar valores neste formulário](../adr/ADR-268.md) sem alterar a ocultação global. Proteger também a leitura por tecnologias assistivas e encerrar a exibição local ao fechar o formulário.

@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.42 aprovadas · ARQ-11.43 pendente** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.43 aprovadas · ARQ-11.44 pendente** · v1.43 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -599,16 +599,29 @@ O usuário minimiza o aplicativo e recebe um alerta de vencimento. Além do [avi
 
 ## ARQ-11.43 — O que deve acontecer ao fechar a janela principal do desktop?
 
-**Pendente de aprovação.** O usuário quer liberar espaço na tela e continuar recebendo [notificações nativas](../adr/ADR-277.md). Minimizar já mantém o aplicativo em execução. Como tratar o botão de fechar a janela principal?
+O usuário quer liberar espaço na tela e continuar recebendo [notificações nativas](../adr/ADR-277.md). Minimizar já mantém o aplicativo em execução. Como tratar o botão de fechar a janela principal?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Sempre encerrar | Fechar a janela encerra o aplicativo. Para continuar recebendo avisos nativos, o usuário precisa minimizar. | Simplifica o encerramento, mas um clique em fechar interrompe os avisos. |
 | B · Permitir execução em segundo plano | Encerrar por padrão e oferecer uma preferência local para continuar em execução ao fechar a janela. | Mantém os avisos para quem escolher essa opção, mas consome recursos e exige indicar que o aplicativo continua ativo. |
 
+### Decisão aprovada · [ADR-278](../adr/ADR-278.md)
+
+**Opção B.** Encerrar o aplicativo por padrão ao fechar a janela. Oferecer a preferência local “Continuar executando em segundo plano ao fechar a janela”, inicialmente desativada, somente onde houver um controle acessível na bandeja ou barra de menus para “Abrir MyFinance” e “Encerrar aplicativo”. Sem esse controle, manter o encerramento padrão. Explicar a diferença entre fechar a janela e encerrar o aplicativo. Respeitar a validade da sessão e as preferências de notificação. Ativar notificações não ativa a execução em segundo plano.
+
+## ARQ-11.44 — Como proteger os valores ao reabrir a janela pelo ícone do aplicativo?
+
+**Pendente de aprovação.** O usuário deixou os saldos visíveis, fechou a janela e manteve o [desktop em segundo plano](../adr/ADR-278.md). Durante uma reunião, escolhe “Abrir MyFinance”. A sessão continua válida. Como apresentar as consultas financeiras?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Preservar a escolha | Manter a visibilidade anterior se a sessão e o workspace continuarem os mesmos. | Facilita retomar o trabalho, mas pode expor saldos em outro ambiente. |
+| B · Ocultar ao reabrir a janela | Restaurar a ocultação antes da primeira exibição ou anúncio acessível, mesmo com o processo ainda em execução. | Evita exposição acidental, mas exige acionar “Mostrar valores” para voltar a ver os montantes. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer a preferência somente onde houver um controle acessível na bandeja ou barra de menus para “Abrir MyFinance” e “Encerrar aplicativo”. Sem esse controle, manter o encerramento padrão. Explicar a diferença entre fechar a janela e encerrar o aplicativo. Respeitar a validade da sessão e as preferências de notificação. Ativar notificações não ativa a execução em segundo plano.
+**Opção B.** Aplicar às consultas a mesma proteção da [abertura do aplicativo](../adr/ADR-266.md). Se a sessão tiver expirado, exigir autenticação antes de consultar dados. A questão abrange a reabertura após fechar a janela e manter o processo ativo. Restaurar uma janela apenas minimizada fica fora desta decisão.
 
 ## Pauta proposta
 
