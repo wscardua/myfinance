@@ -1,6 +1,6 @@
 # FEATURE 21 — CLASSIFICAÇÃO INTELIGENTE
 
-**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -11,6 +11,6 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Identificação de categorias inexistentes.
 - [Confiança por tipo de sugestão](../adr/ADR-092.md) com evidências distintas e atenção às correções e ao contexto. Oferecer [sugestões de categoria](../adr/ADR-091.md) com evidência suficiente e autorizada, permitindo consultar o motivo, corrigir ou descartar o padrão. A escolha para um item não autoriza aplicação em lote.
 - Revisão de incertezas.
-- Aprendizado contínuo.
+- Aprendizado contínuo com [reavaliação por eventos e validade temporal](../adr/ADR-093.md). Suspender a sugestão enquanto a validade do padrão estiver incerta.
 
 [Catálogo](INDEX.md)

@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 e ARQ-07.02 aprovadas · ARQ-07.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.03 aprovadas · ARQ-07.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -56,18 +56,33 @@ Os mínimos e as janelas de tempo ficam para especificação e validação com c
 
 ## ARQ-07.03 — Quando reavaliar um padrão inferido?
 
-**Pendente de aprovação.** O [ADR-092](../adr/ADR-092.md) define os fatores de confiança. Falta decidir quando recalculá-los. Nas duas opções, verificar o acesso atual antes de usar ou explicar o padrão, respeitar descartes e omitir sugestões sem evidência válida.
+O [ADR-092](../adr/ADR-092.md) define os fatores de confiança. Nas duas opções, verificar o acesso atual antes de usar ou explicar o padrão, respeitar descartes e omitir sugestões sem evidência válida.
 
 | Opção | Momento da reavaliação | Consequência |
 |---|---|---|
 | A · Sob demanda | Recalcular a confiança quando o assistente precisar do padrão. | Evita trabalho para padrões sem uso, mas pode aumentar a espera em consultas frequentes. |
 | B · Por mudança e validade | Sinalizar padrões afetados por mudanças e reavaliar quando necessário ou quando a validade expirar. Conferir a situação antes de cada uso. | Pode reduzir cálculos repetidos. Exige rastrear dependências e impedir o uso de resultados desatualizados. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-093](../adr/ADR-093.md)
 
-**Opção B.** Marcar o padrão para revisão quando houver novas evidências relevantes, correções, exclusões ou alteração dos critérios. Considerar também a passagem do tempo, mesmo sem novos registros. Antes de sugerir, verificar versões, validade e permissões atuais. Se não for possível demonstrar que o padrão continua válido, recalcular com as fontes autorizadas ou omitir a sugestão. Uma reavaliação não reativa padrões descartados nem altera preferências confirmadas.
+**Opção B.** Marcar o padrão para revisão quando houver novas evidências relevantes, correções, exclusões ou alteração dos critérios. Reavaliar ao expirar a validade, mesmo sem novos registros. Bloquear imediatamente o uso de evidências e resultados derivados cujo acesso foi revogado. Antes de sugerir, verificar versões, validade e permissões atuais. Se não for possível demonstrar que o padrão continua válido, recalcular com as fontes autorizadas ou omitir a sugestão. Uma reavaliação não reativa padrões descartados nem altera preferências confirmadas.
 
 Por exemplo, se uma compra foi importada em duplicidade e depois corrigida, reavaliar os padrões que usaram essa operação antes da próxima sugestão. Os critérios de validade por tarefa, os prazos e os mecanismos de atualização ficam para especificação.
+
+## ARQ-07.04 — Por quanto tempo uma instrução temporária deve valer?
+
+**Pendente de aprovação.** Uma [escolha pontual](../adr/ADR-077.md) preserva a preferência permanente. A questão é se o usuário pode estender uma orientação de apresentação a vários pedidos na mesma conversa sem alterar o perfil.
+
+| Opção | Duração | Consequência |
+|---|---|---|
+| A · Somente o pedido | Encerrar toda orientação temporária ao concluir o pedido. | Limita a influência sobre respostas seguintes, mas exige repetir a orientação em cada consulta. |
+| B · Pedido ou conversa por escolha explícita | Aplicar ao pedido por padrão. Estender à conversa atual apenas quando o usuário pedir. | Evita repetições. Exige indicar o escopo ativo, permitir revogação e separar conversas e workspaces. |
+
+### Recomendação para validação
+
+**Opção B.** Se o usuário pedir “Nesta conversa, responda de forma resumida”, manter essa orientação de apresentação para os pedidos seguintes do mesmo usuário, conversa e workspace. Permitir consultar e remover a orientação. Uma exceção como “Explique esta resposta em detalhes” vale para o pedido atual. Em outra conversa ou workspace, voltar às preferências aplicáveis. Salvar uma preferência permanente exige escolha explícita.
+
+O alcance proposto limita-se à apresentação. Cada pedido continua sujeito às permissões atuais, aos [guardrails](../adr/ADR-089.md) e à [validade das referências por pedido](../adr/ADR-068.md). A orientação não transfere escolhas de conta, cartão, autorização ou confirmação financeira entre pedidos. O encerramento técnico e a retenção das conversas permanecem para especificação.
 
 ## Pauta proposta para as próximas decisões
 
