@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.63 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.64 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -25,6 +25,7 @@
 - Na [navegação do desktop](../adr/ADR-245.md), manter o workspace ativo visível no cabeçalho e exibir na barra lateral esquerda recolhível os destinos permitidos [agrupados por tarefa](../adr/ADR-246.md). Revalidar a autorização no servidor.
 - Permitir [expandir grupos de forma independente](../adr/ADR-247.md), inclusive pelo teclado. Manter atalhos e rodapé visíveis durante a rolagem central e indicar o grupo da tela ativa mesmo quando recolhido.
 - [Guardar no dispositivo o estado da barra e de cada grupo](../adr/ADR-248.md) por usuário e workspace. Restaurar após autenticação e validação do espaço, respeitando as permissões atuais e sem armazenar dados financeiros.
+- [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
 - Espaços individuais e compartilhados.

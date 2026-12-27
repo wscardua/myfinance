@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.13 aprovadas · ARQ-11.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.14 aprovadas · ARQ-11.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -210,16 +210,29 @@ Uma pessoa deixa Financeiro e Planejamento abertos no espaço familiar. Em outro
 
 ## ARQ-11.14 — Qual tela abrir ao trocar de workspace no desktop?
 
-**Pendente de aprovação.** Uma pessoa consulta os cartões do espaço pessoal e muda para o familiar. A [barra lateral](../adr/ADR-248.md) já reflete as permissões do novo espaço. Qual tela exibir?
+Uma pessoa consulta os cartões do espaço pessoal e muda para o familiar. A [barra lateral](../adr/ADR-248.md) já reflete as permissões do novo espaço. Qual tela exibir?
 
 | Opção | Destino | Consequência |
 |---|---|---|
 | A · Dashboard | Abrir a visão inicial autorizada do novo workspace em toda troca. | Torna a mudança previsível, mas exige navegar novamente até Cartões. |
 | B · Mesma seção quando permitida | Abrir a tela inicial da seção atual no novo espaço quando autorizada. Caso contrário, voltar à visão inicial permitida. | Facilita repetir tarefas entre espaços, mas exige separar a seção dos dados e seleções anteriores. |
 
+### Decisão aprovada · [ADR-249](../adr/ADR-249.md)
+
+**Opção B.** Abrir a tela inicial da mesma funcionalidade quando autorizada no destino. Caso contrário, abrir o dashboard autorizado ou a visão inicial permitida. Restaurar o menu do novo workspace. No exemplo, abrir a lista de cartões do espaço familiar se o usuário tiver acesso. Manter somente a seção, sem transportar o cartão selecionado, filtros ou dados do espaço pessoal. Limpar o conteúdo anterior, ignorar respostas atrasadas e revalidar no servidor o acesso ao novo workspace e aos recursos. Manter o espaço ativo visível no cabeçalho. O tratamento de alterações não salvas fica para decisão própria.
+
+## ARQ-11.15 — Como tratar alterações não salvas ao trocar de workspace?
+
+**Pendente de aprovação.** O usuário está cadastrando uma despesa no espaço pessoal e seleciona o espaço familiar antes de salvar. Como evitar a perda do preenchimento ou o registro no espaço errado?
+
+| Opção | Ações no aviso | Consequência |
+|---|---|---|
+| A · Duas ações | Continuar editando ou descartar as alterações e trocar. | Mantém o aviso simples, mas exige voltar ao formulário para salvar e solicitar a troca novamente. |
+| B · Salvar na origem e trocar | Além das duas ações, permitir salvar no espaço de origem e prosseguir após a confirmação do servidor. | Evita repetir a navegação, mas exige identificar a origem com clareza e tratar falhas de salvamento. |
+
 ### Recomendação para validação
 
-**Opção B.** No exemplo, abrir a lista de cartões do espaço familiar se o usuário tiver acesso. Manter somente a seção, sem transportar o cartão selecionado, filtros ou dados do espaço pessoal. Limpar o conteúdo anterior, ignorar respostas atrasadas e revalidar no servidor o acesso ao novo workspace e aos recursos. Manter o espaço ativo visível no cabeçalho. O tratamento de alterações não salvas fica para decisão própria.
+**Opção B.** Identificar os dois espaços no aviso. Oferecer “Salvar no espaço pessoal e trocar”, “Descartar e trocar” e “Continuar editando”. Só oferecer salvamento quando o fluxo permitir, preservando validações, permissões e a [confirmação de propostas da IA](../adr/ADR-046.md). Se houver erro ou resultado incerto, suspender a troca e preservar o preenchimento enquanto houver autorização. Nunca transferir os campos para o destino. Ao prosseguir, aplicar o [ADR-249](../adr/ADR-249.md).
 
 ## Pauta proposta
 
