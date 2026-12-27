@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.41 aprovadas · ARQ-11.42 pendente** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.42 aprovadas · ARQ-11.43 pendente** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -586,16 +586,29 @@ A decisão abrange os avisos dentro do aplicativo. Preservar as regras de geraç
 
 ## ARQ-11.42 — Oferecer notificações financeiras do sistema operacional na V1.0?
 
-**Pendente de aprovação.** O usuário minimiza o aplicativo e recebe um alerta de vencimento. Além do [aviso dentro do desktop](../adr/ADR-276.md), devemos permitir uma notificação do sistema operacional?
+O usuário minimiza o aplicativo e recebe um alerta de vencimento. Além do [aviso dentro do desktop](../adr/ADR-276.md), devemos permitir uma notificação do sistema operacional?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Sem notificações nativas | Manter os avisos no aplicativo e os demais canais configurados. | Evita exposição na tela bloqueada, mas o usuário pode perceber o alerta mais tarde. |
 | B · Notificação nativa opcional | Com o desktop em execução, permitir ativação por usuário e dispositivo. Exibir apenas um aviso genérico, mesmo com a privacidade global desativada. | Chama a atenção com a janela minimizada, mas o aviso pode aparecer na tela bloqueada ou no histórico do sistema. |
 
+### Decisão aprovada · [ADR-277](../adr/ADR-277.md)
+
+**Opção B.** Oferecer notificações nativas em Windows, macOS e Linux enquanto o aplicativo estiver em execução, inclusive minimizado. Começar com o canal desativado por usuário e dispositivo. Respeitar a permissão do sistema e as [preferências de alertas](../features/FEATURE-24.md). Usar “Você tem um novo alerta no MyFinance”, sem assunto, prioridade, valores, nomes ou workspace. Ao clicar, abrir o aplicativo e exigir sessão válida e autorização atual antes de consultar alertas. Manter os detalhes no aplicativo. Dispensar serviço adicional e interromper a entrega nativa quando o aplicativo for encerrado.
+
+## ARQ-11.43 — O que deve acontecer ao fechar a janela principal do desktop?
+
+**Pendente de aprovação.** O usuário quer liberar espaço na tela e continuar recebendo [notificações nativas](../adr/ADR-277.md). Minimizar já mantém o aplicativo em execução. Como tratar o botão de fechar a janela principal?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Sempre encerrar | Fechar a janela encerra o aplicativo. Para continuar recebendo avisos nativos, o usuário precisa minimizar. | Simplifica o encerramento, mas um clique em fechar interrompe os avisos. |
+| B · Permitir execução em segundo plano | Encerrar por padrão e oferecer uma preferência local para continuar em execução ao fechar a janela. | Mantém os avisos para quem escolher essa opção, mas consome recursos e exige indicar que o aplicativo continua ativo. |
+
 ### Recomendação para validação
 
-**Opção B.** Começar com o canal desativado. Respeitar a permissão do sistema e as [preferências de alertas](../features/FEATURE-24.md). Usar “Você tem um novo alerta no MyFinance”, sem assunto, prioridade, valores, nomes ou workspace. Ao clicar, abrir o aplicativo e exigir sessão válida e autorização atual antes de consultar alertas. Manter os detalhes no aplicativo. A proposta dispensa serviço adicional e não prevê entrega com o aplicativo encerrado.
+**Opção B.** Oferecer a preferência somente onde houver um controle acessível na bandeja ou barra de menus para “Abrir MyFinance” e “Encerrar aplicativo”. Sem esse controle, manter o encerramento padrão. Explicar a diferença entre fechar a janela e encerrar o aplicativo. Respeitar a validade da sessão e as preferências de notificação. Ativar notificações não ativa a execução em segundo plano.
 
 ## Pauta proposta
 
