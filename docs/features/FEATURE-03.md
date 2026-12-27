@@ -1,6 +1,6 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Lançamentos manuais.
 - Lançamentos previstos e realizados.
@@ -18,5 +18,6 @@
 - Ajustes.
 - Histórico de alterações.
 - [Excluir uma compra do aprendizado pessoal e desfazer a escolha](../adr/ADR-108.md) sem alterar o lançamento financeiro. A mesma escolha pode ser revista em [Minhas Memórias](../adr/ADR-109.md).
+- [Participação de compras compartilhadas no aprendizado pessoal](../adr/ADR-110.md) desativada por padrão, com escolha privada por membro e por compra, independente do rateio.
 
 [Catálogo](INDEX.md)

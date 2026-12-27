@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.19 aprovadas · ARQ-07.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.20 aprovadas · ARQ-07.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -293,16 +293,29 @@ O [ADR-108](../adr/ADR-108.md) permite desfazer a exclusão no lançamento. Mese
 
 ## ARQ-07.20 — Quando uma compra compartilhada pode influenciar hábitos pessoais?
 
-**Pendente de aprovação.** Em um workspace familiar, uma pessoa pode importar o extrato de uma conta conjunta com compras de vários membros. A [permissão de consulta](REVIEW.md) e a autoria da importação, por si sós, não identificam quem consumiu cada item.
+Em um workspace familiar, uma pessoa pode importar o extrato de uma conta conjunta com compras de vários membros. A [permissão de consulta](REVIEW.md) e a autoria da importação, por si sós, não identificam quem consumiu cada item.
 
 | Opção | Critério | Consequência |
 |---|---|---|
 | A · Usar apenas nas análises do espaço | Manter compras de contas compartilhadas fora das inferências sobre hábitos individuais. | Evita atribuições indevidas, mas deixa de considerar compras que o próprio usuário reconhece como suas. |
 | B · Permitir indicação pessoal explícita | Permitir que o usuário indique quais compras compartilhadas podem contribuir para seus próprios hábitos. | Aumenta a cobertura da personalização, mas exige uma escolha adicional e controle de acesso por compra. |
 
+### Decisão aprovada · [ADR-110](../adr/ADR-110.md)
+
+**Opção B.** Na ausência de uma indicação pessoal, manter a compra compartilhada fora das inferências individuais. A escolha é explícita, privada e independente por membro e por compra no workspace atual. Respeitar as [exclusões individuais](../adr/ADR-108.md), os [períodos de suspensão](../adr/ADR-106.md) e os [critérios de confiança](../adr/ADR-092.md). Preservar o lançamento, o rateio financeiro e os relatórios autorizados do espaço.
+
+## ARQ-07.21 — Qual valor de uma compra compartilhada pode orientar hábitos pessoais?
+
+**Pendente de aprovação.** Um membro [incluiu explicitamente](../adr/ADR-110.md) no aprendizado uma compra de R$ 300 feita em conjunto. Essa indicação, por si só, não informa quanto do gasto corresponde a ele.
+
+| Opção | Critério | Consequência |
+|---|---|---|
+| A · Usar apenas dados não monetários | Considerar, por exemplo, categoria e frequência, sem usar o valor da compra nas inferências pessoais. | Evita atribuições monetárias incorretas, mas perde informação mesmo quando a parte individual é conhecida. |
+| B · Usar somente a parte individual confirmada | Considerar o valor pessoal apenas quando houver uma parte individual confirmada e autorizada nos registros financeiros. Na ausência dela, seguir a opção A. | Permite reconhecer padrões de valor, mas exige verificar a origem e reavaliar alterações na divisão. |
+
 ### Recomendação para validação
 
-**Opção B.** Na ausência de uma indicação pessoal, manter a compra compartilhada fora das inferências individuais. A escolha de um membro vale apenas para ele. Respeitar as [exclusões individuais](../adr/ADR-108.md), os [períodos de suspensão](../adr/ADR-106.md) e os [critérios de confiança](../adr/ADR-092.md). Preservar o lançamento, o rateio financeiro e os relatórios autorizados do espaço.
+**Opção B.** Se o motor financeiro informar uma parte individual confirmada de R$ 120, usar somente esse valor para os padrões monetários do membro. Sem essa informação, evitar presumir divisão igual ou atribuir o total. Preservar os R$ 300 no relatório do espaço. A proposta mantém os cálculos no [motor financeiro](ARQ-05-financial.md) e não cria um novo fluxo de rateio.
 
 ## Pauta proposta para as próximas decisões
 
