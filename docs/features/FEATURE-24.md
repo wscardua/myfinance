@@ -1,6 +1,6 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -14,6 +14,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Vencimentos de documentos.
 - Recomendações priorizadas.
 - Configuração de frequência e canais.
+- [Proteger os alertas financeiros dentro do desktop](../adr/ADR-276.md) com a privacidade ativa. Mostrar aviso genérico com prioridade em texto. Revalidar o acesso para revelar apenas o alerta escolhido e ocultar os detalhes ao fechar. Preservar frequência, canais e avisos de segurança.
 - Feedback sobre relevância.
 - Após a reativação do workspace, [retomar alertas agendados mediante confirmação](../adr/ADR-213.md), sem enviar alertas acumulados automaticamente. Revalidar permissões e destinatários antes do envio.
 

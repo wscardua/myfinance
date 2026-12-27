@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.40 aprovadas · ARQ-11.41 pendente** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.41 aprovadas · ARQ-11.42 pendente** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -571,7 +571,7 @@ Em ambas as opções, [mostrar uma mensagem](../adr/ADR-274.md) não confirma a 
 
 ## ARQ-11.41 — Como apresentar alertas financeiros no desktop com privacidade ativa?
 
-**Pendente de aprovação.** Durante uma apresentação, o usuário recebe um [alerta de risco de saldo insuficiente](../features/FEATURE-24.md). O próprio título pode revelar a situação financeira, mesmo sem valores. Como chamar a atenção do usuário sem expor detalhes?
+Durante uma apresentação, o usuário recebe um [alerta de risco de saldo insuficiente](../features/FEATURE-24.md). O próprio título pode revelar a situação financeira, mesmo sem valores. Como chamar a atenção do usuário sem expor detalhes?
 
 A decisão abrange os avisos dentro do aplicativo. Preservar as regras de geração, frequência, canais e autorização por recurso da [REV-04](REVIEW.md).
 
@@ -580,9 +580,22 @@ A decisão abrange os avisos dentro do aplicativo. Preservar as regras de geraç
 | A · Mostrar o tipo do alerta | Exibir “Risco de saldo insuficiente” sem valores, contas ou nomes. | Facilita avaliar o assunto de imediato, mas pode revelar uma dificuldade financeira. |
 | B · Mostrar apenas a prioridade | Exibir um aviso genérico com a prioridade e oferecer “Ver alerta” para revelar apenas o item escolhido. | Protege o assunto, mas exige uma ação para entender a situação. |
 
+### Decisão aprovada · [ADR-276](../adr/ADR-276.md)
+
+**Opção B.** Ocultar o assunto e os detalhes. Identificar a prioridade em texto, inclusive para leitores de tela. Oferecer “Ver alerta” para revelar apenas o item escolhido. Revalidar o acesso antes de abrir os detalhes. Manter os demais alertas e consultas protegidos e ocultar novamente o conteúdo ao fechar. Preservar os [avisos de segurança da conta](../adr/ADR-197.md).
+
+## ARQ-11.42 — Oferecer notificações financeiras do sistema operacional na V1.0?
+
+**Pendente de aprovação.** O usuário minimiza o aplicativo e recebe um alerta de vencimento. Além do [aviso dentro do desktop](../adr/ADR-276.md), devemos permitir uma notificação do sistema operacional?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Sem notificações nativas | Manter os avisos no aplicativo e os demais canais configurados. | Evita exposição na tela bloqueada, mas o usuário pode perceber o alerta mais tarde. |
+| B · Notificação nativa opcional | Com o desktop em execução, permitir ativação por usuário e dispositivo. Exibir apenas um aviso genérico, mesmo com a privacidade global desativada. | Chama a atenção com a janela minimizada, mas o aviso pode aparecer na tela bloqueada ou no histórico do sistema. |
+
 ### Recomendação para validação
 
-**Opção B.** Identificar a prioridade em texto, inclusive para leitores de tela. Revalidar o acesso antes de abrir os detalhes. Manter os demais alertas e consultas protegidos e ocultar novamente o conteúdo ao fechar. A proposta não altera os avisos de segurança da conta.
+**Opção B.** Começar com o canal desativado. Respeitar a permissão do sistema e as [preferências de alertas](../features/FEATURE-24.md). Usar “Você tem um novo alerta no MyFinance”, sem assunto, prioridade, valores, nomes ou workspace. Ao clicar, abrir o aplicativo e exigir sessão válida e autorização atual antes de consultar alertas. Manter os detalhes no aplicativo. A proposta dispensa serviço adicional e não prevê entrega com o aplicativo encerrado.
 
 ## Pauta proposta
 

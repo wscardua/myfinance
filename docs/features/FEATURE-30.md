@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.90 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.91 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -26,6 +26,7 @@
 - [Ocultar ou mostrar valores](../adr/ADR-265.md) pelo cabeçalho do desktop, com acesso por teclado. Manter a ocultação nas consultas estruturadas durante a navegação, inclusive para leitores de tela.
 - [Mostrar mensagem](../adr/ADR-274.md) por clique ou teclado com a privacidade ativa. Manter o restante da conversa protegido e ocultar novamente o conteúdo ao sair.
 - [Revisar apenas a proposta selecionada](../adr/ADR-275.md) com a privacidade ativa. Permitir cancelar sem revelar detalhes. Exigir a prévia completa e atual aberta para confirmar e nova confirmação se os efeitos mudarem.
+- [Ver alerta](../adr/ADR-276.md) com a privacidade ativa. Informar apenas a prioridade do alerta financeiro, inclusive para leitores de tela. Revalidar o acesso antes de exibir detalhes e ocultá-los ao fechar. Manter os avisos de segurança independentes.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [A cada troca de workspace](../adr/ADR-267.md), ocultar os valores antes de exibir ou anunciar o destino. Ao cancelar a troca, manter a visibilidade da origem.
 - [Mostrar valores neste formulário](../adr/ADR-268.md) sem alterar a ocultação global. Proteger também a leitura por tecnologias assistivas e encerrar a exibição local ao fechar o formulário.

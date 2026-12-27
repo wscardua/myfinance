@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**275 ADRs consolidados** · v1.267 · 27/12/2026 · [Índice](../INDEX.md)
+**276 ADRs consolidados** · v1.268 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -279,3 +279,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-273 — Lembrete de privacidade junto ao download do ZIP](ADR-273.md) · ARQ-11.38
 - [ADR-274 — Exibição individual de mensagens do assistente financeiro](ADR-274.md) · ARQ-11.39
 - [ADR-275 — Revisão de proposta financeira com privacidade ativa](ADR-275.md) · ARQ-11.40
+- [ADR-276 — Privacidade dos alertas financeiros dentro do desktop](ADR-276.md) · ARQ-11.41
