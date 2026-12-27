@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.36 aprovadas · ARQ-11.37 pendente** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.37 aprovadas · ARQ-11.38 pendente** · v1.37 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -513,7 +513,7 @@ Depois de [identificar um anexo](../adr/ADR-270.md), o usuário decide abrir um 
 
 ## ARQ-11.37 — Como confirmar uma exportação com a privacidade ativa?
 
-**Pendente de aprovação.** O usuário quer exportar lançamentos enquanto compartilha a tela. O arquivo pode conter valores que estão ocultos na interface. Como deixar isso claro antes de gerar o pacote?
+O usuário quer exportar lançamentos enquanto compartilha a tela. O arquivo pode conter valores que estão ocultos na interface. Como deixar isso claro antes de gerar o pacote?
 
 Em ambas as opções, preservar o [resumo e a confirmação da exportação](../adr/ADR-202.md), as permissões por recurso e a seleção explícita de anexos. O pacote contém os dados autorizados do escopo escolhido, sem aplicar a ocultação visual da tela.
 
@@ -522,9 +522,22 @@ Em ambas as opções, preservar o [resumo e a confirmação da exportação](../
 | A · Exigir visibilidade global | Pedir que o usuário desative a privacidade antes de revisar e confirmar a exportação. | Permite revisar os valores diretamente, mas expõe também outras consultas. |
 | B · Manter a privacidade ativa | Exibir o resumo protegido e destacar na confirmação que o arquivo conterá dados sem ocultação. Permitir revelar detalhes individualmente para revisão. | Preserva as demais telas, mas exige comunicar claramente a diferença entre a tela e o arquivo. |
 
+### Decisão aprovada · [ADR-272](../adr/ADR-272.md)
+
+**Opção B.** Proteger o resumo e permitir revelar detalhes individualmente. Avisar que o arquivo contém os dados reais autorizados, com a [precisão registrada](../adr/ADR-206.md). Integrar o aviso à confirmação existente, sem uma segunda janela. Oferecer “Cancelar” e “Confirmar exportação”. Manter a [privacidade das consultas](../adr/ADR-265.md) durante e após o pedido. A confirmação não amplia o acesso do usuário.
+
+## ARQ-11.38 — Como lembrar o usuário sobre a privacidade ao baixar o ZIP?
+
+**Pendente de aprovação.** O usuário confirmou a exportação em casa e abriu a [central de exportações](../adr/ADR-208.md) mais tarde, durante uma reunião. O modo de privacidade está ativo. Como lembrar que o conteúdo do ZIP pode revelar os valores ocultos na tela?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Aviso apenas na solicitação | Manter o aviso na [confirmação do pedido](../adr/ADR-272.md) e exibir apenas a ação de download na central. | Reduz o texto na central, mas o usuário pode ter esquecido o aviso. |
+| B · Lembrete junto ao download | Exibir um aviso curto ao lado de “Baixar ZIP”, acessível também ao leitor de tela. | Relembra o risco no momento de salvar o arquivo e ocupa uma linha adicional na central. |
+
 ### Recomendação para validação
 
-**Opção B.** Integrar o aviso à confirmação existente, sem uma segunda janela. Oferecer “Cancelar” e “Confirmar exportação”. Manter a [privacidade das consultas](../adr/ADR-265.md) durante e após o pedido. A confirmação não amplia o acesso do usuário.
+**Opção B.** Exibir “O ZIP contém dados sem ocultação. Salve-o em um local privado.” Associar o aviso ao botão sem exigir outra confirmação. Preservar a revalidação das permissões antes de cada download e o [prazo de disponibilidade](../adr/ADR-209.md).
 
 ## Pauta proposta
 
