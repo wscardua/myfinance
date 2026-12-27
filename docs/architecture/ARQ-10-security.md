@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.20 aprovadas · ARQ-10.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.21 aprovadas · ARQ-10.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -310,18 +310,33 @@ Uma pessoa deixou a conta aberta em um computador compartilhado e quer encerrar 
 
 ## ARQ-10.21 — Como interromper fluxos já abertos quando a sessão é encerrada?
 
-**Pendente de aprovação.** Um computador acompanha uma importação pelo [WatchJob](ARQ-03-grpc.md) e recebe notificações. Pelo celular, o usuário [encerra a sessão do computador](../adr/ADR-193.md). Como impedir a entrega de novas atualizações por conexões já abertas?
+Um computador acompanha uma importação pelo [WatchJob](ARQ-03-grpc.md) e recebe notificações. Pelo celular, o usuário [encerra a sessão do computador](../adr/ADR-193.md). Como impedir a entrega de novas atualizações por conexões já abertas?
 
 | Opção | Tratamento dos fluxos da sessão encerrada | Consequência |
 |---|---|---|
 | A · Verificar antes de enviar | Revalidar a sessão antes de cada envio e interromper o fluxo na primeira tentativa após o encerramento. | Simplifica a coordenação, mas um fluxo ocioso pode permanecer aberto até o próximo envio. |
 | B · Interromper ativamente e verificar antes de enviar | Sinalizar o encerramento aos fluxos da sessão e manter a verificação antes de cada envio. | Libera também fluxos ociosos, mas exige localizar os fluxos da sessão correta e lidar com avisos atrasados. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-194](../adr/ADR-194.md)
 
-**Opção B.** Interromper os fluxos de progresso, notificações e respostas de IA associados à sessão encerrada. Revalidar antes de enviar novos dados mesmo se o aviso atrasar. Preservar as demais sessões e exigir autenticação válida para reconectar.
+**Opção B.** Interromper ativamente os fluxos de progresso, notificações e respostas de IA associados à sessão encerrada, inclusive os ociosos. Revalidar antes de enviar novos dados mesmo se o aviso atrasar. Preservar as demais sessões e exigir autenticação válida para reconectar.
 
 O encerramento do acompanhamento não equivale a um [pedido de cancelamento](../adr/ADR-154.md) da tarefa persistente. O servidor continua responsável por revalidar as permissões de execução.
+
+## ARQ-10.22 — O que fazer com as sessões ativas após a recuperação de senha?
+
+**Pendente de aprovação.** O usuário esqueceu a senha e concluiu a redefinição pelo celular. Ainda há uma sessão aberta em um computador compartilhado. A decisão trata da recuperação concluída, sem afetar o simples pedido de recuperação ou a troca de senha feita dentro de uma sessão autenticada.
+
+| Opção | Após concluir a recuperação | Consequência |
+|---|---|---|
+| A · Deixar o usuário escolher | Oferecer a opção de encerrar todas as sessões anteriores. | Poupa o usuário de entrar novamente nos dispositivos mantidos, mas o usuário pode deixar ativa uma sessão desconhecida. |
+| B · Encerrar todas automaticamente | Invalidar todas as sessões anteriores da conta e exigir novo login. | Impede o uso das sessões antigas, mas exige nova autenticação em cada dispositivo. |
+
+### Recomendação para validação
+
+**Opção B.** Após a redefinição bem-sucedida, invalidar as [sessões anteriores](../adr/ADR-193.md), inclusive no dispositivo usado para a recuperação, e [interromper os fluxos associados](../adr/ADR-194.md). Solicitar novo login sem criar uma sessão automaticamente. O pedido inicial, por si só, não encerra sessões.
+
+O [guia de recuperação de senha da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) descreve as duas alternativas e recomenda invalidar sessões existentes após a recuperação em casos de suspeita de comprometimento.
 
 ## Pauta proposta
 

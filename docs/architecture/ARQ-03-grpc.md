@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -145,6 +145,7 @@ Listagens com paginação por cursor quando apropriado.
 - Request ID.
 - Versão do cliente.
 - Renovação controlada de sessão.
+- [Interromper os fluxos da sessão encerrada](../adr/ADR-194.md), inclusive WatchJob, notificações e transmissão de respostas da IA. Revalidar antes de cada envio e exigir autenticação e autorização válidas na reconexão.
 - Reutilização de canais.
 - Health checks.
 - Backoff exponencial com jitter.
