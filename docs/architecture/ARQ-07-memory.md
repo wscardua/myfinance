@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.16 aprovadas · ARQ-07.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.17 aprovadas · ARQ-07.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -254,16 +254,29 @@ Uma compra feita durante a suspensão pode ser [importada](../features/FEATURE-1
 
 ## ARQ-07.17 — Qual etapa da importação define o primeiro registro de uma compra?
 
-**Pendente de aprovação.** Uma compra anterior à suspensão aparece na [prévia de importação](../features/FEATURE-17.md) durante a pausa. O usuário confirma o lote após retomar o aprendizado. A escolha da data do primeiro registro muda o resultado do [filtro de suspensão](../adr/ADR-106.md).
+Uma compra anterior à suspensão aparece na [prévia de importação](../features/FEATURE-17.md) durante a pausa. O usuário confirma o lote após retomar o aprendizado. A escolha da data do primeiro registro muda o resultado do [filtro de suspensão](../adr/ADR-106.md).
 
 | Opção | Data de referência | Consequência |
 |---|---|---|
 | A · Primeira prévia | Para uma compra posteriormente registrada, usar a data da primeira prévia que a identificou. | Abrange a revisão feita durante a pausa, mas exige vincular versões da prévia ao registro final. |
 | B · Primeiro registro efetivo | Usar a data em que a compra confirmada entrou pela primeira vez nos registros financeiros do workspace. | Evita que rascunhos determinem a data, mas uma compra antiga revisada na pausa pode ficar elegível após a retomada. |
 
+### Decisão aprovada · [ADR-107](../adr/ADR-107.md)
+
+**Opção B.** Usar a data do primeiro registro efetivo de cada compra confirmada no workspace. Ignorar linhas rejeitadas ou canceladas. Ao conciliar ou reimportar uma compra já identificada, preservar o primeiro registro original. A prévia isolada não alimenta padrões e uma compra ocorrida durante a pausa continua excluída.
+
+## ARQ-07.18 — O usuário pode excluir uma compra específica do aprendizado pessoal?
+
+**Pendente de aprovação.** Um usuário compra um eletrodoméstico para um familiar. Quer manter a despesa nos relatórios e evitar que ela influencie seus hábitos inferidos, sem [suspender o aprendizado](../adr/ADR-105.md) das demais compras.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Manter os controles existentes | Permitir suspender o aprendizado por período e revisar padrões na [central](../adr/ADR-098.md). | Simplifica o controle das evidências, mas uma compra isolada pode influenciar vários padrões. |
+| B · Permitir exclusão individual | Oferecer a ação pessoal “Não usar esta compra para aprender meus hábitos”. | Preserva o aprendizado das demais compras, mas exige identificar e reavaliar os padrões afetados. |
+
 ### Recomendação para validação
 
-**Opção B.** Considerar cada compra efetivamente registrada. Ignorar linhas rejeitadas ou canceladas. Ao conciliar com uma compra já existente, preservar o primeiro registro original. Em ambas as opções, a prévia isolada não alimenta padrões e uma compra ocorrida durante a pausa continua excluída.
+**Opção B.** Aplicar a escolha apenas ao usuário e à compra naquele workspace. [Reavaliar os padrões dependentes](../adr/ADR-093.md) e preservar a escolha ao reimportar a mesma compra identificada. Permitir desfazer a exclusão individual sem anular o [filtro de suspensão](../adr/ADR-106.md) ou as permissões vigentes. Manter intactos o lançamento, os saldos, os relatórios e as preferências dos demais membros.
 
 ## Pauta proposta para as próximas decisões
 
