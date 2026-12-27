@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -108,7 +108,7 @@ Para contratos, o [ADR-127](../adr/ADR-127.md) exige mapear referências explíc
 
 **Recuperação**
 
-Respeitar a [versão de referência](../adr/ADR-133.md) nas consultas gerais e a versão ou o período solicitado nas consultas específicas, sempre com autorização atual. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. O [ADR-135](../adr/ADR-135.md) permite consolidar sobreposições comprovadas no contexto da IA, preservando as partes exclusivas e suas fontes. O [ADR-136](../adr/ADR-136.md) orienta a recuperação seletiva de trechos vizinhos por perfil e exige indicar lacunas relevantes. O [ADR-137](../adr/ADR-137.md) prioriza evidências por fonte e critério em comparações explícitas e exige identificar lacunas. O [ADR-138](../adr/ADR-138.md) permite reformular a consulta apenas para a fonte e o critério pendentes, respeitando o perfil e os limites da tarefa. O [ADR-139](../adr/ADR-139.md) inclui pares de cenários com trechos semelhantes para avaliar a recuperação, a interpretação e as citações com e sem evidência suficiente. O [ADR-140](../adr/ADR-140.md) mantém os resultados individuais e calcula a taxa de acerto sobre os pares conclusivos, com indicação da cobertura. A [ARQ-08.28](../architecture/ARQ-08-documents.md) avalia como comparar configurações com cobertura diferente.
+Respeitar a [versão de referência](../adr/ADR-133.md) nas consultas gerais e a versão ou o período solicitado nas consultas específicas, sempre com autorização atual. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. O [ADR-135](../adr/ADR-135.md) permite consolidar sobreposições comprovadas no contexto da IA, preservando as partes exclusivas e suas fontes. O [ADR-136](../adr/ADR-136.md) orienta a recuperação seletiva de trechos vizinhos por perfil e exige indicar lacunas relevantes. O [ADR-137](../adr/ADR-137.md) prioriza evidências por fonte e critério em comparações explícitas e exige identificar lacunas. O [ADR-138](../adr/ADR-138.md) permite reformular a consulta apenas para a fonte e o critério pendentes, respeitando o perfil e os limites da tarefa. O [ADR-139](../adr/ADR-139.md) inclui pares de cenários com trechos semelhantes para avaliar a recuperação, a interpretação e as citações com e sem evidência suficiente. O [ADR-140](../adr/ADR-140.md) mantém os resultados individuais e calcula a taxa de acerto sobre os pares conclusivos, com indicação da cobertura. O [ADR-141](../adr/ADR-141.md) acrescenta a comparação nos pares conclusivos comuns às configurações selecionadas. A [ARQ-08.29](../architecture/ARQ-08-documents.md) avalia como testar a proteção contra instruções indevidas em documentos.
 
 - Busca textual.
 - Busca vetorial.

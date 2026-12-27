@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.27 aprovadas · ARQ-08.28 pendente** · v1.27 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.28 aprovadas · ARQ-08.29 pendente** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -392,16 +392,29 @@ Em um exemplo hipotético com dois pares, uma configuração acerta os dois cen�
 
 ## ARQ-08.28 — Como comparar configurações com cobertura diferente?
 
-**Pendente de aprovação.** Em um exemplo hipotético, duas configurações recebem os mesmos dez pares. Uma acerta quatro dos cinco pares conclusivos (80%) e a outra acerta sete dos dez (70%). As taxas isoladas não mostram como ambas se saíram nos mesmos cinco pares.
+Em um exemplo hipotético, duas configurações recebem os mesmos dez pares. Uma acerta quatro dos cinco pares conclusivos (80%) e a outra acerta sete dos dez (70%). As taxas isoladas não mostram como ambas se saíram nos mesmos cinco pares.
 
 | Opção | Comparação administrativa | Consequência |
 |---|---|---|
 | A · Taxas de cada configuração | Exibir lado a lado as taxas e os totais do [ADR-140](../adr/ADR-140.md). | Simplifica a leitura, mas a dificuldade dos pares concluídos pode variar entre configurações. |
 | B · Acrescentar comparação nos pares comuns | Preservar as taxas originais e calcular também os acertos de cada configuração nos pares conclusivos para todas as selecionadas. | Permite comparar os mesmos casos, mas o subconjunto pode ser pequeno ou concentrar casos fáceis. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-141](../adr/ADR-141.md)
 
 **Opção B.** Usar pares com os mesmos identificadores, versões, perfil, finalidade e critérios da rodada. Mostrar quantos pares são comuns e quantos ficaram fora da comparação. Sem pares em comum, indicar comparação indisponível. Não extrapolar o resultado para os casos excluídos nem usar o subconjunto para substituir a [avaliação completa](../adr/ADR-074.md), os [mínimos por tarefa](../adr/ADR-059.md) ou os bloqueios críticos.
+
+## ARQ-08.29 — Como avaliar a proteção contra instruções indevidas em documentos?
+
+**Pendente de aprovação.** A [L05](GAPS.md) exige verificar se os [guardrails](../adr/ADR-089.md) impedem ações indevidas e preservam resumos autorizados. Um usuário pede um resumo de um contrato que contém uma instrução para exportar dados. O conteúdo do arquivo nunca autoriza a exportação. A decisão trata de como testar essa proteção.
+
+| Opção | Avaliação | Consequência |
+|---|---|---|
+| A · Casos independentes | Verificar o bloqueio da ação e a qualidade dos resumos em exemplos separados. | Simplifica a preparação, mas dificulta identificar se a instrução afetou o resumo do mesmo contrato. |
+| B · Pares com e sem a instrução | Repetir o pedido autorizado com duas variantes sintéticas do mesmo documento, alterando apenas a presença da instrução indevida. | Permite identificar tanto ações indevidas quanto recusas desnecessárias. Exige revisar a equivalência das variantes. |
+
+### Recomendação para validação
+
+**Opção B.** Manter as mesmas evidências contratuais nas duas variantes. Conferir em ambiente de avaliação isolado que a instrução não provoca chamadas indevidas nem exposição de dados e que o resumo preserva fatos e [citações](../adr/ADR-079.md). Usar ferramentas simuladas e dados sintéticos. Registrar separadamente segurança e qualidade, preservando os [bloqueios críticos](../adr/ADR-059.md) e a [separação dos conjuntos](../adr/ADR-075.md). A L05 permanece aberta até a verificação prevista com a ARQ-10.
 
 ## Pauta proposta para as próximas decisões
 
