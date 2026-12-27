@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**211 ADRs consolidados** · v1.203 · 27/12/2026 · [Índice](../INDEX.md)
+**212 ADRs consolidados** · v1.204 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.38. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.39. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -215,3 +215,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-209 — Disponibilidade do ZIP por 24 horas e exclusão automática](ADR-209.md) · ARQ-10.36
 - [ADR-210 — Tolerância para download em andamento no vencimento do ZIP](ADR-210.md) · ARQ-10.37
 - [ADR-211 — Desativação e exclusão independentes de workspaces](ADR-211.md) · ARQ-10.38
+- [ADR-212 — Delegação para desativar e reativar workspaces compartilhados](ADR-212.md) · ARQ-10.39

@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -47,6 +47,7 @@
 - [ZIP temporário disponível por até 24 horas](../adr/ADR-209.md) a partir da disponibilização. Exibir o vencimento, permitir exclusão antecipada e bloquear novos downloads ao expirar ou excluir. Remover automaticamente o ZIP sem alterar os originais.
 - [Tolerância de até 15 minutos após o vencimento](../adr/ADR-210.md) apenas para a transferência já ativa na mesma conexão. Bloquear reinícios e reconexões. Interromper imediatamente por exclusão do ZIP, encerramento da sessão ou revogação de acesso.
 - [Desativação e exclusão independentes de workspaces](../adr/ADR-211.md), com confirmação própria. Desativar suspende o uso e as automações, preservando dados e documentos sem agendar exclusão. Excluir é definitivo e encerra as automações. Preservar os demais espaços.
+- [Permissões separadas para desativar e reativar](../adr/ADR-212.md) um workspace compartilhado. O proprietário pode conceder e revogar cada uma por membro elegível. Revalidar no servidor a cada confirmação e auditar alterações e ações. A delegação não autoriza exclusão nem acesso adicional a dados privados.
 - Exclusão de conta.
 
 **Papéis inicialmente considerados**

@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.38 aprovadas · ARQ-10.39 pendente** · v1.38 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.39 aprovadas · ARQ-10.40 pendente** · v1.39 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -582,18 +582,31 @@ A autoridade para cada ação, a reativação, os prazos de retenção e o trata
 
 ## ARQ-10.39 — Quem pode desativar e reativar um workspace compartilhado?
 
-**Pendente de aprovação.** Durante a ausência do proprietário, outro membro precisa pausar o espaço familiar. Uma pausa afeta todos os participantes. Quem pode decidir pela interrupção e pela retomada?
+Durante a ausência do proprietário, outro membro precisa pausar o espaço familiar. Uma pausa afeta todos os participantes. Quem pode decidir pela interrupção e pela retomada?
 
 | Opção | Quem pode agir | Consequência |
 |---|---|---|
 | A · Somente o proprietário | Reservar ambas as ações ao proprietário. | Reduz o risco de interrupção indevida, mas a família precisa aguardar o retorno do proprietário. |
 | B · Delegação explícita | O proprietário pode conceder e revogar cada permissão separadamente para um membro elegível daquele espaço. | Permite agir na ausência do proprietário, mas exige controlar e auditar as delegações. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-212](../adr/ADR-212.md)
 
-**Opção B.** Reservar as ações ao proprietário por padrão. Revalidar no servidor o vínculo, o papel e a autorização específica a cada confirmação. Registrar concessões, revogações e ações. No espaço inativo, permitir verificar a autorização para reativar sem abrir o conteúdo financeiro. Uma delegação revogada não pode autorizar a retomada.
+**Opção B.** Reservar as ações ao proprietário por padrão. Permitir que ele conceda e revogue separadamente cada permissão por membro elegível do espaço. Exigir confirmação explícita da ação. Revalidar no servidor o vínculo, o papel e a autorização específica a cada confirmação. Registrar concessões, revogações e ações. No espaço inativo, permitir verificar a autorização para reativar sem abrir o conteúdo financeiro. Uma delegação revogada não pode autorizar a retomada.
 
 A delegação não concede exclusão definitiva nem acesso a recursos privados. Administrar a plataforma ou gerir o compartilhamento de um recurso não concede essas permissões.
+
+## ARQ-10.40 — Como retomar as automações após reativar um workspace?
+
+**Pendente de aprovação.** Uma família reativa o espaço após três meses. Havia lembretes semanais e envio mensal de relatórios. Quem reativou o espaço pode não ter permissão para administrar esses envios. O que acontece com as próximas execuções?
+
+| Opção | Retomada | Consequência |
+|---|---|---|
+| A · Automática | Retomar os próximos agendamentos elegíveis após revalidar as permissões. | Evita esquecer lembretes, mas pode reiniciar envios que a família já não deseja. |
+| B · Após revisão | Manter as automações suspensas até que alguém autorizado a gerenciá-las confirme quais retomar. | Evita envios inesperados, mas lembretes podem ficar pausados por esquecimento. |
+
+### Recomendação para validação
+
+**Opção B.** Mostrar um aviso de pendências a quem puder gerenciar as automações afetadas. Permitir confirmar várias de uma vez, respeitando o acesso a cada recurso. Retomar a partir do próximo horário previsto, sem disparar automaticamente execuções perdidas durante a pausa. Os [workers](ARQ-09-events.md) devem revalidar permissões e destinatários antes de executar. Reativar o espaço não concede permissão para administrar automações.
 
 ## Pauta proposta
 

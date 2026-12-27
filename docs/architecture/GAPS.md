@@ -1,6 +1,6 @@
 # Lacunas transversais
 
-**15 abertas** · v1.49 · 27/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.50 · 27/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
@@ -19,5 +19,5 @@ Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretr
 | L11 | Controle de versão dos modelos de IA | ARQ-06 | Inventário de revisões por execução e verificação das [exceções por tarefa](../adr/ADR-071.md) e da [vigência](../adr/ADR-072.md) em cada tentativa |
 | L12 | Indisponibilidade de dependências externas | [ARQ-09](ARQ-09-events.md) e ARQ-12 | Cenários de falha e recuperação por integração, incluindo [resultados incertos e prevenção de reenvios indevidos](../adr/ADR-149.md) e [pausa seletiva e retomada gradual](../adr/ADR-150.md), com [reinícios e respostas tardias](../adr/ADR-151.md) |
 | L13 | Testes de carga | ARQ-12 | Medições com cargas mistas |
-| L14 | Exclusão e desativação coordenada de workspaces | [ARQ-10](ARQ-10-security.md) | [Ações separadas](../adr/ADR-211.md). Detalhar permissões, reativação, retenção e verificação de arquivos, índices e memórias derivados |
+| L14 | Exclusão e desativação coordenada de workspaces | [ARQ-10](ARQ-10-security.md) | [Ações separadas](../adr/ADR-211.md). [Delegação de desativação e reativação](../adr/ADR-212.md). Detalhar retomada das automações, autoridade para excluir, retenção e verificação de arquivos, índices e memórias derivados |
 | L15 | Orçamento operacional de infraestrutura e IA | ARQ-12 | Estimativa por volume e limites de consumo |
