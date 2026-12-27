@@ -1,6 +1,6 @@
 # ARQ-10 — Revisão de encerramento
 
-**Encerramento pendente de validação · 62 decisões individuais aprovadas** · v1.2 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 62 decisões** · v1.3 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [ARQ-10](ARQ-10-security.md) define permissões por workspace, recurso e ação. O servidor revalida o acesso também em workers, consultas de IA, memórias, exportações e notificações. Somente o administrador geral acessa a análise de feedback. Ele só pode ler o trecho explicitamente compartilhado no caso que lhe foi atribuído. O MFA permanece integralmente fora da V1.0, inclusive para administração e ações sensíveis, conforme o [ADR-192](../adr/ADR-192.md).
 
@@ -89,4 +89,6 @@ A [ARQ-10](ARQ-10-security.md) define permissões por workspace, recurso e açã
 
 As verificações funcionais acima ainda não foram executadas. As [lacunas L03, L05, L06, L09 e L14](GAPS.md) seguem abertas para detalhamento e validação. Preservar a [revisão estrutural](REVIEW.md), os contratos dos oito domínios, os cálculos no motor financeiro e a confirmação de alterações financeiras sugeridas pela IA.
 
-Em 27/12/2026, o proprietário acrescentou os requisitos de sugestões e suporte antes do encerramento. A ARQ-10.62 aprovou a central integrada na V1.0. A revisão foi retomada e aguarda validação do proprietário para encerrar a ARQ-10 e abrir a ARQ-11. A implementação aguarda a conclusão da arquitetura e da especificação.
+Em 27/12/2026, o proprietário acrescentou os requisitos de sugestões e suporte antes do encerramento. A ARQ-10.62 aprovou a central integrada na V1.0.
+
+**Aprovação** — Em 27/12/2026, o proprietário aprovou o encerramento conceitual da ARQ-10 e autorizou a abertura da [ARQ-11](ARQ-11-clients.md). A implementação aguarda a conclusão da arquitetura e da especificação.

@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em revisão · 62 decisões aprovadas · encerramento pendente** · v1.62 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.63 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -899,7 +899,7 @@ O usuário quer sugerir um novo filtro e pedir ajuda com uma importação que fa
 
 ## Revisão de encerramento
 
-A [revisão das 62 decisões](ARQ-10-review.md) aguarda validação do proprietário. A ARQ-11 permanece pendente.
+Em 27/12/2026, o proprietário aprovou a [revisão das 62 decisões](ARQ-10-review.md) e autorizou a abertura da [ARQ-11](ARQ-11-clients.md).
 
 ### Temas tratados
 
