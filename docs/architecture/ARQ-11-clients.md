@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.12 aprovadas · ARQ-11.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.13 aprovadas · ARQ-11.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -193,20 +193,33 @@ Uma pessoa alterna entre Cartões de crédito, em Financeiro, e Fluxo de caixa, 
 
 ### Decisão aprovada · [ADR-247](../adr/ADR-247.md)
 
-**Opção B.** Permitir expandir vários grupos simultaneamente e recolher cada um de forma independente. Permitir rolar a lista central, preservando os acessos diretos e o rodapé. Se o grupo da tela atual for recolhido, indicar nele a localização ativa. Permitir operar os grupos pelo teclado e informar o estado expandido ou recolhido aos leitores de tela. A persistência entre sessões fica fora desta decisão.
+**Opção B.** Permitir expandir vários grupos simultaneamente e recolher cada um de forma independente. Permitir rolar a lista central, preservando os acessos diretos e o rodapé. Se o grupo da tela atual for recolhido, indicar nele a localização ativa. Permitir operar os grupos pelo teclado e informar o estado expandido ou recolhido aos leitores de tela. A [ARQ-11.13](../adr/ADR-248.md) definiu a persistência entre sessões.
 
 ## ARQ-11.13 — Como preservar as preferências da barra lateral entre sessões?
 
-**Pendente de aprovação.** Uma pessoa deixa Financeiro e Planejamento abertos no espaço familiar. Em outro workspace, usa principalmente Importação e documentos. Ao reabrir o desktop, como encontrar os [grupos da barra lateral](../adr/ADR-247.md)?
+Uma pessoa deixa Financeiro e Planejamento abertos no espaço familiar. Em outro workspace, usa principalmente Importação e documentos. Ao reabrir o desktop, como encontrar os [grupos da barra lateral](../adr/ADR-247.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Estado inicial fixo | Aplicar a configuração padrão ao iniciar cada sessão. | Simplifica a inicialização, mas exige reorganizar a barra a cada acesso. |
 | B · Restaurar a última configuração | Lembrar no dispositivo o estado da barra e dos grupos por usuário e workspace. | Preserva a organização de cada espaço, mas exige isolar as preferências e verificar as permissões atuais. |
 
+### Decisão aprovada · [ADR-248](../adr/ADR-248.md)
+
+**Opção B.** Salvar localmente apenas o estado expandido ou recolhido da barra e dos grupos. Restaurar após autenticação e validação do workspace, ignorando destinos sem permissão. Manter as escolhas isoladas por usuário e espaço, sem guardar dados financeiros. Essa preferência de layout é específica do dispositivo, preservando a [sincronização do tema](../adr/ADR-239.md) entre computadores.
+
+## ARQ-11.14 — Qual tela abrir ao trocar de workspace no desktop?
+
+**Pendente de aprovação.** Uma pessoa consulta os cartões do espaço pessoal e muda para o familiar. A [barra lateral](../adr/ADR-248.md) já reflete as permissões do novo espaço. Qual tela exibir?
+
+| Opção | Destino | Consequência |
+|---|---|---|
+| A · Dashboard | Abrir a visão inicial autorizada do novo workspace em toda troca. | Torna a mudança previsível, mas exige navegar novamente até Cartões. |
+| B · Mesma seção quando permitida | Abrir a tela inicial da seção atual no novo espaço quando autorizada. Caso contrário, voltar à visão inicial permitida. | Facilita repetir tarefas entre espaços, mas exige separar a seção dos dados e seleções anteriores. |
+
 ### Recomendação para validação
 
-**Opção B.** Salvar localmente apenas o estado expandido ou recolhido da barra e dos grupos. Restaurar após autenticação e validação do workspace, ignorando destinos sem permissão. Manter as escolhas isoladas por usuário e espaço, sem guardar dados financeiros. Essa preferência de layout seria específica do dispositivo, preservando a [sincronização do tema](../adr/ADR-239.md) entre computadores.
+**Opção B.** No exemplo, abrir a lista de cartões do espaço familiar se o usuário tiver acesso. Manter somente a seção, sem transportar o cartão selecionado, filtros ou dados do espaço pessoal. Limpar o conteúdo anterior, ignorar respostas atrasadas e revalidar no servidor o acesso ao novo workspace e aos recursos. Manter o espaço ativo visível no cabeçalho. O tratamento de alterações não salvas fica para decisão própria.
 
 ## Pauta proposta
 
