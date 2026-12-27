@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.77 aprovadas · ARQ-11.78 pendente** · v1.77 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.78 aprovadas · ARQ-11.79 pendente** · v1.78 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1058,16 +1058,29 @@ Como apoiar a busca de temas semelhantes preservando a [decisão manual do admin
 
 ## ARQ-11.78 — Como atualizar a situação de várias sugestões do mesmo tema?
 
-**Pendente de aprovação.** Uma melhoria foi disponibilizada, mas atende apenas parte das [sugestões agrupadas](../adr/ADR-311.md). Como o administrador geral deve registrar o resultado?
+Uma melhoria foi disponibilizada, mas atende apenas parte das [sugestões agrupadas](../adr/ADR-311.md). Como o administrador geral deve registrar o resultado?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Atualização individual | Alterar a situação de uma sugestão por vez. | Facilita a revisão isolada, mas exige repetir a ação para pedidos equivalentes. |
 | B · Atualização em lote com revisão | Selecionar as sugestões atendidas, revisar a situação atual e a proposta para cada uma e confirmar o conjunto. | Reduz a repetição, mas exige evitar alterações em solicitações não atendidas ou modificadas após a revisão. |
 
+### Decisão aprovada · [ADR-313](../adr/ADR-313.md)
+
+**Opção B.** Manter a edição individual e oferecer a ação em lote apenas ao administrador geral. Exigir seleção explícita e revisão da situação atual e proposta antes da confirmação. Revalidar cada item no servidor, preservar alterações concorrentes e apresentar resultados e falhas por protocolo. Preservar o [histórico individual](../adr/ADR-310.md). A ação não altera vínculos nem envia mensagens em nome do administrador.
+
+## ARQ-11.79 — Como comunicar uma melhoria aos autores de várias sugestões?
+
+**Pendente de aprovação.** Após [atualizar a situação de várias sugestões](../adr/ADR-313.md), o administrador geral quer explicar aos autores como usar a melhoria. Como evitar que uma mensagem revele dados de outras solicitações?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Mensagens individuais | Redigir e enviar a resposta em cada protocolo. | Facilita personalizar cada resposta, mas exige repetir orientações comuns. |
+| B · Mensagem em lote com entrega individual | Selecionar protocolos, revisar o texto comum e confirmar o envio separadamente da atualização de situação. Registrar a mensagem em cada solicitação selecionada. | Reduz a repetição, mas exige conferir a seleção, isolar os destinatários e evitar duplicidades. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter a edição individual e oferecer a ação em lote apenas ao administrador geral. Exigir seleção explícita, revalidar cada item no servidor e apresentar o resultado por protocolo. Preservar o [histórico individual](../adr/ADR-310.md). A ação não altera vínculos nem envia mensagens em nome do administrador.
+**Opção B.** Manter o envio individual e restringir o lote ao administrador geral. Mostrar a prévia e a quantidade de protocolos antes da confirmação. Revalidar cada destino no servidor. Exibir ao autor apenas a mensagem em sua própria solicitação, sem lista de destinatários ou notas internas. Informar ao administrador o resultado por protocolo e permitir repetir apenas os envios pendentes sem duplicar mensagens.
 
 ## Pauta proposta
 
