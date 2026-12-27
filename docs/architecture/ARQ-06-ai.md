@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -621,7 +621,7 @@ A avaliação de uma resposta do assistente complementa o feedback sobre alertas
 
 **Opção B.** Oferecer 👍 ou 👎 por resposta, com motivo e comentário opcionais. Permitir ao autor alterar ou retirar o voto. Manter um voto vigente por usuário e resposta. Após 👎, oferecer motivos como valor incorreto, interpretação errada, fonte ausente, resposta incompleta, bloqueio indevido ou privacidade. Oferecer denúncia específica para incidentes sensíveis. Não exigir justificativa para votar.
 
-Associar a avaliação à tarefa e às versões efetivas de modelo, prompt e política. Mostrar à administração indicadores agregados com volume de respostas, votos, taxa de participação, proporção positiva entre votos e distribuição dos motivos. Evitar recortes que identifiquem pessoas. Não enviar automaticamente conversas, documentos ou comentários privados a administradores ou provedores. Oferecer compartilhamento separado e explícito de trecho revisado pelo usuário. A ARQ-10.51 restringiu a leitura ao [administrador geral responsável pelo caso](../adr/ADR-224.md). A ARQ-10.52 permite [revogar o compartilhamento sem retirar o voto](../adr/ADR-225.md). A revogação inicia a [eliminação da cópia de feedback](../adr/ADR-226.md). A retenção sem revogação segue pendente na ARQ-10.
+Associar a avaliação à tarefa e às versões efetivas de modelo, prompt e política. Mostrar à administração indicadores agregados com volume de respostas, votos, taxa de participação, proporção positiva entre votos e distribuição dos motivos. Evitar recortes que identifiquem pessoas. Não enviar automaticamente conversas, documentos ou comentários privados a administradores ou provedores. Oferecer compartilhamento separado e explícito de trecho revisado pelo usuário. A ARQ-10.51 restringiu a leitura ao [administrador geral responsável pelo caso](../adr/ADR-224.md). A ARQ-10.52 permite [revogar o compartilhamento sem retirar o voto](../adr/ADR-225.md). A revogação inicia a [eliminação da cópia de feedback](../adr/ADR-226.md). O [ADR-227](../adr/ADR-227.md) limita o acesso ao encerramento do caso ou a 30 dias corridos desde o compartilhamento, o que ocorrer primeiro.
 
 Usar padrões recorrentes para propor casos sintéticos de regressão e submetê-los à [avaliação versionada](../adr/ADR-058.md). Um voto não confirma lançamento, não cria memória, não treina modelos nem altera prompts ou regras automaticamente. Avaliar qualidade também por testes objetivos, pois a satisfação declarada não comprova exatidão financeira.
 

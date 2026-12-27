@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.53 aprovadas · ARQ-10.54 pendente** · v1.53 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.54 aprovadas · ARQ-10.55 pendente** · v1.54 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -787,16 +787,29 @@ O usuário encerrou o compartilhamento. O [ADR-225](../adr/ADR-225.md) já bloqu
 
 ## ARQ-10.54 — Até quando manter a cópia do feedback se o usuário não revogar o compartilhamento?
 
-**Pendente de aprovação.** Um caso fica aberto por meses sem conclusão. O usuário ainda não retirou a autorização. Até quando o administrador geral responsável pode consultar o trecho?
+Um caso fica aberto por meses sem conclusão. O usuário ainda não retirou a autorização. Até quando o administrador geral responsável pode consultar o trecho?
 
 | Opção | Critério de eliminação | Consequência |
 |---|---|---|
 | A · Encerramento do caso | Iniciar a eliminação ao encerrar a investigação. | Evita interromper uma análise longa, mas um caso esquecido pode manter o trecho indefinidamente. |
 | B · Encerramento ou prazo máximo | Iniciar a eliminação ao encerrar o caso ou atingir 30 dias corridos desde o compartilhamento, o que ocorrer primeiro. | Limita a retenção mesmo em casos abertos, mas análises mais longas podem exigir novo compartilhamento. |
 
+### Decisão aprovada · [ADR-227](../adr/ADR-227.md)
+
+**Opção B.** Antes do envio, informar o limite de 30 dias corridos desde o compartilhamento. Ao atingir o limite ou encerrar o caso, o que ocorrer primeiro, bloquear novas leituras e iniciar a eliminação conforme o [ADR-226](../adr/ADR-226.md). Reabrir o caso ou trocar o responsável não renova a autorização. A revogação antecipada continua disponível. Exigir novo compartilhamento explícito para continuar após o término da autorização. Preservar indicadores agregados e auditoria sem conteúdo privado.
+
+## ARQ-10.55 — Quais dados enviar à IA externa para orientar a próxima etapa da configuração inicial?
+
+**Pendente de aprovação.** O usuário escolheu organizar gastos e cadastrou uma conta com saldo inicial. O [assistente](../adr/ADR-088.md) precisa sugerir a próxima etapa. Como aplicar a [matriz de privacidade](../adr/ADR-067.md) à geração dessa orientação?
+
+| Opção | Orientação | Consequência |
+|---|---|---|
+| A · Roteiro interno | Selecionar a próxima etapa no servidor e apresentar textos predefinidos, sem chamada externa nessa tarefa. | Evita envio de dados, mas exige manter textos para as variações do percurso. |
+| B · Contexto mínimo | Selecionar a próxima etapa no servidor e permitir à IA externa explicar a sugestão usando apenas o objetivo estruturado e as etapas pertinentes concluídas e sugeridas. | Permite adaptar a explicação, mas revela o objetivo e parte do progresso ao provedor autorizado. |
+
 ### Recomendação para validação
 
-**Opção B.** Informar o limite de 30 dias ao usuário antes do envio. Ao atingir o limite ou encerrar o caso, bloquear novas leituras e iniciar a eliminação conforme o [ADR-226](../adr/ADR-226.md). Reabrir o caso ou trocar o responsável não renova a autorização. A revogação antecipada continua disponível. O prazo é uma proposta de produto.
+**Opção B.** Enviar somente categorias predefinidas permitidas para essa tarefa e destino. Por exemplo, “controle de gastos”, “conta cadastrada” e “configurar categorias”. Excluir saldos, nomes, identificadores, documentos, texto livre e histórico da conversa. Se a política impedir o envio ou o provedor estiver indisponível, usar a orientação interna. Preservar o formulário manual e a confirmação das mudanças financeiras.
 
 ## Pauta proposta
 
