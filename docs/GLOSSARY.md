@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.63 · 27/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.64 · 27/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -66,6 +66,7 @@
 | Consolidação parcial | Subtotal das posições que puderam ser avaliadas, com identificação das posições autorizadas sem conversão válida. |
 | Triangulação cambial | Derivação de uma taxa por meio de duas referências compatíveis ligadas por uma moeda intermediária autorizada. |
 | Cotação defasada | Referência anterior ainda permitida por uma política de contingência específica para a finalidade, o par e o calendário. |
+| [Cobertura da média pessoal](adr/ADR-112.md) | Percentual das compras compartilhadas elegíveis para análise de frequência que contribuíram com valor individual confirmado para a média do mesmo período e contexto. |
 | Cobertura cambial | Grau de conversão das posições autorizadas no escopo. Uma cobertura completa pode incluir referências defasadas. |
 | [Negociação composta de criptoativos](adr/ADR-052.md) | Compra, venda ou troca que vincula a saída, a entrada e as taxas sob uma identidade comum, preservando a unidade e a data de cada efeito. |
 | [Escala do criptoativo](adr/ADR-051.md) | Número de casas decimais que define a menor fração admitida para a quantidade do ativo. A cotação e a exibição têm precisão própria. |

@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.21 aprovadas · ARQ-07.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.22 aprovadas · ARQ-07.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -319,16 +319,29 @@ Um membro [incluiu explicitamente](../adr/ADR-110.md) no aprendizado uma compra 
 
 ## ARQ-07.22 — Como explicar que um padrão monetário abrange apenas parte das compras?
 
-**Pendente de aprovação.** Um usuário incluiu dez compras compartilhadas no aprendizado pessoal. Todas podem orientar a frequência, mas somente seis têm [parte individual confirmada](../adr/ADR-111.md). Como indicar a diferença ao apresentar uma média pessoal?
+Um usuário incluiu dez compras compartilhadas no aprendizado pessoal. Todas podem orientar a frequência, mas somente seis têm [parte individual confirmada](../adr/ADR-111.md). Como indicar a diferença ao apresentar uma média pessoal?
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Aviso geral | Informar que a média considera apenas compras com valor individual confirmado. | Mantém a resposta curta, mas deixa o usuário sem saber quantas compras sustentam a média. |
 | B · Aviso com contagem | Informar quantas compras contribuíram para a média em relação às compras elegíveis para frequência no mesmo período e contexto. | Facilita interpretar a média, mas exige conferir se as duas contagens são comparáveis e autorizadas. |
 
+### Decisão aprovada · [ADR-112](../adr/ADR-112.md)
+
+**Opção B.** Informar contagens e percentual de cobertura. Por exemplo, “A média considera 6 das 10 compras elegíveis para frequência neste período (60%). As outras 4 não têm valor individual confirmado disponível.” Usar somente contagens autorizadas e comparáveis fornecidas pelos domínios responsáveis. Se não for possível comparar com segurança, usar o aviso geral. Preservar os [critérios de confiança](../adr/ADR-092.md) e omitir o padrão quando faltar evidência suficiente.
+
+## ARQ-07.23 — Como comparar médias pessoais de períodos com coberturas diferentes?
+
+**Pendente de aprovação.** Em janeiro, 9 de 10 compras contribuíram para a média pessoal. Em fevereiro, foram 6 de 10. Uma diferença entre as médias pode refletir quais compras tinham valor individual disponível. O [ADR-112](../adr/ADR-112.md) define como apresentar a cobertura de cada período. O [ADR-085](../adr/ADR-085.md) trata de atualizações do mesmo período.
+
+| Opção | Critério | Consequência |
+|---|---|---|
+| A · Exibir os períodos separadamente | Sempre que as coberturas diferirem, mostrar apenas as médias válidas e suas respectivas coberturas. | Evita comparações frágeis, mas pode omitir variações úteis mesmo quando as bases são compatíveis. |
+| B · Comparar após validação | Apresentar a variação somente se o servidor verificar a comparabilidade das bases e a suficiência das evidências. | Permite comparações úteis, mas exige critérios verificáveis para avaliar o efeito das compras ausentes. |
+
 ### Recomendação para validação
 
-**Opção B.** Por exemplo, “A média considera 6 das 10 compras deste período. As outras 4 não têm valor individual confirmado disponível.” Usar somente contagens autorizadas e comparáveis fornecidas pelos domínios responsáveis. Se não for possível comparar com segurança, usar o aviso geral. Preservar os [critérios de confiança](../adr/ADR-092.md) e omitir o padrão quando faltar evidência suficiente.
+**Opção B.** Conferir permissões, período, moeda, filtros, método e composição das compras consideradas. Se a ausência de valores puder distorcer a conclusão e não houver como avaliar o efeito, apresentar os resultados válidos separadamente e explicar a limitação. Quando a comparação for válida, solicitar a variação ao motor financeiro e indicar a cobertura de cada período. Evitar inferir mudança de hábito apenas pela diferença entre duas médias.
 
 ## Pauta proposta para as próximas decisões
 
