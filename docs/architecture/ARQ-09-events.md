@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.15 aprovadas · ARQ-09.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.16 aprovadas · ARQ-09.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -246,18 +246,33 @@ Preservar os limites de concorrência e as vagas reservadas. Comparar estimativa
 
 ## ARQ-09.16 — Como ajustar lotes divisíveis à capacidade disponível?
 
-**Pendente de aprovação.** Em um exemplo hipotético, o próximo lote de OCR contém dez páginas independentes. A [estimativa de recursos](../adr/ADR-158.md) indica que a capacidade compartilhada atual comporta apenas três páginas simultâneas. O lote completo cabe quando a carga diminui.
+Em um exemplo hipotético, o próximo lote de OCR contém dez páginas independentes. A [estimativa de recursos](../adr/ADR-158.md) indica que a capacidade compartilhada atual comporta apenas três páginas simultâneas. O lote completo cabe quando a carga diminui.
 
 | Opção | Admissão do lote | Consequência |
 |---|---|---|
 | A · Tamanho fixo | Aguardar até haver capacidade para o lote planejado. | Simplifica o controle de progresso, mas pode prolongar a espera enquanto parte da capacidade fica ociosa. |
 | B · Tamanho ajustável | Em etapas divisíveis, admitir um lote menor dentro dos limites do tipo de tarefa e reavaliar a capacidade antes do próximo lote. | Pode permitir avanço sob carga, mas lotes pequenos aumentam o número de reservas e gravações de progresso. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-159](../adr/ADR-159.md)
 
 **Opção B.** Ajustar somente lotes com unidades independentes e limites de divisão conhecidos. Preservar a identidade das unidades e os [pontos de retomada](../adr/ADR-153.md) para evitar omissões e repetições. Manter indivisíveis as operações que exigem atomicidade.
 
 Se nem o lote mínimo couber, aguardar nova disponibilidade sem ocupar uma vaga de execução. A cada lote, respeitar a [prioridade e o tempo de espera](../adr/ADR-156.md), os [limites de concorrência](../adr/ADR-157.md) e o orçamento da tarefa. Medir o custo adicional de coordenação e o tempo de conclusão antes de definir os tamanhos mínimos e máximos.
+
+## ARQ-09.17 — Como tratar falhas parciais em lotes divisíveis?
+
+**Pendente de aprovação.** Em um lote de dez páginas independentes, nove têm resultados de OCR persistidos e válidos. A leitura da décima falha. Outras páginas do documento ainda aguardam processamento. Como tratar o trabalho que independe da página com falha?
+
+| Opção | Tratamento da etapa | Consequência |
+|---|---|---|
+| A · Pausar a etapa | Preservar as nove páginas válidas e aguardar a resolução da falha antes de iniciar o próximo lote. | Simplifica a consolidação, mas uma falha localizada pode atrasar todo o restante. |
+| B · Isolar a unidade afetada | Preservar as nove páginas válidas, registrar a pendência e permitir que outras unidades independentes avancem. | Evita bloquear trabalho independente, mas exige rastrear dependências e distinguir resultados parciais de uma etapa completa. |
+
+### Recomendação para validação
+
+**Opção B.** Em falhas comprovadamente locais, repetir apenas a unidade afetada quando a causa admitir nova tentativa, respeitando os limites acumulados. Manter pendentes as etapas que dependem dela. Se a falha for compartilhada ou o impacto for incerto, suspender o escopo afetado para avaliação. Respeitar os [pontos de retomada](../adr/ADR-153.md) e as regras para [resultados externos incertos](../adr/ADR-149.md).
+
+Indicar as lacunas ao usuário autorizado. Não declarar a etapa completa enquanto faltar uma unidade obrigatória. Aplicar a [revisão de campos incertos](../adr/ADR-123.md) quando houver dúvida de leitura. Preservar a indivisibilidade das operações atômicas.
 
 ## Pauta proposta para as próximas decisões
 

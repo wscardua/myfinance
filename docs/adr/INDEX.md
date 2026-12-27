@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**158 ADRs consolidados** · v1.149 · 27/12/2026 · [Índice](../INDEX.md)
+**159 ADRs consolidados** · v1.150 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.15. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -162,3 +162,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questõe
 - [ADR-156 — Aumento gradual de prioridade por tempo de espera elegível](ADR-156.md) · ARQ-09.13
 - [ADR-157 — Capacidade compartilhada entre filas com limites de concorrência](ADR-157.md) · ARQ-09.14
 - [ADR-158 — Estimativa de recursos por tipo e porte da etapa](ADR-158.md) · ARQ-09.15
+- [ADR-159 — Lotes adaptativos para etapas divisíveis](ADR-159.md) · ARQ-09.16
