@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.15 aprovadas · ARQ-10.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.16 aprovadas · ARQ-10.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -233,18 +233,33 @@ A edição por si só não permite alterar lançamentos efetivos, administrar pa
 
 ## ARQ-10.16 — O que acontece com os editores quando o projeto muda de titular?
 
-**Pendente de aprovação.** Um projeto de reforma tem dois [editores](../adr/ADR-188.md). Após a [transferência de titularidade](../adr/ADR-184.md), ambos continuam autorizados a consultar o projeto e seus papéis permitem editar. Quem poderá salvar mudanças no cronograma?
+Um projeto de reforma tem dois [editores](../adr/ADR-188.md). Após a [transferência de titularidade](../adr/ADR-184.md), ambos continuam autorizados a consultar o projeto e seus papéis permitem editar. Quem poderá salvar mudanças no cronograma?
 
 | Opção | Tratamento das concessões anteriores | Consequência |
 |---|---|---|
 | A · Manter as concessões válidas | Revalidar os requisitos atuais de cada editor e preservar as concessões elegíveis. | Evita interrupções, mas o novo titular pode desconhecer quem consegue alterar o planejamento. |
 | B · Exigir confirmação do novo titular | Mostrar os editores anteriores e exigir uma escolha explícita sobre quem poderá continuar editando. | Dá ao novo titular controle sobre a equipe, mas pode interromper atualizações até a revisão. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-189](../adr/ADR-189.md)
 
-**Opção B.** Permitir que o novo titular confirme individualmente os editores elegíveis ao assumir o projeto ou depois. A partir da troca, impedir o salvamento por colaboradores ainda sem confirmação, inclusive em formulários já abertos. Preservar a consulta enquanto autorizada pelo [ADR-174](../adr/ADR-174.md).
+**Opção B.** Mostrar ao novo titular a lista de editores anteriores e permitir que confirme individualmente os editores elegíveis ao assumir o projeto ou depois. A partir da troca, impedir o salvamento por colaboradores ainda sem confirmação, inclusive em formulários já abertos. Preservar a consulta enquanto autorizada pelo [ADR-174](../adr/ADR-174.md).
 
 Aplicar a regra também à [regularização](../adr/ADR-186.md) e à [sucessão](../adr/ADR-187.md). Enquanto a titularidade estiver pendente, manter o projeto somente para leitura.
+
+## ARQ-10.17 — Quando exigir autenticação multifator na V1.0?
+
+**Pendente de aprovação.** A [FEATURE 30](../features/FEATURE-30.md) prevê autenticação multifator (MFA). Uma pessoa que acabou de criar uma conta precisa configurar o segundo fator antes de começar a usar seu espaço pessoal?
+
+| Opção | Exigência para pessoas | Consequência |
+|---|---|---|
+| A · Desde o primeiro acesso | Exigir MFA de todos antes de acessar qualquer workspace ou a administração da plataforma. | Uniformiza a regra, mas exige configurar o segundo fator já no primeiro acesso. |
+| B · Por tipo de acesso e ação | Exigir MFA no acesso administrativo e em ações sensíveis dos usuários. Deixar a ativação opcional para o acesso cotidiano dos demais usuários. | Permite começar sem configurar o segundo fator, mas exige definir as ações protegidas e deixa consultas comuns disponíveis com apenas um fator. |
+
+### Recomendação para validação
+
+**Opção B.** Permitir ativação voluntária desde o cadastro. Exigir MFA para acesso humano à [administração da plataforma](../features/FEATURE-31.md) e antes de concluir ações sensíveis. Se faltar configuração, interromper a ação até que o usuário conclua a configuração e a verificação.
+
+Exportação integral de dados e transferência de titularidade são exemplos propostos. A lista de ações, os métodos aceitos e a recuperação de acesso ficam para decisões específicas. As [identidades de execução das automações](../adr/ADR-086.md) ficam fora desta questão.
 
 ## Pauta proposta
 

@@ -1,6 +1,6 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo preliminar** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
 
@@ -24,6 +24,7 @@ Se faltar outro aprovador habilitado, o [sucessor indicado previamente](../adr/A
 **Funcionalidades**
 
 - [Editores autorizados pelo titular](../adr/ADR-188.md) podem atualizar cronograma, marcos e orçamento previsto do projeto ativo. Essa permissão não inclui alterar movimentações efetivas ou recursos vinculados, gerir participantes, transferir titularidade ou excluir o projeto.
+- Na transferência, regularização ou sucessão, mostrar ao novo titular os editores anteriores e exigir [confirmação individual](../adr/ADR-189.md) para que continuem editando.
 - Definição do objetivo.
 - Construção assistida do projeto.
 - Orçamento detalhado.
