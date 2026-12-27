@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -108,7 +108,7 @@ Para contratos, o [ADR-127](../adr/ADR-127.md) exige mapear referências explíc
 
 **Recuperação**
 
-Respeitar a [versão de referência](../adr/ADR-133.md) nas consultas gerais e a versão ou o período solicitado nas consultas específicas, sempre com autorização atual. A [ARQ-08.21](../architecture/ARQ-08-documents.md) avalia prioridades por tipo de consulta.
+Respeitar a [versão de referência](../adr/ADR-133.md) nas consultas gerais e a versão ou o período solicitado nas consultas específicas, sempre com autorização atual. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. A [ARQ-08.22](../architecture/ARQ-08-documents.md) avalia como tratar trechos sobrepostos no contexto da IA.
 
 - Busca textual.
 - Busca vetorial.

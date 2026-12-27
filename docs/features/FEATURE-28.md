@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -38,7 +38,7 @@ do contexto financeiro.
 - [Versão de referência para busca e RAG](../adr/ADR-133.md) escolhida explicitamente por usuário autorizado. Incluir uma revisão preserva a referência anterior. Permitir pesquisas históricas e comparações com identificação das fontes.
 - Visualizador integrado.
 - Busca textual.
-- Busca semântica. A [ARQ-08.21](../architecture/ARQ-08-documents.md) avalia as prioridades da busca híbrida conforme a consulta.
+- Busca semântica. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. A [ARQ-08.22](../architecture/ARQ-08-documents.md) avalia como tratar trechos sobrepostos no contexto da IA.
 - Busca por metadados.
 - RAG.
 - Respostas com [referências às fontes e páginas junto a cada informação relevante](../adr/ADR-079.md). Permitir abrir a página quando disponível e revalidar o acesso ao documento.

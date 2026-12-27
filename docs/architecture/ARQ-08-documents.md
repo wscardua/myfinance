@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.20 aprovadas · ARQ-08.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.21 aprovadas · ARQ-08.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -297,18 +297,31 @@ Um contrato assinado já consta do cadastro. Depois, o usuário inclui uma [nova
 
 ## ARQ-08.21 — Como priorizar os resultados da busca híbrida conforme a consulta?
 
-**Pendente de aprovação.** A [ARQ-04](ARQ-04-data.md) prevê busca textual, vetorial e por metadados. Os [perfis por tipo documental](../ai/PROFILES.md) permitem configurar a recuperação. Dentro do mesmo perfil de contratos, buscar “contrato nº 12345” e perguntar “em quais situações posso cancelar sem multa?” exigem sinais de relevância diferentes.
+A [ARQ-04](ARQ-04-data.md) prevê busca textual, vetorial e por metadados. Os [perfis por tipo documental](../ai/PROFILES.md) permitem configurar a recuperação. Dentro do mesmo perfil de contratos, buscar “contrato nº 12345” e perguntar “em quais situações posso cancelar sem multa?” exigem sinais de relevância diferentes.
 
 | Opção | Priorização | Consequência |
 |---|---|---|
 | A · Prioridades fixas por perfil | Usar a mesma combinação de sinais de relevância para todas as consultas de um tipo documental. | Facilita a calibração, mas pode prejudicar a localização exata de identificadores ou a busca por conceitos. |
 | B · Prioridades por perfil e consulta | Definir estratégias versionadas dentro do perfil para consultas exatas, conceituais e mistas. | Permite ajustar a busca ao pedido, mas exige testar a seleção da estratégia e tratar ambiguidades. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-134](../adr/ADR-134.md)
 
 **Opção B.** Priorizar identificadores estruturados e correspondências textuais em consultas exatas. Para perguntas conceituais, combinar texto e similaridade semântica. Em pedidos mistos, restringir a busca pelos filtros explícitos antes de ordenar os trechos. Se a intenção for incerta, usar a combinação padrão do perfil.
 
 Preservar em todas as estratégias as permissões, as restrições do [perfil provisório](../adr/ADR-114.md) e as regras de [seleção de versão](../adr/ADR-133.md). Os pesos e os critérios de seleção dependem de avaliação por perfil conforme a [REV-09](REVIEW.md).
+
+## ARQ-08.22 — Como tratar trechos sobrepostos no contexto da IA?
+
+**Pendente de aprovação.** Dois trechos consecutivos da mesma versão repetem uma cláusula de multa. O segundo inclui uma exceção. A repetição ocupa espaço no contexto da IA, mas descartar o segundo trecho eliminaria a exceção.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Manter os trechos separados | Enviar cada trecho selecionado com sua localização. | Simplifica as citações, mas pode ocupar espaço que serviria para outras evidências. |
+| B · Consolidar sobreposições comprovadas | Incluir uma vez a passagem comum e manter as partes exclusivas com suas origens. | Reduz repetições, mas exige mapear os fragmentos às fontes e validar a continuidade. |
+
+### Recomendação para validação
+
+**Opção B.** Consolidar apenas quando as posições de origem comprovarem a sobreposição no mesmo cadastro, versão e geração de processamento autorizados. Manter as [referências por afirmação](../adr/ADR-079.md), inclusive entre páginas. Quando houver dúvida, manter os trechos separados. Semelhança textual isolada não basta para unir cláusulas, linhas de tabela ou versões distintas. A consolidação afeta apenas o contexto da consulta.
 
 ## Pauta proposta para as próximas decisões
 
