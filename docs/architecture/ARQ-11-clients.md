@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.37 aprovadas · ARQ-11.38 pendente** · v1.37 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.38 aprovadas · ARQ-11.39 pendente** · v1.38 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -528,16 +528,31 @@ Em ambas as opções, preservar o [resumo e a confirmação da exportação](../
 
 ## ARQ-11.38 — Como lembrar o usuário sobre a privacidade ao baixar o ZIP?
 
-**Pendente de aprovação.** O usuário confirmou a exportação em casa e abriu a [central de exportações](../adr/ADR-208.md) mais tarde, durante uma reunião. O modo de privacidade está ativo. Como lembrar que o conteúdo do ZIP pode revelar os valores ocultos na tela?
+O usuário confirmou a exportação em casa e abriu a [central de exportações](../adr/ADR-208.md) mais tarde, durante uma reunião. O modo de privacidade está ativo. Como lembrar que o conteúdo do ZIP pode revelar os valores ocultos na tela?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Aviso apenas na solicitação | Manter o aviso na [confirmação do pedido](../adr/ADR-272.md) e exibir apenas a ação de download na central. | Reduz o texto na central, mas o usuário pode ter esquecido o aviso. |
 | B · Lembrete junto ao download | Exibir um aviso curto ao lado de “Baixar ZIP”, acessível também ao leitor de tela. | Relembra o risco no momento de salvar o arquivo e ocupa uma linha adicional na central. |
 
+### Decisão aprovada · [ADR-273](../adr/ADR-273.md)
+
+**Opção B.** Exibir “O ZIP contém dados sem ocultação. Salve-o em um local privado.” Associar o aviso ao botão “Baixar ZIP”, inclusive para leitores de tela. Manter a privacidade ativa sem exigir outra confirmação. Preservar a revalidação das permissões antes de cada download e o [prazo de disponibilidade](../adr/ADR-209.md).
+
+## ARQ-11.39 — Como consultar uma conversa com o assistente financeiro durante o modo de privacidade?
+
+**Pendente de aprovação.** O usuário abre o [assistente financeiro](../features/FEATURE-22.md) enquanto compartilha a tela. Tanto as perguntas quanto as respostas podem incluir saldos, nomes e trechos de documentos. Como consultar uma orientação sem expor o restante do histórico?
+
+Em ambas as opções, ocultar inicialmente mensagens, títulos sensíveis e prévias, inclusive para leitores de tela. Manter a [privacidade global](../adr/ADR-265.md), a autorização atual por recurso e a [matriz de privacidade da IA](../adr/ADR-067.md).
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Revelar a conversa | Permitir exibir todo o histórico autorizado da conversa escolhida com uma ação. | Facilita acompanhar o contexto, mas pode revelar informações de outras mensagens. |
+| B · Revelar por mensagem | Permitir exibir apenas a pergunta ou resposta escolhida por clique ou teclado. | Limita a exposição, mas exige mais ações para acompanhar uma troca longa. |
+
 ### Recomendação para validação
 
-**Opção B.** Exibir “O ZIP contém dados sem ocultação. Salve-o em um local privado.” Associar o aviso ao botão sem exigir outra confirmação. Preservar a revalidação das permissões antes de cada download e o [prazo de disponibilidade](../adr/ADR-209.md).
+**Opção B.** Oferecer “Mostrar mensagem” sem revelar automaticamente a pergunta ou a resposta relacionada. Ocultar novamente o conteúdo ao sair da conversa. A abertura de um [documento original](../adr/ADR-271.md) e a [confirmação de uma proposta financeira](../adr/ADR-046.md) continuam independentes.
 
 ## Pauta proposta
 
