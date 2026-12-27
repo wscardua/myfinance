@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.53 aprovadas · ARQ-11.54 pendente** · v1.53 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.54 aprovadas · ARQ-11.55 pendente** · v1.54 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -744,16 +744,29 @@ Uma corretora mudou a posição das colunas em dezembro. O usuário [salvou uma 
 
 ## ARQ-11.54 — Como tratar linhas pendentes em uma importação manual?
 
-**Pendente de aprovação.** Após a [validação dos formatos](../adr/ADR-285.md) de um CSV com 100 lançamentos, três linhas apresentam datas ou números incompatíveis. As outras 97 são válidas e independentes. Como prosseguir?
+Após a [validação dos formatos](../adr/ADR-285.md) de um CSV com 100 lançamentos, três linhas apresentam datas ou números incompatíveis. As outras 97 são válidas e independentes. Como prosseguir?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Aguardar a correção do lote | Exigir a resolução das três pendências antes de confirmar o lote. | Facilita a conferência integral, mas atrasa a importação dos registros válidos. |
 | B · Permitir importação parcial explícita | Oferecer a escolha entre corrigir tudo primeiro ou confirmar somente os registros válidos e independentes. | Permite avançar, mas exige destacar que o resultado está incompleto e evitar duplicações na retomada. |
 
+### Decisão aprovada · [ADR-289](../adr/ADR-289.md)
+
+**Opção B.** Mostrar as contagens, as linhas e os motivos das pendências na prévia. Permitir corrigir antes de importar, importar apenas registros válidos e independentes ou cancelar. Exigir confirmação explícita para importar parcialmente. Bloquear também registros dependentes das linhas pendentes. Identificar o lote como parcial e permitir revisar o restante com [controle de duplicidade](../adr/ADR-044.md). Se não for possível garantir a independência, aguardar a correção antes de efetivar o grupo afetado.
+
+## ARQ-11.55 — Como corrigir linhas pendentes de uma importação manual?
+
+**Pendente de aprovação.** O usuário volta ao [lote parcialmente importado](../adr/ADR-289.md) para corrigir duas datas e um valor. Como resolver as pendências sem repetir os lançamentos já efetivados?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Corrigir no arquivo | Solicitar uma nova versão do arquivo e conferir a correspondência com as linhas pendentes. | Centraliza a correção na origem, mas exige editar e reenviar o arquivo mesmo para um único erro. |
+| B · Permitir também a correção no aplicativo | Exibir a linha original, o motivo e os campos corrigíveis. Manter a alternativa de enviar um arquivo corrigido. | Agiliza ajustes pontuais, mas exige registrar as diferenças e preservar a origem para conferência. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar as contagens e os motivos das pendências na prévia. Exigir confirmação explícita para importar parcialmente. Bloquear também registros dependentes das linhas pendentes. Identificar o lote como parcial e permitir revisar o restante com [controle de duplicidade](../adr/ADR-044.md). Se não for possível garantir a independência, aguardar a correção antes de efetivar o grupo afetado.
+**Opção B.** Mostrar o valor original e a correção lado a lado. Aplicar as regras de [números](../adr/ADR-283.md) e [datas](../adr/ADR-284.md) ambíguos. Revalidar no servidor as linhas corrigidas e suas dependências. Exigir confirmação antes da efetivação. Se a correspondência de uma linha reenviada for incerta, solicitar revisão em vez de vinculá-la automaticamente.
 
 ## Pauta proposta
 
