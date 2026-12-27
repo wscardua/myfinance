@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.68 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.69 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -29,6 +29,7 @@
 - [Verificar o salvamento ao reconectar](../adr/ADR-251.md). Consultar automaticamente a operação original e oferecer “Verificar novamente” se persistir a dúvida. Manter a troca suspensa até confirmar o sucesso e revalidar o pedido e o destino. Não reenviar automaticamente a gravação.
 - [Verificar pendências ao reabrir o desktop](../adr/ADR-252.md) no mesmo dispositivo. Proteger a referência temporária por usuário e workspace, sem dados financeiros ou credenciais. Exigir autenticação e autorização atuais, sem reenviar a gravação nem retomar a troca anterior. Remover a referência após conclusão ou expiração.
 - [Ao sair da conta](../adr/ADR-253.md), avisar sobre salvamentos sem confirmação e apagar apenas as referências dessa conta no dispositivo, mesmo sem conexão. Orientar a conferência na origem antes de repetir o lançamento.
+- [Quando a sessão expirar por tempo](../adr/ADR-254.md), interromper as consultas e ocultar as pendências. Preservar as referências protegidas até o prazo original. Exigir nova autenticação da mesma conta e autorização atual para consultar.
 - [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.

@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.18 aprovadas · ARQ-11.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.19 aprovadas · ARQ-11.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -275,16 +275,29 @@ O usuário escolhe “Sair” em um computador compartilhado enquanto há um sal
 
 ## ARQ-11.19 — O que fazer com as referências pendentes quando a sessão expira?
 
-**Pendente de aprovação.** A sessão expira por tempo enquanto o usuário aguarda a confirmação de uma despesa. Ele não escolheu [sair da conta](../adr/ADR-253.md). Em ambas as opções, interromper as consultas e bloquear o acesso aos dados da sessão expirada. A questão não abrange revogação de acesso ou encerramento remoto.
+A sessão expira por tempo enquanto o usuário aguarda a confirmação de uma despesa. Ele não escolheu [sair da conta](../adr/ADR-253.md). Em ambas as opções, interromper as consultas e bloquear o acesso aos dados da sessão expirada. A questão não abrange revogação de acesso ou encerramento remoto.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Apagar | Remover as referências da conta assim que a sessão expirar. | Reduz a permanência de dados locais, mas exige conferir os lançamentos manualmente. |
 | B · Preservar até o prazo original | Manter as referências protegidas, sem renovar seu prazo. Consultar somente após nova autenticação da mesma conta e revalidação das permissões. | Permite identificar a operação exata, mas exige isolar as referências enquanto a sessão estiver bloqueada. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-254](../adr/ADR-254.md)
 
 **Opção B.** Preservar a [recuperação temporária](../adr/ADR-252.md) sem prolongar a sessão nem o prazo da referência. Não revelar pendências antes da autenticação e da autorização. Não reenviar a despesa nem retomar a troca de workspace anterior.
+
+## ARQ-11.20 — O que fazer com as referências quando o usuário encerra a sessão remotamente?
+
+**Pendente de aprovação.** Pelo celular, o usuário [encerra a sessão de um computador](../adr/ADR-193.md) que ficou em outro local. Em ambas as opções, o servidor bloqueia a sessão e [interrompe os fluxos](../adr/ADR-194.md). Se o computador estiver desconectado, a limpeza local depende de ele receber a confirmação do encerramento ou de a referência vencer.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Preservar até o prazo original | Aplicar a regra de [expiração por tempo](../adr/ADR-254.md) e exigir nova autenticação e autorização para consultar. | Permite recuperar a operação exata, mas mantém o vínculo local após o encerramento deliberado. |
+| B · Apagar ao confirmar o encerramento | Remover no computador as referências vinculadas à sessão encerrada assim que o cliente receber a confirmação. | Reduz os dados mantidos no dispositivo, mas exige conferência manual dos lançamentos ao voltar. |
+
+### Recomendação para validação
+
+**Opção B.** Respeitar a escolha da sessão específica, preservando outras sessões e contas. Uma falha de rede isolada não comprova encerramento remoto. Não cancelar nem reenviar a gravação.
 
 ## Pauta proposta
 

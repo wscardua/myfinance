@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**253 ADRs consolidados** · v1.245 · 27/12/2026 · [Índice](../INDEX.md)
+**254 ADRs consolidados** · v1.246 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -257,3 +257,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-251 — Verificação automática de salvamento após reconexão](ADR-251.md) · ARQ-11.16
 - [ADR-252 — Verificação de salvamentos pendentes ao reabrir o desktop](ADR-252.md) · ARQ-11.17
 - [ADR-253 — Remoção de referências pendentes ao sair da conta](ADR-253.md) · ARQ-11.18
+- [ADR-254 — Referências pendentes quando a sessão expira por tempo](ADR-254.md) · ARQ-11.19
