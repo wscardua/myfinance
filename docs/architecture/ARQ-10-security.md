@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.30 aprovadas · ARQ-10.31 pendente** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.31 aprovadas · ARQ-10.32 pendente** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -460,18 +460,33 @@ Esta questão trata dos pacotes de dados do workspace. O acesso do titular aos p
 
 ## ARQ-10.31 — Como definir a exportação de recursos próprios no workspace?
 
-**Pendente de aprovação.** Uma pessoa é titular de uma conta no espaço familiar e também pode consultar uma conta de outro membro. O papel dela deve permitir exportar a própria conta sem habilitar a exportação de recursos de terceiros?
+Uma pessoa é titular de uma conta no espaço familiar e também pode consultar uma conta de outro membro. O papel dela deve permitir exportar a própria conta sem habilitar a exportação de recursos de terceiros?
 
 | Opção | Permissão pelo papel | Consequência |
 |---|---|---|
 | A · Permissão única | Usar uma permissão geral de exportação. Para recursos de terceiros, exigir também as condições do [ADR-203](../adr/ADR-203.md). | Simplifica os papéis, mas impede liberar somente a exportação de recursos próprios no nível do papel. |
 | B · Permissões separadas | Distinguir no papel a exportação de recursos próprios da exportação de recursos de terceiros. | Permite limitar um papel aos recursos próprios, mas exige configurar e testar as duas permissões. |
 
+### Decisão aprovada · [ADR-204](../adr/ADR-204.md)
+
+**Opção B.** Para recursos próprios, exigir vínculo ativo, consulta vigente, titularidade atual e permissão de exportar recursos próprios, sem solicitar uma concessão do usuário a si mesmo. Para cada recurso de terceiro, exigir a permissão específica no papel e aplicar o ADR-203. Conferir os vínculos separadamente, inclusive quando um documento de terceiro estiver associado à conta do solicitante.
+
+A decisão trata apenas dos [pacotes do workspace](../adr/ADR-202.md). A titularidade do espaço não torna o usuário titular de todos os recursos nele cadastrados.
+
+## ARQ-10.32 — Como tratar uma revogação durante a exportação?
+
+**Pendente de aprovação.** O usuário solicitou um pacote com uma conta própria e um extrato de terceiro. Antes do download, o titular revogou a [permissão de exportar o extrato](../adr/ADR-203.md). Como tratar os dados que ainda podem ser exportados?
+
+Em ambas as opções, revalidar as [permissões por recurso](../adr/ADR-204.md) durante a geração e antes de liberar o arquivo. Bloquear qualquer pacote que ainda contenha dados revogados.
+
+| Opção | Tratamento do pedido | Consequência |
+|---|---|---|
+| A · Cancelar o pedido | Invalidar o pacote e exigir nova solicitação. | Simplifica a operação, mas o usuário precisa refazer a seleção. |
+| B · Revisar a seleção restante | Apresentar um resumo atualizado dos itens ainda autorizados e gerar outro pacote após confirmação. | Preserva os filtros escolhidos, mas exige revisar vínculos e impedir o acesso ao arquivo anterior. |
+
 ### Recomendação para validação
 
-**Opção B.** Para recursos próprios, exigir vínculo ativo, consulta vigente, titularidade atual e permissão de exportar recursos próprios, sem solicitar uma concessão do usuário a si mesmo. Para cada recurso de terceiro, aplicar o ADR-203. Conferir os vínculos separadamente, inclusive quando um documento de terceiro estiver associado à conta do solicitante.
-
-A proposta trata apenas dos [pacotes do workspace](../adr/ADR-202.md). A titularidade do espaço não torna o usuário titular de todos os recursos nele cadastrados.
+**Opção B.** Restringir o novo resumo à seleção original ainda autorizada, sem revelar detalhes dos itens removidos. Revalidar as permissões novamente ao gerar e entregar o pacote. Se o vínculo com o workspace tiver terminado ou nenhum item permanecer elegível, encerrar o pedido sem oferecer download.
 
 ## Pauta proposta
 
