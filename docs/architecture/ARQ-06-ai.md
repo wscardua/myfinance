@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**ARQ-06.01 a ARQ-06.34 aprovadas · ARQ-06.35 pendente** · v1.35 · 27/12/2026 · [Índice](../INDEX.md)
+**ARQ-06.01 a ARQ-06.35 aprovadas · encerramento conceitual pendente** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -524,9 +524,9 @@ O [ADR-084](../adr/ADR-084.md) prevê um novo relatório consolidado. A decisão
 
 Comparar apenas itens com escopo, moeda e critérios compatíveis. Solicitar os cálculos financeiros ao motor. Se mudanças de acesso, cobertura ou método impedirem a comparação, omitir as diferenças afetadas e informar a limitação sem revelar recursos restritos. O desaparecimento de um item por perda de acesso não comprova sua resolução.
 
-## Propostas adicionais de 27/12/2026
+## Decisões adicionais de 27/12/2026
 
-O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. Foram aprovados os MCPs segregados, as cotações diárias, a configuração inicial adaptativa e os guardrails comuns. A avaliação das respostas permanece em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 revisa o escopo do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
+O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. Foram aprovados os MCPs segregados, as cotações diárias, a configuração inicial adaptativa, os guardrails comuns e a avaliação estruturada das respostas. A inclusão da coleta automática de preços de criptoativos na V1.0 revisa o escopo do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
 
 ## ARQ-06.31 — Como separar as ferramentas MCP administrativas e de usuário?
 
@@ -610,14 +610,16 @@ Os controles aprovados de autorização, [privacidade](../adr/ADR-067.md), [ferr
 
 ## ARQ-06.35 — Como avaliar e melhorar as respostas?
 
-**Pendente de aprovação.** A avaliação de uma resposta do assistente complementa o feedback sobre alertas da [FEATURE 24](../features/FEATURE-24.md).
+A avaliação de uma resposta do assistente complementa o feedback sobre alertas da [FEATURE 24](../features/FEATURE-24.md).
 
 | Opção | Avaliação | Consequência |
 |---|---|---|
 | A | Apenas 👍 ou 👎 por resposta. | Menor esforço. Pouca informação sobre a causa do problema. |
 | B | 👍 ou 👎, motivo opcional e comentário opcional. | Permite investigar falhas específicas. Exige cuidado com comentários privados e votos repetidos. |
 
-**Recomendação B.** Permitir ao autor alterar ou retirar o voto. Manter um voto vigente por usuário e resposta. Após 👎, oferecer motivos como valor incorreto, interpretação errada, fonte ausente, resposta incompleta, bloqueio indevido ou privacidade. Oferecer denúncia específica para incidentes sensíveis. Não exigir justificativa para votar.
+### Decisão aprovada · [ADR-090](../adr/ADR-090.md)
+
+**Opção B.** Oferecer 👍 ou 👎 por resposta, com motivo e comentário opcionais. Permitir ao autor alterar ou retirar o voto. Manter um voto vigente por usuário e resposta. Após 👎, oferecer motivos como valor incorreto, interpretação errada, fonte ausente, resposta incompleta, bloqueio indevido ou privacidade. Oferecer denúncia específica para incidentes sensíveis. Não exigir justificativa para votar.
 
 Associar a avaliação à tarefa e às versões efetivas de modelo, prompt e política. Mostrar à administração indicadores agregados com volume de respostas, votos, taxa de participação, proporção positiva entre votos e distribuição dos motivos. Evitar recortes que identifiquem pessoas. Não enviar automaticamente conversas, documentos ou comentários privados a administradores ou provedores. Oferecer compartilhamento separado e explícito de trecho revisado pelo usuário. Definir acesso, retenção e exclusão na ARQ-10.
 
@@ -625,14 +627,14 @@ Usar padrões recorrentes para propor casos sintéticos de regressão e submetê
 
 **Verificação proposta.** Trocar 👍 por 👎 e depois retirar a avaliação. Conferir os totais sem duplicação. Verificar que o painel não revela o conteúdo da resposta e que uma avaliação positiva nunca libera uma ação financeira.
 
-### Referências técnicas das propostas
+## Referências técnicas de MCP e guardrails
 
 - [Ferramentas do MCP](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) e [autorização do MCP](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization), edição de 25/11/2025, para delimitar interfaces e permissões.
 - [OWASP — instruções maliciosas em entradas e documentos](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), para os controles em camadas. As referências não fixam fornecedor ou versão de implementação.
 
 ## Pendências para a especificação e a verificação
 
-A [revisão de encerramento](ARQ-06-review.md) reúne as 34 decisões aprovadas. O fechamento depende da validação da proposta restante e do conjunto pelo proprietário.
+A [revisão de encerramento](ARQ-06-review.md) reúne as 35 decisões aprovadas. O fechamento depende da validação do conjunto pelo proprietário.
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Verificação das políticas de privacidade nas integrações.

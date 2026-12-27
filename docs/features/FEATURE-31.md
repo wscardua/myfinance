@@ -1,8 +1,9 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
+- [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
 - [Interface MCP administrativa](../adr/ADR-086.md) com acesso restrito por rotina, identidades próprias para agentes e auditoria. Sem acesso implícito a dados privados.
 - Usuários.
 - Papéis e permissões.
@@ -34,7 +35,3 @@
 [Perfis documentais especializados](../ai/PROFILES.md)
 
 [Catálogo](INDEX.md)
-
-## Proposta pendente · 27/12/2026
-
-[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.35 — indicadores agregados de feedback.

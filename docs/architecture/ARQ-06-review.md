@@ -1,6 +1,6 @@
 # ARQ-06 — Revisão de encerramento
 
-**34 decisões aprovadas · 1 proposta pendente · encerramento pendente** · v1.5 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**35 decisões individuais aprovadas · encerramento conceitual pendente** · v1.6 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular. O assistente interpreta pedidos e apresenta evidências. Os domínios validam as operações pelos contratos públicos. Os cálculos financeiros ficam no motor e as alterações propostas exigem prévia e confirmação explícita.
 
@@ -42,14 +42,13 @@ A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular.
 | ARQ-06.32 | [ADR-087 — Cotações diárias de moedas e criptoativos](../adr/ADR-087.md) |
 | ARQ-06.33 | [ADR-088 — Configuração inicial adaptativa do espaço pessoal](../adr/ADR-088.md) |
 | ARQ-06.34 | [ADR-089 — Guardrails comuns e versionados por finalidade](../adr/ADR-089.md) |
+| ARQ-06.35 | [ADR-090 — Avaliação estruturada das respostas do assistente](../adr/ADR-090.md) |
 
 ## Ampliação solicitada em 27/12/2026
 
-As quatro primeiras propostas foram aprovadas nos ADRs 086 a 089. Antes do encerramento, validar a [questão restante](ARQ-06-ai.md).
+As cinco decisões adicionais foram aprovadas nos ADRs 086 a 090. A V1.0 inclui os preços automáticos de referência para criptoativos conforme a revisão do [ADR-054](../adr/ADR-054.md). A carteira permanece sem custódia.
 
-| Questão | Escolha pendente |
-|---|---|
-| ARQ-06.35 | Voto por resposta, motivos e uso do feedback na avaliação. |
+Verificar a separação das interfaces MCP, a prioridade das cotações manuais válidas e a retomada da configuração sem duplicação. Testar os guardrails com documentos legítimos e instruções indevidas. Conferir alteração e retirada de votos, proteção de comentários e ausência de efeitos financeiros ou mudanças automáticas de política. A ARQ-10 detalhará as regras de acesso, retenção e exclusão do feedback.
 
 ## Pontos a verificar antes do uso em produção
 
@@ -66,6 +65,6 @@ O [plano de avaliação](../adr/ADR-073.md) começa pelo Amazon Bedrock. A sele�
 
 ## Limites da aprovação solicitada
 
-O encerramento conceitual proposto consolida as 34 decisões já aprovadas. A [estratégia de IA](../ai/STRATEGY.md) ainda distingue componentes aprovados e propostos. A gestão de memórias fica para a ARQ-07, os perfis documentais para a ARQ-08, o processamento assíncrono para a ARQ-09 e os controles de segurança para a ARQ-10. A apresentação nos clientes e o dimensionamento de infraestrutura permanecem nas ARQ-11 e ARQ-12.
+O encerramento conceitual proposto consolida as 35 decisões já aprovadas. A [estratégia de IA](../ai/STRATEGY.md) ainda distingue componentes aprovados e propostos. A gestão de memórias fica para a ARQ-07, os perfis documentais para a ARQ-08, o processamento assíncrono para a ARQ-09 e os controles de segurança para a ARQ-10. A apresentação nos clientes e o dimensionamento de infraestrutura permanecem nas ARQ-11 e ARQ-12.
 
 O proprietário ainda precisa validar o conjunto antes da abertura da ARQ-07. A implementação aguarda a conclusão da arquitetura e da especificação.
