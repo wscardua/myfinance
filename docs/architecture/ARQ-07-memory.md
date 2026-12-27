@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.14 aprovadas · ARQ-07.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.15 aprovadas · ARQ-07.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -228,16 +228,29 @@ Ao registrar várias compras em sequência, o usuário ainda pode receber uma su
 
 ## ARQ-07.15 — O usuário pode impedir que novas atividades alimentem padrões pessoais?
 
-**Pendente de aprovação.** A [pausa das sugestões](../adr/ADR-104.md) controla o que o assistente apresenta. Um usuário que registra despesas excepcionais de uma viagem pode querer preservar as dicas baseadas nas preferências existentes e impedir que essas compras influenciem seus hábitos inferidos.
+A [pausa das sugestões](../adr/ADR-104.md) controla o que o assistente apresenta. Um usuário que registra despesas excepcionais de uma viagem pode querer preservar as dicas baseadas nas preferências existentes e impedir que essas compras influenciem seus hábitos inferidos.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Manter os controles existentes | Continuar avaliando atividades autorizadas pelos critérios atuais. Permitir revisar e descartar padrões na [central](../adr/ADR-098.md). | Simplifica a gestão das evidências, mas o usuário pode precisar corrigir inferências depois. |
 | B · Oferecer controle separado por workspace | Permitir suspender o uso de novas atividades para criar ou reforçar padrões pessoais naquele espaço. | Evita incorporar períodos atípicos, mas exige controlar quais evidências podem ser usadas em reavaliações futuras. |
 
+### Decisão aprovada · [ADR-105](../adr/ADR-105.md)
+
+**Opção B.** Permitir ao usuário suspender o uso de novas atividades para criar ou reforçar padrões pessoais no workspace atual. Excluir as atividades desse período das inferências pessoais futuras, inclusive após a retomada e em tarefas de segundo plano. Preservar os registros financeiros, os cálculos, as análises solicitadas e as preferências salvas explicitamente. Manter as [verificações de validade e acesso](../adr/ADR-093.md) dos padrões existentes. A escolha é independente da pausa das sugestões.
+
+## ARQ-07.16 — Como tratar compras registradas fora da data de ocorrência?
+
+**Pendente de aprovação.** Uma compra feita durante a suspensão pode ser [importada](../features/FEATURE-17.md) após a retomada. Também é possível registrar durante a suspensão uma compra anterior. A [ARQ-05](ARQ-05-financial.md) distingue a data da compra da data de processamento. A questão aqui é a elegibilidade para aprendizado pessoal.
+
+| Opção | Critério | Consequência |
+|---|---|---|
+| A · Data da compra | Excluir compras ocorridas durante a suspensão, mesmo se registradas depois. | Preserva o histórico anterior, mas uma compra antiga inserida durante a pausa pode influenciar os padrões. |
+| B · Data da compra e primeiro registro | Excluir se a compra ocorreu ou foi registrada pela primeira vez no workspace durante a suspensão. | Cobre os dois casos, mas pode excluir compras habituais de um extrato antigo importado durante a pausa. |
+
 ### Recomendação para validação
 
-**Opção B.** Excluir as atividades desse período das inferências pessoais futuras, inclusive após a retomada e em tarefas de segundo plano. Preservar os registros financeiros, os cálculos, as análises solicitadas e as preferências salvas explicitamente. Manter as [verificações de validade e acesso](../adr/ADR-093.md) dos padrões existentes. A escolha seria independente da pausa das sugestões.
+**Opção B.** Considerar suficiente que uma das datas esteja no período de suspensão. Preservar a data do primeiro registro em reprocessamentos. Se faltar informação para determinar a elegibilidade, manter a compra fora do aprendizado até esclarecer as datas. Preservar os valores, as datas financeiras e os relatórios em ambas as opções.
 
 ## Pauta proposta para as próximas decisões
 

@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**104 ADRs consolidados** · v1.94 · 27/12/2026 · [Índice](../INDEX.md)
+**105 ADRs consolidados** · v1.95 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-06 e nas questões ARQ-07.01 a ARQ-07.14. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-06 e nas questões ARQ-07.01 a ARQ-07.15. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -108,3 +108,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-06 e nas questõe
 - [ADR-102 — Intervalo por tipo para repetir sugestões ignoradas](ADR-102.md) · ARQ-07.12
 - [ADR-103 — No máximo uma sugestão proativa opcional por interação](ADR-103.md) · ARQ-07.13
 - [ADR-104 — Pausa pessoal das sugestões proativas por workspace](ADR-104.md) · ARQ-07.14
+- [ADR-105 — Suspensão do aprendizado de padrões pessoais por workspace](ADR-105.md) · ARQ-07.15
