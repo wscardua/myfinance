@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.54 aprovadas · ARQ-11.55 pendente** · v1.54 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.55 aprovadas · ARQ-11.56 pendente** · v1.55 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -757,16 +757,29 @@ Após a [validação dos formatos](../adr/ADR-285.md) de um CSV com 100 lançame
 
 ## ARQ-11.55 — Como corrigir linhas pendentes de uma importação manual?
 
-**Pendente de aprovação.** O usuário volta ao [lote parcialmente importado](../adr/ADR-289.md) para corrigir duas datas e um valor. Como resolver as pendências sem repetir os lançamentos já efetivados?
+O usuário volta ao [lote parcialmente importado](../adr/ADR-289.md) para corrigir duas datas e um valor. Como resolver as pendências sem repetir os lançamentos já efetivados?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Corrigir no arquivo | Solicitar uma nova versão do arquivo e conferir a correspondência com as linhas pendentes. | Centraliza a correção na origem, mas exige editar e reenviar o arquivo mesmo para um único erro. |
 | B · Permitir também a correção no aplicativo | Exibir a linha original, o motivo e os campos corrigíveis. Manter a alternativa de enviar um arquivo corrigido. | Agiliza ajustes pontuais, mas exige registrar as diferenças e preservar a origem para conferência. |
 
+### Decisão aprovada · [ADR-290](../adr/ADR-290.md)
+
+**Opção B.** Permitir a correção individual no aplicativo ou o reenvio do arquivo. Mostrar o original e a correção lado a lado, preservar a origem e registrar a autoria. Atualizar o progresso do lote original sem duplicar lançamentos. Aplicar as regras de [números](../adr/ADR-283.md) e [datas](../adr/ADR-284.md) ambíguos. Revalidar no servidor as linhas corrigidas e suas dependências. Exigir confirmação antes da efetivação. Se a correspondência de uma linha reenviada for incerta, solicitar revisão em vez de vinculá-la automaticamente.
+
+## ARQ-11.56 — Como tratar linhas novas no reenvio de um arquivo corrigido?
+
+**Pendente de aprovação.** Ao [reenviar a planilha](../adr/ADR-290.md) para corrigir três pendências do lote de 100 linhas, o usuário inclui cinco lançamentos novos. Como aproveitar essas linhas sem misturá-las com a correção?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Solicitar outra importação | Informar que cinco linhas ficaram fora da correção e orientar o usuário a importá-las separadamente. | Simplifica a retomada, mas exige preparar e enviar outro arquivo. |
+| B · Oferecer um novo lote | Separar as cinco linhas identificadas como novas e oferecer uma prévia independente, com confirmação própria. | Evita outro envio, mas exige distinguir linhas novas de correspondências incertas e registros já efetivados. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar o valor original e a correção lado a lado. Aplicar as regras de [números](../adr/ADR-283.md) e [datas](../adr/ADR-284.md) ambíguos. Revalidar no servidor as linhas corrigidas e suas dependências. Exigir confirmação antes da efetivação. Se a correspondência de uma linha reenviada for incerta, solicitar revisão em vez de vinculá-la automaticamente.
+**Opção B.** Preservar as 100 linhas do lote original e permitir concluir as correções independentemente do novo lote. Exigir revisão das correspondências incertas antes de classificá-las. Aplicar a [validação e o controle de duplicidade](../adr/ADR-044.md) ao novo lote sem importar automaticamente nenhuma linha adicional.
 
 ## Pauta proposta
 

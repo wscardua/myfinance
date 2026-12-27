@@ -1,6 +1,6 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Arquivos OFX.
 - CSV.
@@ -13,6 +13,7 @@
 - [Aplicar correções somente ao arquivo atual ou salvar nova versão](../adr/ADR-287.md). Mostrar as diferenças antes de criar a versão por escolha explícita. Preservar a anterior e as rotinas aceitas. Salvar o modelo não efetiva o lote.
 - [Sugerir a única versão compatível na importação manual](../adr/ADR-288.md) e justificar na prévia. Comparar apenas versões autorizadas. Em caso de empate, mostrar diferenças e pedir escolha sem pré-seleção. Sem correspondência, oferecer configuração manual. Exigir validação no servidor e confirmação do lote.
 - [Importar parcialmente CSV ou XLSX](../adr/ADR-289.md) apenas após confirmação explícita dos registros válidos e independentes. Permitir corrigir antes ou cancelar. Mostrar contagens, linhas e motivos, identificar o lote parcial no histórico e retomar pendências sem duplicar registros.
+- [Corrigir pendências no aplicativo ou por reenvio](../adr/ADR-290.md). Comparar original e correção, registrar autoria e revisar vínculos incertos. Revalidar no servidor as linhas e dependências, exigir confirmação e atualizar o lote original sem duplicar lançamentos.
 - Identificação de conta e moeda.
 - Reconhecimento de categorias e fornecedores existentes.
 - Sugestão de novos cadastros quando necessário.
