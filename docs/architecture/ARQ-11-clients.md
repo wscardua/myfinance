@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.51 aprovadas · ARQ-11.52 pendente** · v1.51 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.52 aprovadas · ARQ-11.53 pendente** · v1.52 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -718,16 +718,29 @@ O usuário importa todo mês uma planilha da mesma corretora, com datas brasilei
 
 ## ARQ-11.52 — Como guardar correções feitas na prévia de uma importação?
 
-**Pendente de aprovação.** Uma corretora muda o formato da coluna de preços. O usuário corrige a interpretação na [prévia do arquivo atual](../adr/ADR-285.md), mas ainda não sabe se a mudança será permanente. Como aproveitar a correção nas próximas importações?
+Uma corretora muda o formato da coluna de preços. O usuário corrige a interpretação na [prévia do arquivo atual](../adr/ADR-285.md), mas ainda não sabe se a mudança será permanente. Como aproveitar a correção nas próximas importações?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Corrigir somente o arquivo | Aplicar a correção ao lote atual. Para reutilizá-la, editar o modelo separadamente. | Evita mudanças acidentais, mas exige repetir a configuração se a alteração for permanente. |
 | B · Oferecer uma nova versão | Aplicar a correção ao arquivo atual por padrão e oferecer “Salvar como nova versão do modelo”. | Evita repetir a configuração e preserva a versão anterior, mas exige distinguir as versões na próxima importação. |
 
+### Decisão aprovada · [ADR-287](../adr/ADR-287.md)
+
+**Opção B.** Aplicar as correções somente ao arquivo atual por padrão. Oferecer “Salvar como nova versão do modelo” mediante escolha explícita, preservando a versão anterior. Mostrar as diferenças de configuração antes de salvar a nova versão, sem copiar dados financeiros. Manter a [revalidação por arquivo](../adr/ADR-286.md). Criar uma versão não importa o lote nem substitui a [configuração aceita de uma rotina automática](../adr/ADR-180.md).
+
+## ARQ-11.53 — Como escolher a versão do modelo na próxima importação manual?
+
+**Pendente de aprovação.** Uma corretora mudou a posição das colunas em dezembro. O usuário [salvou uma segunda versão do modelo](../adr/ADR-287.md) e agora quer importar uma planilha de novembro, ainda no formato antigo.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Seleção manual | Listar as versões e pedir que o usuário escolha uma antes de validar a prévia. | Mantém o controle direto, mas exige reconhecer o formato de arquivos antigos. |
+| B · Sugestão por compatibilidade | Comparar o arquivo com as versões autorizadas e sugerir uma quando houver uma única compatível. | Facilita importar arquivos antigos, mas exige tratar empates e incompatibilidades. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar as diferenças de configuração antes de salvar a nova versão, sem copiar dados financeiros. Manter a [revalidação por arquivo](../adr/ADR-286.md). Criar uma versão não importa o lote nem substitui a [configuração aceita de uma rotina automática](../adr/ADR-180.md).
+**Opção B.** Identificar na prévia a versão sugerida e os motivos, como colunas e formatos regionais. Se várias versões forem compatíveis, mostrar as diferenças e pedir uma escolha sem pré-seleção. Se nenhuma servir, oferecer ajuste manual. Manter a [validação por arquivo](../adr/ADR-286.md) e a confirmação do lote. A sugestão não altera rotinas automáticas.
 
 ## Pauta proposta
 

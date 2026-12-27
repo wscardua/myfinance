@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**286 ADRs consolidados** · v1.278 · 27/12/2026 · [Índice](../INDEX.md)
+**287 ADRs consolidados** · v1.279 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -290,3 +290,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-284 — Escolha explícita para datas ambíguas digitadas ou coladas](ADR-284.md) · ARQ-11.49
 - [ADR-285 — Formatos regionais por coluna na importação de CSV e XLSX](ADR-285.md) · ARQ-11.50
 - [ADR-286 — Reutilização de formatos regionais nos modelos de importação](ADR-286.md) · ARQ-11.51
+- [ADR-287 — Correções locais e novas versões de modelos de importação](ADR-287.md) · ARQ-11.52
