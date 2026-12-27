@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.21 aprovadas · ARQ-09.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.22 aprovadas · ARQ-09.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -338,18 +338,33 @@ Para cotações, preservar cada data de referência. Admitir processamento paral
 
 ## ARQ-09.22 — Como registrar a ocorrência e incluir o trabalho na fila?
 
-**Pendente de aprovação.** O agendador identifica uma coleta diária de cotações e o processo é interrompido durante a gravação. Como evitar que a ocorrência fique registrada sem trabalho correspondente ou que o reinício gere duas tarefas para o mesmo horário?
+O agendador identifica uma coleta diária de cotações e o processo é interrompido durante a gravação. Como evitar que a ocorrência fique registrada sem trabalho correspondente ou que o reinício gere duas tarefas para o mesmo horário?
 
 | Opção | Registro e encaminhamento | Consequência |
 |---|---|---|
 | A · Encaminhamento pelo outbox | Gravar a ocorrência e o evento de agendamento na mesma transação. O dispatcher encaminha o evento para inclusão idempotente na fila. | Permite separar as etapas, mas exige acompanhar a entrega intermediária e suas tentativas. |
 | B · Inclusão direta na mesma transação | Quando Automation e a fila compartilham o PostgreSQL, gravar a ocorrência e criar a tarefa ou vinculá-la a uma tarefa compatível na mesma transação curta. | Evita uma entrega intermediária, mas exige coordenar a concorrência e manter a transação curta. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-165](../adr/ADR-165.md)
 
 **Opção B.** Usar a [identidade estável da ocorrência](../adr/ADR-163.md) com unicidade no banco e aplicar a [política de sobreposição](../adr/ADR-164.md). Registrar o motivo quando um horário expirado puder ser descartado. Se a confirmação da transação se perder, consultar o registro pela mesma identidade antes de tentar novamente.
 
 Usar o contrato da [fila PostgreSQL](../adr/ADR-008.md) e preservar o [Transactional Outbox](../adr/ADR-009.md) para eventos críticos. Manter o processamento e as chamadas externas fora da transação. A unicidade do agendamento não dispensa a idempotência dos efeitos executados pelos workers.
+
+## ARQ-09.23 — Quando aplicar a mudança de horário de uma rotina agendada?
+
+**Pendente de aprovação.** A coleta diária de uma cotação estava prevista para as 8h. Às 9h, o administrador altera o horário para as 10h. A ocorrência das 8h já está na fila, mas ainda não começou. Os dois horários correspondem à mesma fonte, ativo e data de referência. A [unicidade por horário](../adr/ADR-165.md) sozinha não evita duas coletas equivalentes.
+
+| Opção | Aplicação da mudança | Consequência |
+|---|---|---|
+| A · Próximo ciclo | Manter a regra anterior até o fim do ciclo atual e aplicar a nova no seguinte. | Simplifica a transição, mas impede antecipar uma mudança para o mesmo dia. |
+| B · Vigência explícita | Registrar a nova versão com o instante de início e verificar a cobertura das ocorrências na transição. | Permite escolher quando a mudança começa, mas exige reconciliar horários antigos e novos. |
+
+### Recomendação para validação
+
+**Opção B.** Para mudanças de horário, registrar a versão e o início da vigência no [fuso aplicável](../adr/ADR-048.md). Usar a regra anterior antes desse instante e a nova a partir dele. Preservar o histórico e as tarefas em execução. Se a coleta das 8h já cobrir a mesma necessidade diária, vincular o novo horário à tarefa compatível conforme a [política de sobreposição](../adr/ADR-164.md). Se houver uma [ocorrência perdida](../adr/ADR-163.md), verificar a cobertura antes de recuperá-la.
+
+Distinguir horários equivalentes de coletas que exigem observações distintas. Preservar as [datas de referência](../adr/ADR-087.md) e evitar que uma mudança de horário altere regras de recorrência financeira ou liquidações.
 
 ## Pauta proposta para as próximas decisões
 
