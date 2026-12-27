@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -17,7 +17,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Auxílio ao planejamento.
 - Explicação de indicadores.
 - Comparação de alternativas.
-- [Análises extensas em segundo plano](../adr/ADR-082.md) após aceite, com acompanhamento, [cancelamento com confirmação da parada local](../adr/ADR-154.md), aviso de conclusão e consulta posterior dos resultados autorizados. Exibir o [instante de referência](../adr/ADR-083.md) e oferecer nova análise quando houver mudanças relevantes. A [atualização](../adr/ADR-084.md) reaproveita resultados intermediários verificáveis e refaz as etapas afetadas.
+- [Análises extensas em segundo plano](../adr/ADR-082.md) após aceite, com acompanhamento, [cancelamento com confirmação da parada local](../adr/ADR-154.md), aviso de conclusão e consulta posterior dos resultados autorizados. Exibir o [instante de referência](../adr/ADR-083.md) e oferecer nova análise quando houver mudanças relevantes. A [atualização](../adr/ADR-084.md) reaproveita resultados intermediários verificáveis e refaz as etapas afetadas. Após cancelamento, um [novo pedido explícito de leitura](../adr/ADR-155.md) pode aproveitar resultados intermediários válidos e autorizados, com custos separados por execução.
 - [Resumo das mudanças entre análises](../adr/ADR-085.md) com pendências novas, resolvidas e mantidas, valores comparáveis e evidências autorizadas.
 - [Conferência guiada de comprovantes e lançamentos](../adr/ADR-081.md) com consentimento para investigar e confirmação separada para corrigir.
 - [Orientações temporárias de apresentação](../adr/ADR-094.md) por pedido ou, mediante solicitação explícita, pela conversa atual. Permitir consultar e remover a orientação.

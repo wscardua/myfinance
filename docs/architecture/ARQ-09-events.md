@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.11 aprovadas · ARQ-09.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.12 aprovadas · ARQ-09.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -186,18 +186,33 @@ Resolver a disputa entre conclusão e cancelamento em transação curta. Se a co
 
 ## ARQ-09.12 — Reaproveitar trabalho quando o usuário refaz um pedido de leitura cancelado?
 
-**Pendente de aprovação.** O usuário cancelou uma análise quando 210 das 300 páginas já tinham passado pelo OCR. Depois da confirmação da parada, solicita a mesma análise novamente. A execução anterior permanece cancelada. O novo pedido exige autorização, prazo e orçamento próprios.
+O usuário cancelou uma análise quando 210 das 300 páginas já tinham passado pelo OCR. Depois da confirmação da parada, solicita a mesma análise novamente. A execução anterior permanece cancelada. O novo pedido exige autorização, prazo e orçamento próprios.
 
 | Opção | Tratamento dos resultados intermediários | Consequência |
 |---|---|---|
 | A · Recomeçar | Refazer as etapas da nova tarefa sem usar resultados parciais da execução cancelada. | Simplifica o isolamento entre execuções, mas pode repetir processamento caro. |
 | B · Reutilizar resultados validados | Permitir que a nova execução aproveite unidades de leitura persistidas antes do cancelamento, quando ainda disponíveis, autorizadas e compatíveis. | Pode reduzir trabalho repetido, mas exige verificar a origem, as permissões e as dependências de cada unidade. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-155](../adr/ADR-155.md)
 
 **Opção B.** Exigir um novo pedido explícito. Preservar o [cancelamento anterior](../adr/ADR-154.md) e aplicar à nova execução os [critérios de admissão](../adr/ADR-082.md) e seu próprio [instante de referência](../adr/ADR-083.md). Validar os [pontos de retomada](../adr/ADR-153.md) contra a entrada e o perfil atuais. Refazer as partes inválidas dentro do escopo autorizado. Não prolongar a retenção apenas para possibilitar o reaproveitamento.
 
-Restringir a proposta a resultados intermediários de leitura. Excluir respostas tardias, efeitos financeiros e reenvios externos. Preservar a [conciliação de custos](../adr/ADR-062.md) de cada execução separadamente.
+Restringir o reaproveitamento a resultados intermediários de leitura. Excluir respostas tardias, efeitos financeiros e reenvios externos. Preservar a [conciliação de custos](../adr/ADR-062.md) de cada execução separadamente.
+
+## ARQ-09.13 — Como tratar tarefas elegíveis que esperam por muito tempo?
+
+**Pendente de aprovação.** Uma reindexação em segundo plano aguarda uma vaga na fila documental. Novos pedidos de processamento com prioridade maior chegam continuamente. Como permitir que a reindexação avance preservando a capacidade reservada às operações prioritárias pelas [REV-01 e REV-06](REVIEW.md)?
+
+| Opção | Ordem de atendimento | Consequência |
+|---|---|---|
+| A · Prioridade fixa | Atender primeiro a maior prioridade e usar o tempo de espera para desempatar. | Simplifica a previsão da ordem, mas uma demanda contínua pode adiar indefinidamente as tarefas de prioridade menor. |
+| B · Aumento gradual com teto | Elevar a prioridade efetiva de tarefas elegíveis conforme o tempo em espera, até um limite por classe. | Reduz o risco de espera excessiva, mas exige calibrar os limites e medir o impacto nas tarefas recentes. |
+
+### Recomendação para validação
+
+**Opção B.** Aplicar o ajuste apenas na disputa pela capacidade compartilhada. Preservar a prioridade das operações financeiras, as vagas reservadas e os limites por fila e workspace. Entre tarefas de mesma prioridade efetiva, atender primeiro a que acumula mais tempo de espera elegível.
+
+Excluir da contagem o período anterior ao agendamento, os intervalos obrigatórios entre tentativas e as pausas pelo [circuit breaker](../adr/ADR-150.md). O ajuste não libera tarefas canceladas, expiradas ou com [dependências pendentes](../adr/ADR-145.md). Avaliar espera por classe, uso de recursos e latência das operações financeiras sob carga contínua conforme a [L02](GAPS.md). Tetos e intervalos ficam para especificação.
 
 ## Pauta proposta para as próximas decisões
 
