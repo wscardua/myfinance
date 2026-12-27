@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.35 aprovadas · ARQ-11.36 pendente** · v1.35 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.36 aprovadas · ARQ-11.37 pendente** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -500,16 +500,31 @@ Em ambas as opções, respeitar a [autorização independente por documento](../
 
 ## ARQ-11.36 — Como abrir um documento original com a privacidade ativa?
 
-**Pendente de aprovação.** Depois de [identificar um anexo](../adr/ADR-270.md), o usuário decide abrir um comprovante durante uma reunião. O original pode conter nomes, valores e dados bancários. Em ambas as opções, revalidar no servidor o [acesso ao documento](../adr/ADR-174.md) e avisar que o conteúdo original será exibido integralmente.
+Depois de [identificar um anexo](../adr/ADR-270.md), o usuário decide abrir um comprovante durante uma reunião. O original pode conter nomes, valores e dados bancários. Em ambas as opções, revalidar no servidor o [acesso ao documento](../adr/ADR-174.md) e avisar que o conteúdo original será exibido integralmente.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Desativação global | Exigir que o usuário desative a privacidade antes de abrir o documento. | Simplifica a regra, mas expõe também os dados das consultas ao fundo. |
 | B · Confirmação por documento | Oferecer “Abrir apenas este documento” e “Cancelar”. Manter a privacidade global ativa. | Limita a exposição ao arquivo escolhido, mas exige confirmação a cada abertura. |
 
+### Decisão aprovada · [ADR-271](../adr/ADR-271.md)
+
+**Opção B.** A cada abertura, avisar sobre o conteúdo sensível e oferecer “Abrir apenas este documento” ou “Cancelar”, mantendo a privacidade global ativa. Antes da confirmação, manter conteúdo, miniaturas e texto extraído ocultos, inclusive para leitores de tela. Ao confirmar, abrir somente o original autorizado. Ao fechar, voltar à lista protegida. Cancelar mantém o conteúdo fechado. A confirmação vale apenas para aquela abertura e não concede permissão de [exportação](../adr/ADR-202.md).
+
+## ARQ-11.37 — Como confirmar uma exportação com a privacidade ativa?
+
+**Pendente de aprovação.** O usuário quer exportar lançamentos enquanto compartilha a tela. O arquivo pode conter valores que estão ocultos na interface. Como deixar isso claro antes de gerar o pacote?
+
+Em ambas as opções, preservar o [resumo e a confirmação da exportação](../adr/ADR-202.md), as permissões por recurso e a seleção explícita de anexos. O pacote contém os dados autorizados do escopo escolhido, sem aplicar a ocultação visual da tela.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Exigir visibilidade global | Pedir que o usuário desative a privacidade antes de revisar e confirmar a exportação. | Permite revisar os valores diretamente, mas expõe também outras consultas. |
+| B · Manter a privacidade ativa | Exibir o resumo protegido e destacar na confirmação que o arquivo conterá dados sem ocultação. Permitir revelar detalhes individualmente para revisão. | Preserva as demais telas, mas exige comunicar claramente a diferença entre a tela e o arquivo. |
+
 ### Recomendação para validação
 
-**Opção B.** Antes da confirmação, manter conteúdo, miniaturas e texto extraído ocultos, inclusive para leitores de tela. Ao confirmar, abrir somente o original autorizado. Ao fechar, voltar à lista protegida. Cancelar mantém o conteúdo fechado. A confirmação vale apenas para aquela abertura e não concede permissão de [exportação](../adr/ADR-202.md).
+**Opção B.** Integrar o aviso à confirmação existente, sem uma segunda janela. Oferecer “Cancelar” e “Confirmar exportação”. Manter a [privacidade das consultas](../adr/ADR-265.md) durante e após o pedido. A confirmação não amplia o acesso do usuário.
 
 ## Pauta proposta
 

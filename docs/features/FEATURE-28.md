@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.52 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.53 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -11,6 +11,8 @@ do contexto financeiro.
 A [visibilidade de cada documento](../adr/ADR-174.md) é independente da conta vinculada e se aplica também à busca e aos trechos recuperados pela IA. Com titular identificado, o documento começa [privado por padrão](../adr/ADR-175.md), inclusive quando importado para uma conta compartilhada.
 
 Na [lista de anexos de lançamentos](../adr/ADR-270.md), contar e numerar apenas documentos autorizados. Com a privacidade ativa, ocultar nomes, miniaturas e trechos extraídos. Revelar o nome escolhido sem abrir o original.
+
+Com a privacidade ativa, [confirmar cada abertura de documento original](../adr/ADR-271.md) após aviso de exposição integral. Revalidar o acesso no servidor e manter as demais telas protegidas. A visualização não concede permissão de exportação.
 
 No desktop, se o usuário perder acesso ao documento aberto, [voltar à lista autorizada](../adr/ADR-258.md) sem abrir outro item automaticamente.
 
