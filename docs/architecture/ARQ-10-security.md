@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.10 aprovadas · ARQ-10.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.11 aprovadas · ARQ-10.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -158,18 +158,33 @@ Esta decisão trata apenas da consulta a recursos restritos de terceiros. As [de
 
 ## ARQ-10.11 — Como transferir a titularidade de um projeto antes de sair do workspace?
 
-**Pendente de aprovação.** A pessoa responsável por um [projeto de reforma](../features/FEATURE-15.md) vai sair do espaço familiar e quer transferir a titularidade do projeto a outro participante. Como confirmar a troca?
+A pessoa responsável por um [projeto de reforma](../features/FEATURE-15.md) vai sair do espaço familiar e quer transferir a titularidade do projeto a outro participante. Como confirmar a troca?
 
 | Opção | Transferência voluntária | Consequência |
 |---|---|---|
 | A · Indicação direta | O titular escolhe um participante elegível e confirma a transferência. | Conclui a troca em uma etapa, mas o destinatário pode assumir a gestão sem concordar. |
 | B · Aceitação pelo destinatário | O titular indica um participante elegível e a transferência só se efetiva após o aceite dele. | Evita atribuir a gestão sem concordância, mas a solicitação pode ficar pendente até a saída. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-184](../adr/ADR-184.md)
 
-**Opção B.** Manter a titularidade atual enquanto a proposta estiver pendente. No aceite, revalidar no servidor a autoridade do titular e a elegibilidade do destinatário no mesmo workspace. Se o titular sair antes do aceite, invalidar a solicitação. A transferência deve abranger apenas o projeto, preservando a titularidade e as permissões próprias de contas, carteiras e documentos vinculados.
+**Opção B.** Permitir ao destinatário aceitar ou recusar a transferência. Manter a titularidade atual enquanto a proposta estiver pendente ou se for recusada. No aceite, revalidar no servidor a autoridade do titular e a elegibilidade do destinatário no mesmo workspace. Se o titular sair antes do aceite, invalidar a solicitação. A transferência deve abranger apenas o projeto, preservando a titularidade e as permissões próprias de contas, carteiras e documentos vinculados.
 
 A destinação de projetos sem transferência concluída e a saída involuntária ficam para decisão separada.
+
+## ARQ-10.12 — O que acontece com o projeto se o titular sair sem concluir a transferência?
+
+**Pendente de aprovação.** O titular de um projeto de reforma sai do workspace antes de o destinatário aceitar a [transferência](../adr/ADR-184.md). A solicitação foi invalidada. Os demais participantes podem continuar consultando o orçamento já compartilhado?
+
+| Opção | Consulta após a saída | Consequência |
+|---|---|---|
+| A · Bloqueio integral | Suspender a consulta e a edição até regularizar a titularidade. | Evita acesso durante a pendência, mas interrompe consultas que o titular já havia autorizado. |
+| B · Somente leitura para participantes autorizados | Preservar a consulta de quem já tinha acesso e continua elegível. Bloquear alterações e novas concessões. | Mantém o orçamento disponível, mas exige distinguir os participantes anteriores dos novos membros. |
+
+### Recomendação para validação
+
+**Opção B.** Após o encerramento do vínculo, voluntário ou involuntário, preservar o projeto sem atribuir automaticamente um novo titular. Limitar a consulta a quem já podia acessar o projeto antes da saída e ainda atende às [permissões atuais](../adr/ADR-174.md). Respeitar revogações e impedir que um [novo vínculo](../adr/ADR-182.md) herde o acesso anterior.
+
+Um projeto privado permanece inacessível aos demais membros. Contas, carteiras e documentos vinculados seguem suas próprias permissões. A definição de quem poderá regularizar a titularidade fica para decisão posterior.
 
 ## Pauta proposta
 

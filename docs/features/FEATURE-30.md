@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -14,6 +14,7 @@
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
 - Espaços individuais e compartilhados.
 - Convite de membros. O [retorno por novo convite após a saída](../adr/ADR-182.md) cria outro vínculo. Preservar o histórico e exigir nova inclusão em cada recurso restrito de terceiros, mesmo que o papel seja o mesmo.
+- [Transferência voluntária de projeto](../adr/ADR-184.md) entre participantes elegíveis do mesmo espaço. Revalidar as duas partes no aceite e invalidar a solicitação se o titular sair antes da confirmação.
 - [Suspensão temporária](../adr/ADR-183.md) com bloqueio de acesso ao espaço. Permitir ao titular revisar e retirar seleções durante a suspensão. Ao reativar o mesmo vínculo, conferir o papel atual e as seleções vigentes por recurso restrito de terceiros.
 - [Visibilidade privada, compartilhada ou restrita](../adr/ADR-174.md) por conta, projeto, documento e carteira de criptoativos. A seleção de membros respeita o vínculo ativo e a permissão de consulta pelo papel.
 - [Privacidade por padrão](../adr/ADR-175.md) para novos recursos desses quatro tipos com titular identificado. Mostrar o público antes da confirmação.
