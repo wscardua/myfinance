@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.31 aprovadas · ARQ-11.32 pendente** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.32 aprovadas · ARQ-11.33 pendente** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -446,16 +446,29 @@ O usuário fecha o aplicativo com os valores visíveis e o reabre durante uma re
 
 ## ARQ-11.32 — Como exibir os valores ao trocar de workspace?
 
-**Pendente de aprovação.** Durante uma reunião, o usuário exibe os valores do espaço empresarial e [troca para o espaço pessoal](../adr/ADR-249.md). O aplicativo continua aberto. Se os valores já estiverem ocultos, ambas as opções mantêm a ocultação. O que fazer se estavam visíveis?
+Durante uma reunião, o usuário exibe os valores do espaço empresarial e [troca para o espaço pessoal](../adr/ADR-249.md). O aplicativo continua aberto. Se os valores já estiverem ocultos, ambas as opções mantêm a ocultação. O que fazer se estavam visíveis?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Manter a escolha da sessão | Exibir os valores autorizados no destino quando estiverem visíveis na origem. | Facilita alternar entre espaços, mas pode expor dados pessoais durante o compartilhamento de tela. |
 | B · Ocultar a cada troca | Iniciar o destino com os valores ocultos, inclusive ao retornar a um espaço já visitado. | Evita transferir a escolha de exibição entre espaços, mas exige uma ação para mostrar valores após cada troca. |
 
+### Decisão aprovada · [ADR-267](../adr/ADR-267.md)
+
+**Opção B.** A cada troca, inclusive ao retornar a um workspace já visitado, aplicar a [ocultação](../adr/ADR-265.md) antes de exibir ou anunciar qualquer valor do destino. Se a troca for cancelada e o usuário continuar na origem, preservar a escolha vigente. A navegação dentro do mesmo espaço segue o [ADR-266](../adr/ADR-266.md).
+
+## ARQ-11.33 — Como editar uma despesa com os valores ocultos?
+
+**Pendente de aprovação.** Durante o compartilhamento de tela, o usuário abre uma despesa para corrigir a categoria. O [modo de privacidade](../adr/ADR-265.md) está ativo. Como permitir a edição sem revelar montantes por acidente?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Revelar pelo controle global | Exigir “Mostrar valores” antes de abrir o formulário. | Simplifica a edição, mas também revela os montantes das consultas do workspace. |
+| B · Revelar apenas no formulário | Abrir com os montantes ocultos. Permitir editar campos como a categoria e oferecer “Mostrar valores neste formulário” para consultar ou alterar o valor. | Limita a exposição, mas exige separar a visibilidade do formulário da escolha global. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar a [ocultação](../adr/ADR-265.md) antes de exibir ou anunciar qualquer valor do destino. Se a troca for cancelada e o usuário continuar na origem, preservar a escolha vigente. A navegação dentro do mesmo espaço segue o [ADR-266](../adr/ADR-266.md).
+**Opção B.** Manter os montantes ocultos também para leitores de tela até a escolha explícita. Exigir que o usuário veja e revise qualquer alteração de valor antes de confirmá-la. Ao fechar o formulário, encerrar a exibição local e preservar a ocultação nas consultas. A proposta trata de campos monetários estruturados. Texto livre e anexos ficam para avaliação separada.
 
 ## Pauta proposta
 

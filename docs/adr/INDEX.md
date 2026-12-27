@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**266 ADRs consolidados** · v1.258 · 27/12/2026 · [Índice](../INDEX.md)
+**267 ADRs consolidados** · v1.259 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -270,3 +270,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-264 — Preservação de escolhas válidas ao renovar a comparação](ADR-264.md) · ARQ-11.29
 - [ADR-265 — Ocultação de valores nas consultas do desktop](ADR-265.md) · ARQ-11.30
 - [ADR-266 — Valores ocultos a cada abertura do desktop](ADR-266.md) · ARQ-11.31
+- [ADR-267 — Valores ocultos a cada troca de workspace](ADR-267.md) · ARQ-11.32
