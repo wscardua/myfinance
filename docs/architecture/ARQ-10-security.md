@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.43 aprovadas · ARQ-10.44 pendente** · v1.43 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.44 aprovadas · ARQ-10.45 pendente** · v1.44 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -653,18 +653,31 @@ Por exemplo, preservar um registro de auditoria não justificaria por si só con
 
 ## ARQ-10.44 — Como impedir que uma restauração de backup reative dados excluídos?
 
-**Pendente de aprovação.** Um backup de segunda-feira contém um workspace excluído na terça. Na quarta, é necessário restaurar a cópia para recuperar outros espaços. Como verificar as exclusões posteriores ao backup antes de liberar o ambiente?
+Um backup de segunda-feira contém um workspace excluído na terça. Na quarta, é necessário restaurar a cópia para recuperar outros espaços. Como verificar as exclusões posteriores ao backup antes de liberar o ambiente?
 
 | Opção | Verificação antes da liberação | Consequência |
 |---|---|---|
 | A · Revisão manual | Uma equipe autorizada confere as exclusões posteriores, reaplica as restrições e registra a validação. | Exige menos automação inicial, mas aumenta o trabalho e o risco de omissões em grandes volumes. |
 | B · Verificação automática | Comparar a cópia isolada com um registro atualizado de exclusões, reaplicar as restrições e bloquear a liberação em caso de divergência. | Reduz omissões, mas exige manter o registro disponível e íntegro durante a recuperação. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-217](../adr/ADR-217.md)
 
-**Opção B.** Manter um registro mínimo de exclusões que não retroceda junto com o backup. Antes de liberar acessos, automações ou reconstruir índices e memórias, conferir as exclusões posteriores e aplicar as políticas do [ADR-216](../adr/ADR-216.md). Se o registro estiver indisponível ou incompleto, manter o ambiente restaurado isolado para revisão autorizada.
+**Opção B.** Manter um registro mínimo de exclusões que não retroceda junto com o backup. Antes de liberar acessos, automações ou reconstruir índices e memórias, comparar automaticamente a cópia isolada com o registro atualizado, reaplicar exclusões e restrições posteriores e aplicar as políticas do [ADR-216](../adr/ADR-216.md). Verificar documentos, índices e memórias da IA e auditar a recuperação. Se houver divergência ou o registro estiver indisponível ou incompleto, manter o ambiente restaurado isolado para revisão autorizada.
 
 Preservar a recuperação coordenada da [ARQ-04](ARQ-04-data.md) e a proteção de índices do [ADR-121](../adr/ADR-121.md). A forma de armazenamento, o prazo do registro e o impacto no tempo de recuperação ficam para especificação.
+
+## ARQ-10.45 — Até quando manter cada entrada no registro de exclusões para recuperação?
+
+**Pendente de aprovação.** Um backup antigo foi preservado por mais tempo que o previsto. Se a entrada de exclusão expirar antes dele, a verificação do [ADR-217](../adr/ADR-217.md) pode ficar sem o histórico necessário para liberar a restauração.
+
+| Opção | Critério de remoção | Consequência |
+|---|---|---|
+| A · Prazo fixo | Definir um prazo que cubra a janela planejada de recuperação. Bloquear a liberação de cópias sem cobertura comprovada. | Simplifica a expiração, mas uma cópia excepcionalmente antiga pode ficar inutilizável. |
+| B · Cópias recuperáveis | Manter a entrada enquanto algum ponto de recuperação ou restauração em curso puder reintroduzir o conteúdo excluído. | Acompanha mudanças na retenção dos backups, mas exige inventário atualizado das cópias e versões. |
+
+### Recomendação para validação
+
+**Opção B.** Antes de remover a entrada, confirmar que nenhuma cópia recuperável, versão de objeto ou restauração em andamento ainda depende dela. Se faltar evidência, preservar a entrada mínima e sinalizar a pendência para revisão. Encerrada essa finalidade, remover a entrada conforme o [ADR-216](../adr/ADR-216.md). Tratar a retenção de auditoria separadamente.
 
 ## Pauta proposta
 
