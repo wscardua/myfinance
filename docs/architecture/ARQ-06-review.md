@@ -1,6 +1,6 @@
 # ARQ-06 — Revisão de encerramento
 
-**32 decisões aprovadas · 3 propostas pendentes · encerramento pendente** · v1.3 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**33 decisões aprovadas · 2 propostas pendentes · encerramento pendente** · v1.4 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular. O assistente interpreta pedidos e apresenta evidências. Os domínios validam as operações pelos contratos públicos. Os cálculos financeiros ficam no motor e as alterações propostas exigem prévia e confirmação explícita.
 
@@ -40,14 +40,14 @@ A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular.
 | ARQ-06.30 | [ADR-085 — Resumo das mudanças entre análises](../adr/ADR-085.md) |
 | ARQ-06.31 | [ADR-086 — Interfaces MCP segregadas para administração e usuários](../adr/ADR-086.md) |
 | ARQ-06.32 | [ADR-087 — Cotações diárias de moedas e criptoativos](../adr/ADR-087.md) |
+| ARQ-06.33 | [ADR-088 — Configuração inicial adaptativa do espaço pessoal](../adr/ADR-088.md) |
 
 ## Ampliação solicitada em 27/12/2026
 
-As duas primeiras propostas foram aprovadas nos ADRs 086 e 087. Antes do encerramento, validar as [três questões restantes](ARQ-06-ai.md).
+As três primeiras propostas foram aprovadas nos ADRs 086 a 088. Antes do encerramento, validar as [duas questões restantes](ARQ-06-ai.md).
 
 | Questão | Escolha pendente |
 |---|---|
-| ARQ-06.33 | Orientação opcional para configurar o espaço pessoal. |
 | ARQ-06.34 | Controles contra uso indevido em todas as etapas. |
 | ARQ-06.35 | Voto por resposta, motivos e uso do feedback na avaliação. |
 
@@ -66,6 +66,6 @@ O [plano de avaliação](../adr/ADR-073.md) começa pelo Amazon Bedrock. A sele�
 
 ## Limites da aprovação solicitada
 
-O encerramento conceitual proposto consolida as 32 decisões já aprovadas. A [estratégia de IA](../ai/STRATEGY.md) ainda distingue componentes aprovados e propostos. A gestão de memórias fica para a ARQ-07, os perfis documentais para a ARQ-08, o processamento assíncrono para a ARQ-09 e os controles de segurança para a ARQ-10. A apresentação nos clientes e o dimensionamento de infraestrutura permanecem nas ARQ-11 e ARQ-12.
+O encerramento conceitual proposto consolida as 33 decisões já aprovadas. A [estratégia de IA](../ai/STRATEGY.md) ainda distingue componentes aprovados e propostos. A gestão de memórias fica para a ARQ-07, os perfis documentais para a ARQ-08, o processamento assíncrono para a ARQ-09 e os controles de segurança para a ARQ-10. A apresentação nos clientes e o dimensionamento de infraestrutura permanecem nas ARQ-11 e ARQ-12.
 
 O proprietário ainda precisa validar o conjunto antes da abertura da ARQ-07. A implementação aguarda a conclusão da arquitetura e da especificação.

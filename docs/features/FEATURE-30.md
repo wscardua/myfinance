@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -10,7 +10,8 @@
 - Perfil.
 - Preferências.
 - Criação de workspaces.
-- Espaço pessoal criado no onboarding.
+- Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual.
+- Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
 - Espaços individuais e compartilhados.
 - Convite de membros.
 - Papéis e permissões.
@@ -31,7 +32,3 @@ Um administrador da plataforma não terá automaticamente acesso
 aos documentos e dados financeiros privados dos usuários.
 
 [Catálogo](INDEX.md)
-
-## Proposta pendente · 27/12/2026
-
-[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.33 — assistente opcional e retomável para configurar o espaço pessoal já criado, com alternativa manual.

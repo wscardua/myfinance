@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**ARQ-06.01 a ARQ-06.32 aprovadas · ARQ-06.33 a ARQ-06.35 pendentes** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
+**ARQ-06.01 a ARQ-06.33 aprovadas · ARQ-06.34 e ARQ-06.35 pendentes** · v1.34 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -526,7 +526,7 @@ Comparar apenas itens com escopo, moeda e critérios compatíveis. Solicitar os 
 
 ## Propostas adicionais de 27/12/2026
 
-O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. A segregação das interfaces MCP e as cotações diárias foram aprovadas. As três questões seguintes permanecem em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 revisa o escopo do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
+O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. A segregação das interfaces MCP, as cotações diárias e a configuração inicial adaptativa foram aprovadas. As duas questões seguintes permanecem em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 revisa o escopo do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
 
 ## ARQ-06.31 — Como separar as ferramentas MCP administrativas e de usuário?
 
@@ -571,16 +571,18 @@ O [ADR-031](../adr/ADR-031.md) já permite câmbio automático. A [FEATURE 32](.
 
 ## ARQ-06.33 — Como orientar a configuração inicial do espaço?
 
-**Pendente de aprovação.** A [FEATURE 30](../features/FEATURE-30.md) já prevê a criação do espaço pessoal durante o cadastro.
+A [FEATURE 30](../features/FEATURE-30.md) já prevê a criação do espaço pessoal durante o cadastro.
 
 | Opção | Experiência | Consequência |
 |---|---|---|
 | A | Roteiro fixo com ajuda pontual da IA. | Menos variações, mas inclui etapas pouco úteis para alguns perfis. |
 | B | Assistente opcional com perguntas adaptativas e formulário manual equivalente. | Personaliza o percurso. Exige preservar o progresso e validar cada proposta. |
 
-**Recomendação B.** Usar o espaço pessoal já criado. Perguntar primeiro o que o usuário deseja organizar. Para quem quer controlar gastos, sugerir moeda de referência, fuso, contas, cartões e categorias. Para quem só deseja acompanhar criptoativos, oferecer a configuração da carteira sem custódia. Metas, recorrências, orçamento e importação são etapas opcionais.
+### Decisão aprovada · [ADR-088](../adr/ADR-088.md)
 
-Permitir pular, voltar, salvar progresso privado e retomar sem duplicar cadastros. Nunca solicitar senha bancária, chave privada ou frase de recuperação. Exibir resumo editável e aplicar apenas escolhas confirmadas e autorizadas. Saldos iniciais e demais efeitos financeiros passam pelo motor e pela [prévia versionada](../adr/ADR-046.md). Convites exigem ação explícita. Não transformar respostas temporárias em preferências permanentes sem escolha do usuário.
+**Opção B.** Oferecer orientação adaptativa opcional e formulário manual equivalente no espaço pessoal já criado. Perguntar primeiro o que o usuário deseja organizar. Para quem quer controlar gastos, sugerir moeda de referência, fuso, contas, cartões e categorias. Para quem só deseja acompanhar criptoativos, oferecer a configuração da carteira sem custódia. Metas, recorrências, orçamento e importação são etapas opcionais.
+
+Permitir pular, voltar, salvar progresso privado e retomar em outro dispositivo autenticado, inclusive sem IA generativa, sem duplicar cadastros. Nunca solicitar senha bancária, chave privada ou frase de recuperação. Exibir resumo editável e aplicar apenas escolhas confirmadas e autorizadas. Saldos iniciais e demais efeitos financeiros passam pelo motor e pela [prévia versionada](../adr/ADR-046.md). Convites exigem ação explícita. Não transformar respostas temporárias em preferências permanentes sem escolha do usuário.
 
 **Verificação proposta.** Interromper a configuração, retomar sem IA e reenviar a confirmação. Verificar que existe um único espaço pessoal, sem contas ou saldos duplicados.
 
@@ -628,7 +630,7 @@ Usar padrões recorrentes para propor casos sintéticos de regressão e submetê
 
 ## Pendências para a especificação e a verificação
 
-A [revisão de encerramento](ARQ-06-review.md) reúne as 32 decisões aprovadas. O fechamento depende da validação das três propostas restantes e do conjunto pelo proprietário.
+A [revisão de encerramento](ARQ-06-review.md) reúne as 33 decisões aprovadas. O fechamento depende da validação das duas propostas restantes e do conjunto pelo proprietário.
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Verificação das políticas de privacidade nas integrações.

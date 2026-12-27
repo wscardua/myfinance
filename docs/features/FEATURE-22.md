@@ -1,9 +1,10 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
+- [Configuração inicial adaptativa](../adr/ADR-088.md) opcional, com revisão das sugestões, retomada entre dispositivos e formulários equivalentes sem IA generativa.
 - Consultas financeiras.
 - [Escolha guiada com texto livre](../adr/ADR-066.md) para esclarecer dados ausentes ou ambíguos. Quando o cartão for omitido, [destacar o preferido sem pré-seleção](../adr/ADR-078.md) entre as opções autorizadas. Preservar campos válidos e permitir correção ou cancelamento antes da confirmação.
 - Auxílio ao planejamento.
@@ -24,4 +25,4 @@ O assistente deverá estar integrado à experiência do aplicativo. A [orquestra
 
 ## Proposta pendente · 27/12/2026
 
-[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.33 a ARQ-06.35 — configuração assistida, guardrails e avaliação por resposta.
+[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.34 e ARQ-06.35 — guardrails e avaliação por resposta.
