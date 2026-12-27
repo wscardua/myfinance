@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.3 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -49,6 +49,7 @@ do contexto financeiro.
 - Exportação.
 - Privacidade.
 - Controle de acesso.
+- [Proteção contra instruções inseridas nos documentos](../adr/ADR-089.md), preservando a consulta autorizada do conteúdo.
 
 **REQUISITO EXPRESSO DO USUÁRIO**
 

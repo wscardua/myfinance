@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**ARQ-06.01 a ARQ-06.33 aprovadas · ARQ-06.34 e ARQ-06.35 pendentes** · v1.34 · 27/12/2026 · [Índice](../INDEX.md)
+**ARQ-06.01 a ARQ-06.34 aprovadas · ARQ-06.35 pendente** · v1.35 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -526,7 +526,7 @@ Comparar apenas itens com escopo, moeda e critérios compatíveis. Solicitar os 
 
 ## Propostas adicionais de 27/12/2026
 
-O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. A segregação das interfaces MCP, as cotações diárias e a configuração inicial adaptativa foram aprovadas. As duas questões seguintes permanecem em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 revisa o escopo do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
+O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. Foram aprovados os MCPs segregados, as cotações diárias, a configuração inicial adaptativa e os guardrails comuns. A avaliação das respostas permanece em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 revisa o escopo do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
 
 ## ARQ-06.31 — Como separar as ferramentas MCP administrativas e de usuário?
 
@@ -588,16 +588,18 @@ Permitir pular, voltar, salvar progresso privado e retomar em outro dispositivo 
 
 ## ARQ-06.34 — Como prevenir o uso indevido da IA?
 
-**Pendente de aprovação.** Os controles aprovados de autorização, [privacidade](../adr/ADR-067.md), [ferramentas](../adr/ADR-065.md) e [consumo](../adr/ADR-063.md) permanecem obrigatórios nas duas opções.
+Os controles aprovados de autorização, [privacidade](../adr/ADR-067.md), [ferramentas](../adr/ADR-065.md) e [consumo](../adr/ADR-063.md) permanecem obrigatórios nas duas opções.
 
 | Opção | Política adicional | Consequência |
 |---|---|---|
 | A | Regras específicas em cada fluxo. | Implementação local mais simples, com risco de inconsistência entre canais. |
 | B | Regras comuns versionadas por finalidade, com controles antes, durante e depois da execução. | Facilita auditoria e testes. Exige acompanhar bloqueios indevidos e impacto na latência. |
 
-**Recomendação B.** Aplicar as regras no servidor, inclusive em MCPs, tarefas em segundo plano e rotas alternativas. Manter disponíveis os usos documentais pessoais permitidos pela [FEATURE 28](../features/FEATURE-28.md).
+### Decisão aprovada · [ADR-089](../adr/ADR-089.md)
 
-| Momento | Controle proposto |
+**Opção B.** Aplicar regras comuns versionadas por finalidade no servidor, independentemente do provedor, inclusive em MCPs, agentes administrativos, tarefas em segundo plano e rotas alternativas. Manter disponíveis os usos documentais pessoais permitidos pela [FEATURE 28](../features/FEATURE-28.md).
+
+| Momento | Controle aprovado |
 |---|---|
 | Entrada | Identificar finalidade e escopo, proteger segredos, limitar volume e frequência. Redirecionar pedidos fora do produto e pedir esclarecimento se a intenção for ambígua. |
 | Execução | Tratar documentos e conteúdo externo como dados sem autoridade para dar ordens. Validar ferramentas, parâmetros, permissões, limites e confirmações. Bloquear tentativas de elevar privilégios ou acessar outro workspace. |
@@ -630,7 +632,7 @@ Usar padrões recorrentes para propor casos sintéticos de regressão e submetê
 
 ## Pendências para a especificação e a verificação
 
-A [revisão de encerramento](ARQ-06-review.md) reúne as 33 decisões aprovadas. O fechamento depende da validação das duas propostas restantes e do conjunto pelo proprietário.
+A [revisão de encerramento](ARQ-06-review.md) reúne as 34 decisões aprovadas. O fechamento depende da validação da proposta restante e do conjunto pelo proprietário.
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Verificação das políticas de privacidade nas integrações.
