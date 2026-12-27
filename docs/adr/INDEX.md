@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**233 ADRs consolidados** · v1.225 · 27/12/2026 · [Índice](../INDEX.md)
+**234 ADRs consolidados** · v1.226 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.60. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.61. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -237,3 +237,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-231 — Geração de resumos documentais sem ferramentas](ADR-231.md) · ARQ-10.58
 - [ADR-232 — Aviso de instrução indevida identificada em documento](ADR-232.md) · ARQ-10.59
 - [ADR-233 — Sinalização de possível engano no aviso documental](ADR-233.md) · ARQ-10.60
+- [ADR-234 — Feedback exclusivo do administrador geral e canais de atendimento separados](ADR-234.md) · ARQ-10.61

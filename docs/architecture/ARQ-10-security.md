@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em revisão · 60 decisões aprovadas · encerramento pendente** · v1.60 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.61 aprovadas · ARQ-10.62 pendente** · v1.61 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -874,11 +874,32 @@ O resumo está correto, mas o usuário considera que o [aviso](../adr/ADR-232.md
 
 ### Decisão aprovada · [ADR-233](../adr/ADR-233.md)
 
-**Opção B.** Oferecer “Sinalizar possível engano” junto ao aviso. Acompanhar sinalizações agregadas no painel administrativo, separadas dos erros confirmados e da satisfação com o resumo. Preservar o voto no resumo e registrar a sinalização sem enviar automaticamente o documento ou trecho à administração. Aplicar as regras de [compartilhamento explícito](../adr/ADR-224.md) se o usuário quiser fornecer contexto. A sinalização isolada não desativa proteções, libera ações ou altera automaticamente as regras de detecção.
+**Opção B.** Oferecer “Sinalizar possível engano” junto ao aviso. Reservar ao [administrador geral](../adr/ADR-234.md) o acompanhamento de sinalizações agregadas no painel, separadas dos erros confirmados e da satisfação com o resumo. Preservar o voto no resumo e registrar a sinalização sem enviar automaticamente o documento ou trecho à administração. Aplicar as regras de [compartilhamento explícito](../adr/ADR-224.md) se o usuário quiser fornecer contexto. A sinalização isolada não desativa proteções, libera ações ou altera automaticamente as regras de detecção.
+
+## ARQ-10.61 — Quem pode analisar o feedback das respostas e como o usuário solicita ajuda?
+
+### Decisão aprovada · [ADR-234](../adr/ADR-234.md)
+
+**Diretriz do proprietário.** Reservar ao administrador geral a análise do feedback para avaliar e ajustar as respostas do aplicativo. A exclusividade inclui fila, avaliações, indicadores e sinalizações. Preservar os controles do autor sobre o próprio voto e as condições de compartilhamento dos trechos. Exigir avaliação e aprovação das mudanças antes de publicá-las.
+
+Oferecer ao usuário ações distintas para enviar sugestões de melhoria e solicitar suporte. Ambas independem do voto. Nenhuma delas concede ao atendimento acesso às avaliações, conversas ou dados financeiros do usuário.
+
+## ARQ-10.62 — Como organizar sugestões de melhoria e pedidos de suporte?
+
+**Pendente de aprovação.** O usuário quer sugerir um novo filtro e pedir ajuda com uma importação que falhou. As duas opções mantêm o feedback das respostas exclusivo do administrador geral e só mostram ao solicitante seus próprios envios.
+
+| Opção | Experiência do usuário | Atendimento |
+|---|---|---|
+| A · Formulários simples | Escolher a finalidade, informar assunto e descrição e receber um protocolo. | O administrador geral recebe sugestões e o suporte autorizado recebe chamados. Menor esforço inicial, mas o usuário não acompanha o andamento no aplicativo. |
+| B · Central de ajuda | Oferecer “Sugerir melhoria”, “Solicitar suporte” e “Minhas solicitações”, com protocolo, histórico e andamento. | Filas e permissões separadas. Permite responder no aplicativo, mas exige controlar o acesso e o histórico de cada solicitação. |
+
+### Recomendação para validação
+
+**Opção B.** Encaminhar sugestões ao administrador geral para triagem e chamados ao suporte autorizado. Mostrar ao autor o andamento de cada sugestão e permitir trocar mensagens no chamado. Validar autoria ou permissão de atendimento no servidor a cada consulta ou resposta. Não anexar automaticamente documentos, conversas, avaliações ou dados do workspace. Um protocolo por si só não autoriza leitura.
 
 ## Revisão de encerramento
 
-A [revisão das 60 decisões](ARQ-10-review.md) aguarda validação do proprietário. A ARQ-11 permanece pendente.
+A [revisão parcial das 61 decisões](ARQ-10-review.md) será retomada após a definição do atendimento. A ARQ-11 permanece pendente.
 
 ### Temas tratados
 

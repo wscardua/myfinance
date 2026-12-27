@@ -1,6 +1,6 @@
 # ARQ-06 — Revisão de encerramento
 
-**Conjunto aprovado conceitualmente · 35 decisões** · v1.7 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 35 decisões** · v1.8 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular. O assistente interpreta pedidos e apresenta evidências. Os domínios validam as operações pelos contratos públicos. Os cálculos financeiros ficam no motor e as alterações propostas exigem prévia e confirmação explícita.
 
@@ -48,7 +48,7 @@ A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular.
 
 As cinco decisões adicionais foram aprovadas nos ADRs 086 a 090. A V1.0 inclui os preços automáticos de referência para criptoativos conforme a revisão do [ADR-054](../adr/ADR-054.md). A carteira permanece sem custódia.
 
-Verificar a separação das interfaces MCP, a prioridade das cotações manuais válidas e a retomada da configuração sem duplicação. Testar os guardrails com documentos legítimos e instruções indevidas. Conferir alteração e retirada de votos, proteção de comentários e ausência de efeitos financeiros ou mudanças automáticas de política. A ARQ-10 detalhará as regras de acesso, retenção e exclusão do feedback.
+Verificar a separação das interfaces MCP, a prioridade das cotações manuais válidas e a retomada da configuração sem duplicação. Testar os guardrails com documentos legítimos e instruções indevidas. Conferir alteração e retirada de votos, proteção de comentários e ausência de efeitos financeiros ou mudanças automáticas de política. As ARQ-10.51 a 10.54 detalharam acesso, retenção e exclusão do trecho. A [ARQ-10.61](../adr/ADR-234.md) reservou a análise de feedback ao administrador geral.
 
 ## Pontos a verificar antes do uso em produção
 
