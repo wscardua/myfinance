@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.28 aprovadas · ARQ-10.29 pendente** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.29 aprovadas · ARQ-10.30 pendente** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -430,18 +430,33 @@ Nas duas opções, exigir sessão válida, senha atual e confirmação pelo e-ma
 
 ## ARQ-10.29 — Como selecionar os dados para exportação por workspace?
 
-**Pendente de aprovação.** Uma pessoa participa de um espaço pessoal e de um familiar. Ela quer exportar apenas as movimentações do último ano de uma conta do espaço familiar. Quais opções oferecer na [FEATURE 30](../features/FEATURE-30.md)?
+Uma pessoa participa de um espaço pessoal e de um familiar. Ela quer exportar apenas as movimentações do último ano de uma conta do espaço familiar. Quais opções oferecer na [FEATURE 30](../features/FEATURE-30.md)?
 
 | Opção | Conteúdo da exportação | Consequência |
 |---|---|---|
 | A · Integral por workspace | Gerar um pacote com todos os dados que o usuário pode exportar no espaço escolhido. | Simplifica a seleção, mas inclui informações além do necessário para pedidos específicos. |
 | B · Integral ou seletiva | Permitir o pacote integral ou a seleção de categorias, recursos e períodos aplicáveis dentro de um único espaço. | Reduz o volume de dados desnecessários, mas exige tratar vínculos entre registros e explicar o que foi incluído. |
 
+### Decisão aprovada · [ADR-202](../adr/ADR-202.md)
+
+**Opção B.** Permitir exportação integral ou seletiva por categoria, recurso e período aplicável, em um único workspace por solicitação. Mostrar o resumo antes da confirmação. Exigir seleção explícita de documentos e anexos em ambos os modos. No exemplo, incluir apenas as movimentações autorizadas da conta e do período selecionados. Não incluir automaticamente documentos vinculados nem dados de outro espaço.
+
+Validar no servidor as permissões de exportação por workspace e recurso conforme a [REV-04](REVIEW.md). A definição de quem poderá exportar, os formatos e a entrega do arquivo ainda exigem decisões próprias. A [L09](GAPS.md) permanece aberta.
+
+## ARQ-10.30 — Quem pode exportar dados compartilhados por outra pessoa?
+
+**Pendente de aprovação.** Um membro do espaço familiar pode [consultar um extrato restrito](../adr/ADR-174.md). Ele seleciona o documento para [exportação](../adr/ADR-202.md). A permissão de consulta e um papel que permite exportar são suficientes?
+
+| Opção | Regra para recursos de terceiros | Consequência |
+|---|---|---|
+| A · Papel e consulta | Permitir a exportação se o papel autorizar essa ação e o membro puder consultar o recurso. | Simplifica a configuração, mas o titular pode compartilhar para leitura sem perceber que o arquivo poderá ser exportado. |
+| B · Autorização específica | Exigir também uma concessão explícita do titular ao membro para exportar aquele recurso. | Dá ao titular controle sobre a inclusão em pacotes, mas exige gerenciar uma permissão adicional. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar o workspace, os recursos e os filtros escolhidos antes da confirmação. No exemplo, incluir apenas as movimentações autorizadas da conta e do período selecionados. Não incluir automaticamente documentos vinculados nem dados de outro espaço.
+**Opção B.** Separar a permissão de exportação da consulta e da edição. Exigir vínculo ativo, papel compatível, acesso de consulta vigente e concessão do titular para o recurso de terceiro. Permitir revogar a exportação mantendo a consulta. Aplicar a mesma regra aos dois modos de exportação.
 
-Em ambas as opções, validar no servidor as permissões de exportação por workspace e recurso conforme a [REV-04](REVIEW.md). A definição de quem poderá exportar, os formatos e a entrega do arquivo ainda exigem decisões próprias. A [L09](GAPS.md) permanece aberta.
+Esta questão trata dos pacotes de dados do workspace. O acesso do titular aos próprios dados, os formatos e a entrega do pacote ficam para decisões separadas.
 
 ## Pauta proposta
 

@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.43 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -49,7 +49,7 @@ A [visibilidade de cada documento](../adr/ADR-174.md) é independente da conta v
 - Relacionamento entre documentos.
 - Vinculação financeira e [conferência guiada de comprovantes divergentes](../adr/ADR-081.md).
 - Vencimentos e renovações.
-- Exportação.
+- [Exportação por workspace](../adr/ADR-202.md). Exigir seleção explícita e autorização de documentos e anexos, inclusive em pacotes integrais. O vínculo com um lançamento não inclui o arquivo automaticamente.
 - Privacidade.
 - Controle de acesso.
 - [Proteção contra instruções inseridas nos documentos](../adr/ADR-089.md), preservando a consulta autorizada do conteúdo.
