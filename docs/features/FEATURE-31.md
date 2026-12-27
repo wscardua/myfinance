@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -13,7 +13,7 @@
 - Catálogo de modelos.
 - [Ativação explícita por tarefa e ambiente](../adr/ADR-060.md), independente da aprovação técnica. Revisão das evidências, suspensão, retorno a versões elegíveis e histórico auditável das mudanças.
 - Configuração versionada de [mínimos por tarefa](../adr/ADR-059.md) e acompanhamento dos estados de avaliação, sem flexibilizar controles críticos.
-- [Avaliação por tarefa](../adr/ADR-058.md) com casos versionados, bloqueios por falhas críticas e orçamento próprio para benchmarks. Incluir [pares de cenários por perfil documental](../adr/ADR-139.md) no mesmo conjunto de avaliação.
+- [Avaliação por tarefa](../adr/ADR-058.md) com casos versionados, bloqueios por falhas críticas e orçamento próprio para benchmarks. Incluir [pares de cenários por perfil documental](../adr/ADR-139.md) no mesmo conjunto de avaliação. Exibir [resultados individuais e taxa de acerto por par](../adr/ADR-140.md) por perfil e configuração, com totais previstos, conclusivos, aprovados e inconclusivos. Sem pares conclusivos, indicar taxa indisponível.
 - Versionamento de prompts.
 - Configuração versionada do [roteamento de LLMs por tarefa](../adr/ADR-057.md), com prioridades, alternativas autorizadas e limites.
 - Consumo e custo de IA, distinguindo [reservas por tentativa](../adr/ADR-061.md), consumo contabilizado e orçamento disponível.

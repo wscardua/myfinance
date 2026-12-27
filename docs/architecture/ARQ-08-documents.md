@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.26 aprovadas · ARQ-08.27 pendente** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.27 aprovadas · ARQ-08.28 pendente** · v1.27 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -379,16 +379,29 @@ Um contrato prevê prazos para cancelamento pelo cliente e para reajuste pelo fo
 
 ## ARQ-08.27 — Como medir o desempenho nos pares de cenários?
 
-**Pendente de aprovação.** Em um exemplo hipotético com dois pares, uma configuração acerta os dois cenários do primeiro par e erra os dois do segundo. Outra acerta apenas o cenário com evidência em cada par. Ambas acertam dois dos quatro casos, mas só a primeira resolve um par completo.
+Em um exemplo hipotético com dois pares, uma configuração acerta os dois cenários do primeiro par e erra os dois do segundo. Outra acerta apenas o cenário com evidência em cada par. Ambas acertam dois dos quatro casos, mas só a primeira resolve um par completo.
 
 | Opção | Medição | Consequência |
 |---|---|---|
 | A · Resultados individuais | Acompanhar acertos e erros por cenário e dimensão. | Simplifica o relatório, mas exige cruzar resultados para identificar os pares resolvidos. |
 | B · Resultados individuais e por par | Informar também a proporção de pares em que ambos os cenários atendem aos critérios. | Mostra se a configuração responde quando há suporte e reconhece a lacuna quando ele falta. Exige acompanhar pares incompletos. |
 
+### Decisão aprovada · [ADR-140](../adr/ADR-140.md)
+
+**Opção B.** Calcular por perfil e configuração a proporção de pares aprovados entre os pares com resultados conclusivos nos dois cenários. Mostrar também quantos pares foram previstos, concluídos e ficaram inconclusivos. Sem pares conclusivos, indicar que a taxa está indisponível. Consolidar primeiro as [repetições de cada caso](../adr/ADR-076.md). Manter os resultados individuais, os [mínimos por tarefa e bloqueios críticos](../adr/ADR-059.md). A métrica é complementar e não cria um novo limite de aprovação.
+
+## ARQ-08.28 — Como comparar configurações com cobertura diferente?
+
+**Pendente de aprovação.** Em um exemplo hipotético, duas configurações recebem os mesmos dez pares. Uma acerta quatro dos cinco pares conclusivos (80%) e a outra acerta sete dos dez (70%). As taxas isoladas não mostram como ambas se saíram nos mesmos cinco pares.
+
+| Opção | Comparação administrativa | Consequência |
+|---|---|---|
+| A · Taxas de cada configuração | Exibir lado a lado as taxas e os totais do [ADR-140](../adr/ADR-140.md). | Simplifica a leitura, mas a dificuldade dos pares concluídos pode variar entre configurações. |
+| B · Acrescentar comparação nos pares comuns | Preservar as taxas originais e calcular também os acertos de cada configuração nos pares conclusivos para todas as selecionadas. | Permite comparar os mesmos casos, mas o subconjunto pode ser pequeno ou concentrar casos fáceis. |
+
 ### Recomendação para validação
 
-**Opção B.** Calcular por perfil e configuração a proporção de pares aprovados entre os pares com resultados conclusivos nos dois cenários. Mostrar também quantos pares foram previstos, concluídos e ficaram inconclusivos. Sem pares conclusivos, indicar que a taxa está indisponível. Consolidar primeiro as [repetições de cada caso](../adr/ADR-076.md). Manter os resultados individuais, os [mínimos por tarefa e bloqueios críticos](../adr/ADR-059.md). A métrica proposta é complementar e não cria um novo limite de aprovação.
+**Opção B.** Usar pares com os mesmos identificadores, versões, perfil, finalidade e critérios da rodada. Mostrar quantos pares são comuns e quantos ficaram fora da comparação. Sem pares em comum, indicar comparação indisponível. Não extrapolar o resultado para os casos excluídos nem usar o subconjunto para substituir a [avaliação completa](../adr/ADR-074.md), os [mínimos por tarefa](../adr/ADR-059.md) ou os bloqueios críticos.
 
 ## Pauta proposta para as próximas decisões
 
