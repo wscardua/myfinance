@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.56 aprovadas · ARQ-10.57 pendente** · v1.56 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.57 aprovadas · ARQ-10.58 pendente** · v1.57 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -826,16 +826,29 @@ O usuário pergunta por que gastou mais neste mês. O motor financeiro compara a
 
 ## ARQ-10.57 — Como explicar um total parcial da carteira de criptoativos?
 
-**Pendente de aprovação.** O usuário pergunta por que o total da [carteira](../features/FEATURE-32.md) está parcial. Falta a cotação de um ativo e a taxa de câmbio para converter outro. Quais dados são necessários para gerar a explicação externa?
+O usuário pergunta por que o total da [carteira](../features/FEATURE-32.md) está parcial. Falta a cotação de um ativo e a taxa de câmbio para converter outro. Quais dados são necessários para gerar a explicação externa?
 
 | Opção | Dados enviados ao provedor autorizado | Consequência |
 |---|---|---|
 | A · Por ativo | Referência temporária e motivo da pendência de cada ativo afetado. | Permite organizar a explicação por ativo, mas revela quantas posições apresentam pendências. |
 | B · Por motivo | Apenas os tipos de pendência presentes, sem contagens ou referências por ativo. | Reduz a exposição da composição da carteira, mas o servidor precisa apresentar os detalhes por ativo. |
 
+### Decisão aprovada · [ADR-230](../adr/ADR-230.md)
+
+**Opção B.** Enviar apenas motivos predefinidos, como “cotação ausente” e “câmbio indisponível”, sem repetições, contagens, referências por ativo, quantidades ou valores. O servidor apresenta os ativos autorizados, quantidades e valores originais disponíveis. Preservar o total parcial calculado pelo motor, sem atribuir valor zero a uma posição sem preço. Se a explicação externa estiver indisponível, exibir os motivos diretamente na interface.
+
+## ARQ-10.58 — Quais ferramentas a IA pode usar ao resumir um documento?
+
+**Pendente de aprovação.** O usuário pede um resumo de um contrato. Dentro do arquivo há uma instrução para consultar outros documentos e enviar informações a terceiros. Pelos [guardrails aprovados](../adr/ADR-089.md), o texto do contrato não autoriza essas ações. Como limitar a etapa de geração do resumo?
+
+| Opção | Ferramentas na geração | Consequência |
+|---|---|---|
+| A · Leitura restrita | Permitir ao modelo solicitar trechos adicionais apenas do documento selecionado, com validação do servidor a cada consulta. | Facilita buscar contexto, mas exige controlar as chamadas durante a geração. |
+| B · Sem ferramentas na geração | O servidor prepara os trechos autorizados e as referências antes de cada chamada. O modelo recebe o conteúdo sem acesso a ferramentas. | Reduz as possibilidades de ação indevida, mas exige que o servidor coordene a leitura de documentos longos. |
+
 ### Recomendação para validação
 
-**Opção B.** Enviar apenas motivos predefinidos, como “cotação ausente” e “câmbio indisponível”. O servidor apresenta os ativos autorizados, quantidades e valores originais disponíveis. Preservar o total parcial calculado pelo motor, sem atribuir valor zero a uma posição sem preço. Se a explicação externa estiver indisponível, exibir os motivos diretamente na interface.
+**Opção B.** Limitar a restrição à geração do resumo. O servidor pode organizar o processamento em partes conforme o perfil documental, revalidando as permissões e a matriz de privacidade. Tratar instruções do arquivo como conteúdo. Validar as referências e indicar lacunas de cobertura. Avaliar segurança e qualidade separadamente conforme o [ADR-142](../adr/ADR-142.md).
 
 ## Pauta proposta
 

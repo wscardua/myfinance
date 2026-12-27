@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.35 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -20,6 +20,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Escolha guiada com texto livre](../adr/ADR-066.md) para esclarecer dados ausentes ou ambíguos. Quando o cartão for omitido, [destacar o preferido sem pré-seleção](../adr/ADR-078.md) entre as opções autorizadas. Preservar campos válidos e permitir correção ou cancelamento antes da confirmação.
 - Auxílio ao planejamento.
 - Explicação de indicadores.
+- [Total parcial da carteira de criptoativos](../adr/ADR-230.md). Enviar à IA externa apenas os tipos de pendência, sem repetições ou referências por ativo. Exibir os motivos diretamente se a geração estiver indisponível.
 - [Variações de gastos por categoria](../adr/ADR-229.md). Enviar à IA externa apenas direção, ordem de contribuição e referências temporárias. Apresentar no servidor nomes autorizados e valores calculados pelo motor financeiro. Preservar a comparação calculada se a geração falhar.
 - Comparação de alternativas.
 - [Análises extensas em segundo plano](../adr/ADR-082.md) após aceite, com acompanhamento, [cancelamento com confirmação da parada local](../adr/ADR-154.md), aviso de conclusão e consulta posterior dos resultados autorizados. Exibir o [instante de referência](../adr/ADR-083.md) e oferecer nova análise quando houver mudanças relevantes. A [atualização](../adr/ADR-084.md) reaproveita resultados intermediários verificáveis e refaz as etapas afetadas. Após cancelamento, um [novo pedido explícito de leitura](../adr/ADR-155.md) pode aproveitar resultados intermediários válidos e autorizados, com custos separados por execução.

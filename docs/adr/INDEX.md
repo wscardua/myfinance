@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**229 ADRs consolidados** · v1.221 · 27/12/2026 · [Índice](../INDEX.md)
+**230 ADRs consolidados** · v1.222 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.56. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.57. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -233,3 +233,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-227 — Limite de retenção da cópia de feedback](ADR-227.md) · ARQ-10.54
 - [ADR-228 — Contexto mínimo para explicar a próxima etapa da configuração inicial](ADR-228.md) · ARQ-10.55
 - [ADR-229 — Explicação de variações de gastos sem enviar valores à IA externa](ADR-229.md) · ARQ-10.56
+- [ADR-230 — Explicação de totais parciais da carteira por motivo](ADR-230.md) · ARQ-10.57

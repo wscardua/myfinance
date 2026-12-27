@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.43 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.44 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -253,10 +253,11 @@ O [ADR-057](../adr/ADR-057.md) já exige autorização para o destino e minimiza
 | Exemplo de tarefa | Dados candidatos ao envio, se autorizados | Dados que podem permanecer no servidor |
 |---|---|---|
 | [Explicar variações de gastos por categoria](../adr/ADR-229.md) | Somente direção da variação, ordem de contribuição e referências temporárias | Períodos, nomes, totais, percentuais, lançamentos, documentos e texto livre |
+| [Explicar total parcial da carteira de criptoativos](../adr/ADR-230.md) | Apenas tipos de pendência, sem repetição | Ativos, identificadores, contagens, quantidades, patrimônio e custos |
 | Escolher entre cartões | A interface pode apresentar os apelidos diretamente conforme o [ADR-066](../adr/ADR-066.md) | Lista de cartões e identificação interna da escolha |
 | Responder sobre um documento | Trechos relevantes autorizados conforme o [perfil documental](../ai/PROFILES.md) | Arquivo integral e trechos sem relação com a pergunta |
 
-Registrar versão da política, tarefa, destino e categorias de dados usadas, evitando copiar conteúdo privado para os registros de auditoria. A tabela é ilustrativa. A ARQ-10.56 substituiu o exemplo de envio de totais pela regra obrigatória para variações de gastos. A [L06](GAPS.md) permanece aberta para especificação e verificação da matriz com a ARQ-10.
+Registrar versão da política, tarefa, destino e categorias de dados usadas, evitando copiar conteúdo privado para os registros de auditoria. As regras aprovadas na ARQ-10 prevalecem sobre os exemplos da tabela. A ARQ-10.56 substituiu o exemplo de envio de totais pela regra obrigatória para variações de gastos. A [L06](GAPS.md) permanece aberta para especificação e verificação da matriz com a ARQ-10.
 
 ## ARQ-06.13 — Por quanto tempo uma referência temporária pode ser reutilizada?
 
