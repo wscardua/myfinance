@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.17 aprovadas · ARQ-11.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.18 aprovadas · ARQ-11.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -262,16 +262,29 @@ O usuário fecha o aplicativo antes de recuperar a conexão. Ao reabrir, quer sa
 
 ## ARQ-11.18 — O que fazer com as referências pendentes ao sair da conta?
 
-**Pendente de aprovação.** O usuário escolhe “Sair” em um computador compartilhado enquanto há um salvamento sem confirmação. Diferentemente de apenas [fechar o aplicativo](../adr/ADR-252.md), essa ação encerra a sessão. Em ambas as opções, [interromper as consultas da sessão encerrada](../adr/ADR-194.md) e preservar a operação no servidor.
+O usuário escolhe “Sair” em um computador compartilhado enquanto há um salvamento sem confirmação. Diferentemente de apenas [fechar o aplicativo](../adr/ADR-252.md), essa ação encerra a sessão. Em ambas as opções, [interromper as consultas da sessão encerrada](../adr/ADR-194.md) e preservar a operação no servidor.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Preservar até expirar | Manter a referência protegida para consulta após novo acesso autorizado da mesma conta. | Facilita a conferência posterior, mas deixa um vínculo local após a saída explícita. |
 | B · Apagar ao sair | Avisar sobre a pendência e remover as referências locais da conta ao sair, mesmo sem conexão. | Reduz os dados deixados no dispositivo, mas o usuário terá de conferir os lançamentos na origem ao voltar. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-253](../adr/ADR-253.md)
 
 **Opção B.** Informar que a despesa pode ter sido registrada e orientar a conferência antes de lançá-la novamente. Permitir sair sem esperar pela conexão. Apagar somente as referências da conta que saiu. A saída não cancela nem reenvia a gravação.
+
+## ARQ-11.19 — O que fazer com as referências pendentes quando a sessão expira?
+
+**Pendente de aprovação.** A sessão expira por tempo enquanto o usuário aguarda a confirmação de uma despesa. Ele não escolheu [sair da conta](../adr/ADR-253.md). Em ambas as opções, interromper as consultas e bloquear o acesso aos dados da sessão expirada. A questão não abrange revogação de acesso ou encerramento remoto.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Apagar | Remover as referências da conta assim que a sessão expirar. | Reduz a permanência de dados locais, mas exige conferir os lançamentos manualmente. |
+| B · Preservar até o prazo original | Manter as referências protegidas, sem renovar seu prazo. Consultar somente após nova autenticação da mesma conta e revalidação das permissões. | Permite identificar a operação exata, mas exige isolar as referências enquanto a sessão estiver bloqueada. |
+
+### Recomendação para validação
+
+**Opção B.** Preservar a [recuperação temporária](../adr/ADR-252.md) sem prolongar a sessão nem o prazo da referência. Não revelar pendências antes da autenticação e da autorização. Não reenviar a despesa nem retomar a troca de workspace anterior.
 
 ## Pauta proposta
 
