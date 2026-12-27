@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.19 aprovadas · ARQ-09.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.20 aprovadas · ARQ-09.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -306,20 +306,35 @@ Tanto o evento quanto a conferência devem aplicar as [mesmas validações](../a
 
 ## ARQ-09.20 — Como recuperar agendamentos perdidos durante uma interrupção?
 
-**Pendente de aprovação.** O agendador ficou indisponível durante três dias. Ao retornar, encontra horários passados de coleta de cotações, reposição de recorrências e conferência de revisões. Quais execuções ainda são necessárias?
+O agendador ficou indisponível durante três dias. Ao retornar, encontra horários passados de coleta de cotações, reposição de recorrências e conferência de revisões. Quais execuções ainda são necessárias?
 
 | Opção | Recuperação | Consequência |
 |---|---|---|
 | A · Por horário perdido | Enfileirar uma execução para cada horário perdido ainda válido e verificar sua necessidade no worker. | Simplifica o agendador, mas pode acumular tarefas redundantes após uma interrupção longa. |
 | B · Por finalidade | Definir por rotina quando recuperar cada ocorrência, consolidar em uma execução ou descartar horários cuja finalidade expirou. | Evita trabalho repetido, mas exige regras explícitas para não omitir ocorrências necessárias. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-163](../adr/ADR-163.md)
 
 **Opção B.** Identificar cada ocorrência pelo agendamento e pelo instante previsto, considerando a regra vigente, o [fuso e o calendário](../adr/ADR-048.md). Distinguir horários perdidos de tarefas já enfileiradas ou em execução. Respeitar permissões, idempotência e [capacidade compartilhada](../adr/ADR-157.md). Registrar a decisão de recuperação e seu motivo.
 
 - **Cotações diárias** — Recuperar cada data elegível se a fonte fornecer o [preço histórico correspondente](../adr/ADR-087.md). Sinalizar lacunas sem atribuir a cotação atual a datas passadas.
 - **Recorrências** — Uma execução pode recompor a [janela de ocorrências](../adr/ADR-026.md) se preservar cada ocorrência devida e suas exceções. Manter previsões separadas das liquidações.
 - **Revisões humanas** — Consolidar verificações atrasadas em uma [conferência das pendências atuais](../adr/ADR-162.md) por lotes, sem repetir todas as varreduras perdidas.
+
+## ARQ-09.21 — Como tratar a sobreposição de execuções agendadas?
+
+**Pendente de aprovação.** A conferência de pendências ainda está em andamento quando chega o próximo horário. As duas ocorrências são distintas, mas podem disputar os mesmos recursos. Já duas coletas de cotações para datas diferentes podem precisar de resultados independentes.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Execução sequencial por agendamento | Aguardar a conclusão da execução anterior antes de iniciar a seguinte. | Simplifica a coordenação, mas uma rotina lenta pode acumular atrasos mesmo em trabalhos independentes. |
+| B · Política por rotina e escopo | Serializar ocorrências dependentes, consolidar verificações equivalentes e permitir paralelismo limitado quando houver independência comprovada. | Pode reduzir esperas e repetições, mas exige delimitar os recursos compartilhados e comprovar a cobertura das ocorrências. |
+
+### Recomendação para validação
+
+**Opção B.** Na dúvida, executar em sequência dentro do escopo afetado. Aplicar a [identidade de cada ocorrência](../adr/ADR-163.md) e os [limites de capacidade](../adr/ADR-157.md). Para verificações equivalentes, se a execução atual já passou pelos dados que precisam ser revistos, manter uma nova conferência pendente que cubra os horários acumulados.
+
+Para cotações, preservar cada data de referência. Admitir processamento paralelo somente quando as operações forem independentes e respeitarem os limites do provedor. Uma execução lenta não deve ser cancelada apenas porque chegou o horário seguinte.
 
 ## Pauta proposta para as próximas decisões
 
