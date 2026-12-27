@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.06 aprovadas · ARQ-09.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.07 aprovadas · ARQ-09.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -111,18 +111,33 @@ Quando a repetição depender de idempotência, reutilizar a mesma chave e os me
 
 ## ARQ-09.07 — Como coordenar tentativas durante uma indisponibilidade externa?
 
-**Pendente de aprovação.** Várias tarefas consultam a mesma integração de cotações. Quando ela fica indisponível, cada tarefa pode respeitar seu próprio intervalo e, ainda assim, o conjunto gerar muitas chamadas sem sucesso.
+Várias tarefas consultam a mesma integração de cotações. Quando ela fica indisponível, cada tarefa pode respeitar seu próprio intervalo e, ainda assim, o conjunto gerar muitas chamadas sem sucesso.
 
 | Opção | Coordenação | Consequência |
 |---|---|---|
 | A · Por tarefa | Cada tarefa aguarda intervalos progressivos com variação aleatória e respeita seu limite de tentativas. | Simplifica o controle, mas o volume de chamadas durante uma falha cresce com a fila. |
 | B · Por tarefa e por operação da integração | Além dos limites individuais, suspender temporariamente chamadas à operação afetada após falhas recorrentes e testar a recuperação com poucas chamadas. | Reduz a pressão durante falhas prolongadas, mas exige coordenar os workers e evitar pausas indevidas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-150](../adr/ADR-150.md)
 
 **Opção B.** Aplicar o padrão de disjuntor (circuit breaker) no escopo da falha. Uma credencial inválida de um workspace não deve suspender a integração dos demais. Distinguir erros de entrada, restrições de cota e indisponibilidade compartilhada. Preservar os limites da [fila](ARQ-04-data.md) e da [comunicação gRPC](ARQ-03-grpc.md).
 
 Durante a pausa, liberar os workers para outras tarefas e respeitar os prazos originais. Usar consultas seguras ou chamadas já autorizadas e elegíveis para testar a recuperação. Retomar gradualmente se houver sucesso ou renovar a pausa em caso de falha. A recuperação do serviço não resolve o [resultado incerto](../adr/ADR-149.md) de uma operação anterior. Nunca reenviar uma operação incerta como teste. Definir limites e intervalos após avaliar os cenários da [L12](GAPS.md), sem pressupor um novo serviço.
+
+## ARQ-09.08 — Onde manter o estado do circuit breaker?
+
+**Pendente de aprovação.** Uma integração está em pausa e o processo do worker reinicia. Se o estado da pausa se perder, as tarefas acumuladas podem voltar a chamar o provedor antes do momento previsto. Se houver vários processos, cada um pode tentar testar a recuperação ao mesmo tempo.
+
+| Opção | Coordenação | Consequência |
+|---|---|---|
+| A · Memória do processo | Compartilhar o estado entre as tarefas do worker consolidado da [REV-01](REVIEW.md). | Evita consultas adicionais ao banco, mas o estado se perde no reinício e processos distintos podem tomar decisões divergentes. |
+| B · Estado compartilhado no PostgreSQL | Persistir por operação e escopo da falha o estado, o prazo da pausa e as permissões temporárias para testes. | Preserva a pausa após reinícios e permite limitar os testes em conjunto, mas acrescenta acessos ao banco e pode gerar contenção. |
+
+### Recomendação para validação
+
+**Opção B.** Reutilizar o [PostgreSQL](ARQ-04-data.md). Coordenar as mudanças de estado e a reserva de chamadas de teste em transações curtas. Liberar os bloqueios antes da chamada externa e fazer a reserva expirar se o worker parar. Distinguir as rodadas de recuperação para impedir que uma resposta atrasada encerre uma pausa mais recente.
+
+Usar identificadores de escopo sem armazenar credenciais. Medir o impacto no banco e verificar reinícios, concorrência e respostas tardias nos cenários das [lacunas L02 e L12](GAPS.md). A estrutura física e os intervalos ainda dependem de especificação.
 
 ## Pauta proposta para as próximas decisões
 

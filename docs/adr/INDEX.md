@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**149 ADRs consolidados** · v1.140 · 27/12/2026 · [Índice](../INDEX.md)
+**150 ADRs consolidados** · v1.141 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.06. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.07. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -153,3 +153,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questõe
 - [ADR-147 — Registro individual de entrega por evento e consumidor](ADR-147.md) · ARQ-09.04
 - [ADR-148 — Confirmação atômica de efeitos locais no PostgreSQL](ADR-148.md) · ARQ-09.05
 - [ADR-149 — Verificação de resultados incertos conforme as garantias do provedor](ADR-149.md) · ARQ-09.06
+- [ADR-150 — Circuit breaker por operação da integração e escopo da falha](ADR-150.md) · ARQ-09.07
