@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 pendente** · v1.0 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 aprovada · ARQ-09.02 pendente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -13,20 +13,20 @@ O proprietário aprovou o [encerramento da ARQ-08](ARQ-08-review.md) e autorizou
 
 ## ARQ-09.01 — Quais eventos precisam ser processados em ordem?
 
-**Pendente de aprovação.** Um lançamento é alterado e depois estornado. Um consumidor recebe primeiro o estorno e, mais tarde, a alteração ainda inédita para ele. Eliminar duplicatas não impede que ele aplique uma alteração antiga sobre o estado estornado. Enquanto isso, há eventos de outros lançamentos prontos para processamento.
+Um lançamento é alterado e depois estornado. Um consumidor recebe primeiro o estorno e, mais tarde, a alteração ainda inédita para ele. Eliminar duplicatas não impede que ele aplique uma alteração antiga sobre o estado estornado. Enquanto isso, há eventos de outros lançamentos prontos para processamento.
 
 | Opção | Escopo da ordem | Consequência |
 |---|---|---|
 | A · Por workspace | Cada consumidor aplica em sequência os eventos do workspace que lhe dizem respeito. | Simplifica o acompanhamento da ordem, mas uma falha pode atrasar recursos independentes do mesmo workspace. |
 | B · Por recurso e consumidor | O domínio identifica a sequência de mudanças que precisam manter ordem entre si. Cada consumidor respeita essa sequência por recurso dentro do escopo autorizado. | Permite processar recursos independentes em paralelo. Exige identificar dependências, versões e lacunas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-144](../adr/ADR-144.md)
 
 **Opção B.** Para mudanças de um lançamento, usar o workspace, o domínio, o tipo e o identificador do recurso para delimitar a sequência. O domínio registra a posição da mudança junto com o evento na transação de origem. O consumidor distingue a identidade do evento, usada para reconhecer reentregas, da posição na sequência, usada para evitar regressões. A ordem de chegada e o horário de recebimento não determinam a ordem de negócio.
 
 Se o consumidor precisa de cada transição, aguardar ou recuperar o antecedente necessário antes de aplicar a mudança seguinte. Se precisa apenas do estado atual, permitir a consulta ao estado autorizado no domínio de origem, sem substituir uma versão mais recente por uma anterior. Considerar apenas as dependências relevantes para aquele consumidor. Uma assinatura parcial pode omitir eventos por definição.
 
-Para uma operação indivisível que afete vários recursos, como uma transferência, preservar a atomicidade no domínio de origem e usar o evento da operação concluída. A ordem por recurso, sozinha, não garante consistência entre contas. A proposta mantém a infraestrutura aprovada e não exige um novo serviço.
+Para uma operação indivisível que afete vários recursos, como uma transferência, preservar a atomicidade no domínio de origem e usar o evento da operação concluída. A ordem por recurso, sozinha, não garante consistência entre contas. A decisão mantém a infraestrutura aprovada e não exige um novo serviço.
 
 ### Verificações propostas
 
@@ -34,9 +34,24 @@ Para uma operação indivisível que afete vários recursos, como uma transferê
 - Interromper o processamento de um lançamento e verificar se outro lançamento independente no mesmo workspace continua avançando.
 - Conferir que dois consumidores do mesmo evento controlam seu progresso separadamente e que um evento fora da assinatura não causa espera indefinida.
 
+## ARQ-09.02 — Como recuperar um evento anterior obrigatório?
+
+**Pendente de aprovação.** Um consumidor que precisa registrar cada transição recebeu a criação e o estorno de um lançamento. A alteração intermediária, exigida pelo contrato, ainda não chegou. Consultar apenas o estado estornado não permite reconstruir a alteração.
+
+| Opção | Tratamento da lacuna | Consequência |
+|---|---|---|
+| A · Aguardar a reentrega | Manter o estorno pendente e aguardar as tentativas normais de entrega. Encaminhar para revisão ao atingir o limite. | Evita consultas adicionais, mas prolonga a espera se a entrega normal não recuperar a alteração. |
+| B · Recuperação direcionada | Após uma espera limitada, solicitar ao domínio de origem o evento necessário pelo contrato público, se disponível. | Pode resolver a lacuna sem intervenção manual, mas exige controle de tentativas e tratamento de entregas simultâneas. |
+
+### Recomendação para validação
+
+**Opção B.** Confirmar primeiro que o antecedente pertence à assinatura e ainda está ausente. Suspender apenas a sequência afetada para aquele consumidor, sem manter bloqueios no banco. Revalidar as permissões e limitar as tentativas. Se a entrega normal e a recuperação coincidirem, aplicar o efeito uma única vez conforme o [ADR-144](../adr/ADR-144.md).
+
+Se a origem não puder fornecer o evento, preservar a pendência e sinalizar a necessidade de revisão autorizada. Evitar inventar a transição ou pular uma etapa obrigatória. O [Transactional Outbox](../adr/ADR-009.md) não pressupõe retenção histórica ilimitada. Disponibilidade do histórico, prazos e limites de tentativas ainda dependem de especificação.
+
 ## Pauta proposta para as próximas decisões
 
-- Tratamento de lacunas, reentrega, idempotência por consumidor e recuperação de falhas.
+- Reentrega, idempotência por consumidor e recuperação de falhas.
 - Reserva de tarefas, renovação, cancelamento, tentativas, prioridades e concorrência entre filas.
 - Agendamentos, recorrências, [cotações diárias](../adr/ADR-087.md), processamento documental e [análises extensas](../adr/ADR-082.md).
 - Indicadores operacionais e verificação das [lacunas L02 e L12](GAPS.md) com a ARQ-12, incluindo saturação e indisponibilidade de dependências.
