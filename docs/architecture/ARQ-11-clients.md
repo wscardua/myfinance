@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.08 aprovadas · ARQ-11.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.09 aprovadas · ARQ-11.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -132,16 +132,29 @@ Na [comparação de cenários](../adr/ADR-242.md), o saldo provável permanece p
 
 ## ARQ-11.09 — Como consultar a composição do saldo projetado?
 
-**Pendente de aprovação.** O [resumo de déficits](../adr/ADR-243.md) indica o menor saldo do cenário pessimista em 22/08. O usuário quer entender quais entradas e saídas previstas contribuíram para esse saldo.
+O [resumo de déficits](../adr/ADR-243.md) indica o menor saldo do cenário pessimista em 22/08. O usuário quer entender quais entradas e saídas previstas contribuíram para esse saldo.
 
 | Opção | Consulta | Consequência |
 |---|---|---|
 | A · Abrir o fluxo de caixa | Levar o usuário à tela de fluxo de caixa com data, período e cenário selecionados. | Reutiliza a tela completa, mas interrompe a comparação no dashboard. |
 | B · Abrir painel lateral | Mostrar a composição no dashboard e oferecer acesso à tela completa com os mesmos filtros. | Preserva o contexto da comparação, mas exige manter o painel sincronizado com a seleção. |
 
+### Decisão aprovada · [ADR-244](../adr/ADR-244.md)
+
+**Opção B.** Abrir o painel lateral no dashboard pelo resumo de déficits, pelo gráfico ou pela tabela acessível. Oferecer “Ver fluxo de caixa completo” com a mesma data, período, cenário e filtros. Identificar data, cenário e moeda. Apresentar o saldo de partida, as entradas e saídas previstas até a data escolhida e o saldo projetado, distinguindo compromissos de estimativas. Usar os dados autorizados de Planning conforme o [ADR-045](../adr/ADR-045.md). Manter a consulta em modo de leitura e preservar os filtros ao fechar o painel.
+
+## ARQ-11.10 — Como organizar a navegação principal do aplicativo desktop?
+
+**Pendente de aprovação.** O usuário alterna entre dashboard, contas e fluxo de caixa enquanto consulta uma tabela com várias colunas. Como facilitar a troca de telas e preservar espaço para os dados?
+
+| Opção | Navegação | Consequência |
+|---|---|---|
+| A · Menu superior | Agrupar módulos em menus no topo da janela. | Preserva a largura da tabela, mas exige abrir menus para localizar destinos internos. |
+| B · Barra lateral recolhível | Agrupar módulos à esquerda, com ícones e nomes no modo expandido. Permitir recolher a barra para ampliar o conteúdo. | Mantém os destinos frequentes visíveis, mas ocupa largura quando expandida. |
+
 ### Recomendação para validação
 
-**Opção B.** Permitir abrir o painel pelo resumo, pelo gráfico e pela tabela acessível. Identificar data, cenário e moeda. Apresentar o saldo de partida e as entradas e saídas previstas até a data escolhida, distinguindo compromissos de estimativas. Usar os dados autorizados de Planning conforme o [ADR-045](../adr/ADR-045.md). Manter a consulta em modo de leitura e preservar os filtros ao fechar o painel.
+**Opção B.** Destacar a tela atual com texto e indicador visual. Manter nomes acessíveis e navegação por teclado nos dois modos. Deixar o workspace ativo visível no cabeçalho e reservar o lado direito para consultas contextuais, como o [painel de composição](../adr/ADR-244.md). Exibir destinos conforme as permissões, mantendo a autorização no servidor. A organização dos grupos e a navegação do portal administrativo ficam para decisões próprias.
 
 ## Pauta proposta
 
