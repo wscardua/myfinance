@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.69 aprovadas · ARQ-11.70 pendente** · v1.69 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.70 aprovadas · ARQ-11.71 pendente** · v1.70 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -954,16 +954,29 @@ Uma nova versão passou pelas verificações de compatibilidade. Como oferecê-l
 
 ## ARQ-11.70 — Como tratar uma atualização retirada após o download?
 
-**Pendente de aprovação.** O usuário escolheu [instalar ao encerrar](../adr/ADR-296.md), mas a versão foi [retirada da oferta](../adr/ADR-304.md) enquanto ele trabalhava. Como lidar com o pacote local se o aplicativo estiver sem conexão?
+O usuário escolheu [instalar ao encerrar](../adr/ADR-296.md), mas a versão foi [retirada da oferta](../adr/ADR-304.md) enquanto ele trabalhava. Como lidar com o pacote local se o aplicativo estiver sem conexão?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Usar a última consulta | Permitir instalar se a última consulta indicava que o pacote estava liberado. | Permite instalar sem conexão, mas uma retirada recente pode passar despercebida. |
 | B · Confirmar antes de instalar | Consultar a situação da versão antes da instalação imediata ou agendada. Se a consulta falhar, adiar a instalação e permitir encerrar o aplicativo. | Reduz o risco de instalar uma versão retirada, mas exige conexão para confirmar a liberação. |
 
+### Decisão aprovada · [ADR-305](../adr/ADR-305.md)
+
+**Opção B.** Exigir nova confirmação do servidor antes de cada instalação imediata ou agendada. Se a retirada for confirmada, impedir a instalação do pacote, cancelar seu agendamento e informar o usuário. Uma falha de consulta apenas adia a instalação. Preservar a possibilidade de encerrar o aplicativo. Uma pausa na expansão para novos grupos mantém a oferta aos grupos já incluídos.
+
+## ARQ-11.71 — Como orientar quem já instalou uma versão retirada?
+
+**Pendente de aprovação.** A [retirada da oferta](../adr/ADR-304.md) ocorreu depois da instalação. A versão ainda é permitida pelo servidor. Como comunicar o problema aos usuários afetados?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Aviso nas configurações | Mostrar a situação e as orientações na área de atualizações. | Evita interrupções, mas o usuário pode demorar a consultar essa área. |
+| B · Aviso no aplicativo e nas configurações | Exibir um aviso aos usuários afetados com o impacto conhecido, a orientação disponível e acesso à correção quando liberada. Manter os detalhes nas configurações. | Antecipar a orientação exige identificar as instalações afetadas e evitar avisos repetitivos. |
+
 ### Recomendação para validação
 
-**Opção B.** Se a retirada for confirmada, impedir a instalação do pacote, cancelar seu agendamento e informar o usuário. Uma falha de consulta apenas adia a instalação. Preservar a possibilidade de encerrar o aplicativo. Uma pausa na expansão para novos grupos mantém a oferta aos grupos já incluídos.
+**Opção B.** Preservar o trabalho e evitar reversão automática. Quando ainda não houver correção, informar essa condição. O bloqueio de novas operações continua sujeito à [política de risco](../adr/ADR-298.md).
 
 ## Pauta proposta
 
