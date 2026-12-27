@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.45 aprovadas · ARQ-11.46 pendente** · v1.45 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.46 aprovadas · ARQ-11.47 pendente** · v1.46 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -638,16 +638,29 @@ O usuário minimiza a janela para conferir uma planilha e volta ao MyFinance na 
 
 ## ARQ-11.46 — Como preparar os clientes para internacionalização na V1.0?
 
-**Pendente de aprovação.** A [L08](GAPS.md) trata de idioma e formatação regional. Para o desktop e o portal administrativo, as duas opções propõem lançar a interface em português brasileiro. Como organizar os textos e formatos?
+A [L08](GAPS.md) trata de idioma e formatação regional. Para o desktop e o portal administrativo, as duas opções propõem lançar a interface em português brasileiro. Como organizar os textos e formatos?
 
 | Opção | Abordagem | Consequência |
 |---|---|---|
 | A · Formatos fixos na interface | Escrever textos e definir os formatos brasileiros diretamente nas telas. | Reduz o trabalho inicial, mas exige revisar cada tela para incluir novos idiomas ou alterar formatos. |
 | B · Textos e formatos centralizados | Usar um catálogo de mensagens em português brasileiro e funções compartilhadas para apresentar datas, números e moedas. | Facilita manter os clientes consistentes, mas exige organizar as mensagens e testar a formatação desde o início. |
 
+### Decisão aprovada · [ADR-281](../adr/ADR-281.md)
+
+**Opção B.** Disponibilizar apenas português brasileiro na V1.0. Centralizar textos, mensagens de erro e rótulos acessíveis no catálogo. Compartilhar a formatação de datas, números, moedas e criptoativos entre desktop e portal. Separar idioma, formato regional e moeda da operação. A apresentação deve respeitar a precisão e a moeda de origem, sem conversão cambial ou alteração dos [valores históricos](../adr/ADR-037.md). Outros idiomas ficam para versões futuras.
+
+## ARQ-11.47 — Como escolher o formato regional na V1.0?
+
+**Pendente de aprovação.** Uma pessoa usa o MyFinance em português brasileiro e trabalha com planilhas no formato dos Estados Unidos. Como apresentar datas e números no desktop e no portal? Nas duas opções, o [idioma da interface](../adr/ADR-281.md) continua em português brasileiro.
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Formato brasileiro fixo | Usar 27/12/2026 e 1.234,56 em ambos os clientes. | Simplifica a conferência e os testes, mas exige adaptar a leitura ao comparar dados com outras convenções. |
+| B · Formato regional selecionável | Começar no formato brasileiro e permitir escolher o formato dos Estados Unidos, com 12/27/2026 e 1,234.56. | Facilita comparar dados com planilhas externas, mas exige prevenir ambiguidades de datas e separadores. |
+
 ### Recomendação para validação
 
-**Opção B.** Incluir mensagens de erro e rótulos acessíveis no catálogo. Separar idioma, formato regional e moeda da operação. A apresentação deve respeitar a precisão e a moeda de origem, sem conversão cambial ou alteração dos [valores históricos](../adr/ADR-037.md). A proposta prepara a inclusão futura de idiomas adicionais sem exigir traduções na V1.0.
+**Opção B.** Mostrar exemplos de data e número antes da escolha. Manter o padrão brasileiro até uma alteração explícita. Limitar a preferência à apresentação, preservando o idioma, as moedas, o fuso financeiro e os [formatos de exportação](../adr/ADR-206.md). A interpretação de entradas digitadas ou importadas fica para decisão própria.
 
 ## Pauta proposta
 
