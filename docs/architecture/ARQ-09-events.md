@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.07 aprovadas · ARQ-09.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.08 aprovadas · ARQ-09.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -126,18 +126,33 @@ Durante a pausa, liberar os workers para outras tarefas e respeitar os prazos or
 
 ## ARQ-09.08 — Onde manter o estado do circuit breaker?
 
-**Pendente de aprovação.** Uma integração está em pausa e o processo do worker reinicia. Se o estado da pausa se perder, as tarefas acumuladas podem voltar a chamar o provedor antes do momento previsto. Se houver vários processos, cada um pode tentar testar a recuperação ao mesmo tempo.
+Uma integração está em pausa e o processo do worker reinicia. Se o estado da pausa se perder, as tarefas acumuladas podem voltar a chamar o provedor antes do momento previsto. Se houver vários processos, cada um pode tentar testar a recuperação ao mesmo tempo.
 
 | Opção | Coordenação | Consequência |
 |---|---|---|
 | A · Memória do processo | Compartilhar o estado entre as tarefas do worker consolidado da [REV-01](REVIEW.md). | Evita consultas adicionais ao banco, mas o estado se perde no reinício e processos distintos podem tomar decisões divergentes. |
 | B · Estado compartilhado no PostgreSQL | Persistir por operação e escopo da falha o estado, o prazo da pausa e as permissões temporárias para testes. | Preserva a pausa após reinícios e permite limitar os testes em conjunto, mas acrescenta acessos ao banco e pode gerar contenção. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-151](../adr/ADR-151.md)
 
 **Opção B.** Reutilizar o [PostgreSQL](ARQ-04-data.md). Coordenar as mudanças de estado e a reserva de chamadas de teste em transações curtas. Liberar os bloqueios antes da chamada externa e fazer a reserva expirar se o worker parar. Distinguir as rodadas de recuperação para impedir que uma resposta atrasada encerre uma pausa mais recente.
 
 Usar identificadores de escopo sem armazenar credenciais. Medir o impacto no banco e verificar reinícios, concorrência e respostas tardias nos cenários das [lacunas L02 e L12](GAPS.md). A estrutura física e os intervalos ainda dependem de especificação.
+
+## ARQ-09.09 — Como manter a reserva de uma tarefa longa?
+
+**Pendente de aprovação.** A [fila PostgreSQL](../adr/ADR-008.md) já prevê uma reserva temporária de execução (lease). Durante o OCR de um documento extenso, a reserva pode vencer enquanto o worker ainda trabalha. Uma reserva muito longa, por outro lado, atrasa a retomada se o worker parar. Esta decisão trata da posse da tarefa na fila, separada da reserva de vagas de teste do disjuntor.
+
+| Opção | Duração da reserva | Consequência |
+|---|---|---|
+| A · Prazo fixo por tipo de tarefa | Definir a validade no início de cada tentativa, sem renovação. | Reduz escritas no banco, mas exige estimar a duração e pode levar à repetição de etapas demoradas. |
+| B · Reserva renovável | Permitir que o worker renove a reserva vigente enquanto a execução estiver autorizada, ativa e dentro dos limites. | Permite acomodar durações variáveis e recuperar tarefas abandonadas, mas exige escritas periódicas e proteção contra renovações indevidas. |
+
+### Recomendação para validação
+
+**Opção B.** Usar uma identidade própria por reserva. Renovar em transação curta somente se a reserva ainda for a vigente, estiver válida e a tarefa continuar elegível. Respeitar cancelamento, autorização e prazo máximo da execução. Limitar o tempo sem progresso por tipo de tarefa para impedir que um worker travado retenha a reserva indefinidamente.
+
+Se outro worker assumir a tarefa, impedir que o anterior renove a reserva ou publique resultados locais fora de prazo. Preservar os controles de [idempotência local](../adr/ADR-148.md) e de [resultados externos incertos](../adr/ADR-149.md). Avaliar intervalos de renovação e impacto no banco conforme a [L02](GAPS.md).
 
 ## Pauta proposta para as próximas decisões
 

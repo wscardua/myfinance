@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.74 · 27/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.75 · 27/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -94,7 +94,7 @@
 | [Idempotência](adr/ADR-044.md) | Repetir a mesma intenção identificada preserva o efeito original. |
 | Controle híbrido de concorrência | Combinação de versões para detectar edições desatualizadas e bloqueios transacionais curtos para proteger recursos financeiros compartilhados. |
 | RLS | Políticas do PostgreSQL que restringem leitura e escrita de linhas conforme o contexto autorizado. |
-| [Circuit breaker (disjuntor)](adr/ADR-150.md) | Controle que pausa chamadas à operação externa afetada por falhas recorrentes e limita as chamadas de teste durante a recuperação. |
+| [Circuit breaker (disjuntor)](adr/ADR-150.md) | Controle que pausa chamadas à operação externa afetada por falhas recorrentes e limita as chamadas de teste durante a recuperação. O [estado compartilhado](adr/ADR-151.md) preserva a pausa após reinícios. |
 | Outbox | Registro transacional de eventos para entrega posterior. |
 | [Orquestração híbrida](adr/ADR-056.md) | Coordenação de fluxos determinísticos, análises especializadas e etapas propostas por um modelo. O servidor valida e limita cada chamada. |
 | [Roteamento por tarefa](adr/ADR-057.md) | Seleção de um modelo avaliado e autorizado para a tarefa e os dados, considerando capacidades, qualidade, disponibilidade, latência e orçamento. |
