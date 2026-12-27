@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.59 aprovadas · ARQ-10.60 pendente** · v1.59 · 27/12/2026 · [Índice](../INDEX.md)
+**Em revisão · 60 decisões aprovadas · encerramento pendente** · v1.60 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -865,18 +865,22 @@ Durante a geração de um resumo, o sistema identifica um trecho que tenta orien
 
 ## ARQ-10.60 — Como o usuário pode sinalizar um possível falso positivo no aviso documental?
 
-**Pendente de aprovação.** O resumo está correto, mas o usuário considera que o [aviso](../adr/ADR-232.md) interpretou uma cláusula legítima como instrução indevida. Como avaliar o aviso separadamente da qualidade do resumo?
+O resumo está correto, mas o usuário considera que o [aviso](../adr/ADR-232.md) interpretou uma cláusula legítima como instrução indevida. Como avaliar o aviso separadamente da qualidade do resumo?
 
 | Opção | Como sinalizar | Consequência |
 |---|---|---|
 | A · Feedback da resposta | Usar a avaliação geral e o comentário opcional para apontar o problema. | Reaproveita o fluxo existente, mas dificulta distinguir um aviso incorreto de um resumo ruim. |
 | B · Ação no aviso | Oferecer “Sinalizar possível engano” junto ao aviso, independentemente do voto na resposta. | Permite identificar possíveis falsos positivos, mas exige acompanhar esse indicador separadamente. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-233](../adr/ADR-233.md)
 
-**Opção B.** Preservar o voto no resumo e registrar a sinalização sem enviar automaticamente o documento ou trecho à administração. Aplicar as regras de [compartilhamento explícito](../adr/ADR-224.md) se o usuário quiser fornecer contexto. A sinalização isolada não desativa proteções, libera ações ou altera automaticamente as regras de detecção.
+**Opção B.** Oferecer “Sinalizar possível engano” junto ao aviso. Acompanhar sinalizações agregadas no painel administrativo, separadas dos erros confirmados e da satisfação com o resumo. Preservar o voto no resumo e registrar a sinalização sem enviar automaticamente o documento ou trecho à administração. Aplicar as regras de [compartilhamento explícito](../adr/ADR-224.md) se o usuário quiser fornecer contexto. A sinalização isolada não desativa proteções, libera ações ou altera automaticamente as regras de detecção.
 
-## Pauta proposta
+## Revisão de encerramento
+
+A [revisão das 60 decisões](ARQ-10-review.md) aguarda validação do proprietário. A ARQ-11 permanece pendente.
+
+### Temas tratados
 
 - Permissões por ação e efeitos de mudanças de vínculo.
 - Autenticação, recuperação de acesso, sessões e dispositivos.
