@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.23 aprovadas · ARQ-11.24 pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.24 aprovadas · ARQ-11.25 pendente** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -340,16 +340,29 @@ O usuário consulta uma conta bancária familiar e perde a permissão de vê-la,
 
 ## ARQ-11.24 — Como atualizar uma tela de consulta após reconectar ao servidor?
 
-**Pendente de aprovação.** O usuário consultava a lista de contas quando a conexão com o servidor caiu. A [ARQ-01](ARQ-01-solution.md) exige conexão com o servidor. A questão trata apenas da retomada de uma consulta, sem formulário em edição ou [salvamento pendente](../adr/ADR-251.md).
+O usuário consultava a lista de contas quando a conexão com o servidor caiu. A [ARQ-01](ARQ-01-solution.md) exige conexão com o servidor. A questão trata apenas da retomada de uma consulta, sem formulário em edição ou [salvamento pendente](../adr/ADR-251.md).
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Atualização manual | Ao reconectar, avisar que a conexão voltou e oferecer “Atualizar”. | Evita consultas automáticas, mas exige uma ação para voltar a consultar os dados. |
 | B · Atualização automática | Ao reconectar, revalidar sessão, workspace e permissões e atualizar a tela ativa. Oferecer “Tentar novamente” se a consulta falhar. | Permite retomar a leitura sem um clique extra, mas exige limitar as tentativas e descartar respostas antigas. |
 
+### Decisão aprovada · [ADR-259](../adr/ADR-259.md)
+
+**Opção B.** Atualizar automaticamente a consulta ativa após revalidar sessão, workspace e permissões no servidor. Descartar respostas antigas, limitar as tentativas conforme a [ARQ-03](ARQ-03-grpc.md) e oferecer “Tentar novamente” se a falha persistir. Restaurar apenas filtros ainda autorizados e exibir os dados atualizados após validação. Se houver revogação confirmada, aplicar o [destino autorizado](../adr/ADR-258.md). Não repetir gravações.
+
+## ARQ-11.25 — Como tratar um formulário ainda não enviado quando a conexão cai?
+
+**Pendente de aprovação.** O usuário preenche uma nova despesa e perde a conexão antes de clicar em “Salvar”. Nenhuma gravação foi enviada. O aplicativo permanece aberto. A [ARQ-01](ARQ-01-solution.md) exige conexão com o servidor. Em ambas as opções, bloquear a edição e o envio durante a queda, sem gravar o formulário em disco ou criar uma fila de envios.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Reiniciar o preenchimento | Descartar os campos ao perder a conexão e reabrir o formulário vazio após a revalidação. | Reduz a permanência dos dados em memória, mas exige redigitar tudo mesmo após uma queda breve. |
+| B · Preservar na memória da sessão | Ocultar o formulário durante a queda e manter os campos apenas na memória da sessão ativa. Após reconectar, revalidar o acesso e permitir revisar o preenchimento. | Evita redigitação, mas exige descartar dados se a sessão terminar ou o acesso for revogado. |
+
 ### Recomendação para validação
 
-**Opção B.** Seguir os [limites de reconexão da ARQ-03](ARQ-03-grpc.md). Restaurar apenas filtros ainda autorizados e exibir os dados atualizados após validação. Se houver revogação confirmada, aplicar o [destino autorizado](../adr/ADR-258.md). Não repetir gravações.
+**Opção B.** Retomar apenas na mesma sessão e no workspace de origem, após revalidar as permissões e os campos no servidor. Exigir que o usuário escolha “Salvar”. Descartar o preenchimento ao fechar o aplicativo, encerrar ou expirar a sessão ou perder a autorização necessária. Se a gravação já tiver sido enviada, aplicar a [verificação da operação original](../adr/ADR-251.md).
 
 ## Pauta proposta
 
