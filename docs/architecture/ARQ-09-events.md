@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.26 aprovadas · ARQ-09.27 pendente** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.27 aprovadas · ARQ-09.28 pendente** · v1.27 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -413,18 +413,33 @@ Manter indivisíveis as operações atômicas. Não reenviar chamadas externas d
 
 ## ARQ-09.27 — Como recuperar várias tarefas após uma falha comum?
 
-**Pendente de aprovação.** Após uma indisponibilidade do provedor de cotações, várias execuções da mesma rotina esgotaram as tentativas. A integração voltou a funcionar, mas algumas datas já foram recuperadas por outras coletas. Como autorizar a recuperação das pendências restantes?
+Após uma indisponibilidade do provedor de cotações, várias execuções da mesma rotina esgotaram as tentativas. A integração voltou a funcionar, mas algumas datas já foram recuperadas por outras coletas. Como autorizar a recuperação das pendências restantes?
 
 | Opção | Autorização | Consequência |
 |---|---|---|
 | A · Individual | Revisar e autorizar separadamente cada tarefa afetada. | Facilita examinar cada caso, mas exige repetir a revisão quando muitas tarefas têm a mesma causa. |
 | B · Em lote com escopo explícito | Apresentar uma prévia das tarefas elegíveis de uma mesma rotina e causa confirmada, com seleção explícita e validação individual. | Reduz trabalho administrativo repetido, mas exige impedir a inclusão de novos casos e controlar a carga sobre o provedor. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-170](../adr/ADR-170.md)
 
 **Opção B.** Permitir autorização conjunta apenas dentro do mesmo escopo de permissão. Fixar as tarefas e unidades selecionadas na prévia. Excluir itens já resolvidos, sem autorização ou com [resultado externo incerto](../adr/ADR-149.md) ainda sem garantia de reenvio. Falhas posteriores à seleção exigem outra revisão.
 
 Revalidar cada item antes de iniciar a [nova execução vinculada](../adr/ADR-169.md). Processar em [lotes limitados](../adr/ADR-159.md), respeitar o [circuit breaker](../adr/ADR-150.md) e registrar o resultado por tarefa. Preservar as exigências de confirmação financeira e as regras próprias de cada domínio.
+
+## ARQ-09.28 — Como distinguir espera por capacidade de outros bloqueios nas filas?
+
+**Pendente de aprovação.** O [painel administrativo](../features/FEATURE-31.md) mostra cem tarefas pendentes. Em um exemplo hipotético, oitenta aguardam revisão humana, quinze dependem de outras etapas e cinco já podem disputar uma vaga. Como identificar se a fila precisa de mais capacidade?
+
+| Opção | Indicadores | Consequência |
+|---|---|---|
+| A · Por estado da fila | Mostrar quantidades e tempo desde a criação por [estado persistido](ARQ-04-data.md). | Simplifica o relatório, mas pode confundir pendências de revisão com saturação dos workers. |
+| B · Por estado e motivo da espera | Preservar os totais por estado e separar tarefas aptas a disputar uma vaga das que aguardam outra condição. | Ajuda a localizar a causa da demora, mas exige manter os motivos atualizados e evitar contagens duplicadas. |
+
+### Recomendação para validação
+
+**Opção B.** Mostrar por fila o total pendente, a quantidade elegível e o maior [tempo de espera elegível](../adr/ADR-156.md) entre as tarefas aptas. Distinguir agendamento futuro, intervalo entre tentativas, [pausa da integração](../adr/ADR-150.md), dependência e [revisão humana](../adr/ADR-161.md). Manter a idade total da tarefa disponível separadamente.
+
+Usar um motivo principal por tarefa para reconciliar os totais, preservando bloqueios adicionais no diagnóstico autorizado. Reutilizar os estados existentes e apresentar apenas dados operacionais permitidos. Avaliar o custo de atualização dos indicadores nos testes da [L02](GAPS.md).
 
 ## Pauta proposta para as próximas decisões
 
