@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.10 aprovadas · ARQ-08.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.11 aprovadas · ARQ-08.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -163,16 +163,29 @@ Em uma nota fiscal de tipo confirmado, o [OCR seletivo](../adr/ADR-122.md) recup
 
 ## ARQ-08.11 — Como tratar correções humanas ao reprocessar um documento?
 
-**Pendente de aprovação.** Um usuário corrigiu o total de uma nota fiscal após a [revisão do OCR](../adr/ADR-123.md). Uma nova versão do perfil processa o mesmo arquivo e sugere outro valor. Como tratar essa divergência sem perder a correção anterior?
+Um usuário corrigiu o total de uma nota fiscal após a [revisão do OCR](../adr/ADR-123.md). Uma nova versão do perfil processa o mesmo arquivo e sugere outro valor. Como tratar essa divergência sem perder a correção anterior?
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Reabrir a revisão | Quando a nova leitura divergir da correção, suspender o uso do campo até nova confirmação. | Reduz o risco de manter uma correção incorreta, mas pode repetir revisões do mesmo dado. |
 | B · Preservar a revisão compatível | Manter a correção se o sistema comprovar que a versão, a página, o trecho e o significado do campo permanecem os mesmos. Sinalizar a divergência e permitir nova revisão. | Evita retrabalho, mas exige comprovar a correspondência e pode manter um erro humano até a próxima revisão. |
 
+### Decisão aprovada · [ADR-124](../adr/ADR-124.md)
+
+**Opção B.** Manter a correção humana quando o documento, a versão de origem, a página, o trecho e o significado do campo permanecerem os mesmos. Registrar a nova leitura separadamente, sinalizar divergências e permitir nova revisão. Uma pontuação maior do OCR, por si só, não substitui a correção humana. Se o arquivo tiver sido substituído, o campo mudar de significado ou a correspondência for incerta, suspender o uso do campo e dos resultados dependentes até nova revisão. Preservar o histórico, revalidar as permissões e manter a confirmação financeira independente.
+
+## ARQ-08.12 — Como extrair tabelas distribuídas por várias páginas?
+
+**Pendente de aprovação.** Um extrato começa com as colunas Data, Descrição e Valor. Na página seguinte, a tabela continua sem repetir o cabeçalho. Outra página pode iniciar o extrato de uma conta diferente com as mesmas colunas. Os [perfis documentais](../ai/PROFILES.md) já preveem preservar cabeçalhos e a estrutura das movimentações.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Tabelas por página | Preservar cada parte separadamente, com os cabeçalhos identificados e as referências de origem. | Reduz o risco de unir tabelas distintas, mas dificulta interpretar páginas sem cabeçalho e linhas interrompidas. |
+| B · Reconstrução por continuidade | Combinar partes quando as evidências de estrutura e contexto sustentarem a continuidade. Preservar a página de origem de cada linha. | Facilita a consulta da tabela completa, mas exige detectar mudanças de contexto e evitar junções indevidas. |
+
 ### Recomendação para validação
 
-**Opção B.** Registrar a nova leitura separadamente. Uma pontuação maior do OCR, por si só, não substitui a correção humana. Se o arquivo tiver sido substituído, o campo mudar de significado ou a correspondência for incerta, suspender o uso do campo afetado e solicitar revisão. Em ambas as opções, preservar o histórico, revalidar as permissões e manter a confirmação financeira independente.
+**Opção B.** Verificar sequência das páginas, colunas, cabeçalhos e contexto do perfil, como conta, período e moeda em extratos. Respeitar os [limites entre documentos confirmados](../adr/ADR-116.md). Tratar cabeçalhos repetidos como estrutura e preservar movimentações distintas mesmo que tenham valores iguais. Se houver dúvida, manter as partes separadas e sinalizar a pendência. A reconstrução documental não cria lançamentos financeiros.
 
 ## Pauta proposta para as próximas decisões
 
