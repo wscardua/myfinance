@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.11 aprovadas · ARQ-08.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.12 aprovadas · ARQ-08.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -176,16 +176,29 @@ Um usuário corrigiu o total de uma nota fiscal após a [revisão do OCR](../adr
 
 ## ARQ-08.12 — Como extrair tabelas distribuídas por várias páginas?
 
-**Pendente de aprovação.** Um extrato começa com as colunas Data, Descrição e Valor. Na página seguinte, a tabela continua sem repetir o cabeçalho. Outra página pode iniciar o extrato de uma conta diferente com as mesmas colunas. Os [perfis documentais](../ai/PROFILES.md) já preveem preservar cabeçalhos e a estrutura das movimentações.
+Um extrato começa com as colunas Data, Descrição e Valor. Na página seguinte, a tabela continua sem repetir o cabeçalho. Outra página pode iniciar o extrato de uma conta diferente com as mesmas colunas. Os [perfis documentais](../ai/PROFILES.md) já preveem preservar cabeçalhos e a estrutura das movimentações.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Tabelas por página | Preservar cada parte separadamente, com os cabeçalhos identificados e as referências de origem. | Reduz o risco de unir tabelas distintas, mas dificulta interpretar páginas sem cabeçalho e linhas interrompidas. |
 | B · Reconstrução por continuidade | Combinar partes quando as evidências de estrutura e contexto sustentarem a continuidade. Preservar a página de origem de cada linha. | Facilita a consulta da tabela completa, mas exige detectar mudanças de contexto e evitar junções indevidas. |
 
+### Decisão aprovada · [ADR-125](../adr/ADR-125.md)
+
+**Opção B.** Combinar partes somente quando houver evidências de continuidade. Ao unir fragmentos de uma linha, preservar todas as páginas e trechos de origem. Verificar sequência das páginas, colunas, cabeçalhos e contexto do perfil, como conta, período e moeda em extratos. Respeitar os [limites entre documentos confirmados](../adr/ADR-116.md). Tratar cabeçalhos repetidos como estrutura e preservar movimentações distintas mesmo que tenham valores iguais. Se houver dúvida, manter as partes separadas e sinalizar a pendência. A reconstrução documental não cria lançamentos financeiros.
+
+## ARQ-08.13 — Como segmentar tabelas extensas para busca e RAG?
+
+**Pendente de aprovação.** Um extrato reconstruído tem centenas de movimentações. Uma consulta pode buscar uma compra específica ou várias operações relacionadas. Nas duas opções, preservar cabeçalhos, campos estruturados e [origens por linha](../adr/ADR-125.md). Aplicar os limites do perfil documental.
+
+| Opção | Segmentação | Consequência |
+|---|---|---|
+| A · Um trecho por linha | Indexar cada movimentação separadamente com o contexto das colunas. | Facilita localizar uma operação, mas repete cabeçalhos e pode gerar muitos trechos pequenos. |
+| B · Blocos de linhas com acesso individual | Agrupar linhas consecutivas da mesma tabela conforme o perfil e manter cada linha acessível pelos campos estruturados. | Preserva contexto para consultas amplas, mas exige selecionar as linhas pertinentes e evitar incluir dados desnecessários nas respostas. |
+
 ### Recomendação para validação
 
-**Opção B.** Verificar sequência das páginas, colunas, cabeçalhos e contexto do perfil, como conta, período e moeda em extratos. Respeitar os [limites entre documentos confirmados](../adr/ADR-116.md). Tratar cabeçalhos repetidos como estrutura e preservar movimentações distintas mesmo que tenham valores iguais. Se houver dúvida, manter as partes separadas e sinalizar a pendência. A reconstrução documental não cria lançamentos financeiros.
+**Opção B.** Respeitar limites de tabela, conta, moeda e documento. Para uma compra específica, recuperar apenas a linha pertinente e o contexto necessário à interpretação. Para uma consulta mais ampla, recuperar blocos autorizados e citar as linhas usadas. Preservar a [matriz de privacidade](../adr/ADR-067.md) e manter os cálculos no motor financeiro. O tamanho dos blocos e o impacto na qualidade e no custo dependem de avaliação por perfil.
 
 ## Pauta proposta para as próximas decisões
 

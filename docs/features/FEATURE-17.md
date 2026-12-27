@@ -1,6 +1,6 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Arquivos OFX.
 - CSV.
@@ -22,5 +22,7 @@ Para o [aprendizado pessoal](../adr/ADR-106.md), preservar a data da compra e a 
 O [primeiro registro efetivo](../adr/ADR-107.md) é determinado por compra. Prévias, rascunhos e linhas rejeitadas ou canceladas antes da efetivação ficam fora do aprendizado. Conciliar com um lançamento existente preserva seu primeiro registro.
 
 A reimportação da mesma compra identificada preserva a [exclusão individual do aprendizado pessoal](../adr/ADR-108.md).
+
+A [reconstrução de tabelas entre páginas](../adr/ADR-125.md) preserva linhas distintas e suas origens. A criação de lançamentos segue o fluxo de importação e validação.
 
 [Catálogo](INDEX.md)

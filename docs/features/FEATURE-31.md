@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -44,6 +44,8 @@ O [piloto isolado](../adr/ADR-120.md) permite comparar gerações em testes auto
 
 Configurar e versionar por perfil os critérios de qualidade e cobertura para o [OCR seletivo por página](../adr/ADR-122.md). Os perfis devem permitir rastrear a origem, a confiança e as dependências de cada campo para a [revisão de leituras incertas](../adr/ADR-123.md), preservando a privacidade documental.
 
-Manter a rastreabilidade das versões usadas para [preservar correções humanas compatíveis](../adr/ADR-124.md) sem expor conteúdo privado. A [ARQ-08.12](../architecture/ARQ-08-documents.md) avalia a extração de tabelas distribuídas por várias páginas.
+Manter a rastreabilidade das versões usadas para [preservar correções humanas compatíveis](../adr/ADR-124.md) sem expor conteúdo privado.
+
+Os perfis orientam a [reconstrução de tabelas entre páginas](../adr/ADR-125.md) conforme a estrutura e o contexto de cada tipo documental. A [ARQ-08.13](../architecture/ARQ-08-documents.md) avalia a segmentação de tabelas extensas para busca e RAG.
 
 [Catálogo](INDEX.md)
