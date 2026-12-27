@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.45 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.46 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -51,6 +51,7 @@
 - [Retomada de automações após revisão](../adr/ADR-213.md). Avisar os responsáveis e exigir confirmação individual ou em lote por quem puder gerenciar cada rotina. Retomar no próximo horário previsto, sem disparos retroativos automáticos.
 - [Somente o proprietário atual pode excluir o workspace compartilhado](../adr/ADR-214.md). Verificar a titularidade no servidor ao solicitar e confirmar, inclusive com o espaço inativo. Mostrar o impacto antes da confirmação e auditar a ação.
 - [Verificar a exclusão por domínio e etapa](../adr/ADR-215.md), mantendo o acesso bloqueado. Repetir apenas as pendências elegíveis. Informar retenções previstas em política separadamente das falhas, sem declarar remoção integral enquanto houver dados retidos.
+- [Retenção por categoria e finalidade após exclusão](../adr/ADR-216.md). Remover dados sem finalidade de retenção aprovada. Documentar justificativa, escopo mínimo, acesso, término e procedimento de eliminação de cada retenção. Verificar a remoção ao término.
 - Exclusão de conta.
 
 **Papéis inicialmente considerados**

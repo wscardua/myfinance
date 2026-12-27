@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.42 aprovadas · ARQ-10.43 pendente** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.43 aprovadas · ARQ-10.44 pendente** · v1.43 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -638,18 +638,33 @@ No exemplo, manter a exclusão pendente e repetir a limpeza do índice. Distingu
 
 ## ARQ-10.43 — Como definir a retenção de dados após a exclusão de um workspace?
 
-**Pendente de aprovação.** Um documento, seu índice de busca e o registro de auditoria da exclusão têm finalidades diferentes. Como determinar o que pode permanecer armazenado durante o processo acompanhado pelo [ADR-215](../adr/ADR-215.md)?
+Um documento, seu índice de busca e o registro de auditoria da exclusão têm finalidades diferentes. Como determinar o que pode permanecer armazenado durante o processo acompanhado pelo [ADR-215](../adr/ADR-215.md)?
 
 | Opção | Política | Consequência |
 |---|---|---|
 | A · Regra geral com exceções | Aplicar um prazo padrão de remoção e documentar exceções. | Simplifica a gestão inicial, mas pode manter dados derivados além do necessário. |
 | B · Regras por categoria e finalidade | Definir para cada categoria o que remover, o motivo de eventual retenção e quando ela termina. | Permite reduzir o volume retido, mas exige manter as regras atualizadas em cada domínio. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-216](../adr/ADR-216.md)
 
-**Opção B.** Remover os dados sem finalidade de retenção aprovada. Para cada exceção, registrar a justificativa, o escopo mínimo, quem pode acessar e o prazo ou evento que encerra a retenção. Ao término, verificar a remoção pelo fluxo do [ADR-215](../adr/ADR-215.md).
+**Opção B.** Remover os dados sem finalidade de retenção aprovada. Para cada categoria e finalidade, registrar a justificativa da retenção, o escopo mínimo, quem pode acessar, o prazo ou evento de término e o procedimento de eliminação definitiva. Ao término, verificar a remoção pelo fluxo do [ADR-215](../adr/ADR-215.md).
 
 Por exemplo, preservar um registro de auditoria não justificaria por si só conservar o documento, seus trechos indexados ou memórias da IA. Os prazos específicos e as justificativas aplicáveis a cada categoria ficam para validação própria.
+
+## ARQ-10.44 — Como impedir que uma restauração de backup reative dados excluídos?
+
+**Pendente de aprovação.** Um backup de segunda-feira contém um workspace excluído na terça. Na quarta, é necessário restaurar a cópia para recuperar outros espaços. Como verificar as exclusões posteriores ao backup antes de liberar o ambiente?
+
+| Opção | Verificação antes da liberação | Consequência |
+|---|---|---|
+| A · Revisão manual | Uma equipe autorizada confere as exclusões posteriores, reaplica as restrições e registra a validação. | Exige menos automação inicial, mas aumenta o trabalho e o risco de omissões em grandes volumes. |
+| B · Verificação automática | Comparar a cópia isolada com um registro atualizado de exclusões, reaplicar as restrições e bloquear a liberação em caso de divergência. | Reduz omissões, mas exige manter o registro disponível e íntegro durante a recuperação. |
+
+### Recomendação para validação
+
+**Opção B.** Manter um registro mínimo de exclusões que não retroceda junto com o backup. Antes de liberar acessos, automações ou reconstruir índices e memórias, conferir as exclusões posteriores e aplicar as políticas do [ADR-216](../adr/ADR-216.md). Se o registro estiver indisponível ou incompleto, manter o ambiente restaurado isolado para revisão autorizada.
+
+Preservar a recuperação coordenada da [ARQ-04](ARQ-04-data.md) e a proteção de índices do [ADR-121](../adr/ADR-121.md). A forma de armazenamento, o prazo do registro e o impacto no tempo de recuperação ficam para especificação.
 
 ## Pauta proposta
 
