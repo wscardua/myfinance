@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.13 aprovadas · ARQ-07.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.14 aprovadas · ARQ-07.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -215,16 +215,29 @@ Ao concluir um pedido, o assistente identifica duas sugestões pertinentes, como
 
 ## ARQ-07.14 — O usuário pode pausar as sugestões proativas no workspace atual?
 
-**Pendente de aprovação.** Ao registrar várias compras em sequência, o usuário ainda pode receber uma sugestão diferente a cada interação, mesmo com o [limite por interação](../adr/ADR-103.md) e os [intervalos por sugestão](../adr/ADR-102.md).
+Ao registrar várias compras em sequência, o usuário ainda pode receber uma sugestão diferente a cada interação, mesmo com o [limite por interação](../adr/ADR-103.md) e os [intervalos por sugestão](../adr/ADR-102.md).
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Manter os controles atuais | Aplicar os intervalos, o limite por interação e os bloqueios específicos. | Exige menos configurações, mas o usuário pode continuar recebendo dicas distintas enquanto trabalha. |
 | B · Permitir pausa pessoal | Suspender por escolha explícita todas as sugestões proativas opcionais do assistente naquele espaço até o usuário retomá-las. | Evita interrupções em sequência, mas o usuário pode esquecer a pausa e deixar de receber dicas úteis. |
 
+### Decisão aprovada · [ADR-104](../adr/ADR-104.md)
+
+**Opção B.** Permitir que o usuário pause as sugestões proativas opcionais no workspace atual até reativá-las manualmente. Mostrar que a pausa está ativa e oferecer a retomada no mesmo local. Preservar as memórias, os bloqueios específicos, as preferências dos demais membros e os outros espaços. Manter disponíveis pedidos diretos, esclarecimentos necessários, confirmações financeiras e alertas configurados. Na retomada, reavaliar a pertinência das sugestões sem apresentar uma lista acumulada.
+
+## ARQ-07.15 — O usuário pode impedir que novas atividades alimentem padrões pessoais?
+
+**Pendente de aprovação.** A [pausa das sugestões](../adr/ADR-104.md) controla o que o assistente apresenta. Um usuário que registra despesas excepcionais de uma viagem pode querer preservar as dicas baseadas nas preferências existentes e impedir que essas compras influenciem seus hábitos inferidos.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Manter os controles existentes | Continuar avaliando atividades autorizadas pelos critérios atuais. Permitir revisar e descartar padrões na [central](../adr/ADR-098.md). | Simplifica a gestão das evidências, mas o usuário pode precisar corrigir inferências depois. |
+| B · Oferecer controle separado por workspace | Permitir suspender o uso de novas atividades para criar ou reforçar padrões pessoais naquele espaço. | Evita incorporar períodos atípicos, mas exige controlar quais evidências podem ser usadas em reavaliações futuras. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar que a pausa está ativa e oferecer a retomada no mesmo local. Preservar as memórias, os bloqueios específicos, as preferências dos demais membros e os outros espaços. Manter disponíveis pedidos diretos, esclarecimentos necessários, confirmações financeiras e alertas configurados. Na retomada, reavaliar a pertinência das sugestões sem apresentar uma lista acumulada.
+**Opção B.** Excluir as atividades desse período das inferências pessoais futuras, inclusive após a retomada e em tarefas de segundo plano. Preservar os registros financeiros, os cálculos, as análises solicitadas e as preferências salvas explicitamente. Manter as [verificações de validade e acesso](../adr/ADR-093.md) dos padrões existentes. A escolha seria independente da pausa das sugestões.
 
 ## Pauta proposta para as próximas decisões
 
