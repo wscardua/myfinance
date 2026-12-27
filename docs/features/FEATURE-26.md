@@ -1,6 +1,6 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo preliminar** · v1.2 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -19,5 +19,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 O sistema deverá aprender continuamente com cada usuário.
 
 Não queremos uma inteligência genérica ou estática.
+
+A [ARQ-07.01](../architecture/ARQ-07-memory.md) avalia quando um padrão inferido pode orientar sugestões. A política de uso ainda depende de aprovação.
 
 [Catálogo](INDEX.md)

@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**ARQ-06.01 a ARQ-06.35 aprovadas · encerramento conceitual pendente** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.37 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -634,7 +634,7 @@ Usar padrões recorrentes para propor casos sintéticos de regressão e submetê
 
 ## Pendências para a especificação e a verificação
 
-A [revisão de encerramento](ARQ-06-review.md) reúne as 35 decisões aprovadas. O fechamento depende da validação do conjunto pelo proprietário.
+A [revisão de encerramento](ARQ-06-review.md) reúne as 35 decisões aprovadas. O proprietário aprovou o conjunto em 27/12/2026 e autorizou a abertura da [ARQ-07](ARQ-07-memory.md).
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Verificação das políticas de privacidade nas integrações.

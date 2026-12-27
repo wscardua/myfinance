@@ -1,6 +1,6 @@
 # ARQ-06 — Revisão de encerramento
 
-**35 decisões individuais aprovadas · encerramento conceitual pendente** · v1.6 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 35 decisões** · v1.7 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura de IA](ARQ-06-ai.md) mantém a orquestração no backend modular. O assistente interpreta pedidos e apresenta evidências. Os domínios validam as operações pelos contratos públicos. Os cálculos financeiros ficam no motor e as alterações propostas exigem prévia e confirmação explícita.
 
@@ -63,8 +63,8 @@ As [lacunas](GAPS.md) continuam abertas. A [revisão transversal](REVIEW.md) ori
 
 O [plano de avaliação](../adr/ADR-073.md) começa pelo Amazon Bedrock. A seleção de modelos generativos depende da verificação de disponibilidade, preços e limites e dos benchmarks por tarefa. O BGE-M3 permanece escolhido para embeddings locais, com medições pendentes. Nenhum resultado de desempenho ou economia foi demonstrado por esta revisão.
 
-## Limites da aprovação solicitada
+## Alcance da aprovação
 
-O encerramento conceitual proposto consolida as 35 decisões já aprovadas. A [estratégia de IA](../ai/STRATEGY.md) ainda distingue componentes aprovados e propostos. A gestão de memórias fica para a ARQ-07, os perfis documentais para a ARQ-08, o processamento assíncrono para a ARQ-09 e os controles de segurança para a ARQ-10. A apresentação nos clientes e o dimensionamento de infraestrutura permanecem nas ARQ-11 e ARQ-12.
+O proprietário aprovou o encerramento conceitual das 35 decisões em 27/12/2026. A [estratégia de IA](../ai/STRATEGY.md) ainda distingue componentes aprovados e propostos. A gestão de memórias fica para a ARQ-07, os perfis documentais para a ARQ-08, o processamento assíncrono para a ARQ-09 e os controles de segurança para a ARQ-10. A apresentação nos clientes e o dimensionamento de infraestrutura permanecem nas ARQ-11 e ARQ-12.
 
-O proprietário ainda precisa validar o conjunto antes da abertura da ARQ-07. A implementação aguarda a conclusão da arquitetura e da especificação.
+A [ARQ-07](ARQ-07-memory.md) foi aberta para análise. A implementação aguarda a conclusão da arquitetura e da especificação.
