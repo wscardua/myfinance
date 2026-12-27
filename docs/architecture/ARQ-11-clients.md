@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.70 aprovadas · ARQ-11.71 pendente** · v1.70 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.71 aprovadas · ARQ-11.72 pendente** · v1.71 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -967,16 +967,29 @@ O usuário escolheu [instalar ao encerrar](../adr/ADR-296.md), mas a versão foi
 
 ## ARQ-11.71 — Como orientar quem já instalou uma versão retirada?
 
-**Pendente de aprovação.** A [retirada da oferta](../adr/ADR-304.md) ocorreu depois da instalação. A versão ainda é permitida pelo servidor. Como comunicar o problema aos usuários afetados?
+A [retirada da oferta](../adr/ADR-304.md) ocorreu depois da instalação. A versão ainda é permitida pelo servidor. Como comunicar o problema aos usuários afetados?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Aviso nas configurações | Mostrar a situação e as orientações na área de atualizações. | Evita interrupções, mas o usuário pode demorar a consultar essa área. |
 | B · Aviso no aplicativo e nas configurações | Exibir um aviso aos usuários afetados com o impacto conhecido, a orientação disponível e acesso à correção quando liberada. Manter os detalhes nas configurações. | Antecipar a orientação exige identificar as instalações afetadas e evitar avisos repetitivos. |
 
+### Decisão aprovada · [ADR-306](../adr/ADR-306.md)
+
+**Opção B.** Avisar os usuários afetados no aplicativo e manter detalhes nas configurações. Apresentar os impactos conhecidos, as orientações temporárias e o acesso à correção quando liberada. Preservar o trabalho sem reversão automática. Quando ainda não houver correção, informar essa condição. O bloqueio de novas operações continua sujeito à [política de risco](../adr/ADR-298.md).
+
+## ARQ-11.72 — Como solicitar suporte a partir do aviso de versão retirada?
+
+**Pendente de aprovação.** O usuário viu o [aviso](../adr/ADR-306.md) e precisa de ajuda. Como facilitar a abertura de um chamado na [Central de Ajuda e Sugestões](../adr/ADR-235.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Formulário em branco | Abrir o formulário de suporte para o usuário descrever o problema e informar sua configuração. | Simplifica o fluxo, mas pode exigir que o atendente peça a versão e o sistema depois. |
+| B · Rascunho revisável | Oferecer um rascunho com versão do aplicativo, sistema operacional e arquitetura. Permitir editar ou remover esses dados antes do envio. | Reduz a digitação e exige mostrar claramente quais dados serão enviados. |
+
 ### Recomendação para validação
 
-**Opção B.** Preservar o trabalho e evitar reversão automática. Quando ainda não houver correção, informar essa condição. O bloqueio de novas operações continua sujeito à [política de risco](../adr/ADR-298.md).
+**Opção B.** Abrir o rascunho localmente ao escolher “Solicitar suporte”. Criar o chamado apenas após envio explícito. Excluir registros de execução, documentos, conversas, avaliações e dados financeiros do preenchimento automático. Preservar as permissões e a separação entre suporte e [feedback administrativo](../adr/ADR-234.md).
 
 ## Pauta proposta
 

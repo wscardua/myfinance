@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.111 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.112 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -45,6 +45,7 @@
 - [Avisar por etapas sobre o fim de suporte](../adr/ADR-303.md) aos usuários afetados. Mostrar data e alternativas de migração, permitir dispensar cada aviso e manter os detalhes nas configurações. A retirada de suporte por si só não bloqueia o aplicativo.
 - [Distribuir atualizações opcionais por etapas](../adr/ADR-304.md) no aplicativo. Acompanhar falhas de instalação e inicialização por sistema e arquitetura. Permitir pausar a expansão e retirar versões problemáticas, preservando a escolha de quando instalar.
 - [Confirmar a liberação com o servidor](../adr/ADR-305.md) antes de instalar agora ou ao encerrar. Se a versão foi retirada, impedir a instalação, cancelar o agendamento e avisar o usuário. Se a consulta falhar, adiar sem cancelar o agendamento nem impedir a saída.
+- [Avisar quem já instalou uma versão retirada](../adr/ADR-306.md) no aplicativo e nas configurações. Informar impactos conhecidos, orientações temporárias e disponibilidade da correção. Preservar o trabalho sem reversão automática. O servidor decide o bloqueio conforme o risco.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [Reabrir a janela com a privacidade ativa](../adr/ADR-279.md) após fechá-la e manter o aplicativo em segundo plano. Se a sessão expirou, exigir nova autenticação antes de consultar dados.
 - [Restabelecer a privacidade ao restaurar a janela minimizada](../adr/ADR-280.md). Preservar a escolha ao alternar o foco sem minimizar e exigir nova autenticação se a sessão expirou.
