@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.59 aprovadas · ARQ-11.60 pendente** · v1.59 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.60 aprovadas · ARQ-11.61 pendente** · v1.60 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -824,16 +824,29 @@ A [L10](GAPS.md) abrange distribuição, atualização e recuperação do aplica
 
 ## ARQ-11.60 — Como iniciar o download de uma atualização do desktop?
 
-**Pendente de aprovação.** A [verificação de atualizações](../adr/ADR-294.md) encontrou uma nova versão. O usuário pode estar em uma conexão com franquia de dados. Como decidir quando baixar o pacote?
+A [verificação de atualizações](../adr/ADR-294.md) encontrou uma nova versão. O usuário pode estar em uma conexão com franquia de dados. Como decidir quando baixar o pacote?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Sempre manual | Exigir “Baixar atualização” para cada nova versão. | Dá controle sobre cada transferência, mas exige uma ação a cada versão. |
 | B · Automação opcional | Começar com download manual e permitir ativar “Baixar atualizações automaticamente” neste dispositivo. | Poupa ações recorrentes, mas pode consumir dados e espaço em disco sem novo aviso prévio após a ativação. |
 
+### Decisão aprovada · [ADR-295](../adr/ADR-295.md)
+
+**Opção B.** Manter o download manual e oferecer automação por dispositivo, desativada por padrão e independente da verificação de disponibilidade. Baixar em segundo plano sem interromper o trabalho. Mostrar o tamanho do pacote quando conhecido, o progresso e a opção de cancelar a transferência. A conclusão do download não autoriza instalar ou reiniciar. Definir a instalação e a recuperação de falhas separadamente.
+
+## ARQ-11.61 — Quando instalar uma atualização opcional do desktop?
+
+**Pendente de aprovação.** O [download](../adr/ADR-295.md) terminou enquanto o usuário revisava uma importação. Como permitir que ele escolha o momento de instalar a versão já baixada e validada?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Instalar agora ou adiar | Oferecer “Instalar e reiniciar agora” e “Lembrar depois”. | Simplifica a escolha, mas exige voltar ao aviso para instalar após terminar o trabalho. |
+| B · Permitir também a instalação ao encerrar | Acrescentar “Instalar ao encerrar” para a versão escolhida, com opção de desfazer o agendamento. | Permite concluir o trabalho no próprio ritmo, mas exige distinguir o encerramento efetivo do fechamento da janela. |
+
 ### Recomendação para validação
 
-**Opção B.** Separar a preferência de download da verificação de disponibilidade. Mostrar o tamanho do pacote quando conhecido, o progresso e a opção de cancelar a transferência. A conclusão do download não autoriza instalar ou reiniciar. Definir a instalação e a recuperação de falhas separadamente.
+**Opção B.** Exigir escolha explícita para instalar. Antes de interromper a sessão de trabalho, tratar alterações não salvas e operações em andamento. Ao escolher “Instalar ao encerrar”, aguardar o encerramento efetivo do aplicativo. Minimizar ou [fechar a janela mantendo o processo ativo](../adr/ADR-278.md) não dispara a instalação. Atualizações obrigatórias e recuperação de falhas ficam para decisões próprias.
 
 ## Pauta proposta
 
