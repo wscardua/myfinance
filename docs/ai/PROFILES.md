@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -108,7 +108,7 @@ Para contratos, o [ADR-127](../adr/ADR-127.md) exige mapear referências explíc
 
 **Recuperação**
 
-Respeitar a [versão de referência](../adr/ADR-133.md) nas consultas gerais e a versão ou o período solicitado nas consultas específicas, sempre com autorização atual. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. O [ADR-135](../adr/ADR-135.md) permite consolidar sobreposições comprovadas no contexto da IA, preservando as partes exclusivas e suas fontes. O [ADR-136](../adr/ADR-136.md) orienta a recuperação seletiva de trechos vizinhos por perfil e exige indicar lacunas relevantes. A [ARQ-08.24](../architecture/ARQ-08-documents.md) avalia a cobertura das fontes em comparações.
+Respeitar a [versão de referência](../adr/ADR-133.md) nas consultas gerais e a versão ou o período solicitado nas consultas específicas, sempre com autorização atual. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. O [ADR-135](../adr/ADR-135.md) permite consolidar sobreposições comprovadas no contexto da IA, preservando as partes exclusivas e suas fontes. O [ADR-136](../adr/ADR-136.md) orienta a recuperação seletiva de trechos vizinhos por perfil e exige indicar lacunas relevantes. O [ADR-137](../adr/ADR-137.md) prioriza evidências por fonte e critério em comparações explícitas e exige identificar lacunas. A [ARQ-08.25](../architecture/ARQ-08-documents.md) avalia a busca complementar para essas lacunas.
 
 - Busca textual.
 - Busca vetorial.

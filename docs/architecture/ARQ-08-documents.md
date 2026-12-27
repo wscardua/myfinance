@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.23 aprovadas · ARQ-08.24 pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.24 aprovadas · ARQ-08.25 pendente** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -338,16 +338,31 @@ A busca encontra a regra de cancelamento no fim de uma página. O parágrafo seg
 
 ## ARQ-08.24 — Como distribuir o contexto entre fontes em uma comparação?
 
-**Pendente de aprovação.** O usuário pede para comparar multas e prazos de cancelamento de dois contratos. Um deles repete o termo “cancelamento” em várias cláusulas. O outro trata do assunto em uma única seção intitulada “Rescisão”. Os resultados mais bem classificados podem vir todos do primeiro contrato.
+O usuário pede para comparar multas e prazos de cancelamento de dois contratos. Um deles repete o termo “cancelamento” em várias cláusulas. O outro trata do assunto em uma única seção intitulada “Rescisão”. Os resultados mais bem classificados podem vir todos do primeiro contrato.
 
 | Opção | Seleção de evidências | Consequência |
 |---|---|---|
 | A · Classificação global | Selecionar os trechos mais relevantes do conjunto e verificar depois quais fontes e critérios ficaram cobertos. | Simplifica a seleção, mas uma fonte pode ocupar todo o contexto. |
 | B · Cobertura por fonte e critério | Buscar evidências pertinentes em cada fonte solicitada para cada critério antes de distribuir o espaço restante por relevância. | Reduz o risco de omitir uma fonte, mas pode exigir mais buscas e aumentar a latência. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-137](../adr/ADR-137.md)
 
 **Opção B.** Aplicar a pedidos explícitos de comparação entre documentos ou [versões autorizadas](../adr/ADR-133.md). Priorizar a regra e suas exceções em cada fonte, sem preencher lacunas com trechos irrelevantes. Respeitar os [limites acumulados](../adr/ADR-063.md) e identificar os critérios sem evidência suficiente. Se a busca não localizar uma multa, evitar concluir que há isenção. Preservar as [citações](../adr/ADR-079.md) e as [divergências](../adr/ADR-080.md).
+
+## ARQ-08.25 — Quando fazer uma busca complementar em comparações?
+
+**Pendente de aprovação.** A busca inicial encontra o prazo de aviso prévio em dois contratos. No terceiro, a cláusula usa a expressão “comunicação com antecedência”. Como tratar essa lacuna antes de apresentar a comparação?
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Encerrar após a busca inicial | Indicar o critério sem evidência suficiente naquela fonte. | Limita custo e latência, mas pode deixar passar uma formulação diferente. |
+| B · Busca complementar direcionada | Quando houver uma alternativa de busca pertinente e orçamento disponível, reformular apenas a consulta do critério pendente naquela fonte. | Pode recuperar evidências adicionais, mas aumenta o trabalho e pode trazer trechos sobre outro assunto. |
+
+### Recomendação para validação
+
+**Opção B.** Usar variações de termos previstas no [perfil documental](../ai/PROFILES.md) sem alterar o sentido do pedido, os filtros, a versão, o período ou as permissões. Verificar se o trecho encontrado trata do mesmo evento e da mesma parte contratual. Um aviso de reajuste enviado pelo fornecedor não demonstra o prazo de cancelamento exigido do cliente.
+
+Respeitar os [limites acumulados](../adr/ADR-063.md), evitar consultas repetidas e manter a [lacuna identificada](../adr/ADR-137.md) se faltar evidência suficiente. Avaliar a cobertura adicional, os resultados incorretos, o custo e a latência por perfil antes de definir limites numéricos.
 
 ## Pauta proposta para as próximas decisões
 
