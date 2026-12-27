@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.16 aprovadas · ARQ-08.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.17 aprovadas · ARQ-08.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -243,16 +243,31 @@ Um contrato tem três [aditivos vinculados](../adr/ADR-128.md). O primeiro alter
 
 ## ARQ-08.17 — Como tratar um novo envio de arquivo idêntico?
 
-**Pendente de aprovação.** Um usuário envia o mesmo PDF duas vezes, com nomes diferentes. A [FEATURE 28](../features/FEATURE-28.md) prevê deduplicação. Conforme a [REV-08](REVIEW.md), uma repetição técnica do mesmo pedido deve preservar o resultado sem criar outro documento. A escolha abaixo trata de um novo envio intencional.
+Um usuário envia o mesmo PDF duas vezes, com nomes diferentes. A [FEATURE 28](../features/FEATURE-28.md) prevê deduplicação. Conforme a [REV-08](REVIEW.md), uma repetição técnica do mesmo pedido deve preservar o resultado sem criar outro documento. A escolha abaixo trata de um novo envio intencional.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Reutilizar o cadastro | Quando houver um arquivo idêntico acessível no mesmo workspace, direcionar o usuário ao documento existente. | Evita duplicatas, mas limita a organização de cópias que precisam de permissões ou históricos independentes. |
 | B · Avisar e oferecer escolha | Permitir abrir o documento existente, cancelar o envio ou criar um cadastro independente com confirmação explícita. | Atende a finalidades distintas, mas pode gerar duplicatas intencionais e exigir processamento adicional. |
 
+### Decisão aprovada · [ADR-130](../adr/ADR-130.md)
+
+**Opção B.** Confirmar a identidade binária do arquivo completo e permitir abrir o existente, cancelar ou criar uma cópia independente mediante confirmação explícita. Nome igual ou texto parecido não comprova identidade. Só indicar coincidências que o usuário possa consultar no workspace atual. Se não houver correspondência autorizada, seguir o envio normal sem revelar a existência de cópias privadas. Revalidar as permissões antes de abrir o original. Um cadastro independente terá metadados, categorias, tags, permissões, vínculos e histórico próprios. A estratégia física de armazenamento permanece em aberto.
+
+## ARQ-08.18 — Como armazenar cópias independentes de arquivos idênticos?
+
+**Pendente de aprovação.** O [ADR-130](../adr/ADR-130.md) permite cadastros independentes. A [ARQ-04](ARQ-04-data.md) prevê originais no Amazon S3 e metadados e permissões no PostgreSQL. A questão é se dois cadastros podem apontar para o mesmo conteúdo físico.
+
+| Opção | Armazenamento | Consequência |
+|---|---|---|
+| A · Objetos separados | Gravar um objeto próprio para cada cópia. | Simplifica a exclusão e o controle de versões, mas repete o armazenamento de arquivos idênticos. |
+| B · Reutilização restrita ao workspace | Permitir que versões independentes apontem para o mesmo objeto imutável quando o conteúdo e as políticas de armazenamento forem compatíveis. | Pode reduzir o volume armazenado, mas exige controlar referências, retenção e exclusões concorrentes. |
+
 ### Recomendação para validação
 
-**Opção B.** Comparar o conteúdo integral do arquivo. Nome igual ou texto parecido não comprova identidade. Só indicar coincidências que o usuário possa consultar no workspace atual. Se não houver correspondência autorizada, seguir o envio normal sem revelar a existência de cópias privadas. Revalidar as permissões antes de abrir o original. Um cadastro independente terá permissões, vínculos e histórico próprios. A estratégia física de armazenamento permanece em aberto.
+**Opção B.** Limitar a reutilização ao arquivo original dentro do mesmo workspace. Manter permissões, versões lógicas, histórico e resultados de processamento separados por cadastro. Autorizar cada leitura pelo cadastro solicitado. Usar objetos distintos quando houver incompatibilidade de políticas ou dúvida sobre a identidade do conteúdo.
+
+Substituir uma cópia deve preservar o conteúdo das demais. Ao excluir um cadastro, retirar seu acesso e seus derivados conforme a política aplicável. Remover o objeto físico somente após verificar que nenhuma versão ainda depende dele e que a retenção permite o descarte. Verificar a consistência entre S3 e PostgreSQL e respeitar a [L14](GAPS.md). A economia efetiva depende do volume de duplicatas e do custo de gestão das referências.
 
 ## Pauta proposta para as próximas decisões
 
