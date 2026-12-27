@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.05 aprovadas · ARQ-10.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.06 aprovadas · ARQ-10.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -85,18 +85,31 @@ A cada execução, revalidar o titular e as permissões de acesso antes de impor
 
 ## ARQ-10.06 — Quando pedir nova aceitação ao titular após uma alteração na rotina?
 
-**Pendente de aprovação.** Uma pessoa aceitou receber extratos de uma conta por uma rotina configurada por outro membro. Primeiro, o membro altera apenas o horário. Depois, inclui uma segunda conta. Em quais situações renovar a [aceitação do titular](../adr/ADR-178.md)?
+Uma pessoa aceitou receber extratos de uma conta por uma rotina configurada por outro membro. Primeiro, o membro altera apenas o horário. Depois, inclui uma segunda conta. Em quais situações renovar a [aceitação do titular](../adr/ADR-178.md)?
 
 | Opção | Regra | Consequência |
 |---|---|---|
 | A · Toda alteração | Pedir nova aceitação a cada mudança na configuração, inclusive de horário. | Simplifica a regra, mas pode interromper importações por ajustes operacionais. |
 | B · Mudança de escopo | Renovar a aceitação ao mudar a origem, o tipo de recurso criado ou o público autorizado. Preservá-la quando mudar apenas o horário. | Reduz pedidos repetidos, mas exige comparar a configuração proposta com o que o titular aceitou. |
 
+### Decisão aprovada · [ADR-179](../adr/ADR-179.md)
+
+**Opção B.** Registrar o escopo aceito pelo titular. Exigir nova aceitação antes de mudar a origem dos dados, o tipo de recurso criado ou o público autorizado. A inclusão da segunda conta altera a origem. Se houver dúvida sobre o alcance da mudança, solicitar revisão antes de processar a versão alterada. Para ajustes exclusivos de horário, seguir a [vigência da agenda](../adr/ADR-166.md).
+
+A aceitação não concede acesso à origem nem substitui as [permissões de compartilhamento](../adr/ADR-176.md). Revalidar as permissões a cada execução.
+
+## ARQ-10.07 — A rotina continua enquanto o titular avalia a nova configuração?
+
+**Pendente de aprovação.** Uma rotina importa extratos da conta A. A inclusão da conta B aguarda [nova aceitação](../adr/ADR-179.md) quando chega o próximo horário de importação. O que fazer com a conta A?
+
+| Opção | Tratamento da versão anterior | Consequência |
+|---|---|---|
+| A · Pausar a rotina | Aguardar a decisão do titular antes da próxima importação. | Simplifica o controle de versões, mas pode interromper importações ainda autorizadas. |
+| B · Manter a versão aceita enquanto válida | Executar somente a configuração anterior, se ainda autorizada e independente da proposta. | Preserva a continuidade, mas exige separar as versões e impedir o uso de parâmetros pendentes. |
+
 ### Recomendação para validação
 
-**Opção B.** Registrar o escopo aceito pelo titular. Exigir nova aceitação antes de aplicar a configuração que inclui a segunda conta. Se houver dúvida sobre o alcance da mudança, solicitar revisão antes de processar a versão alterada. Para ajustes exclusivos de horário, seguir a [vigência da agenda](../adr/ADR-166.md).
-
-A aceitação não concede acesso à origem nem substitui as [permissões de compartilhamento](../adr/ADR-176.md). Revalidar as permissões a cada execução em ambas as opções.
+**Opção B.** Importar apenas a conta A após revalidar o escopo anterior e as permissões atuais. Manter a conta B fora da execução até o aceite. Se a versão anterior não puder ser isolada ou tiver perdido a autorização, suspender a execução afetada e solicitar revisão. Respeitar imediatamente qualquer revogação de acesso ou pausa explícita.
 
 ## Pauta proposta
 
