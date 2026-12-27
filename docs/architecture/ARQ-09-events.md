@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.14 aprovadas · ARQ-09.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.15 aprovadas · ARQ-09.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -231,18 +231,33 @@ Evitar interromper tarefas em andamento apenas para redistribuir vagas. Comparar
 
 ## ARQ-09.15 — Como estimar os recursos necessários antes de iniciar uma tarefa?
 
-**Pendente de aprovação.** Na mesma fila documental, extrair texto de um PDF digital e executar OCR em imagens de alta resolução podem exigir quantidades diferentes de CPU e memória. Como decidir se uma tarefa cabe na [capacidade disponível](../adr/ADR-157.md)?
+Na mesma fila documental, extrair texto de um PDF digital e executar OCR em imagens de alta resolução podem exigir quantidades diferentes de CPU e memória. Como decidir se uma tarefa cabe na [capacidade disponível](../adr/ADR-157.md)?
 
 | Opção | Estimativa de consumo | Consequência |
 |---|---|---|
 | A · Por tipo de tarefa | Usar uma estimativa fixa de CPU, memória e conexões para cada tipo, como OCR ou extração de texto. | Simplifica a configuração, mas pode superestimar lotes pequenos e subestimar os mais exigentes. |
 | B · Por tipo e porte da etapa | Ajustar a estimativa com base em características já conhecidas do lote que será processado, como resolução e quantidade de páginas simultâneas. | Permite distinguir cargas do mesmo tipo, mas exige calibrar as faixas e tratar entradas desconhecidas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-158](../adr/ADR-158.md)
 
-**Opção B.** Usar dados disponíveis antes da execução e uma estimativa conservadora quando faltarem informações. Considerar o volume processado simultaneamente. O número total de páginas, isoladamente, pode indicar duração maior sem implicar aumento proporcional do pico de memória.
+**Opção B.** Usar regras determinísticas configuráveis por tipo e porte da etapa, dados disponíveis antes da execução e uma estimativa conservadora quando faltarem informações. Considerar o volume processado simultaneamente. O número total de páginas, isoladamente, pode indicar duração maior sem implicar aumento proporcional do pico de memória.
 
 Preservar os limites de concorrência e as vagas reservadas. Comparar estimativas e consumo observado nos [testes de saturação da L02](GAPS.md) antes de fixar faixas e margens. Verificar também o tempo de espera de tarefas grandes quando tarefas leves ocupam a capacidade disponível.
+
+## ARQ-09.16 — Como ajustar lotes divisíveis à capacidade disponível?
+
+**Pendente de aprovação.** Em um exemplo hipotético, o próximo lote de OCR contém dez páginas independentes. A [estimativa de recursos](../adr/ADR-158.md) indica que a capacidade compartilhada atual comporta apenas três páginas simultâneas. O lote completo cabe quando a carga diminui.
+
+| Opção | Admissão do lote | Consequência |
+|---|---|---|
+| A · Tamanho fixo | Aguardar até haver capacidade para o lote planejado. | Simplifica o controle de progresso, mas pode prolongar a espera enquanto parte da capacidade fica ociosa. |
+| B · Tamanho ajustável | Em etapas divisíveis, admitir um lote menor dentro dos limites do tipo de tarefa e reavaliar a capacidade antes do próximo lote. | Pode permitir avanço sob carga, mas lotes pequenos aumentam o número de reservas e gravações de progresso. |
+
+### Recomendação para validação
+
+**Opção B.** Ajustar somente lotes com unidades independentes e limites de divisão conhecidos. Preservar a identidade das unidades e os [pontos de retomada](../adr/ADR-153.md) para evitar omissões e repetições. Manter indivisíveis as operações que exigem atomicidade.
+
+Se nem o lote mínimo couber, aguardar nova disponibilidade sem ocupar uma vaga de execução. A cada lote, respeitar a [prioridade e o tempo de espera](../adr/ADR-156.md), os [limites de concorrência](../adr/ADR-157.md) e o orçamento da tarefa. Medir o custo adicional de coordenação e o tempo de conclusão antes de definir os tamanhos mínimos e máximos.
 
 ## Pauta proposta para as próximas decisões
 
