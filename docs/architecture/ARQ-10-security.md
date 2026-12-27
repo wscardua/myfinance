@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.51 aprovadas · ARQ-10.52 pendente** · v1.51 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.52 aprovadas · ARQ-10.53 pendente** · v1.52 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -761,16 +761,29 @@ Após avaliar uma resposta com 👎, o usuário revisa um trecho e escolhe compa
 
 ## ARQ-10.52 — Como retirar a autorização de leitura de um trecho de feedback?
 
-**Pendente de aprovação.** O usuário compartilhou um trecho com o [administrador geral responsável](../adr/ADR-224.md) e depois percebeu que incluiu uma informação pessoal. Ele quer interromper o acesso e manter a avaliação negativa da resposta.
+O usuário compartilhou um trecho com o [administrador geral responsável](../adr/ADR-224.md) e depois percebeu que incluiu uma informação pessoal. Ele quer interromper o acesso e manter a avaliação negativa da resposta.
 
 | Opção | Como retirar a autorização | Consequência |
 |---|---|---|
 | A · Junto com o voto | Retirar o voto também encerra o compartilhamento. Para manter a avaliação, o usuário precisa votar novamente. | Simplifica a interface, mas pode causar a perda de uma avaliação que continua válida. |
 | B · Controle separado | Permitir encerrar o compartilhamento preservando o voto. Ao retirar o voto, encerrar também o compartilhamento vinculado. | Preserva a avaliação e exige explicar os efeitos das duas ações. |
 
+### Decisão aprovada · [ADR-225](../adr/ADR-225.md)
+
+**Opção B.** Oferecer a ação “Parar de compartilhar” no feedback. Retirar o voto também encerra o compartilhamento vinculado. Após a revogação, bloquear imediatamente novas leituras pelo administrador geral, inclusive em um caso aberto. Preservar a avaliação se o usuário retirou apenas a autorização. Uma nova avaliação não restabelece o compartilhamento. Exigir nova autorização explícita para compartilhar novamente. A revogação não desfaz leituras anteriores. A eliminação do trecho armazenado depende de decisão própria.
+
+## ARQ-10.53 — Quando eliminar a cópia do trecho de feedback após a revogação?
+
+**Pendente de aprovação.** O usuário encerrou o compartilhamento. O [ADR-225](../adr/ADR-225.md) já bloqueia novas leituras administrativas. Quando remover a cópia usada na investigação?
+
+| Opção | Eliminação da cópia | Consequência |
+|---|---|---|
+| A · Limpeza periódica | Aguardar a próxima rotina de limpeza, mantendo a cópia inacessível. | Permite agrupar exclusões, mas mantém o conteúdo armazenado até a próxima execução. |
+| B · Iniciar na revogação | Solicitar a eliminação assim que o compartilhamento terminar e verificar o resultado. | Reduz o tempo de armazenamento, mas exige acompanhar falhas e repetir tentativas. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer a ação “Parar de compartilhar” no feedback. Após a revogação, bloquear novas leituras pelo administrador geral, inclusive em um caso aberto. Preservar a avaliação se o usuário retirou apenas a autorização. Uma nova avaliação não restabelece o compartilhamento. A revogação não desfaz leituras anteriores. A eliminação do trecho armazenado depende de decisão própria.
+**Opção B.** Aplicar a mesma regra ao parar de compartilhar ou retirar o voto. Manter o acesso bloqueado durante todo o processamento, inclusive em caso de falha. Limitar a eliminação à cópia compartilhada, preservando a conversa original e o voto quando mantido. Registrar o resultado sem copiar o texto. Tratar eventuais cópias de recuperação conforme a política de backups e impedir que uma restauração restabeleça o acesso.
 
 ## Pauta proposta
 

@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -12,6 +12,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Intervalo por tipo](../adr/ADR-102.md) antes de repetir uma sugestão opcional ignorada pelo mesmo usuário no mesmo workspace e contexto.
 - [Sugestão pontual](../adr/ADR-100.md) apenas para o item solicitado explicitamente, com aviso de que o bloqueio permanece ativo.
 - [Avaliação por resposta](../adr/ADR-090.md) com 👍 ou 👎, motivo e comentário opcionais, alteração ou retirada do voto e compartilhamento explícito de trechos revisados. Somente o [administrador geral responsável pelo caso](../adr/ADR-224.md) pode ler o trecho na revisão administrativa.
+- [Parar de compartilhar](../adr/ADR-225.md) preserva a avaliação. Retirar o voto também encerra o compartilhamento. Um novo voto não concede acesso ao trecho sem nova autorização explícita.
 - [Guardrails comuns](../adr/ADR-089.md) para proteger dados, restringir o uso de ferramentas e verificar as respostas.
 - [Escolha guiada com texto livre](../adr/ADR-066.md) para esclarecer dados ausentes ou ambíguos. Quando o cartão for omitido, [destacar o preferido sem pré-seleção](../adr/ADR-078.md) entre as opções autorizadas. Preservar campos válidos e permitir correção ou cancelamento antes da confirmação.
 - Auxílio ao planejamento.
