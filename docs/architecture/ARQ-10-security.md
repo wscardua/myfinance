@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.03 aprovadas · ARQ-10.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.04 aprovadas · ARQ-10.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -57,20 +57,35 @@ Revalidar a autorização no servidor a cada mudança e registrar autor, recurso
 
 ## ARQ-10.04 — A delegação volta a valer quando o membro recupera o papel anterior?
 
-**Pendente de aprovação.** Um delegado passa a exercer um papel que permite apenas consulta. O [ADR-176](../adr/ADR-176.md) impede que ele continue gerindo participantes. Meses depois, ele recupera um papel que permite compartilhar. O titular não revogou a delegação durante esse período.
+Um delegado passa a exercer um papel que permite apenas consulta. O [ADR-176](../adr/ADR-176.md) impede que ele continue gerindo participantes. Meses depois, ele recupera um papel que permite compartilhar. O titular não revogou a delegação durante esse período.
 
 | Opção | Ao perder a permissão de gerir compartilhamentos | Consequência |
 |---|---|---|
 | A · Suspender | Suspender a delegação e reativá-la quando todos os requisitos voltarem a ser atendidos, desde que o titular não a tenha revogado. | Facilita mudanças temporárias, mas pode restaurar uma autorização antiga sem o titular perceber. |
 | B · Encerrar | Encerrar as delegações afetadas e exigir nova concessão explícita pelo titular de cada recurso. | Evita a retomada automática, mas exige reconfirmar a gestão mesmo após uma mudança breve. |
 
+### Decisão aprovada · [ADR-177](../adr/ADR-177.md)
+
+**Opção B.** Encerrar as delegações afetadas e exigir nova concessão explícita do titular de cada recurso, mesmo que o membro recupere o papel anterior. Registrar o motivo na auditoria e mostrar ao titular quais delegações foram afetadas. Preservar a consulta enquanto os requisitos do [ADR-174](../adr/ADR-174.md) continuarem atendidos. Se o papel mudar e mantiver a permissão de gerir compartilhamentos, a troca de nome ou função por si só não encerra a delegação.
+
+## ARQ-10.05 — Quem será o titular dos recursos criados por rotinas automáticas?
+
+**Pendente de aprovação.** Em um workspace familiar, uma pessoa configura uma rotina que importa extratos de outra. Cada novo documento começa [privado por padrão](../adr/ADR-175.md). Quem poderá consultá-lo como titular?
+
+| Opção | Titularidade dos novos recursos | Consequência |
+|---|---|---|
+| A · Criador da rotina | Atribuir os novos recursos ao membro que configurou a rotina, se autorizado. | Simplifica a configuração, mas pode atribuir extratos à pessoa que apenas ajudou na configuração. |
+| B · Titular explícito | Definir o titular ao configurar a rotina e validar sua elegibilidade a cada execução. | Permite separar quem configura de quem recebe os recursos, mas exige tratar configurações incompletas e mudanças de vínculo. |
+
 ### Recomendação para validação
 
-**Opção B.** Registrar o encerramento por perda da permissão e mostrar ao titular quais delegações foram afetadas. Preservar a consulta enquanto os requisitos do [ADR-174](../adr/ADR-174.md) continuarem atendidos. Se o papel mudar e mantiver a permissão de gerir compartilhamentos, a troca de nome ou função por si só não encerra a delegação.
+**Opção B.** Sugerir o criador e exigir confirmação do titular na configuração. Se for outra pessoa, exigir sua aceitação e validar o acesso à origem antes de importar. Se a titularidade estiver ausente ou inválida, suspender a criação afetada e solicitar revisão sem expor o conteúdo. Manter a identidade de execução separada da titularidade conforme o [ADR-086](../adr/ADR-086.md).
+
+A proposta cobre novos recursos de usuários em workspaces. Cotações administrativas da plataforma e recursos já existentes ficam fora desta decisão.
 
 ## Pauta proposta
 
-- Titularidade em rotinas automáticas, permissões por ação e efeitos de mudanças de papel.
+- Permissões por ação e efeitos de mudanças de vínculo.
 - Autenticação, recuperação de acesso, múltiplos fatores, sessões e dispositivos.
 - Privacidade por funcionalidade de IA, proteção contra instruções em documentos e acesso administrativo.
 - Exportação, portabilidade, retenção, desativação e exclusão coordenada de dados e derivados.
