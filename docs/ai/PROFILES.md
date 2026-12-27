@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -149,9 +149,11 @@ Recebimento
 → Disponibilização para busca
 ```
 
-Quando a classificação for incerta, permitir revisão humana e aplicar o tratamento provisório se as políticas de acesso e privacidade permitirem. O [ADR-114](../adr/ADR-114.md) define o perfil provisório versionado com extração de texto, OCR quando necessário e busca textual autorizada até a confirmação do tipo. O [ADR-115](../adr/ADR-115.md) exige que todos os critérios de classificação sejam atendidos antes da aceitação automática. O [ADR-116](../adr/ADR-116.md) exige confirmação humana da divisão sugerida de um PDF antes de aplicar os perfis por parte, mantendo o vínculo com a versão e as páginas originais. A [ARQ-08.04](../architecture/ARQ-08-documents.md) avalia como corrigir o tipo de um documento já indexado.
+Quando a classificação for incerta, permitir revisão humana e aplicar o tratamento provisório se as políticas de acesso e privacidade permitirem. O [ADR-114](../adr/ADR-114.md) define o perfil provisório versionado com extração de texto, OCR quando necessário e busca textual autorizada até a confirmação do tipo. O [ADR-115](../adr/ADR-115.md) exige que todos os critérios de classificação sejam atendidos antes da aceitação automática. O [ADR-116](../adr/ADR-116.md) exige confirmação humana da divisão sugerida de um PDF antes de aplicar os perfis por parte, mantendo o vínculo com a versão e as páginas originais.
 
 ## 10.4. Versionamento
+
+Na [correção do tipo documental](../adr/ADR-117.md), verificar a compatibilidade por etapa e reprocessar integralmente o escopo autorizado se o impacto for indeterminado. A [ARQ-08.05](../architecture/ARQ-08-documents.md) avalia a aplicação de novas versões de perfil ao acervo existente.
 
 **O administrador poderá**
 

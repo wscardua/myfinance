@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.03 aprovadas · ARQ-08.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.04 aprovadas · ARQ-08.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -62,22 +62,36 @@ Uma digitalização pode reunir um contrato nas páginas 1 a 5, uma nota fiscal 
 
 ## ARQ-08.04 — Como corrigir o tipo de um documento já indexado?
 
-**Pendente de aprovação.** Uma apólice foi classificada como contrato. O usuário autorizado corrige o tipo depois que o sistema já extraiu metadados e indexou o texto. As duas opções preservam o original, retiram de uso os resultados incompatíveis e aplicam o perfil correto.
+Uma apólice foi classificada como contrato. O usuário autorizado corrige o tipo depois que o sistema já extraiu metadados e indexou o texto. As duas opções preservam o original, retiram de uso os resultados incompatíveis e aplicam o perfil correto.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Reprocessamento integral | Refazer todas as etapas do documento ou da parte corrigida. | Simplifica o controle de dependências, mas pode repetir OCR e outras etapas ainda válidas. |
 | B · Reprocessamento seletivo | Conferir as dependências e versões de cada etapa e refazer somente o que foi afetado direta ou indiretamente. | Pode evitar trabalho repetido, mas exige comprovar a compatibilidade de cada resultado reutilizado. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-117](../adr/ADR-117.md)
 
-**Opção B.** Aplicar à correção de tipo o princípio de [reaproveitamento verificável](../adr/ADR-084.md). Por exemplo, conservar o texto do OCR se a versão do arquivo, as páginas, o método e os parâmetros relevantes continuarem compatíveis. Refazer a extração dos campos da apólice e rever a segmentação. Se os trechos mudarem, regenerar os vetores afetados e atualizar o índice.
+**Opção B.** Refazer as etapas afetadas direta ou indiretamente e reutilizar apenas resultados comprovadamente compatíveis. Aplicar à correção de tipo o princípio de [reaproveitamento verificável](../adr/ADR-084.md). Por exemplo, conservar o texto do OCR se a versão do arquivo, as páginas, o método e os parâmetros relevantes continuarem compatíveis. Refazer a extração dos campos da apólice e rever a segmentação. Se os trechos mudarem, regenerar os vetores afetados e atualizar o índice.
 
 Quando não for possível delimitar o impacto, reprocessar integralmente o escopo autorizado. Preservar o histórico e impedir que resultados desatualizados voltem à busca ou ao RAG. A correção documental não altera lançamentos financeiros.
 
+## ARQ-08.05 — Como aplicar uma nova versão de perfil aos documentos existentes?
+
+**Pendente de aprovação.** A [administração de perfis](../ai/PROFILES.md) permite ativar versões e reindexar lotes. Se a segmentação de contratos mudar, como identificar e atualizar os contratos já indexados? Nas duas opções, a versão ativa vale para novos processamentos. Preservar o histórico e respeitar as permissões de cada recurso.
+
+| Opção | Tratamento do acervo | Consequência |
+|---|---|---|
+| A · Seleção manual | O administrador identifica e seleciona os documentos ou lotes a reprocessar. | Dá controle direto, mas pode deixar documentos afetados fora da atualização. |
+| B · Plano de atualização por impacto | O sistema identifica as etapas afetadas e propõe lotes para aprovação administrativa e execução gradual. | Facilita acompanhar o acervo, mas exige rastrear dependências, controlar carga e tratar falhas parciais. |
+
+### Recomendação para validação
+
+**Opção B.** Apresentar quantidades e etapas afetadas sem expor conteúdo privado. Permitir aprovar, acompanhar, pausar e retomar lotes. A ativação do perfil, por si só, não inicia o reprocessamento do acervo. Manter a [seleção por compatibilidade](../adr/ADR-117.md) e as prioridades de processamento da [REV-06](REVIEW.md).
+
+Por exemplo, uma alteração apenas nos pesos de busca pode dispensar reindexação. Uma nova segmentação pode exigir regenerar trechos e vetores, preservando o OCR compatível. Não misturar vetores incompatíveis na [busca documental](ARQ-04-data.md).
+
 ## Pauta proposta para as próximas decisões
 
-- Revisão de versões e atualização de documentos corrigidos.
 - Seleção, avaliação, ativação e reversão de perfis por tipo.
 - Extração, OCR, segmentação, preservação de tabelas, localização das fontes e qualidade das citações.
 - Recuperação híbrida, deduplicação, reindexação e validação de qualidade, latência e custo.
