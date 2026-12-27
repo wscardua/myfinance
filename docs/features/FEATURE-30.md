@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.56 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.57 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -15,8 +15,10 @@
 - [Interrupção ativa dos fluxos da sessão encerrada](../adr/ADR-194.md) com revalidação antes de cada envio. Preservar as sessões que permanecerem válidas e as tarefas persistentes já aceitas que continuem autorizadas.
 - Perfil.
 - Preferências.
-- [Enviar sugestão de melhoria](../adr/ADR-234.md) para propor uma mudança no aplicativo.
-- [Solicitar suporte](../adr/ADR-234.md) para pedir ajuda com uma dúvida ou problema. Ambos os canais funcionam sem voto e sem envio automático de histórico privado. A forma de acompanhamento está em análise na [ARQ-10.62](../architecture/ARQ-10-security.md).
+- [Central de Ajuda e Sugestões](../adr/ADR-235.md) integrada ao aplicativo, com [canais independentes do feedback](../adr/ADR-234.md) e sem envio automático de histórico privado.
+  - **Sugerir melhoria** permite enviar título e descrição ao administrador geral e acompanhar a avaliação.
+  - **Solicitar suporte** permite abrir um chamado e trocar mensagens com a equipe autorizada.
+  - **Minhas solicitações** reúne protocolo, histórico e andamento apenas dos próprios envios. Validar a autoria no servidor a cada consulta ou resposta.
 - Criação de workspaces.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.

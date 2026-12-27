@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.51 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.52 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
@@ -8,7 +8,7 @@
 - [Reprocessamento seletivo](../adr/ADR-169.md) com prévia das unidades reutilizáveis, pendências e dependências. Vincular a nova execução à revisão e à falha original. Exigir nova autorização antes de ampliar o escopo.
 - [Reprocessamento em lote](../adr/ADR-170.md) restrito à seleção autorizada de tarefas da mesma rotina, causa confirmada e escopo de permissão. Revalidar cada item, registrar seu resultado e submeter novas falhas a outra revisão.
 - [Análise do feedback exclusiva do administrador geral](../adr/ADR-234.md), incluindo painel, indicadores, fila, avaliações e avisos sinalizados. Aplicar no servidor. Usar os resultados para orientar ajustes testados e versionados nas respostas. Preservar as restrições adicionais de acesso aos trechos.
-- Manter sugestões de melhoria e pedidos de suporte separados do feedback. A [ARQ-10.62](../architecture/ARQ-10-security.md) propõe a organização e as permissões do atendimento.
+- Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), separar as filas e permissões. O administrador geral avalia sugestões para o planejamento do produto. O suporte autorizado responde no aplicativo com acesso limitado ao chamado. Revalidar a permissão em cada consulta ou resposta. Não conceder acesso ao feedback ou ao workspace pelo atendimento.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
 - Acompanhar [avisos documentais sinalizados](../adr/ADR-233.md) em indicador agregado próprio. Separar relatos de erros confirmados e da satisfação com o resumo. Preservar a privacidade e exigir revisão antes de alterar proteções.
 - [Revisão de feedback restrita ao administrador geral responsável pelo caso](../adr/ADR-224.md). Mostrar apenas dados mínimos na fila. A cada leitura, validar o compartilhamento explícito, papel, autorização e atribuição. Encerrar o acesso anterior na troca de responsável e auditar cada consulta sem copiar o trecho. Bloquear imediatamente novas leituras após [revogação ou retirada do voto](../adr/ADR-225.md), inclusive em casos abertos.

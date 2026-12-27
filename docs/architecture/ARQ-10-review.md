@@ -1,6 +1,6 @@
 # ARQ-10 — Revisão de encerramento
 
-**Revisão parcial · 61 decisões individuais aprovadas · ARQ-10.62 pendente** · v1.1 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Encerramento pendente de validação · 62 decisões individuais aprovadas** · v1.2 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [ARQ-10](ARQ-10-security.md) define permissões por workspace, recurso e ação. O servidor revalida o acesso também em workers, consultas de IA, memórias, exportações e notificações. Somente o administrador geral acessa a análise de feedback. Ele só pode ler o trecho explicitamente compartilhado no caso que lhe foi atribuído. O MFA permanece integralmente fora da V1.0, inclusive para administração e ações sensíveis, conforme o [ADR-192](../adr/ADR-192.md).
 
@@ -69,6 +69,7 @@ A [ARQ-10](ARQ-10-security.md) define permissões por workspace, recurso e açã
 | ARQ-10.59 | [ADR-232 — Aviso de instrução indevida identificada em documento](../adr/ADR-232.md) |
 | ARQ-10.60 | [ADR-233 — Sinalização de possível engano no aviso documental](../adr/ADR-233.md) |
 | ARQ-10.61 | [ADR-234 — Feedback exclusivo do administrador geral e canais de atendimento separados](../adr/ADR-234.md) |
+| ARQ-10.62 | [ADR-235 — Central de Ajuda e Sugestões integrada](../adr/ADR-235.md) |
 
 ## Riscos e verificações propostas
 
@@ -82,9 +83,10 @@ A [ARQ-10](ARQ-10-security.md) define permissões por workspace, recurso e açã
 | 55 a 57 | Envio excessivo de dados a provedores | Conferir as categorias permitidas por tarefa, inclusive nas rotas alternativas, e a continuidade sem IA externa. |
 | 58 a 60 | Instruções de documentos provocarem ações ou alertas incorretos | Comparar resumos sintéticos com e sem instruções indevidas e verificar que sinalizar um aviso preserva o voto e as proteções. |
 | 61 | Expor avaliações à equipe de atendimento ou misturar indicadores | Verificar que somente o administrador geral consulta o feedback e que sugestões e chamados não geram votos. |
+| 62 | Expor o histórico de outro solicitante | Conferir filas separadas, recusar acesso por protocolo de terceiros e revalidar a permissão do atendente ao responder. |
 
 ## Pendências
 
 As verificações funcionais acima ainda não foram executadas. As [lacunas L03, L05, L06, L09 e L14](GAPS.md) seguem abertas para detalhamento e validação. Preservar a [revisão estrutural](REVIEW.md), os contratos dos oito domínios, os cálculos no motor financeiro e a confirmação de alterações financeiras sugeridas pela IA.
 
-Em 27/12/2026, o proprietário acrescentou os requisitos de sugestões e suporte antes do encerramento. A ARQ-10.62 aguarda validação. A ARQ-11 segue pendente. A implementação aguarda a conclusão da arquitetura e da especificação.
+Em 27/12/2026, o proprietário acrescentou os requisitos de sugestões e suporte antes do encerramento. A ARQ-10.62 aprovou a central integrada na V1.0. A revisão foi retomada e aguarda validação do proprietário para encerrar a ARQ-10 e abrir a ARQ-11. A implementação aguarda a conclusão da arquitetura e da especificação.

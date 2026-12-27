@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.61 aprovadas · ARQ-10.62 pendente** · v1.61 · 27/12/2026 · [Índice](../INDEX.md)
+**Em revisão · 62 decisões aprovadas · encerramento pendente** · v1.62 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -886,20 +886,20 @@ Oferecer ao usuário ações distintas para enviar sugestões de melhoria e soli
 
 ## ARQ-10.62 — Como organizar sugestões de melhoria e pedidos de suporte?
 
-**Pendente de aprovação.** O usuário quer sugerir um novo filtro e pedir ajuda com uma importação que falhou. As duas opções mantêm o feedback das respostas exclusivo do administrador geral e só mostram ao solicitante seus próprios envios.
+O usuário quer sugerir um novo filtro e pedir ajuda com uma importação que falhou. As duas opções mantêm o feedback das respostas exclusivo do administrador geral e só mostram ao solicitante seus próprios envios.
 
 | Opção | Experiência do usuário | Atendimento |
 |---|---|---|
 | A · Formulários simples | Escolher a finalidade, informar assunto e descrição e receber um protocolo. | O administrador geral recebe sugestões e o suporte autorizado recebe chamados. Menor esforço inicial, mas o usuário não acompanha o andamento no aplicativo. |
 | B · Central de ajuda | Oferecer “Sugerir melhoria”, “Solicitar suporte” e “Minhas solicitações”, com protocolo, histórico e andamento. | Filas e permissões separadas. Permite responder no aplicativo, mas exige controlar o acesso e o histórico de cada solicitação. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-235](../adr/ADR-235.md)
 
-**Opção B.** Encaminhar sugestões ao administrador geral para triagem e chamados ao suporte autorizado. Mostrar ao autor o andamento de cada sugestão e permitir trocar mensagens no chamado. Validar autoria ou permissão de atendimento no servidor a cada consulta ou resposta. Não anexar automaticamente documentos, conversas, avaliações ou dados do workspace. Um protocolo por si só não autoriza leitura.
+**Opção B.** Incluir a Central de Ajuda e Sugestões integrada ao aplicativo na V1.0. Em “Minhas solicitações”, mostrar protocolo, histórico e andamento dos próprios envios. Encaminhar sugestões com título e descrição ao administrador geral para avaliação no planejamento do produto e chamados ao suporte autorizado, em filas separadas. Mostrar ao autor o andamento de cada sugestão e permitir trocar mensagens no chamado. Validar autoria ou permissão de atendimento no servidor a cada consulta ou resposta. Não anexar automaticamente documentos, conversas, avaliações ou dados do workspace. Um protocolo por si só não autoriza leitura.
 
 ## Revisão de encerramento
 
-A [revisão parcial das 61 decisões](ARQ-10-review.md) será retomada após a definição do atendimento. A ARQ-11 permanece pendente.
+A [revisão das 62 decisões](ARQ-10-review.md) aguarda validação do proprietário. A ARQ-11 permanece pendente.
 
 ### Temas tratados
 
@@ -907,5 +907,6 @@ A [revisão parcial das 61 decisões](ARQ-10-review.md) será retomada após a d
 - Autenticação, recuperação de acesso, sessões e dispositivos.
 - Privacidade por funcionalidade de IA, proteção contra instruções em documentos e acesso administrativo.
 - Exportação, portabilidade, retenção, desativação e exclusão coordenada de dados e derivados.
+- Feedback exclusivo do administrador geral e Central de Ajuda e Sugestões com permissões separadas.
 
 As [lacunas L03, L05, L06, L09 e L14](GAPS.md) continuam abertas. A implementação aguarda a conclusão da arquitetura e da especificação.
