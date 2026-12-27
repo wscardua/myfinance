@@ -1,6 +1,6 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Arquivos OFX.
 - CSV.
@@ -16,6 +16,7 @@
 - [Corrigir pendências no aplicativo ou por reenvio](../adr/ADR-290.md). Comparar original e correção, registrar autoria e revisar vínculos incertos. Revalidar no servidor as linhas e dependências, exigir confirmação e atualizar o lote original sem duplicar lançamentos.
 - [Separar linhas novas no reenvio](../adr/ADR-291.md) em prévia de outro lote, com confirmação própria. Preservar o total e o histórico do lote original, revisar correspondências incertas e impedir duplicação entre lotes.
 - [Comparar divergências em lançamentos já efetivados](../adr/ADR-292.md) após confirmar a identidade da linha. Permitir manter o registro ou abrir a revisão autorizada. Exigir confirmação separada para corrigir, preservando o original e o histórico.
+- [Identificar divergências já revisadas](../adr/ADR-293.md) e permitir reabrir a revisão. Reutilizar a decisão de manter o registro somente para o mesmo usuário autorizado e lote, com origem confirmada, versão, dados e interpretação inalterados.
 - Identificação de conta e moeda.
 - Reconhecimento de categorias e fornecedores existentes.
 - Sugestão de novos cadastros quando necessário.

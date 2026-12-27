@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.57 aprovadas · ARQ-11.58 pendente** · v1.57 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.58 aprovadas · ARQ-11.59 pendente** · v1.58 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -798,16 +798,29 @@ Em ambas as opções, preservar o histórico e excluir a linha do [lote de novos
 
 ## ARQ-11.58 — Como apresentar uma divergência já revisada em outro reenvio?
 
-**Pendente de aprovação.** O usuário escolheu [manter o registro atual](../adr/ADR-292.md) de R$ 150,00. Ao reenviar a planilha para corrigir outra linha, a mesma despesa aparece novamente com R$ 180,00. Como evitar trabalho repetido sem ocultar mudanças?
+O usuário escolheu [manter o registro atual](../adr/ADR-292.md) de R$ 150,00. Ao reenviar a planilha para corrigir outra linha, a mesma despesa aparece novamente com R$ 180,00. Como evitar trabalho repetido sem ocultar mudanças?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Revisar a cada reenvio | Apresentar a divergência novamente como pendente. | Simplifica o controle, mas exige repetir uma escolha mesmo quando os dados são idênticos. |
 | B · Identificar como já revisada | No mesmo lote, mostrar a decisão anterior e permitir reabrir a revisão quando a origem, a versão do lançamento e os dados comparados permanecerem iguais. | Evita repetir a escolha, mas exige detectar mudanças nos dois lados da comparação. |
 
+### Decisão aprovada · [ADR-293](../adr/ADR-293.md)
+
+**Opção B.** Mostrar “Já revisada” e oferecer “Reabrir revisão” no resumo. Reutilizar a decisão explícita de manter o registro apenas para o mesmo usuário autorizado no mesmo workspace e lote, com origem e identidade confirmadas. Se mudar a versão do lançamento, a interpretação dos dados ou o conteúdo recebido, solicitar nova revisão. Se a identidade da linha estiver incerta, [verificar a correspondência](../adr/ADR-290.md). Revalidar as permissões e nunca aplicar uma correção automaticamente.
+
+## ARQ-11.59 — Como verificar se há uma nova versão do desktop?
+
+**Pendente de aprovação.** A [L10](GAPS.md) abrange distribuição, atualização e recuperação do aplicativo Electron. Como avisar o usuário de que há uma nova versão disponível na V1.0?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Consulta manual | Disponibilizar “Verificar atualizações” nas configurações. | Reduz as consultas em segundo plano, mas depende de o usuário lembrar de procurar novas versões. |
+| B · Consulta automática e manual | Verificar em segundo plano ao iniciar e periodicamente durante o uso. Manter a ação manual. | Facilita descobrir novas versões, mas exige limitar a frequência e tratar falhas de conexão. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter a divergência visível no resumo, sem exigir nova decisão para o mesmo usuário autorizado. Se mudar a versão do lançamento, a interpretação dos dados ou o conteúdo recebido, solicitar nova revisão. Se a identidade da linha estiver incerta, [verificar a correspondência](../adr/ADR-290.md). Revalidar as permissões e nunca aplicar uma correção automaticamente.
+**Opção B.** Exibir um aviso discreto com a versão disponível e acesso às notas da versão. Distinguir falha na consulta de confirmação de que o aplicativo está atualizado. A verificação não inicia o download, a instalação ou o reinício. Definir esses comportamentos separadamente e coordenar a infraestrutura de distribuição e recuperação com a ARQ-12.
 
 ## Pauta proposta
 
