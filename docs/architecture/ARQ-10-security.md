@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.47 aprovadas · ARQ-10.48 pendente** · v1.47 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.48 aprovadas · ARQ-10.49 pendente** · v1.48 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -709,16 +709,29 @@ O proprietário propôs transferir o espaço familiar durante o [fluxo de exclus
 
 ## ARQ-10.48 — Como concluir a exclusão da conta após resolver a última titularidade?
 
-**Pendente de aprovação.** O último destinatário aceita a transferência vários dias após a abertura do [pedido de exclusão da conta](../adr/ADR-219.md). O que deve acontecer se o servidor confirmar que todas as titularidades foram resolvidas?
+O último destinatário aceita a transferência vários dias após a abertura do [pedido de exclusão da conta](../adr/ADR-219.md). O que deve acontecer se o servidor confirmar que todas as titularidades foram resolvidas?
 
 | Opção | Conclusão | Consequência |
 |---|---|---|
 | A · Automática | Obter autorização explícita no início para concluir assim que a última pendência for resolvida. | Dispensa o retorno do usuário, mas o aceite de outra pessoa pode disparar a exclusão dias depois. |
 | B · Confirmação final | Avisar o solicitante e aguardar sua confirmação explícita após a resolução das pendências. | Mantém a decisão final com o solicitante, mas o pedido pode ficar em aberto se ele não retornar. |
 
+### Decisão aprovada · [ADR-221](../adr/ADR-221.md)
+
+**Opção B.** Avisar o solicitante após resolver as pendências. Mostrar um resumo atualizado das transferências concluídas, dos espaços excluídos e dos dados a eliminar ou reter. Exigir confirmação explícita do solicitante para concluir e permitir o cancelamento. Ao confirmar, revalidar no servidor o pedido e as titularidades, inclusive em espaços inativos. Se surgir nova pendência, interromper a conclusão e voltar ao fluxo guiado. O aceite de uma transferência por outro membro nunca conclui sozinho a exclusão da conta.
+
+## ARQ-10.49 — Até quando o pedido pode aguardar a confirmação final?
+
+**Pendente de aprovação.** O solicitante recebeu o [aviso de confirmação final](../adr/ADR-221.md) e voltou à plataforma meses depois. O pedido antigo ainda deve permitir a confirmação?
+
+| Opção | Validade do pedido | Consequência |
+|---|---|---|
+| A · Sem vencimento | Manter o pedido até confirmação ou cancelamento, atualizando o resumo e revalidando as pendências. | Facilita a retomada, mas mantém pedidos antigos em aberto. |
+| B · Com vencimento | Contar um prazo a partir da disponibilização da confirmação final. Após o vencimento, encerrar apenas o pedido e exigir nova solicitação. | Evita confirmações de pedidos antigos, mas exige reiniciar o fluxo se o solicitante demorar. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar um resumo atualizado das ações concluídas e dos efeitos da exclusão da conta. Permitir confirmar ou cancelar. Ao confirmar, revalidar no servidor o pedido e as titularidades, inclusive em espaços inativos. Se surgir nova pendência, interromper a conclusão e voltar ao fluxo guiado. O aceite de uma transferência por outro membro nunca conclui sozinho a exclusão da conta.
+**Opção B.** Informar o vencimento no aviso e na tela de confirmação. Conferir a validade no servidor, inclusive para uma tela já aberta. Ao vencer, manter a conta ativa e preservar transferências concluídas e exclusões definitivas já confirmadas. A proposta se limita à etapa de confirmação final. A duração do prazo fica para decisão própria.
 
 ## Pauta proposta
 
