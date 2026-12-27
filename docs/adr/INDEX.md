@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**306 ADRs consolidados** · v1.298 · 27/12/2026 · [Índice](../INDEX.md)
+**307 ADRs consolidados** · v1.299 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -310,3 +310,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-304 — Distribuição gradual de atualizações opcionais do desktop](ADR-304.md) · ARQ-11.69
 - [ADR-305 — Confirmação da liberação antes de instalar atualizações do desktop](ADR-305.md) · ARQ-11.70
 - [ADR-306 — Aviso sobre versão retirada já instalada no desktop](ADR-306.md) · ARQ-11.71
+- [ADR-307 — Rascunho de suporte a partir do aviso de versão retirada](ADR-307.md) · ARQ-11.72

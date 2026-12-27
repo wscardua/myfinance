@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.71 aprovadas · ARQ-11.72 pendente** · v1.71 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.72 aprovadas · ARQ-11.73 pendente** · v1.72 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -980,16 +980,29 @@ A [retirada da oferta](../adr/ADR-304.md) ocorreu depois da instalação. A vers
 
 ## ARQ-11.72 — Como solicitar suporte a partir do aviso de versão retirada?
 
-**Pendente de aprovação.** O usuário viu o [aviso](../adr/ADR-306.md) e precisa de ajuda. Como facilitar a abertura de um chamado na [Central de Ajuda e Sugestões](../adr/ADR-235.md)?
+O usuário viu o [aviso](../adr/ADR-306.md) e precisa de ajuda. Como facilitar a abertura de um chamado na [Central de Ajuda e Sugestões](../adr/ADR-235.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Formulário em branco | Abrir o formulário de suporte para o usuário descrever o problema e informar sua configuração. | Simplifica o fluxo, mas pode exigir que o atendente peça a versão e o sistema depois. |
 | B · Rascunho revisável | Oferecer um rascunho com versão do aplicativo, sistema operacional e arquitetura. Permitir editar ou remover esses dados antes do envio. | Reduz a digitação e exige mostrar claramente quais dados serão enviados. |
 
+### Decisão aprovada · [ADR-307](../adr/ADR-307.md)
+
+**Opção B.** Abrir o rascunho localmente ao escolher “Solicitar suporte”. Permitir editar ou remover a versão do aplicativo, o sistema operacional e a arquitetura. Criar o chamado apenas após envio explícito. Excluir registros de execução, documentos, conversas, avaliações e dados financeiros do preenchimento automático. Preservar as permissões e a separação entre suporte e [feedback administrativo](../adr/ADR-234.md).
+
+## ARQ-11.73 — Como avisar o usuário sobre novas respostas do suporte?
+
+**Pendente de aprovação.** O usuário enviou um chamado e voltou ao trabalho. Como indicar que há uma resposta na [Central de Ajuda e Sugestões](../adr/ADR-235.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Consulta manual | Mostrar as respostas em “Minhas solicitações”. | Simplifica a interface, mas exige que o usuário consulte a lista periodicamente. |
+| B · Indicador no aplicativo | Sinalizar respostas não lidas na Central e destacar os chamados correspondentes em “Minhas solicitações”. | Facilita o acompanhamento e exige controlar a leitura por usuário. |
+
 ### Recomendação para validação
 
-**Opção B.** Abrir o rascunho localmente ao escolher “Solicitar suporte”. Criar o chamado apenas após envio explícito. Excluir registros de execução, documentos, conversas, avaliações e dados financeiros do preenchimento automático. Preservar as permissões e a separação entre suporte e [feedback administrativo](../adr/ADR-234.md).
+**Opção B.** Usar um indicador discreto no desktop, sem expor assunto ou conteúdo fora do chamado. Marcar a resposta como lida quando o autor abrir o chamado e visualizar a resposta. Revalidar a autoria no servidor conforme a [REV-04](REVIEW.md).
 
 ## Pauta proposta
 

@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.112 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.113 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -23,7 +23,7 @@
   - [Sincronizar o modo por usuário e aplicativo](../adr/ADR-239.md) no servidor após autenticação. Trocar de workspace preserva a preferência. Trocar de conta não transfere a escolha anterior.
 - [Central de Ajuda e Sugestões](../adr/ADR-235.md) integrada ao aplicativo, com [canais independentes do feedback](../adr/ADR-234.md) e sem envio automático de histórico privado.
   - **Sugerir melhoria** permite enviar título e descrição ao administrador geral e acompanhar a avaliação.
-  - **Solicitar suporte** permite abrir um chamado e trocar mensagens com a equipe autorizada.
+  - **Solicitar suporte** permite abrir um chamado e trocar mensagens com a equipe autorizada. A partir do aviso de versão retirada, abrir um [rascunho local](../adr/ADR-307.md) com versão, sistema e arquitetura editáveis e removíveis. Enviar somente após confirmação explícita.
   - **Minhas solicitações** reúne protocolo, histórico e andamento apenas dos próprios envios. Validar a autoria no servidor a cada consulta ou resposta.
 - Criação de workspaces.
 - Na [navegação do desktop](../adr/ADR-245.md), manter o workspace ativo visível no cabeçalho e exibir na barra lateral esquerda recolhível os destinos permitidos [agrupados por tarefa](../adr/ADR-246.md). Revalidar a autorização no servidor.
