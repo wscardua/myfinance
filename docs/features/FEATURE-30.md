@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.88 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.89 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -24,6 +24,7 @@
 - Criação de workspaces.
 - Na [navegação do desktop](../adr/ADR-245.md), manter o workspace ativo visível no cabeçalho e exibir na barra lateral esquerda recolhível os destinos permitidos [agrupados por tarefa](../adr/ADR-246.md). Revalidar a autorização no servidor.
 - [Ocultar ou mostrar valores](../adr/ADR-265.md) pelo cabeçalho do desktop, com acesso por teclado. Manter a ocultação nas consultas estruturadas durante a navegação, inclusive para leitores de tela.
+- [Mostrar mensagem](../adr/ADR-274.md) por clique ou teclado com a privacidade ativa. Manter o restante da conversa protegido e ocultar novamente o conteúdo ao sair.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [A cada troca de workspace](../adr/ADR-267.md), ocultar os valores antes de exibir ou anunciar o destino. Ao cancelar a troca, manter a visibilidade da origem.
 - [Mostrar valores neste formulário](../adr/ADR-268.md) sem alterar a ocultação global. Proteger também a leitura por tecnologias assistivas e encerrar a exibição local ao fechar o formulário.

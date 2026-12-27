@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.38 aprovadas · ARQ-11.39 pendente** · v1.38 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.39 aprovadas · ARQ-11.40 pendente** · v1.39 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -541,7 +541,7 @@ O usuário confirmou a exportação em casa e abriu a [central de exportações]
 
 ## ARQ-11.39 — Como consultar uma conversa com o assistente financeiro durante o modo de privacidade?
 
-**Pendente de aprovação.** O usuário abre o [assistente financeiro](../features/FEATURE-22.md) enquanto compartilha a tela. Tanto as perguntas quanto as respostas podem incluir saldos, nomes e trechos de documentos. Como consultar uma orientação sem expor o restante do histórico?
+O usuário abre o [assistente financeiro](../features/FEATURE-22.md) enquanto compartilha a tela. Tanto as perguntas quanto as respostas podem incluir saldos, nomes e trechos de documentos. Como consultar uma orientação sem expor o restante do histórico?
 
 Em ambas as opções, ocultar inicialmente mensagens, títulos sensíveis e prévias, inclusive para leitores de tela. Manter a [privacidade global](../adr/ADR-265.md), a autorização atual por recurso e a [matriz de privacidade da IA](../adr/ADR-067.md).
 
@@ -550,9 +550,24 @@ Em ambas as opções, ocultar inicialmente mensagens, títulos sensíveis e pré
 | A · Revelar a conversa | Permitir exibir todo o histórico autorizado da conversa escolhida com uma ação. | Facilita acompanhar o contexto, mas pode revelar informações de outras mensagens. |
 | B · Revelar por mensagem | Permitir exibir apenas a pergunta ou resposta escolhida por clique ou teclado. | Limita a exposição, mas exige mais ações para acompanhar uma troca longa. |
 
+### Decisão aprovada · [ADR-274](../adr/ADR-274.md)
+
+**Opção B.** Oferecer “Mostrar mensagem” por clique ou teclado para exibir apenas a mensagem autorizada escolhida, sem revelar automaticamente a pergunta ou a resposta relacionada. Ocultar novamente o conteúdo ao sair da conversa. A abertura de um [documento original](../adr/ADR-271.md) e a [confirmação de uma proposta financeira](../adr/ADR-046.md) continuam independentes.
+
+## ARQ-11.40 — Como revisar uma proposta financeira da IA com a privacidade ativa?
+
+**Pendente de aprovação.** Durante uma reunião, o usuário pede ao assistente que prepare o registro de uma despesa. Como revisar os efeitos da proposta sem expor outras informações?
+
+Em ambas as opções, [mostrar uma mensagem](../adr/ADR-274.md) não confirma a operação. A [prévia versionada](../adr/ADR-046.md) deve apresentar a ação, os recursos, os valores, as moedas e os impactos antes e depois. O motor financeiro calcula os efeitos. A execução exige confirmação explícita da versão e revalidação no servidor.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Visibilidade global | Exigir a desativação da privacidade para revisar a prévia. | Simplifica o controle, mas pode expor outras mensagens e consultas. |
+| B · Exibição restrita à proposta | Oferecer “Revisar proposta” para revelar somente a prévia selecionada, mantendo a proteção das demais telas. | Limita a exposição aos dados necessários para decidir, mas exige um controle próprio de exibição. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer “Mostrar mensagem” sem revelar automaticamente a pergunta ou a resposta relacionada. Ocultar novamente o conteúdo ao sair da conversa. A abertura de um [documento original](../adr/ADR-271.md) e a [confirmação de uma proposta financeira](../adr/ADR-046.md) continuam independentes.
+**Opção B.** Permitir cancelar sem revelar detalhes. Disponibilizar a confirmação somente com a prévia completa e atual aberta, inclusive para leitores de tela. Encerrar a exibição local ao sair da revisão. Se os efeitos mudarem, apresentar nova prévia e exigir nova confirmação.
 
 ## Pauta proposta
 
