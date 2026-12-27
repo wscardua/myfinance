@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.32 aprovadas · ARQ-11.33 pendente** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.33 aprovadas · ARQ-11.34 pendente** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -459,16 +459,29 @@ Durante uma reunião, o usuário exibe os valores do espaço empresarial e [troc
 
 ## ARQ-11.33 — Como editar uma despesa com os valores ocultos?
 
-**Pendente de aprovação.** Durante o compartilhamento de tela, o usuário abre uma despesa para corrigir a categoria. O [modo de privacidade](../adr/ADR-265.md) está ativo. Como permitir a edição sem revelar montantes por acidente?
+Durante o compartilhamento de tela, o usuário abre uma despesa para corrigir a categoria. O [modo de privacidade](../adr/ADR-265.md) está ativo. Como permitir a edição sem revelar montantes por acidente?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Revelar pelo controle global | Exigir “Mostrar valores” antes de abrir o formulário. | Simplifica a edição, mas também revela os montantes das consultas do workspace. |
 | B · Revelar apenas no formulário | Abrir com os montantes ocultos. Permitir editar campos como a categoria e oferecer “Mostrar valores neste formulário” para consultar ou alterar o valor. | Limita a exposição, mas exige separar a visibilidade do formulário da escolha global. |
 
+### Decisão aprovada · [ADR-268](../adr/ADR-268.md)
+
+**Opção B.** Permitir editar campos não monetários com a ocultação global ativa. Oferecer “Mostrar valores neste formulário” sem revelar valores nas demais telas. Manter os montantes ocultos também para leitores de tela até a escolha explícita. Exigir que o usuário veja e revise qualquer alteração de valor antes de confirmá-la. Ao fechar o formulário, encerrar a exibição local e preservar a ocultação nas consultas. A decisão abrange campos monetários estruturados. Texto livre e anexos ficam para avaliação separada.
+
+## ARQ-11.34 — Como proteger descrições e observações com a privacidade ativa?
+
+**Pendente de aprovação.** Uma despesa tem a observação “Entrada de R$ 2.000,00 para a reforma”. Mesmo com o [valor estruturado oculto](../adr/ADR-268.md), a observação revela o montante. Como tratar textos livres de lançamentos nas consultas e nos formulários?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Manter o texto visível | Ocultar apenas os campos monetários estruturados e avisar que descrições e observações podem conter valores. | Facilita identificar lançamentos, mas expõe números e detalhes pessoais escritos no texto. |
+| B · Ocultar o texto inteiro | Ocultar descrições e observações por padrão e permitir revelar apenas o campo escolhido. | Protege também valores por extenso e informações pessoais, mas exige uma ação adicional para identificar lançamentos semelhantes. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter os montantes ocultos também para leitores de tela até a escolha explícita. Exigir que o usuário veja e revise qualquer alteração de valor antes de confirmá-la. Ao fechar o formulário, encerrar a exibição local e preservar a ocultação nas consultas. A proposta trata de campos monetários estruturados. Texto livre e anexos ficam para avaliação separada.
+**Opção B.** Oferecer “Mostrar descrição” ou “Mostrar observação” por teclado ou clique. Manter o texto oculto também nos detalhes por foco e para leitores de tela até a escolha explícita. Encerrar a exibição ao sair da tela ou fechar o formulário. Manter independentes os controles de texto e de valores. Anexos e documentos originais ficam para avaliação separada.
 
 ## Pauta proposta
 
