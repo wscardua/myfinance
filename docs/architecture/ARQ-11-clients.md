@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.52 aprovadas · ARQ-11.53 pendente** · v1.52 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.53 aprovadas · ARQ-11.54 pendente** · v1.53 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -731,16 +731,29 @@ Uma corretora muda o formato da coluna de preços. O usuário corrige a interpre
 
 ## ARQ-11.53 — Como escolher a versão do modelo na próxima importação manual?
 
-**Pendente de aprovação.** Uma corretora mudou a posição das colunas em dezembro. O usuário [salvou uma segunda versão do modelo](../adr/ADR-287.md) e agora quer importar uma planilha de novembro, ainda no formato antigo.
+Uma corretora mudou a posição das colunas em dezembro. O usuário [salvou uma segunda versão do modelo](../adr/ADR-287.md) e agora quer importar uma planilha de novembro, ainda no formato antigo.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Seleção manual | Listar as versões e pedir que o usuário escolha uma antes de validar a prévia. | Mantém o controle direto, mas exige reconhecer o formato de arquivos antigos. |
 | B · Sugestão por compatibilidade | Comparar o arquivo com as versões autorizadas e sugerir uma quando houver uma única compatível. | Facilita importar arquivos antigos, mas exige tratar empates e incompatibilidades. |
 
+### Decisão aprovada · [ADR-288](../adr/ADR-288.md)
+
+**Opção B.** Comparar as versões autorizadas pela estrutura do arquivo, nomes e posições das colunas, tipos de dados e formatos regionais. Se houver uma única compatível, sugerir a versão e justificar na prévia. Se várias versões forem compatíveis, mostrar as diferenças e pedir uma escolha sem pré-seleção. Se nenhuma servir, oferecer ajuste manual. Manter a [validação por arquivo](../adr/ADR-286.md) e a confirmação do lote. A sugestão não altera rotinas automáticas.
+
+## ARQ-11.54 — Como tratar linhas pendentes em uma importação manual?
+
+**Pendente de aprovação.** Após a [validação dos formatos](../adr/ADR-285.md) de um CSV com 100 lançamentos, três linhas apresentam datas ou números incompatíveis. As outras 97 são válidas e independentes. Como prosseguir?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Aguardar a correção do lote | Exigir a resolução das três pendências antes de confirmar o lote. | Facilita a conferência integral, mas atrasa a importação dos registros válidos. |
+| B · Permitir importação parcial explícita | Oferecer a escolha entre corrigir tudo primeiro ou confirmar somente os registros válidos e independentes. | Permite avançar, mas exige destacar que o resultado está incompleto e evitar duplicações na retomada. |
+
 ### Recomendação para validação
 
-**Opção B.** Identificar na prévia a versão sugerida e os motivos, como colunas e formatos regionais. Se várias versões forem compatíveis, mostrar as diferenças e pedir uma escolha sem pré-seleção. Se nenhuma servir, oferecer ajuste manual. Manter a [validação por arquivo](../adr/ADR-286.md) e a confirmação do lote. A sugestão não altera rotinas automáticas.
+**Opção B.** Mostrar as contagens e os motivos das pendências na prévia. Exigir confirmação explícita para importar parcialmente. Bloquear também registros dependentes das linhas pendentes. Identificar o lote como parcial e permitir revisar o restante com [controle de duplicidade](../adr/ADR-044.md). Se não for possível garantir a independência, aguardar a correção antes de efetivar o grupo afetado.
 
 ## Pauta proposta
 
