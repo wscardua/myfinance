@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.14 aprovadas · ARQ-10.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.15 aprovadas · ARQ-10.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -218,18 +218,33 @@ Antes da troca, revalidar a indicação, o vínculo original, a elegibilidade do
 
 ## ARQ-10.15 — Quem pode editar o planejamento de um projeto ativo?
 
-**Pendente de aprovação.** Duas pessoas podem [consultar um projeto de reforma](../adr/ADR-174.md). O titular quer que uma delas atualize o cronograma e o orçamento previsto, enquanto a outra apenas acompanha o progresso. Como conceder essa permissão na V1.0?
+Duas pessoas podem [consultar um projeto de reforma](../adr/ADR-174.md). O titular quer que uma delas atualize o cronograma e o orçamento previsto, enquanto a outra apenas acompanha o progresso. Como conceder essa permissão na V1.0?
 
 | Opção | Edição do planejamento | Consequência |
 |---|---|---|
 | A · Somente o titular | Reservar ao titular a edição do planejamento. | Simplifica o controle, mas concentra as atualizações em uma pessoa. |
 | B · Editores por projeto | Permitir que o titular autorize individualmente participantes cujo papel permita editar. | Distribui o trabalho, mas exige controlar e revogar as permissões por projeto. |
 
+### Decisão aprovada · [ADR-188](../adr/ADR-188.md)
+
+**Opção B.** Exigir vínculo ativo, permissão pelo papel, acesso de consulta e concessão explícita e revogável pelo titular para cada colaborador e projeto. Revalidar no servidor antes de salvar. Limitar a edição ao planejamento, como cronograma, marcos e orçamento previsto.
+
+A edição por si só não permite alterar lançamentos efetivos, administrar participantes, transferir a titularidade, excluir o projeto ou modificar recursos vinculados. Os cálculos continuam no [motor financeiro](ARQ-05-financial.md). Projetos com [titularidade pendente](../adr/ADR-185.md) permanecem somente para leitura.
+
+## ARQ-10.16 — O que acontece com os editores quando o projeto muda de titular?
+
+**Pendente de aprovação.** Um projeto de reforma tem dois [editores](../adr/ADR-188.md). Após a [transferência de titularidade](../adr/ADR-184.md), ambos continuam autorizados a consultar o projeto e seus papéis permitem editar. Quem poderá salvar mudanças no cronograma?
+
+| Opção | Tratamento das concessões anteriores | Consequência |
+|---|---|---|
+| A · Manter as concessões válidas | Revalidar os requisitos atuais de cada editor e preservar as concessões elegíveis. | Evita interrupções, mas o novo titular pode desconhecer quem consegue alterar o planejamento. |
+| B · Exigir confirmação do novo titular | Mostrar os editores anteriores e exigir uma escolha explícita sobre quem poderá continuar editando. | Dá ao novo titular controle sobre a equipe, mas pode interromper atualizações até a revisão. |
+
 ### Recomendação para validação
 
-**Opção B.** Exigir vínculo ativo, permissão pelo papel, acesso de consulta e concessão explícita do titular para cada colaborador. Revalidar no servidor antes de salvar. Limitar a edição ao planejamento, como cronograma, marcos e orçamento previsto.
+**Opção B.** Permitir que o novo titular confirme individualmente os editores elegíveis ao assumir o projeto ou depois. A partir da troca, impedir o salvamento por colaboradores ainda sem confirmação, inclusive em formulários já abertos. Preservar a consulta enquanto autorizada pelo [ADR-174](../adr/ADR-174.md).
 
-A edição por si só não permite alterar lançamentos efetivos, administrar participantes, excluir o projeto ou modificar recursos vinculados. Os cálculos continuam no [motor financeiro](ARQ-05-financial.md). Projetos com [titularidade pendente](../adr/ADR-185.md) permanecem somente para leitura.
+Aplicar a regra também à [regularização](../adr/ADR-186.md) e à [sucessão](../adr/ADR-187.md). Enquanto a titularidade estiver pendente, manter o projeto somente para leitura.
 
 ## Pauta proposta
 

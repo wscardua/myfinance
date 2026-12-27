@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -27,6 +27,7 @@
 - [Renovar a aceitação do titular](../adr/ADR-179.md) antes de aplicar mudanças de origem, tipo de recurso criado ou público autorizado. Ajustar apenas o horário preserva a aceitação.
 - Enquanto o titular avalia a proposta, [manter a versão aceita](../adr/ADR-180.md) somente se ainda autorizada e isolada da alteração pendente. Respeitar revogações e pausas explícitas.
 - [Substituir propostas pendentes em uma única operação](../adr/ADR-181.md). Vincular o aceite à versão examinada, preservar o histórico e mostrar as diferenças autorizadas se a proposta tiver sido substituída.
+- [Edição do planejamento por projeto](../adr/ADR-188.md) com concessão individual revogável pelo titular. Revalidar vínculo, papel, consulta e concessão antes de salvar.
 - Papéis e permissões, inclusive para consultar, publicar, alterar e desativar [regras compartilhadas de classificação](../adr/ADR-096.md).
 - Isolamento.
 - Exportação de dados.
