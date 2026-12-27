@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.05 aprovadas · ARQ-09.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.06 aprovadas · ARQ-09.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -96,18 +96,33 @@ Respeitar os contratos públicos dos domínios e as transações curtas da [ARQ-
 
 ## ARQ-09.06 — Como tratar um resultado incerto em chamadas externas?
 
-**Pendente de aprovação.** Um worker solicita o envio de uma notificação. A conexão cai antes de receber a resposta. O provedor pode ter aceitado a solicitação. A [transação local](../adr/ADR-148.md) não permite concluir se houve aceite externo. Reenviar sem verificar pode duplicar a notificação.
+Um worker solicita o envio de uma notificação. A conexão cai antes de receber a resposta. O provedor pode ter aceitado a solicitação. A [transação local](../adr/ADR-148.md) não permite concluir se houve aceite externo. Reenviar sem verificar pode duplicar a notificação.
 
 | Opção | Tratamento da incerteza | Consequência |
 |---|---|---|
 | A · Revisão manual | Suspender o reenvio e encaminhar todo resultado incerto para revisão autorizada. | Simplifica a integração, mas pode atrasar notificações e gerar trabalho manual mesmo quando há confirmação disponível. |
 | B · Verificação conforme o provedor | Consultar o resultado quando possível e permitir nova tentativa apenas com evidência de que a operação não foi aceita ou com garantia válida de idempotência. | Pode resolver casos automaticamente, mas exige conhecer as garantias e os limites de cada integração. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-149](../adr/ADR-149.md)
 
 **Opção B.** Registrar a identidade da operação antes da chamada e preservar a mesma intenção nas tentativas. Se o provedor confirmar o aceite, registrar esse resultado sem reenviar. Distinguir o aceite pelo provedor da entrega ao destinatário. Uma consulta sem resultado pode ser inconclusiva.
 
 Quando a repetição depender de idempotência, reutilizar a mesma chave e os mesmos parâmetros dentro do escopo e do prazo garantidos pelo provedor. Revalidar as permissões e limitar tentativas. Se persistir a dúvida e não houver garantia válida, suspender o reenvio e encaminhar para revisão autorizada. Aplicar a [REV-08](REVIEW.md) e manter as chamadas fora de transações do banco. As garantias de cada integração dependem de verificação na especificação.
+
+## ARQ-09.07 — Como coordenar tentativas durante uma indisponibilidade externa?
+
+**Pendente de aprovação.** Várias tarefas consultam a mesma integração de cotações. Quando ela fica indisponível, cada tarefa pode respeitar seu próprio intervalo e, ainda assim, o conjunto gerar muitas chamadas sem sucesso.
+
+| Opção | Coordenação | Consequência |
+|---|---|---|
+| A · Por tarefa | Cada tarefa aguarda intervalos progressivos com variação aleatória e respeita seu limite de tentativas. | Simplifica o controle, mas o volume de chamadas durante uma falha cresce com a fila. |
+| B · Por tarefa e por operação da integração | Além dos limites individuais, suspender temporariamente chamadas à operação afetada após falhas recorrentes e testar a recuperação com poucas chamadas. | Reduz a pressão durante falhas prolongadas, mas exige coordenar os workers e evitar pausas indevidas. |
+
+### Recomendação para validação
+
+**Opção B.** Aplicar o padrão de disjuntor (circuit breaker) no escopo da falha. Uma credencial inválida de um workspace não deve suspender a integração dos demais. Distinguir erros de entrada, restrições de cota e indisponibilidade compartilhada. Preservar os limites da [fila](ARQ-04-data.md) e da [comunicação gRPC](ARQ-03-grpc.md).
+
+Durante a pausa, liberar os workers para outras tarefas e respeitar os prazos originais. Usar consultas seguras ou chamadas já autorizadas e elegíveis para testar a recuperação. Retomar gradualmente se houver sucesso ou renovar a pausa em caso de falha. A recuperação do serviço não resolve o [resultado incerto](../adr/ADR-149.md) de uma operação anterior. Nunca reenviar uma operação incerta como teste. Definir limites e intervalos após avaliar os cenários da [L12](GAPS.md), sem pressupor um novo serviço.
 
 ## Pauta proposta para as próximas decisões
 
