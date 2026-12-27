@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.22 aprovadas · ARQ-10.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.23 aprovadas · ARQ-10.24 pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -340,18 +340,33 @@ O [guia de recuperação de senha da OWASP](https://cheatsheetseries.owasp.org/c
 
 ## ARQ-10.23 — O que acontece com as sessões após uma troca voluntária de senha?
 
-**Pendente de aprovação.** Uma pessoa já autenticada no celular sabe a senha atual e decide alterá-la nas configurações. Também há uma sessão no computador. Após confirmar a senha atual e concluir a troca, ela precisa entrar novamente no celular?
+Uma pessoa já autenticada no celular sabe a senha atual e decide alterá-la nas configurações. Também há uma sessão no computador. Após confirmar a senha atual e concluir a troca, ela precisa entrar novamente no celular?
 
 | Opção | Após a troca bem-sucedida | Consequência |
 |---|---|---|
 | A · Pedir novo login em todos os dispositivos | Encerrar todas as sessões e repetir o fluxo de login inclusive no celular. | Uniformiza a saída com a recuperação de senha, mas exige outra autenticação logo após a confirmação. |
 | B · Criar nova sessão apenas no dispositivo da troca | Invalidar todas as sessões anteriores e emitir uma nova somente para o cliente que confirmou a senha atual. | Evita repetir o login nesse cliente, mas exige substituir a sessão sem manter válidas as credenciais antigas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-196](../adr/ADR-196.md)
 
-**Opção B.** Exigir a senha atual antes de concluir a alteração. Encerrar também as demais sessões no mesmo dispositivo. Se a nova sessão não puder ser criada após a troca, solicitar novo login. A [recuperação de senha](../adr/ADR-195.md) continua exigindo novo login em todos os dispositivos.
+**Opção B.** Exigir a senha atual antes de concluir a alteração. Após a troca, invalidar todas as sessões anteriores, inclusive as do mesmo dispositivo, e criar uma nova somente para o cliente que confirmou a senha atual. Se a nova sessão não puder ser criada após a troca, solicitar novo login. A [recuperação de senha](../adr/ADR-195.md) continua exigindo novo login em todos os dispositivos.
 
 O [guia de gestão de sessões da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) orienta renovar o identificador de sessão em mudanças de senha. A escolha entre as duas opções é uma decisão do produto.
+
+## ARQ-10.24 — Como avisar o usuário após uma alteração ou recuperação de senha?
+
+**Pendente de aprovação.** Uma pessoa conclui a [troca voluntária](../adr/ADR-196.md) ou a [recuperação de senha](../adr/ADR-195.md). Como permitir que ela identifique uma mudança que não reconhece, inclusive se não tiver visto o e-mail?
+
+| Opção | Canais de aviso | Consequência |
+|---|---|---|
+| A · E-mail | Enviar aviso ao e-mail verificado da conta após a conclusão. | Simplifica a entrega, mas o aviso pode passar despercebido na caixa de entrada. |
+| B · E-mail e aplicativo | Enviar o e-mail e registrar um aviso privado na conta, disponível após autenticação. | Permite consultar o evento depois, mas exige controlar acesso e retenção dos avisos. |
+
+### Recomendação para validação
+
+**Opção B.** Informar o tipo de alteração, a data, o horário e como agir se a pessoa não reconhecer a mudança. O aviso pertence ao usuário e não deve aparecer para outros membros do workspace. O aplicativo só pode exibi-lo em uma sessão válida. Omitir senhas, códigos, links de recuperação e dados financeiros.
+
+O [guia da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) recomenda avisar por e-mail após a redefinição sem incluir a senha. O aviso no aplicativo e a extensão à troca voluntária são propostas do produto.
 
 ## Pauta proposta
 

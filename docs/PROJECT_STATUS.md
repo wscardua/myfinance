@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.190 · 27/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.191 · 27/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-10.23 · Sessões após troca voluntária de senha](architecture/ARQ-10-security.md).
+**Próxima validação** — [ARQ-10.24 · Avisos após alteração ou recuperação de senha](architecture/ARQ-10-security.md).
 
-**Última aprovação** — A ARQ-10.22 aprovou o [encerramento das sessões após recuperação de senha](adr/ADR-195.md). A ARQ-10.21 aprovou a [interrupção dos fluxos da sessão encerrada](adr/ADR-194.md). A ARQ-10.20 aprovou a [gestão individual e conjunta das sessões ativas](adr/ADR-193.md).
+**Última aprovação** — A ARQ-10.23 aprovou a [nova sessão após troca voluntária de senha](adr/ADR-196.md). A ARQ-10.22 aprovou o [encerramento das sessões após recuperação de senha](adr/ADR-195.md). A ARQ-10.21 aprovou a [interrupção dos fluxos da sessão encerrada](adr/ADR-194.md). A ARQ-10.20 aprovou a [gestão individual e conjunta das sessões ativas](adr/ADR-193.md).
 
 **Melhoria futura** — A ARQ-10.19 aprovou a opção B para uso futuro. O proprietário adiou o [MFA integralmente, inclusive na administração e em ações sensíveis](adr/ADR-192.md). A melhoria fica fora da V1.0, sem data de retomada.
 
@@ -39,7 +39,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Aprovada conceitualmente · 23 de 23 |
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
-| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 a ARQ-10.22 aprovadas · ARQ-10.23 pendente |
+| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 a ARQ-10.23 aprovadas · ARQ-10.24 pendente |
 | ARQ-11 — Arquitetura dos clientes | Pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
@@ -252,3 +252,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 27/12/2026 — ARQ-10.20 aprovada com a opção B. O ADR-193 permite consultar e encerrar sessões próprias individualmente ou em conjunto. ARQ-10.21 em análise.
 - 27/12/2026 — ARQ-10.21 aprovada com a opção B. O ADR-194 prevê interrupção ativa dos fluxos e revalidação antes de cada envio. ARQ-10.22 em análise.
 - 27/12/2026 — ARQ-10.22 aprovada com a opção B. O ADR-195 invalida todas as sessões anteriores da conta após recuperação concluída e exige novo login. ARQ-10.23 em análise.
+- 27/12/2026 — ARQ-10.23 aprovada com a opção B. O ADR-196 invalida as sessões anteriores e prevê nova sessão apenas para o cliente que confirmou a senha atual. ARQ-10.24 em análise.
