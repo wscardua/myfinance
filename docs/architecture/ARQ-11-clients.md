@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.74 aprovadas · ARQ-11.75 pendente** · v1.74 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.75 aprovadas · ARQ-11.76 pendente** · v1.75 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1019,16 +1019,29 @@ Além do [indicador na Central](../adr/ADR-308.md), devemos oferecer notificaç�
 
 ## ARQ-11.75 — Como o usuário acompanha uma sugestão de melhoria?
 
-**Pendente de aprovação.** A [Central de Ajuda e Sugestões](../adr/ADR-235.md) já permite acompanhar os próprios envios. Quais informações da triagem pelo administrador geral devem aparecer em “Minhas solicitações”?
+A [Central de Ajuda e Sugestões](../adr/ADR-235.md) já permite acompanhar os próprios envios. Quais informações da triagem pelo administrador geral devem aparecer em “Minhas solicitações”?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Andamento resumido | Mostrar recebimento, análise e conclusão. | Simplifica a triagem, mas deixa dúvidas sobre o destino da sugestão. |
 | B · Andamento com resultado | Distinguir recebimento, análise, planejamento, implementação e decisão de não priorizar no momento. Permitir uma breve mensagem do administrador geral ao autor. | Esclarece o resultado e exige manter as etapas atualizadas sem prometer prazos. |
 
+### Decisão aprovada · [ADR-310](../adr/ADR-310.md)
+
+**Opção B.** Oferecer seis estados para a sugestão (Recebida, Em análise, Planejada, Em desenvolvimento, Implementada e Não priorizada). O administrador geral pode explicar a decisão ao autor. Em “Minhas solicitações”, mostrar apenas os próprios envios e as mensagens destinadas ao autor. Manter notas internas e [feedback administrativo](../adr/ADR-234.md) restritos. Indicar que o planejamento pode mudar e que a inclusão no plano não garante data de entrega.
+
+## ARQ-11.76 — Como organizar sugestões semelhantes de usuários diferentes?
+
+**Pendente de aprovação.** Vários usuários propõem a mesma melhoria. Como facilitar a triagem pelo administrador geral preservando o [acompanhamento individual](../adr/ADR-310.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Avaliação individual | Analisar cada sugestão separadamente. | Simplifica o fluxo, mas exige comparar manualmente pedidos recorrentes. |
+| B · Agrupamento interno | Permitir ao administrador geral vincular sugestões a um tema e consultar a quantidade de solicitações relacionadas. | Facilita identificar recorrência, mas exige revisar os vínculos para evitar juntar necessidades distintas. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar somente ao autor a situação da sugestão e as mensagens destinadas a ele. Manter notas internas e [feedback administrativo](../adr/ADR-234.md) restritos. Indicar que o planejamento pode mudar e que a inclusão no plano não garante data de entrega.
+**Opção B.** Permitir agrupar e desagrupar manualmente no portal. Preservar o protocolo, a situação, as mensagens e o histórico de cada sugestão. Manter os vínculos restritos ao administrador geral, sem expor outros autores ou alterar automaticamente suas solicitações.
 
 ## Pauta proposta
 
