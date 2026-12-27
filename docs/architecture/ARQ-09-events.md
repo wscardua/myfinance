@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.29 aprovadas · ARQ-09.30 pendente** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
+**ARQ-09.01 a ARQ-09.30 aprovadas · encerramento pendente** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -458,22 +458,17 @@ Calibrar limites e janelas nos testes da [L02](GAPS.md), considerando a latênci
 
 ## ARQ-09.30 — Como tratar falhas na coleta dos indicadores de fila?
 
-**Pendente de aprovação.** Uma fila está em [alerta crítico](../adr/ADR-172.md) quando o painel deixa de receber leituras. Como informar a administração sem confundir perda de visibilidade com recuperação?
+Uma fila está em [alerta crítico](../adr/ADR-172.md) quando o painel deixa de receber leituras. Como informar a administração sem confundir perda de visibilidade com recuperação?
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Última leitura com horário | Manter o alerta e exibir o horário da última leitura até a próxima atualização. | Simples, mas a falha pode passar despercebida. |
 | B · Sinalização de dados desatualizados | Após uma tolerância configurável, sinalizar a falha de coleta separadamente e preservar o alerta em aberto. | Torna a perda de visibilidade explícita, mas exige calibrar a tolerância para evitar avisos excessivos. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-173](../adr/ADR-173.md)
 
 **Opção B.** Mostrar a última leitura válida com horário. Ao retornar a coleta, avaliar novamente a fila antes de comunicar normalização. Uma leitura válida com zero tarefas elegíveis permite identificar que a espera cessou. A ausência de leitura deixa a situação desconhecida.
 
-## Pauta proposta para as próximas decisões
+## Revisão de encerramento
 
-- Reentrega, idempotência por consumidor e recuperação de falhas.
-- Tentativas, prioridades e concorrência entre filas.
-- Agendamentos, recorrências, [cotações diárias](../adr/ADR-087.md), processamento documental e [análises extensas](../adr/ADR-082.md).
-- Indicadores operacionais e verificação das [lacunas L02 e L12](GAPS.md) com a ARQ-12, incluindo saturação e indisponibilidade de dependências.
-
-Os mecanismos físicos, os limites e os testes de carga permanecem pendentes. A abertura da ARQ-09 não autoriza implementar software.
+A [revisão das 30 decisões](ARQ-09-review.md) aguarda validação do proprietário. As lacunas [L02 e L12](GAPS.md) permanecem abertas. A ARQ-10 e a implementação ainda não foram iniciadas.

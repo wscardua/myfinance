@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Fila restrita de revisão de falhas](../adr/ADR-168.md) para tarefas com tentativas esgotadas. Acompanhar execução, rotina, categoria do erro, tentativas, última falha, responsável, situação e justificativa da resolução. Preservar o histórico original e exigir autorização específica para reprocessar.
@@ -29,6 +29,7 @@
 - Configurações de OCR, chunking, embeddings e RAG.
 - [Monitoramento das filas por estado e motivo da espera](../adr/ADR-171.md), com total pendente, quantidade elegível e espera elegível máxima por fila.
 - [Alertas de espera prolongada](../adr/ADR-172.md) por fila e classe, com janela configurável, alerta crítico imediato, agrupamento de avisos e comunicação de normalização.
+- [Sinalização de falhas de coleta](../adr/ADR-173.md) após tolerância configurável, com horário da última leitura válida e preservação dos alertas de espera até nova avaliação.
 - [Gestão de guardrails](../adr/ADR-089.md) com histórico de versões, testes antes da ativação, estatísticas de bloqueios por motivo, revisão de falsos positivos, alertas de incidentes e auditoria. Registrar separadamente segurança e qualidade nos [pares de resumos com e sem instruções indevidas](../adr/ADR-142.md).
 - Logs.
 - Auditoria.
