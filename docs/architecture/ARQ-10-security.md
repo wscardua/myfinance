@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.25 aprovadas · ARQ-10.26 pendente** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.26 aprovadas · ARQ-10.27 pendente** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -385,18 +385,33 @@ A [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sh
 
 ## ARQ-10.26 — Como trocar o e-mail quando o usuário perdeu acesso à caixa anterior?
 
-**Pendente de aprovação.** Uma pessoa ainda sabe a senha da plataforma, mas perdeu a caixa de entrada da antiga empresa. Ela consegue confirmar um novo e-mail, porém não consegue concluir a [troca convencional](../adr/ADR-198.md).
+Uma pessoa ainda sabe a senha da plataforma, mas perdeu a caixa de entrada da antiga empresa. Ela consegue confirmar um novo e-mail, porém não consegue concluir a [troca convencional](../adr/ADR-198.md).
 
 | Opção | Recuperação | Consequência |
 |---|---|---|
 | A · Recuperar primeiro a caixa antiga | Manter a dupla confirmação como único caminho na V1.0. | Simplifica o fluxo, mas pode impedir a troca definitivamente se o provedor desativou o endereço. |
 | B · Código de recuperação prévio | Permitir substituir a confirmação da caixa antiga por um código de recuperação de uso único obtido antes da perda. Exigir também a senha atual e a confirmação do novo e-mail. | Permite recuperar o acesso sem depender do provedor anterior, mas exige guardar o código em segurança e controlar sua emissão. |
 
+### Decisão aprovada · [ADR-199](../adr/ADR-199.md)
+
+**Opção B.** Oferecer o código enquanto o usuário ainda controla o e-mail cadastrado. Vincular sua emissão à verificação desse endereço. Na troca, validar a senha atual, o código e a confirmação do novo endereço. Limitar tentativas, invalidar o código usado e fornecer um substituto após a conclusão. Avisar o endereço anterior sobre a troca sem incluir o código. O login cotidiano permanece inalterado.
+
+O [NIST SP 800-63B-4, seção 4.2.1.1](https://pages.nist.gov/800-63-4/sp800-63b.html) descreve códigos de recuperação guardados pelo usuário fora do serviço. A combinação com senha atual e confirmação do novo endereço é uma decisão do produto. O caso sem código e sem acesso à caixa antiga permanece em aberto.
+
+## ARQ-10.27 — Como proceder sem o código e sem acesso ao e-mail anterior?
+
+**Pendente de aprovação.** A pessoa sabe a senha atual, mas perdeu o [código de recuperação](../adr/ADR-199.md) e a empresa desativou sua caixa de entrada. Que alternativa oferecer na V1.0?
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Manter os caminhos aprovados | Exigir acesso ao endereço anterior ou o código guardado previamente. | Reduz o número de canais de recuperação, mas pode impedir a mudança de endereço definitivamente. |
+| B · E-mail alternativo pré-verificado | Permitir cadastrar antecipadamente um endereço de recuperação opcional. Enviar a ele uma confirmação temporária quando faltar o código guardado. | Oferece outra saída, mas uma caixa alternativa desatualizada ou comprometida também representa risco. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer o código enquanto o usuário ainda controla o e-mail cadastrado. Vincular sua emissão à verificação desse endereço. Limitar tentativas, invalidar o código usado e fornecer um substituto. Avisar o endereço anterior sobre a troca sem incluir o código. A proposta não altera o login cotidiano.
+**Opção B.** Exigir controle do endereço principal e confirmação do alternativo durante o cadastro prévio. Para trocar o e-mail de acesso, exigir sessão válida, senha atual, confirmação temporária pelo canal alternativo e confirmação do novo endereço. Limitar as tentativas e avisar o endereço anterior.
 
-O [NIST SP 800-63B-4, seção 4.2.1.1](https://pages.nist.gov/800-63-4/sp800-63b.html) descreve códigos de recuperação guardados pelo usuário fora do serviço. A combinação com senha atual e confirmação do novo endereço é uma proposta do produto. O caso sem código e sem acesso à caixa antiga permanece em aberto.
+Sem um canal previamente verificado ou o código, manter a troca bloqueada. A senha e um novo e-mail informado durante a solicitação são insuficientes. O [NIST SP 800-63B-4, seção 4.2.1.2](https://pages.nist.gov/800-63-4/sp800-63b.html) descreve códigos temporários enviados a endereços de recuperação. A aplicação desse mecanismo à troca de e-mail é uma proposta do produto.
 
 ## Pauta proposta
 

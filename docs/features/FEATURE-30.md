@@ -1,10 +1,11 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
 - [Troca de e-mail de acesso](../adr/ADR-198.md) com sessão válida, senha atual e confirmações separadas no endereço atual e no novo. Preservar o endereço anterior para login e recuperação enquanto houver pendência ou se a solicitação expirar ou for cancelada.
+- [Código de recuperação de uso único](../adr/ADR-199.md) emitido após verificação do e-mail cadastrado. Em caso de perda da caixa anterior, exigir a senha atual, o código e a confirmação do novo endereço. Limitar tentativas, invalidar o código usado, fornecer um substituto e avisar o endereço anterior sem incluir códigos.
 - [Recuperação de senha](../adr/ADR-195.md) com encerramento de todas as sessões anteriores e novo login em cada dispositivo após a redefinição bem-sucedida. O pedido inicial não encerra sessões.
 - [Troca voluntária de senha](../adr/ADR-196.md) com confirmação da senha atual. Invalidar todas as sessões anteriores e criar uma nova apenas no cliente que concluiu a troca. Se a emissão falhar, exigir novo login.
 - [Avisos privados de mudança de senha](../adr/ADR-197.md) por e-mail verificado e no aplicativo após troca ou recuperação concluída. Mostrar tipo, data, horário e orientações para mudanças não reconhecidas. Oferecer acesso à central de segurança no aplicativo em sessão válida.
