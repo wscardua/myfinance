@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.04 aprovadas · ARQ-10.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.05 aprovadas · ARQ-10.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -70,18 +70,33 @@ Um delegado passa a exercer um papel que permite apenas consulta. O [ADR-176](..
 
 ## ARQ-10.05 — Quem será o titular dos recursos criados por rotinas automáticas?
 
-**Pendente de aprovação.** Em um workspace familiar, uma pessoa configura uma rotina que importa extratos de outra. Cada novo documento começa [privado por padrão](../adr/ADR-175.md). Quem poderá consultá-lo como titular?
+Em um workspace familiar, uma pessoa configura uma rotina que importa extratos de outra. Cada novo documento começa [privado por padrão](../adr/ADR-175.md). Quem poderá consultá-lo como titular?
 
 | Opção | Titularidade dos novos recursos | Consequência |
 |---|---|---|
 | A · Criador da rotina | Atribuir os novos recursos ao membro que configurou a rotina, se autorizado. | Simplifica a configuração, mas pode atribuir extratos à pessoa que apenas ajudou na configuração. |
 | B · Titular explícito | Definir o titular ao configurar a rotina e validar sua elegibilidade a cada execução. | Permite separar quem configura de quem recebe os recursos, mas exige tratar configurações incompletas e mudanças de vínculo. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-178](../adr/ADR-178.md)
 
 **Opção B.** Sugerir o criador e exigir confirmação do titular na configuração. Se for outra pessoa, exigir sua aceitação e validar o acesso à origem antes de importar. Se a titularidade estiver ausente ou inválida, suspender a criação afetada e solicitar revisão sem expor o conteúdo. Manter a identidade de execução separada da titularidade conforme o [ADR-086](../adr/ADR-086.md).
 
-A proposta cobre novos recursos de usuários em workspaces. Cotações administrativas da plataforma e recursos já existentes ficam fora desta decisão.
+A cada execução, revalidar o titular e as permissões de acesso antes de importar. Aplicar a privacidade por padrão aos novos recursos de usuários em workspaces. Cotações administrativas da plataforma e recursos já existentes ficam fora desta decisão.
+
+## ARQ-10.06 — Quando pedir nova aceitação ao titular após uma alteração na rotina?
+
+**Pendente de aprovação.** Uma pessoa aceitou receber extratos de uma conta por uma rotina configurada por outro membro. Primeiro, o membro altera apenas o horário. Depois, inclui uma segunda conta. Em quais situações renovar a [aceitação do titular](../adr/ADR-178.md)?
+
+| Opção | Regra | Consequência |
+|---|---|---|
+| A · Toda alteração | Pedir nova aceitação a cada mudança na configuração, inclusive de horário. | Simplifica a regra, mas pode interromper importações por ajustes operacionais. |
+| B · Mudança de escopo | Renovar a aceitação ao mudar a origem, o tipo de recurso criado ou o público autorizado. Preservá-la quando mudar apenas o horário. | Reduz pedidos repetidos, mas exige comparar a configuração proposta com o que o titular aceitou. |
+
+### Recomendação para validação
+
+**Opção B.** Registrar o escopo aceito pelo titular. Exigir nova aceitação antes de aplicar a configuração que inclui a segunda conta. Se houver dúvida sobre o alcance da mudança, solicitar revisão antes de processar a versão alterada. Para ajustes exclusivos de horário, seguir a [vigência da agenda](../adr/ADR-166.md).
+
+A aceitação não concede acesso à origem nem substitui as [permissões de compartilhamento](../adr/ADR-176.md). Revalidar as permissões a cada execução em ambas as opções.
 
 ## Pauta proposta
 

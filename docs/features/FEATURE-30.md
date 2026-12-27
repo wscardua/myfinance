@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -18,6 +18,7 @@
 - [Privacidade por padrão](../adr/ADR-175.md) para novos recursos desses quatro tipos com titular identificado. Mostrar o público antes da confirmação.
 - [Delegação explícita por recurso restrito](../adr/ADR-176.md) para gerir participantes, com histórico e revisão dos acessos pelo titular após revogação. Somente o titular altera a modalidade de visibilidade e concede ou revoga delegações.
 - [Encerramento das delegações afetadas por perda da permissão de gestão](../adr/ADR-177.md), com registro do motivo e aviso ao titular. Mesmo após recuperar o papel, o membro precisa de nova concessão para gerir participantes. Preservar a consulta ainda autorizada.
+- [Titular explícito para novos recursos de rotinas automáticas](../adr/ADR-178.md). Sugerir o criador, exigir confirmação e obter a aceitação de outra pessoa indicada antes de criar recursos para ela.
 - Papéis e permissões, inclusive para consultar, publicar, alterar e desativar [regras compartilhadas de classificação](../adr/ADR-096.md).
 - Isolamento.
 - Exportação de dados.
