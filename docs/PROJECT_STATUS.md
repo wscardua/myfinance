@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.201 · 27/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.202 · 27/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-10.34 · Organização do pacote de exportação](architecture/ARQ-10-security.md).
+**Próxima validação** — [ARQ-10.35 · Entrega do pacote de exportação](architecture/ARQ-10-security.md).
 
-**Última aprovação** — A ARQ-10.33 aprovou a [exportação em CSV, JSON ou ambos](adr/ADR-206.md). A ARQ-10.32 aprovou a [revisão da exportação após revogação de acesso](adr/ADR-205.md). A ARQ-10.31 aprovou as [permissões separadas para exportar recursos próprios e de terceiros](adr/ADR-204.md). A ARQ-10.30 aprovou a [autorização específica para exportar recursos de terceiros](adr/ADR-203.md). A ARQ-10.29 aprovou a [exportação integral ou seletiva por workspace](adr/ADR-202.md). A ARQ-10.28 aprovou a [substituição e remoção do e-mail alternativo](adr/ADR-201.md). A ARQ-10.27 aprovou o [e-mail alternativo pré-verificado para recuperação de acesso](adr/ADR-200.md). A ARQ-10.26 aprovou o [código de recuperação para troca de e-mail](adr/ADR-199.md). A ARQ-10.25 aprovou a [confirmação da troca nos dois endereços de e-mail](adr/ADR-198.md). A ARQ-10.24 aprovou os [avisos privados de mudança de senha por e-mail e no aplicativo](adr/ADR-197.md). A ARQ-10.23 aprovou a [nova sessão após troca voluntária de senha](adr/ADR-196.md). A ARQ-10.22 aprovou o [encerramento das sessões após recuperação de senha](adr/ADR-195.md). A ARQ-10.21 aprovou a [interrupção dos fluxos da sessão encerrada](adr/ADR-194.md). A ARQ-10.20 aprovou a [gestão individual e conjunta das sessões ativas](adr/ADR-193.md).
+**Última aprovação** — A ARQ-10.34 aprovou o [pacote ZIP com índice e inventário](adr/ADR-207.md). A ARQ-10.33 aprovou a [exportação em CSV, JSON ou ambos](adr/ADR-206.md). A ARQ-10.32 aprovou a [revisão da exportação após revogação de acesso](adr/ADR-205.md). A ARQ-10.31 aprovou as [permissões separadas para exportar recursos próprios e de terceiros](adr/ADR-204.md). A ARQ-10.30 aprovou a [autorização específica para exportar recursos de terceiros](adr/ADR-203.md). A ARQ-10.29 aprovou a [exportação integral ou seletiva por workspace](adr/ADR-202.md). A ARQ-10.28 aprovou a [substituição e remoção do e-mail alternativo](adr/ADR-201.md). A ARQ-10.27 aprovou o [e-mail alternativo pré-verificado para recuperação de acesso](adr/ADR-200.md). A ARQ-10.26 aprovou o [código de recuperação para troca de e-mail](adr/ADR-199.md). A ARQ-10.25 aprovou a [confirmação da troca nos dois endereços de e-mail](adr/ADR-198.md). A ARQ-10.24 aprovou os [avisos privados de mudança de senha por e-mail e no aplicativo](adr/ADR-197.md). A ARQ-10.23 aprovou a [nova sessão após troca voluntária de senha](adr/ADR-196.md). A ARQ-10.22 aprovou o [encerramento das sessões após recuperação de senha](adr/ADR-195.md). A ARQ-10.21 aprovou a [interrupção dos fluxos da sessão encerrada](adr/ADR-194.md). A ARQ-10.20 aprovou a [gestão individual e conjunta das sessões ativas](adr/ADR-193.md).
 
 **Melhoria futura** — A ARQ-10.19 aprovou a opção B para uso futuro. O proprietário adiou o [MFA integralmente, inclusive na administração e em ações sensíveis](adr/ADR-192.md). A melhoria fica fora da V1.0, sem data de retomada.
 
@@ -39,7 +39,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Aprovada conceitualmente · 23 de 23 |
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
-| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 a ARQ-10.33 aprovadas · ARQ-10.34 pendente |
+| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 a ARQ-10.34 aprovadas · ARQ-10.35 pendente |
 | ARQ-11 — Arquitetura dos clientes | Pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
@@ -263,3 +263,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 27/12/2026 — ARQ-10.31 aprovada com a opção B. O ADR-204 distingue permissões pelo papel e dispensa concessão a si mesmo para recursos próprios. ARQ-10.32 em análise.
 - 27/12/2026 — ARQ-10.32 aprovada com a opção B. O ADR-205 bloqueia o pacote afetado e exige nova confirmação da seleção ainda autorizada. ARQ-10.33 em análise.
 - 27/12/2026 — ARQ-10.33 aprovada com a opção B. O ADR-206 preserva a precisão decimal, o histórico financeiro e a equivalência da seleção autorizada nos dois formatos. ARQ-10.34 em análise.
+- 27/12/2026 — ARQ-10.34 aprovada com a opção B. O ADR-207 organiza dados e anexos em um ZIP com índice em texto e inventário em JSON. ARQ-10.35 em análise.

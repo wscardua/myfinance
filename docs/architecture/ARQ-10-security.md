@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.33 aprovadas · ARQ-10.34 pendente** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.34 aprovadas · ARQ-10.35 pendente** · v1.34 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -501,22 +501,39 @@ Uma pessoa quer analisar as movimentações em uma planilha. Outra quer levar os
 
 **Opção B.** Oferecer CSV, JSON ou ambos na mesma solicitação. Usar a mesma [seleção autorizada](../adr/ADR-205.md) nos dois formatos. Preservar valores decimais, quantidades de criptoativos, moedas, taxas de câmbio históricas, datas, identificadores, vínculos permitidos e valores históricos liquidados conforme o [motor financeiro](ARQ-05-financial.md). Separar previsões de movimentações efetivas. No JSON, representar valores decimais como texto para preservar a precisão.
 
-A escolha de formato se aplica aos dados estruturados. Documentos e anexos continuam sujeitos à [seleção explícita](../adr/ADR-202.md). O empacotamento e a entrega permanecem pendentes.
+A escolha de formato se aplica aos dados estruturados. Documentos e anexos continuam sujeitos à [seleção explícita](../adr/ADR-202.md). O [ADR-207](../adr/ADR-207.md) define o empacotamento. A entrega permanece pendente.
 
 ## ARQ-10.34 — Como organizar o pacote de exportação?
 
-**Pendente de aprovação.** Uma pessoa solicitou [CSV e JSON](../adr/ADR-206.md) e selecionou comprovantes de várias contas. Como facilitar a conferência dos arquivos e a identificação dos comprovantes de cada lançamento?
+Uma pessoa solicitou [CSV e JSON](../adr/ADR-206.md) e selecionou comprovantes de várias contas. Como facilitar a conferência dos arquivos e a identificação dos comprovantes de cada lançamento?
 
 | Opção | Organização | Consequência |
 |---|---|---|
 | A · Arquivos separados | Disponibilizar os arquivos individualmente, com nomes e referências nos dados. | Permite baixar itens isolados, mas exige reunir os arquivos e conferir se falta algum. |
 | B · ZIP com índice | Reunir dados e anexos autorizados em pastas dentro de um ZIP, com um índice do conteúdo. | Facilita conferir o conjunto, mas exige preparar o pacote e pode aumentar o tempo de espera em exportações grandes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-207](../adr/ADR-207.md)
 
-**Opção B.** Separar CSV, JSON e anexos em pastas. Incluir cada anexo selecionado uma única vez e usar referências para relacioná-lo aos registros autorizados. Propor um índice legível em texto e um arquivo de inventário em JSON com a versão do formato, os caminhos e as contagens por conjunto.
+**Opção B.** Reunir em um ZIP os formatos escolhidos e os anexos autorizados, separados em pastas. Incluir cada anexo selecionado uma única vez e usar referências para relacioná-lo aos registros autorizados. Incluir um índice legível em texto e um arquivo de inventário em JSON com a versão do formato, os caminhos e as contagens por conjunto.
 
 Aplicar a [revisão após revogação](../adr/ADR-205.md) também aos índices e nomes dos arquivos. O canal de entrega e o prazo para download ficam para decisões posteriores.
+
+## ARQ-10.35 — Como entregar o pacote de exportação ao solicitante?
+
+**Pendente de aprovação.** Uma pessoa solicita um [ZIP](../adr/ADR-207.md) com vários anexos e fecha o aplicativo antes do fim da geração. Como ela saberá que o arquivo está pronto?
+
+Nas duas opções, disponibilizar o download apenas ao solicitante em sessão válida no aplicativo. Revalidar vínculo e permissões no servidor antes da liberação conforme o [ADR-205](../adr/ADR-205.md).
+
+| Opção | Aviso de disponibilidade | Consequência |
+|---|---|---|
+| A · Apenas no aplicativo | Mostrar o status do pedido e um aviso privado quando o pacote estiver pronto. | Evita mensagens externas, mas o solicitante só verá o aviso ao voltar ao aplicativo. |
+| B · Aplicativo e e-mail | Além do aviso privado, enviar uma mensagem ao e-mail verificado da conta orientando o solicitante a abrir o aplicativo. | Permite acompanhar a conclusão fora do aplicativo, mas o e-mail revela que houve uma solicitação de exportação. |
+
+### Recomendação para validação
+
+**Opção B.** Usar o e-mail apenas para informar a disponibilidade, sem anexar o ZIP, incluir link direto de download ou identificar o workspace, os arquivos ou os valores. Exibir a situação atual do pedido no aplicativo. Se o pacote tiver sido invalidado após o aviso, impedir o download e aplicar a revisão da seleção quando cabível.
+
+O prazo de disponibilidade e a exclusão do arquivo temporário ficam para decisão posterior.
 
 ## Pauta proposta
 
