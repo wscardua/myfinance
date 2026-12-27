@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**263 ADRs consolidados** · v1.255 · 27/12/2026 · [Índice](../INDEX.md)
+**264 ADRs consolidados** · v1.256 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -267,3 +267,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-261 — Comparação de edições concorrentes após reconexão](ADR-261.md) · ARQ-11.26
 - [ADR-262 — Comparação de três valores em conflitos no mesmo campo](ADR-262.md) · ARQ-11.27
 - [ADR-263 — Escolha explícita por campo conflitante](ADR-263.md) · ARQ-11.28
+- [ADR-264 — Preservação de escolhas válidas ao renovar a comparação](ADR-264.md) · ARQ-11.29

@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.28 aprovadas · ARQ-11.29 pendente** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.29 aprovadas · ARQ-11.30 pendente** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -407,16 +407,29 @@ Duas pessoas alteraram tanto o valor quanto a categoria de uma despesa, com resu
 
 ## ARQ-11.29 — Como tratar uma nova alteração durante a revisão de conflitos?
 
-**Pendente de aprovação.** João já escolheu como resolver os conflitos de valor e categoria. Antes de concluir, Maria muda novamente apenas a categoria. O servidor rejeita a versão desatualizada e o aplicativo [renova a comparação](../adr/ADR-261.md). Como tratar as escolhas anteriores?
+João já escolheu como resolver os conflitos de valor e categoria. Antes de concluir, Maria muda novamente apenas a categoria. O servidor rejeita a versão desatualizada e o aplicativo [renova a comparação](../adr/ADR-261.md). Como tratar as escolhas anteriores?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Reiniciar todas as escolhas | Apresentar novamente todos os conflitos sem seleção. | Simplifica a revisão, mas exige repetir escolhas mesmo quando nada mudou naquele campo. |
 | B · Preservar escolhas ainda válidas | Manter somente as escolhas explícitas cujos valores, permissões e dependências permaneçam inalterados. Reabrir os conflitos novos ou afetados sem seleção. | Evita repetir trabalho, mas exige identificar quando uma alteração afeta outros campos. |
 
+### Decisão aprovada · [ADR-264](../adr/ADR-264.md)
+
+**Opção B.** Informar que a versão mudou. Preservar e destacar apenas escolhas explícitas cujos valores, permissões e dependências permaneçam inalterados. Reabrir conflitos novos ou afetados sem seleção e atualizar o [progresso](../adr/ADR-263.md). Em caso de dúvida sobre uma dependência, pedir nova escolha nos campos afetados. Retirar da contagem os conflitos que deixaram de existir. Exigir nova ação para salvar e revalidar o conjunto no servidor.
+
+## ARQ-11.30 — Onde permitir a ocultação de valores financeiros no desktop?
+
+**Pendente de aprovação.** Durante um compartilhamento de tela, o usuário quer explicar como organiza suas contas sem exibir saldos ou valores de lançamentos. Como manter a privacidade ao navegar?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Apenas no dashboard | Oferecer “Ocultar valores” no [dashboard](../features/FEATURE-01.md), com indicação do alcance local. | Simplifica a aplicação, mas os valores voltam a aparecer ao abrir outra seção. |
+| B · Em todas as telas de consulta | Oferecer o controle no [cabeçalho do desktop](../adr/ADR-245.md) e manter a ocultação ao navegar entre consultas. | Evita exposição ao trocar de tela, mas exige tratar também gráficos, detalhes, tabelas e leitores de tela. |
+
 ### Recomendação para validação
 
-**Opção B.** Informar que a versão mudou, destacar as escolhas preservadas e atualizar o [progresso](../adr/ADR-263.md). Em caso de dúvida sobre uma dependência, pedir nova escolha nos campos afetados. Retirar da contagem os conflitos que deixaram de existir. Exigir nova ação para salvar e revalidar o conjunto no servidor.
+**Opção B.** Usar “Ocultar valores” e “Mostrar valores”, com acesso por teclado. Enquanto a ocultação estiver ativa, substituir os montantes por uma indicação neutra, inclusive em rótulos acessíveis e detalhes de gráficos. Ocultar visualizações que revelem os valores pela escala. Preservar as [permissões por recurso](REVIEW.md). O alcance proposto cobre as consultas estruturadas do aplicativo. Formulários, documentos originais, texto livre e arquivos exportados ficam fora desta decisão.
 
 ## Pauta proposta
 
