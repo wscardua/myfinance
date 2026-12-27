@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.61 · 27/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.62 · 27/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -109,6 +109,7 @@
 | [Referência temporária](adr/ADR-068.md) | Identificador de curta duração que o servidor associa a um recurso no escopo de um pedido, usuário, workspace, finalidade e provedor. Seu uso exige nova verificação de acesso. |
 | [MCP](adr/ADR-086.md) | Model Context Protocol. Protocolo para disponibilizar ferramentas e contexto a aplicações de IA. O MyFinance separa as interfaces administrativas e de usuário, com credenciais e permissões distintas. |
 | [Minhas Memórias](adr/ADR-098.md) | Área para pesquisar, revisar, corrigir e excluir memórias autorizadas, distinguindo preferências pessoais globais das vinculadas ao espaço atual. |
+| [Bloqueio pessoal de sugestões](adr/ADR-099.md) | Escolha reversível que impede sugestões automáticas para uma finalidade e um contexto específicos após excluir uma memória. |
 | [Padrão inferido](adr/ADR-091.md) | Regularidade identificada em evidências autorizadas que pode orientar uma sugestão de baixo impacto. Torná-la uma regra permanente exige autorização explícita. |
 | [Guardrails](adr/ADR-089.md) | Controles que delimitam o uso da IA, validam entradas e saídas e impedem ações fora das permissões. |
 | Embedding | Representação vetorial de um conteúdo, vinculada ao modelo e à revisão. |

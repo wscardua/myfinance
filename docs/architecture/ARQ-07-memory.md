@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.08 aprovadas · ARQ-07.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.09 aprovadas · ARQ-07.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -148,18 +148,31 @@ Por exemplo, o usuário poderia localizar e remover uma [preferência de classif
 
 ## ARQ-07.09 — O usuário pode impedir novas sugestões semelhantes após excluir uma memória?
 
-**Pendente de aprovação.** O [ADR-098](../adr/ADR-098.md) permite excluir memórias pessoais. O [ADR-093](../adr/ADR-093.md) impede que uma reavaliação reative um padrão descartado. A questão é como tratar novas evidências independentes que, no futuro, possam sustentar uma sugestão semelhante.
+O [ADR-098](../adr/ADR-098.md) permite excluir memórias pessoais. O [ADR-093](../adr/ADR-093.md) impede que uma reavaliação reative um padrão descartado. A questão é como tratar novas evidências independentes que, no futuro, possam sustentar uma sugestão semelhante.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Excluir apenas a memória | Interromper o uso da memória removida. Permitir novas sugestões com base em evidências posteriores suficientes. | Simplifica a exclusão, mas o usuário pode voltar a receber sugestões que não deseja. |
 | B · Oferecer bloqueio adicional | Além da exclusão simples, permitir bloquear sugestões para uma finalidade e um contexto específicos. | Dá controle sobre sugestões futuras. Exige delimitar e permitir remover o bloqueio. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-099](../adr/ADR-099.md)
 
 **Opção B.** Por exemplo, ao excluir um padrão de classificação de supermercado, oferecer separadamente “Não sugerir categorias para este fornecedor neste espaço”. Sem essa escolha, exigir novas evidências posteriores à exclusão conforme o [ADR-092](../adr/ADR-092.md). Em nenhuma opção reutilizar o mesmo histórico para recriar o padrão descartado.
 
-Se o usuário optar pelo bloqueio, guardar apenas a configuração necessária para aplicá-lo, sem copiar o conteúdo excluído. Permitir consultá-lo e removê-lo em Minhas Memórias. Remover o bloqueio não restaura a memória excluída. Preservar o lançamento manual e as escolhas dos demais membros.
+Enquanto o bloqueio estiver ativo, omitir sugestões automáticas no escopo escolhido mesmo com evidências novas. Guardar apenas a configuração necessária para aplicá-lo, sem copiar o conteúdo excluído. Permitir consultá-lo e removê-lo em Minhas Memórias. Remover o bloqueio não restaura a memória excluída. Preservar o lançamento manual e as escolhas dos demais membros.
+
+## ARQ-07.10 — Como atender um pedido pontual durante um bloqueio de sugestões?
+
+**Pendente de aprovação.** Um usuário bloqueou sugestões de categoria para um fornecedor e depois perguntou “Qual categoria você sugere para esta compra?”. O [ADR-099](../adr/ADR-099.md) impede sugestões automáticas. Falta decidir como atender uma solicitação direta sem alterar a configuração pessoal.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Exigir desbloqueio | Orientar o usuário a remover o bloqueio na central antes de sugerir. | Simplifica a aplicação do bloqueio, mas obriga o usuário a reconfigurá-lo para voltar a evitar sugestões automáticas. |
+| B · Atender somente ao pedido explícito | Sugerir apenas para o item solicitado e informar que o bloqueio continua ativo. | Preserva a preferência e exige distinguir um pedido direto de uma simples menção à compra. |
+
+### Recomendação para validação
+
+**Opção B.** Aplicar a [escolha explícita atual](../adr/ADR-077.md) somente ao item indicado. Usar os dados autorizados do pedido, sem recuperar a memória excluída nem reconstruir o padrão descartado. Se houver ambiguidade, [pedir esclarecimento](../adr/ADR-066.md). Manter a [prévia e a confirmação](../adr/ADR-046.md) para qualquer mudança financeira.
 
 ## Pauta proposta para as próximas decisões
 
