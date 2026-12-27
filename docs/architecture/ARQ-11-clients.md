@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.49 aprovadas · ARQ-11.50 pendente** · v1.49 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.50 aprovadas · ARQ-11.51 pendente** · v1.50 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -690,7 +690,7 @@ O usuário cola `03/04/2026` no vencimento de uma conta. A data pode representar
 
 ## ARQ-11.50 — Como interpretar formatos regionais em importações CSV e XLSX?
 
-**Pendente de aprovação.** Uma planilha contém datas brasileiras como `27/12/2026` e valores em texto como `1,234.56`. Como definir a convenção de origem na [pré-visualização da importação](../features/FEATURE-17.md)?
+Uma planilha contém datas brasileiras como `27/12/2026` e valores em texto como `1,234.56`. Como definir a convenção de origem na [pré-visualização da importação](../features/FEATURE-17.md)?
 
 A questão abrange campos textuais de datas e números. Preservar células já identificadas como datas ou números no XLSX. Em ambas as opções, validar no servidor e impedir a efetivação de registros com interpretação pendente.
 
@@ -699,9 +699,22 @@ A questão abrange campos textuais de datas e números. Preservar células já i
 | A · Uma região por arquivo | Escolher Brasil ou Estados Unidos para todas as colunas de texto. | Simplifica a configuração, mas arquivos mistos podem exigir ajustes antes de importar. |
 | B · Padrão do arquivo com ajustes por coluna | Sugerir uma região para o arquivo e permitir escolher outra para cada coluna de datas ou números. | Permite importar planilhas mistas, mas exige conferir as interpretações na prévia. |
 
+### Decisão aprovada · [ADR-285](../adr/ADR-285.md)
+
+**Opção B.** Sugerir automaticamente o formato de origem do arquivo e permitir ajustes por coluna textual de datas ou números. Mostrar exemplos lado a lado com o texto original e a interpretação proposta. Exigir escolha explícita quando a convenção estiver ambígua. Sinalizar linhas incompatíveis sem alternar automaticamente a convenção entre linhas. Preservar a [precisão decimal](../adr/ADR-037.md) e a [data civil](../adr/ADR-048.md). A configuração da importação não altera a preferência regional da interface.
+
+## ARQ-11.51 — Como reutilizar formatos regionais nos modelos de importação?
+
+**Pendente de aprovação.** O usuário importa todo mês uma planilha da mesma corretora, com datas brasileiras e valores no formato dos Estados Unidos. Ao salvar um [modelo de importação](../features/FEATURE-17.md), quais configurações poderá reaproveitar?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Salvar apenas o mapeamento | Reutilizar a associação das colunas e sugerir os formatos novamente em cada arquivo. | Evita depender de uma configuração regional antiga, mas repete a conferência dos formatos. |
+| B · Salvar também os formatos | Guardar o padrão de origem e os ajustes por coluna no modelo. Revalidar a compatibilidade com cada arquivo antes de reutilizá-los. | Reduz o trabalho repetitivo, mas exige detectar mudanças no layout ou nas convenções da origem. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar exemplos lado a lado com o texto original e a interpretação proposta. Exigir escolha explícita quando a convenção estiver ambígua. Sinalizar linhas incompatíveis sem alternar automaticamente a convenção entre linhas. Preservar a [precisão decimal](../adr/ADR-037.md) e a [data civil](../adr/ADR-048.md). A configuração da importação não altera a preferência regional da interface.
+**Opção B.** Salvar apenas as configurações, sem copiar os dados de exemplo. Identificar na [prévia](../adr/ADR-285.md) os formatos recuperados do modelo. Se houver incompatibilidade ou ambiguidade pendente, pedir revisão antes de efetivar os registros afetados. Não alterar silenciosamente o modelo nem a [versão aceita de uma rotina automática](../adr/ADR-180.md).
 
 ## Pauta proposta
 
