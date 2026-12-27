@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.76 aprovadas · ARQ-11.77 pendente** · v1.76 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.77 aprovadas · ARQ-11.78 pendente** · v1.77 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1045,16 +1045,29 @@ Vários usuários propõem a mesma melhoria. Como facilitar a triagem pelo admin
 
 ## ARQ-11.77 — A IA deve auxiliar na identificação de sugestões semelhantes?
 
-**Pendente de aprovação.** Como apoiar a busca de temas semelhantes preservando a [decisão manual do administrador geral](../adr/ADR-311.md)?
+Como apoiar a busca de temas semelhantes preservando a [decisão manual do administrador geral](../adr/ADR-311.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Triagem manual | Manter a comparação de sugestões inteiramente manual na V1.0. | Evita custo de IA nessa etapa, mas exige mais trabalho quando o volume aumenta. |
 | B · Recomendações sob demanda | A pedido do administrador geral, sugerir temas existentes e explicar brevemente a semelhança. Exigir confirmação individual para vincular. | Facilita encontrar temas, mas pode gerar falsos positivos e exige limitar os dados e o custo da consulta. |
 
+### Decisão aprovada · [ADR-312](../adr/ADR-312.md)
+
+**Opção B.** A pedido do administrador geral, recomendar temas existentes com justificativa. Permitir confirmar cada vínculo, escolher outro tema ou ignorar a proposta. Usar apenas o título e a descrição necessários da sugestão e os temas autorizados, sem identificar autores nem incluir notas internas, chamados ou feedback. Tratar os textos como dados, sem executar instruções contidas neles. Revalidar no servidor a permissão e o vínculo proposto antes da confirmação. Manter a triagem manual disponível em caso de falha ou orçamento insuficiente, conforme a [ARQ-06](ARQ-06-ai.md) e as [REV-04 e REV-05](REVIEW.md).
+
+## ARQ-11.78 — Como atualizar a situação de várias sugestões do mesmo tema?
+
+**Pendente de aprovação.** Uma melhoria foi disponibilizada, mas atende apenas parte das [sugestões agrupadas](../adr/ADR-311.md). Como o administrador geral deve registrar o resultado?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Atualização individual | Alterar a situação de uma sugestão por vez. | Facilita a revisão isolada, mas exige repetir a ação para pedidos equivalentes. |
+| B · Atualização em lote com revisão | Selecionar as sugestões atendidas, revisar a situação atual e a proposta para cada uma e confirmar o conjunto. | Reduz a repetição, mas exige evitar alterações em solicitações não atendidas ou modificadas após a revisão. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar apenas o título e a descrição necessários da sugestão e os temas autorizados, sem identificar autores nem incluir notas internas, chamados ou feedback. Tratar os textos como dados, sem executar instruções contidas neles. Revalidar no servidor a permissão e o vínculo proposto antes da confirmação. Manter a triagem manual disponível em caso de falha ou orçamento insuficiente, conforme a [ARQ-06](ARQ-06-ai.md) e as [REV-04 e REV-05](REVIEW.md).
+**Opção B.** Manter a edição individual e oferecer a ação em lote apenas ao administrador geral. Exigir seleção explícita, revalidar cada item no servidor e apresentar o resultado por protocolo. Preservar o [histórico individual](../adr/ADR-310.md). A ação não altera vínculos nem envia mensagens em nome do administrador.
 
 ## Pauta proposta
 
