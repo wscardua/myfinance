@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.52 aprovadas · ARQ-10.53 pendente** · v1.52 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.53 aprovadas · ARQ-10.54 pendente** · v1.53 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -770,20 +770,33 @@ O usuário compartilhou um trecho com o [administrador geral responsável](../ad
 
 ### Decisão aprovada · [ADR-225](../adr/ADR-225.md)
 
-**Opção B.** Oferecer a ação “Parar de compartilhar” no feedback. Retirar o voto também encerra o compartilhamento vinculado. Após a revogação, bloquear imediatamente novas leituras pelo administrador geral, inclusive em um caso aberto. Preservar a avaliação se o usuário retirou apenas a autorização. Uma nova avaliação não restabelece o compartilhamento. Exigir nova autorização explícita para compartilhar novamente. A revogação não desfaz leituras anteriores. A eliminação do trecho armazenado depende de decisão própria.
+**Opção B.** Oferecer a ação “Parar de compartilhar” no feedback. Retirar o voto também encerra o compartilhamento vinculado. Após a revogação, bloquear imediatamente novas leituras pelo administrador geral, inclusive em um caso aberto. Preservar a avaliação se o usuário retirou apenas a autorização. Uma nova avaliação não restabelece o compartilhamento. Exigir nova autorização explícita para compartilhar novamente. A revogação não desfaz leituras anteriores. A ARQ-10.53 definiu a [eliminação da cópia após revogação](../adr/ADR-226.md).
 
 ## ARQ-10.53 — Quando eliminar a cópia do trecho de feedback após a revogação?
 
-**Pendente de aprovação.** O usuário encerrou o compartilhamento. O [ADR-225](../adr/ADR-225.md) já bloqueia novas leituras administrativas. Quando remover a cópia usada na investigação?
+O usuário encerrou o compartilhamento. O [ADR-225](../adr/ADR-225.md) já bloqueia novas leituras administrativas. Quando remover a cópia usada na investigação?
 
 | Opção | Eliminação da cópia | Consequência |
 |---|---|---|
 | A · Limpeza periódica | Aguardar a próxima rotina de limpeza, mantendo a cópia inacessível. | Permite agrupar exclusões, mas mantém o conteúdo armazenado até a próxima execução. |
 | B · Iniciar na revogação | Solicitar a eliminação assim que o compartilhamento terminar e verificar o resultado. | Reduz o tempo de armazenamento, mas exige acompanhar falhas e repetir tentativas. |
 
+### Decisão aprovada · [ADR-226](../adr/ADR-226.md)
+
+**Opção B.** Iniciar automaticamente a eliminação ao parar de compartilhar ou retirar o voto. Verificar o resultado e repetir automaticamente as tentativas elegíveis em caso de falha. Manter o acesso bloqueado durante todo o processamento, inclusive em caso de falha. Limitar a eliminação à cópia compartilhada, preservando a conversa original e o voto quando mantido. Registrar o resultado sem copiar o texto. Tratar eventuais cópias de recuperação conforme a política de backups e impedir que uma restauração restabeleça o acesso.
+
+## ARQ-10.54 — Até quando manter a cópia do feedback se o usuário não revogar o compartilhamento?
+
+**Pendente de aprovação.** Um caso fica aberto por meses sem conclusão. O usuário ainda não retirou a autorização. Até quando o administrador geral responsável pode consultar o trecho?
+
+| Opção | Critério de eliminação | Consequência |
+|---|---|---|
+| A · Encerramento do caso | Iniciar a eliminação ao encerrar a investigação. | Evita interromper uma análise longa, mas um caso esquecido pode manter o trecho indefinidamente. |
+| B · Encerramento ou prazo máximo | Iniciar a eliminação ao encerrar o caso ou atingir 30 dias corridos desde o compartilhamento, o que ocorrer primeiro. | Limita a retenção mesmo em casos abertos, mas análises mais longas podem exigir novo compartilhamento. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar a mesma regra ao parar de compartilhar ou retirar o voto. Manter o acesso bloqueado durante todo o processamento, inclusive em caso de falha. Limitar a eliminação à cópia compartilhada, preservando a conversa original e o voto quando mantido. Registrar o resultado sem copiar o texto. Tratar eventuais cópias de recuperação conforme a política de backups e impedir que uma restauração restabeleça o acesso.
+**Opção B.** Informar o limite de 30 dias ao usuário antes do envio. Ao atingir o limite ou encerrar o caso, bloquear novas leituras e iniciar a eliminação conforme o [ADR-226](../adr/ADR-226.md). Reabrir o caso ou trocar o responsável não renova a autorização. A revogação antecipada continua disponível. O prazo é uma proposta de produto.
 
 ## Pauta proposta
 
