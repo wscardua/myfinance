@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.22 aprovadas · ARQ-11.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.23 aprovadas · ARQ-11.24 pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -327,16 +327,29 @@ O usuário está no espaço familiar e perde o acesso a ele, mas continua autent
 
 ## ARQ-11.23 — Para onde ir quando o usuário perde acesso apenas ao recurso aberto?
 
-**Pendente de aprovação.** O usuário consulta uma conta bancária familiar e perde a permissão de vê-la, mas continua autorizado no workspace. Em ambas as opções, [ocultar o conteúdo e interromper as consultas afetadas](../adr/ADR-256.md), descartar respostas tardias e avisar sobre a perda de acesso sem revelar detalhes do recurso.
+O usuário consulta uma conta bancária familiar e perde a permissão de vê-la, mas continua autorizado no workspace. Em ambas as opções, [ocultar o conteúdo e interromper as consultas afetadas](../adr/ADR-256.md), descartar respostas tardias e avisar sobre a perda de acesso sem revelar detalhes do recurso.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Voltar à visão inicial | Abrir o dashboard autorizado ou a visão inicial permitida do workspace. | Simplifica a navegação, mas exige reabrir a seção para continuar o trabalho. |
 | B · Voltar à lista autorizada | Atualizar a lista da mesma seção com as permissões atuais, sem selecionar outro item. Se a seção ficar indisponível, abrir a visão inicial permitida. | Preserva o contexto, mas exige atualizar também filtros e totais afetados pela revogação. |
 
+### Decisão aprovada · [ADR-258](../adr/ADR-258.md)
+
+**Opção B.** Manter o workspace ativo e revalidar a seção e os recursos no servidor conforme a [REV-04](REVIEW.md). Voltar à lista autorizada de contas, carteiras de criptoativos, documentos ou projetos, sem selecionar outro item. Atualizar filtros e totais afetados. Se a seção ficar indisponível, abrir a visão inicial permitida. Se o acesso ao workspace inteiro também for revogado, aplicar a [escolha explícita de espaço](../adr/ADR-257.md).
+
+## ARQ-11.24 — Como atualizar uma tela de consulta após reconectar ao servidor?
+
+**Pendente de aprovação.** O usuário consultava a lista de contas quando a conexão com o servidor caiu. A [ARQ-01](ARQ-01-solution.md) exige conexão com o servidor. A questão trata apenas da retomada de uma consulta, sem formulário em edição ou [salvamento pendente](../adr/ADR-251.md).
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Atualização manual | Ao reconectar, avisar que a conexão voltou e oferecer “Atualizar”. | Evita consultas automáticas, mas exige uma ação para voltar a consultar os dados. |
+| B · Atualização automática | Ao reconectar, revalidar sessão, workspace e permissões e atualizar a tela ativa. Oferecer “Tentar novamente” se a consulta falhar. | Permite retomar a leitura sem um clique extra, mas exige limitar as tentativas e descartar respostas antigas. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter o workspace ativo e revalidar a seção e os recursos no servidor conforme a [REV-04](REVIEW.md). Não abrir automaticamente outra conta. Se o acesso ao workspace inteiro também for revogado, aplicar a [escolha explícita de espaço](../adr/ADR-257.md).
+**Opção B.** Seguir os [limites de reconexão da ARQ-03](ARQ-03-grpc.md). Restaurar apenas filtros ainda autorizados e exibir os dados atualizados após validação. Se houver revogação confirmada, aplicar o [destino autorizado](../adr/ADR-258.md). Não repetir gravações.
 
 ## Pauta proposta
 

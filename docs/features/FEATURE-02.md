@@ -1,10 +1,11 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo preliminar** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Cadastro de instituições financeiras.
 - Cadastro e alteração de contas.
 - [Visibilidade por conta](../adr/ADR-174.md) independente da visibilidade dos documentos vinculados. Novas contas com titular identificado ficam [privadas por padrão](../adr/ADR-175.md).
+- No desktop, se o usuário perder acesso à conta aberta, [voltar à lista autorizada](../adr/ADR-258.md) sem abrir outro item automaticamente.
 - Contas correntes.
 - Poupanças.
 - Contas digitais.
