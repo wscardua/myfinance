@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.35 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -8,6 +8,7 @@
 - Usuários.
 - Papéis e permissões.
 - Configurações globais.
+- [Retomada após pausa administrativa](../adr/ADR-167.md) com período suspenso, ocorrências afetadas e próximo horário. Retomar apenas os próximos agendamentos por padrão. Registrar a escolha explícita do administrador autorizado para recuperar também as ocorrências históricas elegíveis.
 - Moedas, fontes cambiais e fontes de preços de criptoativos. [Configuração e supervisão das coletas diárias](../adr/ADR-087.md), com alertas e novas tentativas autorizadas.
 - Provedores e modelos de IA.
 - Catálogo de modelos.

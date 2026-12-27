@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.23 aprovadas · ARQ-09.24 pendente** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.24 aprovadas · ARQ-09.25 pendente** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -368,18 +368,33 @@ Distinguir horários equivalentes de coletas que exigem observações distintas.
 
 ## ARQ-09.24 — Como retomar uma rotina após uma pausa administrativa?
 
-**Pendente de aprovação.** Um administrador autorizado pausa a coleta automática de cotações durante dois dias para revisar a fonte. Quando a rotina é reativada, o agendador deve buscar os preços históricos desse intervalo? A pausa foi intencional e difere da [indisponibilidade técnica](../adr/ADR-163.md).
+Um administrador autorizado pausa a coleta automática de cotações durante dois dias para revisar a fonte. Quando a rotina é reativada, o agendador deve buscar os preços históricos desse intervalo? A pausa foi intencional e difere da [indisponibilidade técnica](../adr/ADR-163.md).
 
 | Opção | Horários abrangidos pela pausa | Consequência |
 |---|---|---|
 | A · Retomar no próximo horário | Registrar os horários suspensos e seguir o calendário futuro. Uma recuperação histórica exige uma solicitação separada. | Torna a retomada previsível, mas exige outra ação para preencher lacunas. |
 | B · Definir a recuperação na reativação | Apresentar o período e as ocorrências afetadas. Permitir ao administrador autorizado escolher entre retomar apenas os próximos horários e recuperar também ocorrências elegíveis. | Explicita o alcance da recuperação, mas exige validar a seleção e controlar a carga adicional. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-167](../adr/ADR-167.md)
 
 **Opção B.** Na ausência de escolha explícita de recuperação, retomar apenas os próximos horários. Registrar a decisão e respeitar a [vigência das configurações](../adr/ADR-166.md), as permissões atuais e as políticas de cada rotina. Para cotações, exigir fonte habilitada e preço histórico correspondente à data. Sinalizar lacunas remanescentes. Não repetir alertas expirados nem descartar obrigações financeiras.
 
 Distinguir os horários suspensos das tarefas já admitidas e das falhas técnicas fora do intervalo. A pausa da agenda não substitui o [cancelamento de uma tarefa](../adr/ADR-154.md).
+
+## ARQ-09.25 — Como acompanhar tarefas que esgotaram as tentativas automáticas?
+
+**Pendente de aprovação.** Uma coleta diária falha mesmo após a última tentativa permitida. A [fila PostgreSQL](ARQ-04-data.md) já prevê o estado FAILED e o histórico da tarefa. Como distinguir uma falha que ainda exige intervenção de outra já analisada?
+
+| Opção | Acompanhamento | Consequência |
+|---|---|---|
+| A · Histórico de falhas | Consultar tarefas em FAILED com filtros por rotina, motivo e período. | Requer menos controle adicional, mas o histórico por si só não mostra quais casos continuam pendentes de análise. |
+| B · Fila lógica de revisão | Manter FAILED na execução e acompanhar separadamente a revisão operacional vinculada à tarefa original. | Permite identificar pendências, responsáveis e decisões, mas exige controlar acesso, duplicidade e encerramento da revisão. |
+
+### Recomendação para validação
+
+**Opção B.** Usar o PostgreSQL existente e uma visão administrativa restrita. Identificar a execução, a rotina, a categoria do erro, as tentativas e o momento da última falha. Evitar cópias de documentos, parâmetros privados, credenciais ou respostas brutas dos provedores. Impedir que a mesma falha gere pendências duplicadas.
+
+A entrada em revisão não reinicia a tarefa nem amplia o orçamento. Qualquer nova tentativa deve respeitar autorização, validade, [idempotência](../adr/ADR-148.md) e a [verificação de resultados externos incertos](../adr/ADR-149.md). Distinguir a revisão operacional da [revisão de conteúdo pelo usuário](../adr/ADR-161.md).
 
 ## Pauta proposta para as próximas decisões
 

@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**166 ADRs consolidados** · v1.157 · 27/12/2026 · [Índice](../INDEX.md)
+**167 ADRs consolidados** · v1.158 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.23. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.24. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -170,3 +170,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questõe
 - [ADR-164 — Sobreposição de execuções agendadas por rotina e escopo](ADR-164.md) · ARQ-09.21
 - [ADR-165 — Registro atômico da ocorrência agendada e do vínculo com a tarefa](ADR-165.md) · ARQ-09.22
 - [ADR-166 — Vigência explícita das alterações de horário de rotinas agendadas](ADR-166.md) · ARQ-09.23
+- [ADR-167 — Retomada configurável após pausa administrativa de uma rotina](ADR-167.md) · ARQ-09.24
