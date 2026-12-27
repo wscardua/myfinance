@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.60 aprovadas · ARQ-11.61 pendente** · v1.60 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.61 aprovadas · ARQ-11.62 pendente** · v1.61 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -837,16 +837,29 @@ A [verificação de atualizações](../adr/ADR-294.md) encontrou uma nova versã
 
 ## ARQ-11.61 — Quando instalar uma atualização opcional do desktop?
 
-**Pendente de aprovação.** O [download](../adr/ADR-295.md) terminou enquanto o usuário revisava uma importação. Como permitir que ele escolha o momento de instalar a versão já baixada e validada?
+O [download](../adr/ADR-295.md) terminou enquanto o usuário revisava uma importação. Como permitir que ele escolha o momento de instalar a versão já baixada e validada?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Instalar agora ou adiar | Oferecer “Instalar e reiniciar agora” e “Lembrar depois”. | Simplifica a escolha, mas exige voltar ao aviso para instalar após terminar o trabalho. |
 | B · Permitir também a instalação ao encerrar | Acrescentar “Instalar ao encerrar” para a versão escolhida, com opção de desfazer o agendamento. | Permite concluir o trabalho no próprio ritmo, mas exige distinguir o encerramento efetivo do fechamento da janela. |
 
+### Decisão aprovada · [ADR-296](../adr/ADR-296.md)
+
+**Opção B.** Oferecer “Instalar e reiniciar agora”, “Instalar ao encerrar” e “Lembrar depois”. Permitir cancelar o agendamento da versão escolhida. Antes de interromper a sessão de trabalho, tratar alterações não salvas e operações em andamento. Ao escolher “Instalar ao encerrar”, aguardar o encerramento efetivo do aplicativo. Minimizar ou [fechar a janela mantendo o processo ativo](../adr/ADR-278.md) não dispara a instalação. Atualizações obrigatórias e recuperação de falhas ficam para decisões próprias.
+
+## ARQ-11.62 — Como tratar pendências antes da instalação no desktop?
+
+**Pendente de aprovação.** Uma importação pode depender de um arquivo local ou já estar sob responsabilidade do servidor. Como orientar o usuário quando a instalação puder interromper o trabalho?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Aviso simples | Informar que há pendências locais e pedir que o usuário volte após resolvê-las. | Simplifica a interface, mas exige localizar cada pendência. |
+| B · Revisão guiada | Listar os itens que impedem a saída e oferecer acesso direto a cada um. Conferir novamente antes de prosseguir. | Facilita a resolução, mas exige acompanhar o estado de cada operação. |
+
 ### Recomendação para validação
 
-**Opção B.** Exigir escolha explícita para instalar. Antes de interromper a sessão de trabalho, tratar alterações não salvas e operações em andamento. Ao escolher “Instalar ao encerrar”, aguardar o encerramento efetivo do aplicativo. Minimizar ou [fechar a janela mantendo o processo ativo](../adr/ADR-278.md) não dispara a instalação. Atualizações obrigatórias e recuperação de falhas ficam para decisões próprias.
+**Opção B.** Proteger formulários e transferências locais. Uma tarefa já confirmada pelo servidor que possa continuar sem o cliente não bloqueia a instalação. Em caso de dúvida, consultar o estado sem reenviar a operação. A instalação não autoriza salvar, descartar alterações ou [cancelar tarefas](../adr/ADR-154.md) automaticamente.
 
 ## Pauta proposta
 
