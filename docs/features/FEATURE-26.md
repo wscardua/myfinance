@@ -1,6 +1,6 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo preliminar** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -20,6 +20,6 @@ O sistema deverá aprender continuamente com cada usuário.
 
 Não queremos uma inteligência genérica ou estática.
 
-O [ADR-091](../adr/ADR-091.md) permite sugestões explicáveis e descartáveis de baixo impacto. Aceitar uma sugestão para um item mantém a escolha restrita a ele. Salvar uma regra permanente exige autorização explícita separada. A [ARQ-07.02](../architecture/ARQ-07-memory.md) discute os critérios de confiança.
+O [ADR-091](../adr/ADR-091.md) permite sugestões explicáveis e descartáveis de baixo impacto. Aceitar uma sugestão para um item mantém a escolha restrita a ele. Salvar uma regra permanente exige autorização explícita separada. O [ADR-092](../adr/ADR-092.md) define os critérios de confiança por tarefa. A [ARQ-07.03](../architecture/ARQ-07-memory.md) discute quando reavaliar padrões inferidos.
 
 [Catálogo](INDEX.md)

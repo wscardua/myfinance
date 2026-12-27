@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.83 · 27/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.84 · 27/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-07.02 · Critérios de confiança para sugestões](architecture/ARQ-07-memory.md).
+**Próxima validação** — [ARQ-07.03 · Reavaliação de padrões inferidos](architecture/ARQ-07-memory.md).
 
-**Última aprovação** — A ARQ-07.01 aprovou as [sugestões de baixo impacto com base em padrões inferidos](adr/ADR-091.md). O proprietário aprovou o [encerramento conceitual da ARQ-06](architecture/ARQ-06-review.md) com as 35 decisões e autorizou a abertura da ARQ-07.
+**Última aprovação** — A ARQ-07.02 aprovou os [critérios de confiança por tipo de sugestão](adr/ADR-092.md). A ARQ-07.01 aprovou as [sugestões de baixo impacto com base em padrões inferidos](adr/ADR-091.md). O proprietário aprovou o [encerramento conceitual da ARQ-06](architecture/ARQ-06-review.md) com as 35 decisões e autorizou a abertura da ARQ-07.
 
 **Decisões recentes** — A ARQ-06.35 aprovou a [avaliação estruturada das respostas](adr/ADR-090.md). A ARQ-06.34 aprovou os [guardrails comuns por finalidade](adr/ADR-089.md). A ARQ-06.33 aprovou a [configuração inicial adaptativa](adr/ADR-088.md). A ARQ-06.32 aprovou as [cotações diárias](adr/ADR-087.md) na V1.0 e revisou a restrição do [ADR-054](adr/ADR-054.md). A ARQ-06.31 aprovou as [interfaces MCP segregadas](adr/ADR-086.md). A ARQ-06.30 aprovou o [resumo das mudanças entre análises](adr/ADR-085.md).
 
@@ -26,7 +26,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
 | [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Aprovada conceitualmente · 36 de 36 |
 | [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | Aprovada conceitualmente · 35 de 35 |
-| [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Em análise · ARQ-07.01 aprovada · ARQ-07.02 pendente |
+| [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Em análise · ARQ-07.01 e ARQ-07.02 aprovadas · ARQ-07.03 pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
 | ARQ-09 — Eventos e processamento assíncrono | Pendente |
 | ARQ-10 — Segurança e privacidade | Pendente |
@@ -135,3 +135,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 27/12/2026 — ARQ-06.35 aprovada com a opção B. O ADR-090 completa as 35 decisões individuais. Revisão de encerramento atualizada para validação do conjunto.
 - 27/12/2026 — Proprietário aprovou o encerramento conceitual da ARQ-06 com 35 decisões. ARQ-07 aberta com a questão ARQ-07.01 em análise.
 - 27/12/2026 — ARQ-07.01 aprovada com a opção B. O ADR-091 distingue sugestão, escolha pontual e regra permanente. ARQ-07.02 em análise.
+- 27/12/2026 — ARQ-07.02 aprovada com a opção B. O ADR-092 define critérios por tarefa. ARQ-07.03 em análise.
