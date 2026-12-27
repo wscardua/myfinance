@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.05 aprovadas · ARQ-07.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.06 aprovadas · ARQ-07.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -103,18 +103,33 @@ A decisão trata apenas de apresentação. Dados financeiros, padrões derivados
 
 ## ARQ-07.06 — Os membros podem compartilhar regras de classificação no workspace?
 
-**Pendente de aprovação.** O [ADR-095](../adr/ADR-095.md) mantém a apresentação individual. Esta questão trata de regras que orientam [sugestões de categoria](../features/FEATURE-21.md) para despesas compartilhadas. A [REV-10](REVIEW.md) exige separar regras e personalizações e impedir a publicação automática de dados privados.
+O [ADR-095](../adr/ADR-095.md) mantém a apresentação individual. Esta questão trata de regras que orientam [sugestões de categoria](../features/FEATURE-21.md) para despesas compartilhadas. A [REV-10](REVIEW.md) exige separar regras e personalizações e impedir a publicação automática de dados privados.
 
 | Opção | Alcance | Consequência |
 |---|---|---|
 | A · Regras individuais | Cada membro salva suas próprias regras no espaço. | Simplifica a privacidade, mas pode exigir que várias pessoas configurem a mesma sugestão. |
 | B · Compartilhamento explícito | Manter as regras individuais por padrão e permitir criar uma regra compartilhada mediante autorização específica. | Facilita a consistência entre membros. Exige controlar quem pode publicar, alterar, consultar e desativar regras. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-096](../adr/ADR-096.md)
 
-**Opção B.** Permitir que um membro autorizado revise e publique somente a condição e a categoria sugerida, usando recursos compartilháveis no workspace. Manter privados o histórico que originou a sugestão, as conversas e as inferências pessoais. Exigir acesso atual à regra e aos recursos envolvidos. Registrar autoria e alterações e permitir desativação.
+**Opção B.** Manter regras individuais privadas por padrão. Permitir que um membro autorizado revise e publique somente a condição e a categoria sugerida, usando recursos compartilháveis no workspace. Manter privados o histórico que originou a sugestão, as conversas e as inferências pessoais. Exigir acesso atual à regra e aos recursos envolvidos. Registrar autoria e alterações e permitir desativação.
 
 Por exemplo, no espaço familiar, sugerir “Moradia” para contas de energia. Respeitar a escolha explícita do pedido e preservar as regras individuais. Em caso de conflito sem escolha clara, pedir esclarecimento. Compartilhar uma regra não altera lançamentos existentes nem autoriza aplicação em lote, conforme o [ADR-091](../adr/ADR-091.md).
+
+## ARQ-07.07 — Como tratar conflitos recorrentes entre regras de classificação?
+
+**Pendente de aprovação.** O [ADR-096](../adr/ADR-096.md) exige esclarecer a escolha quando regras aplicáveis divergem. Após resolver o item atual, resta decidir se o usuário poderá registrar uma preferência para futuras ocorrências do mesmo conflito.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Resolver por ocorrência | Pedir a escolha sempre que o conflito reaparecer sem indicação explícita. | Mantém cada decisão restrita ao item, mas pode repetir perguntas em despesas recorrentes. |
+| B · Oferecer exceção pessoal | Após esclarecer a categoria, oferecer separadamente a opção de salvar uma preferência para o mesmo conflito no workspace. | Evita repetições, mas exige delimitar a exceção e revalidá-la quando as regras mudarem. |
+
+### Recomendação para validação
+
+**Opção B.** Por exemplo, a regra familiar sugere Moradia para a companhia de energia e a pessoal sugere Serviços. Perguntar qual categoria usar nesta conta. Se o usuário escolher Serviços, oferecer salvar essa escolha como sugestão pessoal para futuros conflitos entre essas regras. Sem aceite separado, manter a decisão apenas no lançamento atual.
+
+Vincular a exceção ao usuário, ao workspace e às condições das regras envolvidas. Permitir consultá-la e removê-la. Se uma regra mudar ou perder validade, reavaliar o conflito antes de sugerir. Respeitar sempre a escolha explícita atual. Preservar a regra compartilhada e as sugestões dos demais membros, sem reclassificar lançamentos antigos.
 
 ## Pauta proposta para as próximas decisões
 

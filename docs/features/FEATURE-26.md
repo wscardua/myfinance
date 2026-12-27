@@ -1,6 +1,6 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo preliminar** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -20,6 +20,6 @@ O sistema deverá aprender continuamente com cada usuário.
 
 Não queremos uma inteligência genérica ou estática.
 
-O [ADR-091](../adr/ADR-091.md) permite sugestões explicáveis e descartáveis de baixo impacto. Aceitar uma sugestão para um item mantém a escolha restrita a ele. Salvar uma regra permanente exige autorização explícita separada. O [ADR-092](../adr/ADR-092.md) define os critérios de confiança por tarefa. O [ADR-093](../adr/ADR-093.md) exige reavaliar padrões afetados por mudanças ou vencimento. O [ADR-094](../adr/ADR-094.md) permite estender orientações de apresentação à conversa por solicitação explícita. O [ADR-095](../adr/ADR-095.md) permite um padrão pessoal global com exceções de apresentação por workspace. A [ARQ-07.06](../architecture/ARQ-07-memory.md) discute o compartilhamento de regras de classificação.
+O [ADR-091](../adr/ADR-091.md) permite sugestões explicáveis e descartáveis de baixo impacto. Aceitar uma sugestão para um item mantém a escolha restrita a ele. Salvar uma regra permanente exige autorização explícita separada. O [ADR-092](../adr/ADR-092.md) define os critérios de confiança por tarefa. O [ADR-093](../adr/ADR-093.md) exige reavaliar padrões afetados por mudanças ou vencimento. O [ADR-094](../adr/ADR-094.md) permite estender orientações de apresentação à conversa por solicitação explícita. O [ADR-095](../adr/ADR-095.md) permite um padrão pessoal global com exceções de apresentação por workspace. O [ADR-096](../adr/ADR-096.md) permite compartilhar regras de classificação mediante publicação explícita. A [ARQ-07.07](../architecture/ARQ-07-memory.md) discute conflitos recorrentes entre regras.
 
 [Catálogo](INDEX.md)
