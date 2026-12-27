@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**153 ADRs consolidados** · v1.144 · 27/12/2026 · [Índice](../INDEX.md)
+**154 ADRs consolidados** · v1.145 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.10. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.11. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -157,3 +157,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questõe
 - [ADR-151 — Estado compartilhado do circuit breaker no PostgreSQL](ADR-151.md) · ARQ-09.08
 - [ADR-152 — Reserva renovável para tarefas longas](ADR-152.md) · ARQ-09.09
 - [ADR-153 — Pontos de retomada validados para tarefas interrompidas](ADR-153.md) · ARQ-09.10
+- [ADR-154 — Cancelamento de tarefas com confirmação da parada local](ADR-154.md) · ARQ-09.11

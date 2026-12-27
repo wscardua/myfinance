@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.10 aprovadas · ARQ-09.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.11 aprovadas · ARQ-09.12 pendente** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -171,23 +171,38 @@ Preservar o [instante de referência](../adr/ADR-083.md) quando aplicável, os l
 
 ## ARQ-09.11 — Quando confirmar o cancelamento de uma tarefa em execução?
 
-**Pendente de aprovação.** Um usuário solicita o cancelamento pelo [CancelJob](ARQ-03-grpc.md) enquanto o worker processa uma página. A tarefa ainda pode estar consumindo recursos quando o servidor recebe o pedido. O que o usuário deve ver nesse intervalo?
+Um usuário solicita o cancelamento pelo [CancelJob](ARQ-03-grpc.md) enquanto o worker processa uma página. A tarefa ainda pode estar consumindo recursos quando o servidor recebe o pedido. O que o usuário deve ver nesse intervalo?
 
 | Opção | Momento da confirmação | Consequência |
 |---|---|---|
 | A · Cancelamento lógico imediato | Marcar a tarefa como cancelada assim que o servidor invalidar a reserva e impedir novas etapas e publicações. | Simplifica a apresentação, mas pode sugerir que toda atividade já parou enquanto a chamada em andamento termina. |
 | B · Pedido registrado e parada confirmada | Exibir “Cancelamento solicitado” até o worker confirmar a parada ou o servidor verificar a perda da reserva e impedir a continuação da execução. | Distingue o pedido da conclusão local, mas exige acompanhar a interrupção e tratar workers indisponíveis. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-154](../adr/ADR-154.md)
 
 **Opção B.** Registrar o pedido autorizado de forma idempotente. Enquanto a tarefa estiver em execução, apresentar o pedido como indicação de progresso, preservando os [estados da fila](ARQ-04-data.md). Impedir novas etapas, renovações da [reserva](../adr/ADR-152.md), retomadas automáticas e publicação tardia. Solicitar a interrupção da operação em curso quando possível. Se a tarefa ainda não tiver iniciado, permitir o cancelamento imediato.
 
 Resolver a disputa entre conclusão e cancelamento em transação curta. Se a conclusão já tiver sido confirmada, informar o estado concluído. Preservar efeitos anteriores e tratar separadamente [operações externas incertas](../adr/ADR-149.md) e a [conciliação de custos](../adr/ADR-062.md). A conclusão do cancelamento local não garante a interrupção de uma chamada já aceita por um provedor.
 
+## ARQ-09.12 — Reaproveitar trabalho quando o usuário refaz um pedido de leitura cancelado?
+
+**Pendente de aprovação.** O usuário cancelou uma análise quando 210 das 300 páginas já tinham passado pelo OCR. Depois da confirmação da parada, solicita a mesma análise novamente. A execução anterior permanece cancelada. O novo pedido exige autorização, prazo e orçamento próprios.
+
+| Opção | Tratamento dos resultados intermediários | Consequência |
+|---|---|---|
+| A · Recomeçar | Refazer as etapas da nova tarefa sem usar resultados parciais da execução cancelada. | Simplifica o isolamento entre execuções, mas pode repetir processamento caro. |
+| B · Reutilizar resultados validados | Permitir que a nova execução aproveite unidades de leitura persistidas antes do cancelamento, quando ainda disponíveis, autorizadas e compatíveis. | Pode reduzir trabalho repetido, mas exige verificar a origem, as permissões e as dependências de cada unidade. |
+
+### Recomendação para validação
+
+**Opção B.** Exigir um novo pedido explícito. Preservar o [cancelamento anterior](../adr/ADR-154.md) e aplicar à nova execução os [critérios de admissão](../adr/ADR-082.md) e seu próprio [instante de referência](../adr/ADR-083.md). Validar os [pontos de retomada](../adr/ADR-153.md) contra a entrada e o perfil atuais. Refazer as partes inválidas dentro do escopo autorizado. Não prolongar a retenção apenas para possibilitar o reaproveitamento.
+
+Restringir a proposta a resultados intermediários de leitura. Excluir respostas tardias, efeitos financeiros e reenvios externos. Preservar a [conciliação de custos](../adr/ADR-062.md) de cada execução separadamente.
+
 ## Pauta proposta para as próximas decisões
 
 - Reentrega, idempotência por consumidor e recuperação de falhas.
-- Cancelamento, tentativas, prioridades e concorrência entre filas.
+- Tentativas, prioridades e concorrência entre filas.
 - Agendamentos, recorrências, [cotações diárias](../adr/ADR-087.md), processamento documental e [análises extensas](../adr/ADR-082.md).
 - Indicadores operacionais e verificação das [lacunas L02 e L12](GAPS.md) com a ARQ-12, incluindo saturação e indisponibilidade de dependências.
 
