@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.61 aprovadas · ARQ-11.62 pendente** · v1.61 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.62 aprovadas · ARQ-11.63 pendente** · v1.62 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -850,16 +850,29 @@ O [download](../adr/ADR-295.md) terminou enquanto o usuário revisava uma import
 
 ## ARQ-11.62 — Como tratar pendências antes da instalação no desktop?
 
-**Pendente de aprovação.** Uma importação pode depender de um arquivo local ou já estar sob responsabilidade do servidor. Como orientar o usuário quando a instalação puder interromper o trabalho?
+Uma importação pode depender de um arquivo local ou já estar sob responsabilidade do servidor. Como orientar o usuário quando a instalação puder interromper o trabalho?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Aviso simples | Informar que há pendências locais e pedir que o usuário volte após resolvê-las. | Simplifica a interface, mas exige localizar cada pendência. |
 | B · Revisão guiada | Listar os itens que impedem a saída e oferecer acesso direto a cada um. Conferir novamente antes de prosseguir. | Facilita a resolução, mas exige acompanhar o estado de cada operação. |
 
+### Decisão aprovada · [ADR-297](../adr/ADR-297.md)
+
+**Opção B.** Apresentar cada pendência com acesso direto à resolução. Proteger formulários e transferências locais e repetir a verificação antes de prosseguir. Uma tarefa já confirmada pelo servidor que possa continuar sem o cliente não bloqueia a instalação. Em caso de dúvida, consultar o estado sem reenviar a operação. A instalação não autoriza salvar, descartar alterações ou [cancelar tarefas](../adr/ADR-154.md) automaticamente.
+
+## ARQ-11.63 — Quando exigir uma atualização obrigatória do desktop?
+
+**Pendente de aprovação.** Como tratar uma versão que perderá suporte enquanto o usuário ainda trabalha no aplicativo?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Bloqueio imediato | Bloquear novas operações assim que a atualização for marcada como obrigatória. | Simplifica a regra, mas pode interromper o trabalho mesmo quando a versão ainda é compatível. |
+| B · Prazo conforme o risco | Informar o motivo e o prazo enquanto a versão puder operar com segurança. Bloquear novas operações ao vencer o prazo ou imediatamente em caso de risco crítico ou incompatibilidade. | Permite planejar a instalação e exige critérios de bloqueio definidos no servidor. |
+
 ### Recomendação para validação
 
-**Opção B.** Proteger formulários e transferências locais. Uma tarefa já confirmada pelo servidor que possa continuar sem o cliente não bloqueia a instalação. Em caso de dúvida, consultar o estado sem reenviar a operação. A instalação não autoriza salvar, descartar alterações ou [cancelar tarefas](../adr/ADR-154.md) automaticamente.
+**Opção B.** Manter acessíveis a atualização e a [revisão das pendências](../adr/ADR-297.md), respeitando as restrições de acesso. Preservar o trabalho local sem forçar reinício. Detalhar os critérios de distribuição e recuperação com a ARQ-12.
 
 ## Pauta proposta
 
