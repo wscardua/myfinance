@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**173 ADRs consolidados** · v1.165 · 27/12/2026 · [Índice](../INDEX.md)
+**174 ADRs consolidados** · v1.166 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e na questão ARQ-10.01. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -177,3 +177,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09. As alternativ
 - [ADR-171 — Monitoramento das filas por estado e motivo da espera](ADR-171.md) · ARQ-09.28
 - [ADR-172 — Alertas de espera prolongada nas filas](ADR-172.md) · ARQ-09.29
 - [ADR-173 — Falhas na coleta dos indicadores de fila](ADR-173.md) · ARQ-09.30
+- [ADR-174 — Visibilidade de recursos em workspaces compartilhados](ADR-174.md) · ARQ-10.01

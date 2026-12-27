@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.10 · 27/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.11 · 27/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
@@ -61,7 +61,7 @@ Aceitar [preços manuais em moedas fiduciárias](../adr/ADR-054.md), com histór
 ## Integração aprovada · ARQ-05.36
 
 - Vincular [partidas auxiliares de quantidade](../adr/ADR-055.md) aos efeitos monetários da operação. Balancear por ativo e por moeda separadamente. Consolidar uma única avaliação por posição sem somar seu custo novamente.
-- Preservar os contratos de Financial, a rastreabilidade e os vínculos do [ADR-047](../adr/ADR-047.md). Aplicar permissões de workspace e carteira aos registros e totais. Manter cálculos no motor e exigir validação do servidor e confirmação de propostas da IA.
+- Preservar os contratos de Financial, a rastreabilidade e os vínculos do [ADR-047](../adr/ADR-047.md). Aplicar [permissões de workspace e carteira](../adr/ADR-174.md) aos registros e totais. Manter cálculos no motor e exigir validação do servidor e confirmação de propostas da IA.
 - A inclusão antecipa o acompanhamento de posições e preços exclusivamente para criptoativos. A FEATURE 11 permanece adiada. A aprovação final da ARQ-05 inclui as sete questões de criptoativos.
 
 Sincronização de corretoras ou endereços públicos, rentabilidade, staking e apuração tributária ficam para avaliação futura. Nenhum provedor ou serviço adicional foi escolhido.

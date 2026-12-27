@@ -1,8 +1,10 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo preliminar** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
+
+Cada projeto admite [consulta privada, compartilhada ou restrita a membros selecionados](../adr/ADR-174.md).
 
 **Exemplos**
 
