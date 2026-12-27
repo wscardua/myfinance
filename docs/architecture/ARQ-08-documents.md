@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.19 aprovadas · ARQ-08.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.20 aprovadas · ARQ-08.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -284,16 +284,31 @@ Um usuário envia um contrato revisado com o mesmo número e uma cláusula alter
 
 ## ARQ-08.20 — Qual versão usar na busca e no RAG quando o usuário não especificar uma?
 
-**Pendente de aprovação.** Um contrato assinado já consta do cadastro. Depois, o usuário inclui uma [nova versão](../adr/ADR-132.md) com uma proposta de alteração ainda em negociação. Qual versão priorizar em uma consulta geral sobre o contrato?
+Um contrato assinado já consta do cadastro. Depois, o usuário inclui uma [nova versão](../adr/ADR-132.md) com uma proposta de alteração ainda em negociação. Qual versão priorizar em uma consulta geral sobre o contrato?
 
 | Opção | Versão de referência | Consequência |
 |---|---|---|
 | A · Última versão incluída | Priorizar a última versão adicionada, identificando sua origem e situação conhecida. | Simplifica a seleção, mas uma minuta recente pode receber destaque indevido. |
 | B · Escolha explícita | Permitir que um usuário autorizado indique a versão de referência do cadastro. Ao incluir uma revisão, preservar a escolha anterior até alteração explícita. | Evita trocar a referência ao enviar uma minuta, mas exige manter a indicação atualizada. |
 
+### Decisão aprovada · [ADR-133](../adr/ADR-133.md)
+
+**Opção B.** Permitir que o usuário autorizado escolha explicitamente a versão de referência do cadastro. Preservar a escolha ao incluir novas versões. Usar a referência como preferência de consulta. Continuar permitindo pesquisas históricas e comparações de versões autorizadas. Quando a referência estiver indisponível ou não tiver sido escolhida e houver ambiguidade relevante, pedir esclarecimento sem revelar versões restritas. Identificar a [versão citada](../adr/ADR-079.md) e considerar o período solicitado, os [aditivos pertinentes](../adr/ADR-128.md) e as [divergências](../adr/ADR-080.md). A escolha da referência, por si só, não comprova vigência.
+
+## ARQ-08.21 — Como priorizar os resultados da busca híbrida conforme a consulta?
+
+**Pendente de aprovação.** A [ARQ-04](ARQ-04-data.md) prevê busca textual, vetorial e por metadados. Os [perfis por tipo documental](../ai/PROFILES.md) permitem configurar a recuperação. Dentro do mesmo perfil de contratos, buscar “contrato nº 12345” e perguntar “em quais situações posso cancelar sem multa?” exigem sinais de relevância diferentes.
+
+| Opção | Priorização | Consequência |
+|---|---|---|
+| A · Prioridades fixas por perfil | Usar a mesma combinação de sinais de relevância para todas as consultas de um tipo documental. | Facilita a calibração, mas pode prejudicar a localização exata de identificadores ou a busca por conceitos. |
+| B · Prioridades por perfil e consulta | Definir estratégias versionadas dentro do perfil para consultas exatas, conceituais e mistas. | Permite ajustar a busca ao pedido, mas exige testar a seleção da estratégia e tratar ambiguidades. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar a referência como preferência de consulta. Continuar permitindo pesquisas históricas e comparações de versões autorizadas. Quando a referência estiver indisponível ou não tiver sido escolhida e houver ambiguidade relevante, pedir esclarecimento sem revelar versões restritas. Identificar a [versão citada](../adr/ADR-079.md) e considerar o período solicitado, os [aditivos pertinentes](../adr/ADR-128.md) e as [divergências](../adr/ADR-080.md). A escolha da referência, por si só, não comprova vigência.
+**Opção B.** Priorizar identificadores estruturados e correspondências textuais em consultas exatas. Para perguntas conceituais, combinar texto e similaridade semântica. Em pedidos mistos, restringir a busca pelos filtros explícitos antes de ordenar os trechos. Se a intenção for incerta, usar a combinação padrão do perfil.
+
+Preservar em todas as estratégias as permissões, as restrições do [perfil provisório](../adr/ADR-114.md) e as regras de [seleção de versão](../adr/ADR-133.md). Os pesos e os critérios de seleção dependem de avaliação por perfil conforme a [REV-09](REVIEW.md).
 
 ## Pauta proposta para as próximas decisões
 

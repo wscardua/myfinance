@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -34,10 +34,11 @@ do contexto financeiro.
 - Extração de texto.
 - Metadados inteligentes.
 - [Deduplicação de arquivos idênticos](../adr/ADR-130.md) no workspace atual. Para correspondências autorizadas, permitir abrir o existente, cancelar ou confirmar uma cópia independente. O [original físico](../adr/ADR-131.md) pode ser reutilizado no mesmo workspace sob políticas compatíveis, com permissões e resultados independentes.
-- [Sugestão de nova versão](../adr/ADR-132.md) com evidências e confirmação explícita. Permitir criar um documento independente ou cancelar. Preservar o original e o histórico de processamento de cada versão. A [ARQ-08.20](../architecture/ARQ-08-documents.md) avalia a versão de referência para busca e RAG.
+- [Sugestão de nova versão](../adr/ADR-132.md) com evidências e confirmação explícita. Permitir criar um documento independente ou cancelar. Preservar o original e o histórico de processamento de cada versão.
+- [Versão de referência para busca e RAG](../adr/ADR-133.md) escolhida explicitamente por usuário autorizado. Incluir uma revisão preserva a referência anterior. Permitir pesquisas históricas e comparações com identificação das fontes.
 - Visualizador integrado.
 - Busca textual.
-- Busca semântica.
+- Busca semântica. A [ARQ-08.21](../architecture/ARQ-08-documents.md) avalia as prioridades da busca híbrida conforme a consulta.
 - Busca por metadados.
 - RAG.
 - Respostas com [referências às fontes e páginas junto a cada informação relevante](../adr/ADR-079.md). Permitir abrir a página quando disponível e revalidar o acesso ao documento.
