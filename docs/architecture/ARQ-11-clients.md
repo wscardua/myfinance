@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.64 aprovadas · ARQ-11.65 pendente** · v1.64 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.65 aprovadas · ARQ-11.66 pendente** · v1.65 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -889,16 +889,29 @@ Uma instalação falhou e o aplicativo não abre. Como permitir a recuperação 
 
 ## ARQ-11.65 — Como orientar a escolha do instalador do desktop?
 
-**Pendente de aprovação.** Tanto na primeira instalação quanto na [reinstalação manual](../adr/ADR-299.md), como ajudar o usuário a obter o pacote correto na página oficial de downloads?
+Tanto na primeira instalação quanto na [reinstalação manual](../adr/ADR-299.md), como ajudar o usuário a obter o pacote correto na página oficial de downloads?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Lista manual | Listar os instaladores por sistema operacional e arquitetura do processador. | Simplifica a página, mas exige que o usuário identifique a configuração do computador. |
 | B · Sugestão com escolha manual | Destacar o pacote recomendado quando houver informação suficiente e manter todos os instaladores disponíveis para seleção manual. | Facilita a escolha, mas exige tratar detecções incertas e downloads para outro computador. |
 
+### Decisão aprovada · [ADR-300](../adr/ADR-300.md)
+
+**Opção B.** Sugerir o instalador quando a identificação for confiável e manter a escolha manual para qualquer computador de destino. Mostrar sistema, arquitetura, versão, tamanho e acesso às notas da versão antes de baixar. Se houver dúvida, apresentar as opções com instruções para identificar o computador de destino. Iniciar o download somente por ação do usuário.
+
+## ARQ-11.66 — Quais sistemas e arquiteturas receberão instaladores na V1.0?
+
+**Pendente de aprovação.** O [ADR-277](../adr/ADR-277.md) contempla notificações nativas em Windows, macOS e Linux. Quais pacotes devem integrar a [página de downloads](../adr/ADR-300.md) no lançamento?
+
+| Opção | Instaladores propostos | Consequência |
+|---|---|---|
+| A · Quatro combinações | Windows x64, macOS Intel e Apple Silicon, Linux x64. | Reduz o conjunto de testes, mas adia o instalador nativo para Windows ARM64. |
+| B · Cinco combinações | As quatro da opção A e Windows ARM64. | Amplia a cobertura nativa e exige validar mais um pacote em cada lançamento. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar sistema, arquitetura e versão antes de baixar. Se houver dúvida, apresentar as opções com instruções para identificar o computador de destino. Iniciar o download somente por ação do usuário.
+**Opção B.** Incluir Windows ARM64 no escopo de validação desde a V1.0. Para cada combinação, testar instalação, notificações, atualização e recuperação antes da publicação. Detalhar versões mínimas dos sistemas, distribuições Linux e infraestrutura de publicação separadamente.
 
 ## Pauta proposta
 
