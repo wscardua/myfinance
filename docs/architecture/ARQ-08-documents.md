@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.09 aprovadas · ARQ-08.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.10 aprovadas · ARQ-08.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -150,16 +150,29 @@ Um contrato de 40 páginas contém 35 páginas com texto digital legível e cinc
 
 ## ARQ-08.10 — Como revisar campos com leitura incerta após OCR?
 
-**Pendente de aprovação.** Em uma nota fiscal de tipo confirmado, o [OCR seletivo](../adr/ADR-122.md) recuperou o fornecedor e a data, mas um dígito do valor total está ilegível. Em ambas as opções, preservar o original, sinalizar a incerteza e impedir que o dado duvidoso seja usado como fato confirmado.
+Em uma nota fiscal de tipo confirmado, o [OCR seletivo](../adr/ADR-122.md) recuperou o fornecedor e a data, mas um dígito do valor total está ilegível. Em ambas as opções, preservar o original, sinalizar a incerteza e impedir que o dado duvidoso seja usado como fato confirmado.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Revisão da página inteira | Suspender o uso dos campos extraídos daquela página até a revisão humana. | Simplifica o controle, mas pode atrasar o uso de informações independentes e legíveis. |
 | B · Revisão por campo | Permitir o uso dos campos confiáveis e isolar o campo incerto e os resultados que dependem dele. | Concentra a revisão no problema, mas exige rastrear a origem e as dependências de cada campo. |
 
+### Decisão aprovada · [ADR-123](../adr/ADR-123.md)
+
+**Opção B.** Manter os campos confiáveis e independentes disponíveis. Isolar o campo incerto e suspender os resultados que dependam dele até a revalidação. Mostrar ao usuário autorizado a leitura sugerida e a confiança, quando disponíveis, junto ao trecho da página original. Permitir confirmar, corrigir ou manter a pendência. Se não for possível delimitar a incerteza, ampliar a revisão para a página afetada. Preservar a leitura original e registrar a correção documental. Uma mudança financeira continua sujeita à [prévia e confirmação explícita](../adr/ADR-046.md).
+
+## ARQ-08.11 — Como tratar correções humanas ao reprocessar um documento?
+
+**Pendente de aprovação.** Um usuário corrigiu o total de uma nota fiscal após a [revisão do OCR](../adr/ADR-123.md). Uma nova versão do perfil processa o mesmo arquivo e sugere outro valor. Como tratar essa divergência sem perder a correção anterior?
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Reabrir a revisão | Quando a nova leitura divergir da correção, suspender o uso do campo até nova confirmação. | Reduz o risco de manter uma correção incorreta, mas pode repetir revisões do mesmo dado. |
+| B · Preservar a revisão compatível | Manter a correção se o sistema comprovar que a versão, a página, o trecho e o significado do campo permanecem os mesmos. Sinalizar a divergência e permitir nova revisão. | Evita retrabalho, mas exige comprovar a correspondência e pode manter um erro humano até a próxima revisão. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar ao usuário autorizado a leitura sugerida, quando disponível, junto ao trecho da página original. Permitir confirmar, corrigir ou manter a pendência. Se não for possível delimitar a incerteza, ampliar a revisão para a página afetada. Preservar a leitura original e registrar a correção documental. Uma mudança financeira continua sujeita à [prévia e confirmação explícita](../adr/ADR-046.md).
+**Opção B.** Registrar a nova leitura separadamente. Uma pontuação maior do OCR, por si só, não substitui a correção humana. Se o arquivo tiver sido substituído, o campo mudar de significado ou a correspondência for incerta, suspender o uso do campo afetado e solicitar revisão. Em ambas as opções, preservar o histórico, revalidar as permissões e manter a confirmação financeira independente.
 
 ## Pauta proposta para as próximas decisões
 

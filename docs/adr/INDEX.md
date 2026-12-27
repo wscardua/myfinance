@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**122 ADRs consolidados** · v1.113 · 27/12/2026 · [Índice](../INDEX.md)
+**123 ADRs consolidados** · v1.114 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-07 e nas questões ARQ-08.01 a ARQ-08.09. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-07 e nas questões ARQ-08.01 a ARQ-08.10. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -126,3 +126,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-07 e nas questõe
 - [ADR-120 — Isolamento dos resultados do piloto documental](ADR-120.md) · ARQ-08.07
 - [ADR-121 — Reversão documental com retenção temporária da geração anterior](ADR-121.md) · ARQ-08.08
 - [ADR-122 — OCR seletivo por página em PDFs mistos](ADR-122.md) · ARQ-08.09
+- [ADR-123 — Revisão por campo após leitura incerta no OCR](ADR-123.md) · ARQ-08.10
