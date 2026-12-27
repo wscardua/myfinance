@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.76 · 27/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.77 · 27/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -97,6 +97,7 @@
 | [Circuit breaker (disjuntor)](adr/ADR-150.md) | Controle que pausa chamadas à operação externa afetada por falhas recorrentes e limita as chamadas de teste durante a recuperação. O [estado compartilhado](adr/ADR-151.md) preserva a pausa após reinícios. |
 | [Lease](adr/ADR-152.md) | Reserva temporária que identifica qual worker pode executar uma tarefa enquanto a reserva estiver válida. |
 | [Heartbeat](adr/ADR-152.md) | Sinal periódico de atividade usado para solicitar a renovação da reserva. O progresso da tarefa é verificado separadamente. |
+| [Checkpoint (ponto de retomada)](adr/ADR-153.md) | Registro de uma unidade ou lote concluído com referência ao resultado persistido e às dependências necessárias para validar seu reaproveitamento. |
 | Outbox | Registro transacional de eventos para entrega posterior. |
 | [Orquestração híbrida](adr/ADR-056.md) | Coordenação de fluxos determinísticos, análises especializadas e etapas propostas por um modelo. O servidor valida e limita cada chamada. |
 | [Roteamento por tarefa](adr/ADR-057.md) | Seleção de um modelo avaliado e autorizado para a tarefa e os dados, considerando capacidades, qualidade, disponibilidade, latência e orçamento. |

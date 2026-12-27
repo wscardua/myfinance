@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.09 aprovadas · ARQ-09.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.10 aprovadas · ARQ-09.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -156,18 +156,33 @@ Se outro worker assumir a tarefa, impedir que o anterior renove a reserva ou pub
 
 ## ARQ-09.10 — De onde retomar uma tarefa interrompida?
 
-**Pendente de aprovação.** Um worker concluiu o OCR de 210 das 300 páginas de um documento quando perdeu a [reserva de execução](../adr/ADR-152.md). O contador de progresso informa quanto trabalho foi feito, mas não comprova que os resultados dessas páginas estão disponíveis e válidos.
+Um worker concluiu o OCR de 210 das 300 páginas de um documento quando perdeu a [reserva de execução](../adr/ADR-152.md). O contador de progresso informa quanto trabalho foi feito, mas não comprova que os resultados dessas páginas estão disponíveis e válidos.
 
 | Opção | Retomada | Consequência |
 |---|---|---|
 | A · Reiniciar a etapa interrompida | Preservar etapas anteriores válidas e refazer o OCR inteiro. | Simplifica a recuperação, mas repete trabalho em documentos extensos. |
 | B · Usar pontos de retomada validados | Em etapas divisíveis, registrar unidades concluídas e as referências aos resultados persistidos. Reaproveitar somente as unidades válidas. | Pode reduzir o trabalho repetido, mas exige armazenamento, validação de dependências e limpeza de resultados parciais. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-153](../adr/ADR-153.md)
 
 **Opção B.** Para tarefas longas e divisíveis, definir pontos de retomada (checkpoints) por unidade ou lote. Antes de reutilizar um resultado, conferir a autorização atual, a versão da entrada, o perfil, as dependências e a integridade do resultado persistido. Se a validade de uma unidade for incerta, refazê-la junto com as dependentes. Se o impacto não puder ser delimitado, reiniciar a etapa afetada.
 
 Preservar o [instante de referência](../adr/ADR-083.md) quando aplicável, os limites acumulados e a [idempotência dos efeitos](../adr/ADR-148.md). Uma tentativa nova não deve repetir chamadas externas de [resultado incerto](../adr/ADR-149.md) sem verificação. Avaliar o custo de persistência e a granularidade por tipo de tarefa.
+
+## ARQ-09.11 — Quando confirmar o cancelamento de uma tarefa em execução?
+
+**Pendente de aprovação.** Um usuário solicita o cancelamento pelo [CancelJob](ARQ-03-grpc.md) enquanto o worker processa uma página. A tarefa ainda pode estar consumindo recursos quando o servidor recebe o pedido. O que o usuário deve ver nesse intervalo?
+
+| Opção | Momento da confirmação | Consequência |
+|---|---|---|
+| A · Cancelamento lógico imediato | Marcar a tarefa como cancelada assim que o servidor invalidar a reserva e impedir novas etapas e publicações. | Simplifica a apresentação, mas pode sugerir que toda atividade já parou enquanto a chamada em andamento termina. |
+| B · Pedido registrado e parada confirmada | Exibir “Cancelamento solicitado” até o worker confirmar a parada ou o servidor verificar a perda da reserva e impedir a continuação da execução. | Distingue o pedido da conclusão local, mas exige acompanhar a interrupção e tratar workers indisponíveis. |
+
+### Recomendação para validação
+
+**Opção B.** Registrar o pedido autorizado de forma idempotente. Enquanto a tarefa estiver em execução, apresentar o pedido como indicação de progresso, preservando os [estados da fila](ARQ-04-data.md). Impedir novas etapas, renovações da [reserva](../adr/ADR-152.md), retomadas automáticas e publicação tardia. Solicitar a interrupção da operação em curso quando possível. Se a tarefa ainda não tiver iniciado, permitir o cancelamento imediato.
+
+Resolver a disputa entre conclusão e cancelamento em transação curta. Se a conclusão já tiver sido confirmada, informar o estado concluído. Preservar efeitos anteriores e tratar separadamente [operações externas incertas](../adr/ADR-149.md) e a [conciliação de custos](../adr/ADR-062.md). A conclusão do cancelamento local não garante a interrupção de uma chamada já aceita por um provedor.
 
 ## Pauta proposta para as próximas decisões
 
