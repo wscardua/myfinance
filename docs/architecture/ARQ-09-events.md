@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 e ARQ-09.02 aprovadas · ARQ-09.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.03 aprovadas · ARQ-09.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -51,18 +51,33 @@ Se a origem não puder fornecer o evento, preservar a pendência e sinalizar a n
 
 ## ARQ-09.03 — Por quanto tempo manter eventos disponíveis para recuperação?
 
-**Pendente de aprovação.** Um consumidor precisa de cada alteração de um lançamento. Outro usa apenas o estado atual de um documento. Se ambos ficarem indisponíveis, o primeiro pode precisar de uma transição histórica específica, enquanto o segundo pode consultar a versão vigente autorizada.
+Um consumidor precisa de cada alteração de um lançamento. Outro usa apenas o estado atual de um documento. Se ambos ficarem indisponíveis, o primeiro pode precisar de uma transição histórica específica, enquanto o segundo pode consultar a versão vigente autorizada.
 
 | Opção | Retenção para recuperação após a entrega | Consequência |
 |---|---|---|
 | A · Prazo comum | Aplicar uma janela operacional uniforme aos eventos elegíveis. | Simplifica a limpeza e o monitoramento, mas pode guardar dados além do necessário ou deixar consumidores sem histórico suficiente. |
 | B · Prazo por categoria de evento | Considerar quais consumidores exigem cada transição, o tempo de recuperação necessário e a sensibilidade dos dados. | Permite adequar a retenção à finalidade, mas exige manter e revisar os critérios de cada categoria. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-146](../adr/ADR-146.md)
 
 **Opção B.** Definir a janela por categoria com base nas dependências dos consumidores. Preservar apenas os dados necessários à recuperação autorizada. Quando uma referência a uma versão histórica disponível for suficiente, evitar copiar o conteúdo do recurso. Se a janela expirar e a origem não puder fornecer uma transição obrigatória, aplicar a [revisão prevista no ADR-145](../adr/ADR-145.md).
 
-Distinguir a janela de recuperação após entrega das regras para entregas pendentes, controle de duplicatas, registros financeiros oficiais e auditoria. Nenhuma das opções autoriza descartar entregas pendentes pela simples expiração dessa janela. Respeitar as regras de privacidade e exclusão a detalhar na ARQ-10. Os prazos numéricos e o armazenamento dependem de especificação e avaliação de volume e custo.
+Distinguir a janela de recuperação após entrega das regras para entregas pendentes, controle de duplicatas, registros financeiros oficiais e auditoria. A expiração dessa janela não autoriza descartar entregas pendentes. Respeitar as regras de privacidade e exclusão a detalhar na ARQ-10. Os prazos numéricos e o armazenamento dependem de especificação e avaliação de volume e custo.
+
+## ARQ-09.04 — Como acompanhar as entregas de um evento a vários consumidores?
+
+**Pendente de aprovação.** Um evento de estorno interessa a dois consumidores. O primeiro atualiza um indicador e o segundo precisa avaliar um alerta. Se apenas o segundo falhar, como localizar a pendência e retomar o trabalho sem repetir o efeito já concluído?
+
+| Opção | Registro de progresso | Consequência |
+|---|---|---|
+| A · Posição por sequência e exceções | Cada consumidor registra até onde avançou em cada sequência e mantém as pendências à parte. | Pode reduzir o número de registros, mas exige reconstruir a situação de cada entrega a partir das posições, assinaturas e exceções. |
+| B · Registro por evento e consumidor | Registrar cada entrega prevista com seu estado, tentativas e resultado. | Facilita identificar o que falta e repetir somente a entrega afetada, mas o volume de registros cresce com o número de consumidores. |
+
+### Recomendação para validação
+
+**Opção B.** Manter uma identidade estável para cada combinação de evento e consumidor no escopo autorizado. Registrar as tentativas sem criar uma nova obrigação a cada reentrega. Preservar a [ordenação por recurso](../adr/ADR-144.md) e proteger as [pendências contra limpeza prematura](../adr/ADR-146.md). Uma falha no segundo consumidor mantém a entrega dele pendente sem reabrir a do primeiro.
+
+Reutilizar o PostgreSQL aprovado na [ARQ-04](ARQ-04-data.md). Avaliar volume de escrita e custo de armazenamento antes de definir a estrutura física. O registro de entrega por si só não impede efeitos duplicados se houver falha entre a execução e a confirmação. Aplicar a [REV-08](REVIEW.md), inclusive aos efeitos externos.
 
 ## Pauta proposta para as próximas decisões
 
