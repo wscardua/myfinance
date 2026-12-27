@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.17 aprovadas · ARQ-09.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.18 aprovadas · ARQ-09.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -276,18 +276,33 @@ Indicar as lacunas ao usuário autorizado. Não declarar a etapa completa enquan
 
 ## ARQ-09.18 — Como representar a espera por revisão humana?
 
-**Pendente de aprovação.** O OCR terminou o trabalho independente. Uma tabela ainda depende da confirmação de um campo pelo usuário. A [revisão por campo](../adr/ADR-123.md) já permite adiar essa decisão. Como manter a pendência visível e liberar o worker durante a espera?
+O OCR terminou o trabalho independente. Uma tabela ainda depende da confirmação de um campo pelo usuário. A [revisão por campo](../adr/ADR-123.md) já permite adiar essa decisão. Como manter a pendência visível e liberar o worker durante a espera?
 
 | Opção | Representação da espera | Consequência |
 |---|---|---|
 | A · Estado próprio na fila | Acrescentar um estado de espera por revisão humana aos [estados da fila](ARQ-04-data.md). | Facilita identificar a espera diretamente na fila, mas exige alterar o ciclo de vida das tarefas e os contratos que expõem esses estados. |
 | B · Pendência vinculada à tarefa | O domínio responsável mantém a revisão e a tarefa fica pendente, fora da seleção pelos workers, até a resolução. | Preserva os estados atuais, mas exige sincronizar a decisão humana com a liberação do trabalho dependente. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-161](../adr/ADR-161.md)
 
 **Opção B.** Mostrar “Aguardando revisão” no [progresso da tarefa](ARQ-03-grpc.md), sem manter reserva de execução nem consumir tentativas automáticas. Excluir o intervalo da [espera elegível para prioridade](../adr/ADR-156.md). Manter os limites originais da execução.
 
 Ao receber a decisão, conferir a autorização, a versão da fonte e a situação da tarefa. Só liberar uma vez as etapas cujas dependências tenham sido resolvidas. Uma revisão tardia não reabre uma tarefa cancelada ou expirada. Aplicar as regras de [cancelamento](../adr/ADR-154.md) e de [retomada validada](../adr/ADR-153.md).
+
+## ARQ-09.19 — Como liberar o trabalho após a revisão humana?
+
+**Pendente de aprovação.** O usuário confirma o valor de um campo e a decisão fica registrada. O processamento do evento é interrompido antes de liberar a etapa dependente. Como detectar uma tarefa que permanece em espera mesmo depois de resolvida a última pendência?
+
+| Opção | Mecanismo de liberação | Consequência |
+|---|---|---|
+| A · Evento e reentregas | Usar o evento de revisão resolvida, suas tentativas de entrega e a revisão operacional de falhas persistentes. | Evita consultas periódicas adicionais, mas uma divergência persistente pode depender de intervenção manual. |
+| B · Evento e conferência periódica | Usar o mesmo evento e conferir periodicamente, em lotes limitados, as tarefas que continuam aguardando revisão. | Permite detectar divergências mesmo após falhas de entrega, mas gera consultas adicionais e exige coordenar os dois caminhos. |
+
+### Recomendação para validação
+
+**Opção B.** Registrar a decisão e o evento de resolução na mesma transação pelo [Transactional Outbox](../adr/ADR-009.md). Usar o agendador e o worker existentes para conferir pendências por meio dos contratos públicos dos domínios, sem consultar conteúdo privado desnecessário. A conferência não consome tentativas de processamento da tarefa em espera.
+
+Tanto o evento quanto a conferência devem aplicar as [mesmas validações](../adr/ADR-161.md) e a [mesma proteção contra duplicidade](../adr/ADR-148.md). Se ambos coincidirem, liberar a etapa uma única vez. Manter a espera se a revisão tiver sido adiada ou se outra dependência obrigatória continuar aberta. Intervalos e tamanho dos lotes dependem de medições.
 
 ## Pauta proposta para as próximas decisões
 

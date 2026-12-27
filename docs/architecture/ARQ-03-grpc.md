@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -211,6 +211,8 @@ transferência direta de arquivos.
 - WatchJob.
 - [CancelJob](../adr/ADR-154.md) registra o pedido autorizado de forma idempotente. GetJob e WatchJob distinguem o pedido em andamento do cancelamento local confirmado.
 - RetryJob.
+
+GetJob e WatchJob indicam [“Aguardando revisão”](../adr/ADR-161.md) no progresso quando o trabalho restante depende de intervenção humana. A indicação preserva os estados da fila.
 
 Uma tarefa persistente já aceita deverá continuar mesmo se
 o cliente fechar o aplicativo.
