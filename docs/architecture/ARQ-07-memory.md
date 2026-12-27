@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.03 aprovadas · ARQ-07.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.04 aprovadas · ARQ-07.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -71,18 +71,35 @@ Por exemplo, se uma compra foi importada em duplicidade e depois corrigida, reav
 
 ## ARQ-07.04 — Por quanto tempo uma instrução temporária deve valer?
 
-**Pendente de aprovação.** Uma [escolha pontual](../adr/ADR-077.md) preserva a preferência permanente. A questão é se o usuário pode estender uma orientação de apresentação a vários pedidos na mesma conversa sem alterar o perfil.
+Uma [escolha pontual](../adr/ADR-077.md) preserva a preferência permanente. A questão é se o usuário pode estender uma orientação de apresentação a vários pedidos na mesma conversa sem alterar o perfil.
 
 | Opção | Duração | Consequência |
 |---|---|---|
 | A · Somente o pedido | Encerrar toda orientação temporária ao concluir o pedido. | Limita a influência sobre respostas seguintes, mas exige repetir a orientação em cada consulta. |
 | B · Pedido ou conversa por escolha explícita | Aplicar ao pedido por padrão. Estender à conversa atual apenas quando o usuário pedir. | Evita repetições. Exige indicar o escopo ativo, permitir revogação e separar conversas e workspaces. |
 
+### Decisão aprovada · [ADR-094](../adr/ADR-094.md)
+
+**Opção B.** Aplicar a orientação ao pedido por padrão. Se o usuário pedir “Nesta conversa, responda de forma resumida”, manter essa orientação de apresentação para os pedidos seguintes do mesmo usuário, conversa e workspace. Permitir consultar e remover a orientação. Uma exceção como “Explique esta resposta em detalhes” vale para o pedido atual. Em outra conversa ou workspace, voltar às preferências aplicáveis. Salvar uma preferência permanente exige escolha explícita.
+
+O alcance aprovado limita-se à apresentação. Cada pedido continua sujeito às permissões atuais, aos [guardrails](../adr/ADR-089.md) e à [validade das referências por pedido](../adr/ADR-068.md). A orientação não transfere escolhas de conta, cartão, autorização ou confirmação financeira entre pedidos. O encerramento técnico e a retenção das conversas permanecem para especificação.
+
+## ARQ-07.05 — Uma preferência pessoal de apresentação pode variar por workspace?
+
+**Pendente de aprovação.** A [ARQ-04](ARQ-04-data.md) atribui as preferências pessoais ao usuário. O [ADR-094](../adr/ADR-094.md) permite uma orientação temporária por conversa. A questão agora é se o usuário pode salvar uma exceção pessoal de apresentação para determinado workspace, válida em conversas futuras.
+
+| Opção | Preferência permanente | Consequência |
+|---|---|---|
+| A · Padrão pessoal único | Usar o mesmo formato em todos os espaços, com exceções temporárias por pedido ou conversa. | Simplifica a configuração. Pode exigir repetir a orientação em cada nova conversa de um espaço. |
+| B · Padrão pessoal com exceções por espaço | Permitir ao usuário salvar um formato próprio para cada workspace, mantendo o padrão geral para os demais. | Evita repetições. Exige indicar qual configuração está ativa e permitir remover a exceção. |
+
 ### Recomendação para validação
 
-**Opção B.** Se o usuário pedir “Nesta conversa, responda de forma resumida”, manter essa orientação de apresentação para os pedidos seguintes do mesmo usuário, conversa e workspace. Permitir consultar e remover a orientação. Uma exceção como “Explique esta resposta em detalhes” vale para o pedido atual. Em outra conversa ou workspace, voltar às preferências aplicáveis. Salvar uma preferência permanente exige escolha explícita.
+**Opção B.** Aplicar primeiro a instrução do pedido, depois a orientação da conversa, a preferência pessoal salva para o workspace e, por fim, o padrão pessoal geral. Ao salvar uma preferência, esclarecer o alcance quando houver ambiguidade. Remover a exceção local restaura o padrão geral sem afetar os outros membros.
 
-O alcance proposto limita-se à apresentação. Cada pedido continua sujeito às permissões atuais, aos [guardrails](../adr/ADR-089.md) e à [validade das referências por pedido](../adr/ADR-068.md). A orientação não transfere escolhas de conta, cartão, autorização ou confirmação financeira entre pedidos. O encerramento técnico e a retenção das conversas permanecem para especificação.
+Por exemplo, o usuário pode preferir resumos em geral e pedir “Neste espaço familiar, sempre mostre as despesas em tabela”. Nas próximas conversas desse espaço, apenas ele receberia o formato salvo. Uma instrução para usar texto corrido em uma resposta continuaria valendo só para aquele pedido.
+
+A proposta trata apenas de apresentação. Dados financeiros, padrões derivados, documentos e permissões permanecem sujeitos ao escopo autorizado de origem. A preferência local não concede acesso a recursos nem modifica o padrão dos demais usuários.
 
 ## Pauta proposta para as próximas decisões
 

@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -15,6 +15,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Análises extensas em segundo plano](../adr/ADR-082.md) após aceite, com acompanhamento, cancelamento, aviso de conclusão e consulta posterior dos resultados autorizados. Exibir o [instante de referência](../adr/ADR-083.md) e oferecer nova análise quando houver mudanças relevantes. A [atualização](../adr/ADR-084.md) reaproveita resultados intermediários verificáveis e refaz as etapas afetadas.
 - [Resumo das mudanças entre análises](../adr/ADR-085.md) com pendências novas, resolvidas e mantidas, valores comparáveis e evidências autorizadas.
 - [Conferência guiada de comprovantes e lançamentos](../adr/ADR-081.md) com consentimento para investigar e confirmação separada para corrigir.
+- [Orientações temporárias de apresentação](../adr/ADR-094.md) por pedido ou, mediante solicitação explícita, pela conversa atual. Permitir consultar e remover a orientação.
 - Recomendações personalizadas. A [escolha explícita no pedido atual](../adr/ADR-077.md) prevalece sobre uma preferência salva quando for clara, válida e autorizada.
 - Preparação de ações com [prévia versionada e confirmação explícita](../adr/ADR-046.md).
 - Respostas sobre documentos com [referências junto às informações relevantes](../adr/ADR-079.md) e indicação de evidências insuficientes. Apresentar [divergências entre fontes](../adr/ADR-080.md) e esclarecer o dado antes de preparar uma operação que dependa dele.
