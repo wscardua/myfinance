@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -34,6 +34,6 @@
 
 [Perfis documentais especializados](../ai/PROFILES.md)
 
-O [perfil genérico provisório](../adr/ADR-114.md) exige versionamento e rastreabilidade na transição para o perfil especializado. A [ARQ-08.02](../architecture/ARQ-08-documents.md) avalia os critérios para aceitar a classificação automática.
+O [perfil genérico provisório](../adr/ADR-114.md) exige versionamento e rastreabilidade na transição para o perfil especializado. Permitir configurar e versionar por tipo os [critérios de confiança, identificação, legibilidade e conflito](../adr/ADR-115.md). A [ARQ-08.03](../architecture/ARQ-08-documents.md) avalia o tratamento de arquivos com vários documentos.
 
 [Catálogo](INDEX.md)

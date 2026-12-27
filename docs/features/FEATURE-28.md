@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -64,6 +64,6 @@ Não tratar todos os documentos com uma única estratégia de RAG.
 
 [Perfis documentais especializados](../ai/PROFILES.md)
 
-A [busca textual provisória](../adr/ADR-114.md) sinaliza a classificação pendente e permite revisar o tipo. Pesquisa semântica, RAG e automações documentais aguardam a confirmação. A [ARQ-08.02](../architecture/ARQ-08-documents.md) avalia os critérios para aceitar a classificação automática.
+A [busca textual provisória](../adr/ADR-114.md) sinaliza a classificação pendente e permite revisar o tipo. Pesquisa semântica, RAG e automações documentais aguardam a confirmação. A [classificação automática](../adr/ADR-115.md) exige confiança, legibilidade, evidências suficientes e ausência de conflito relevante. A [ARQ-08.03](../architecture/ARQ-08-documents.md) avalia o tratamento de arquivos com vários documentos.
 
 [Catálogo](INDEX.md)

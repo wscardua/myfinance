@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 aprovada · ARQ-08.02 pendente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 e ARQ-08.02 aprovadas · ARQ-08.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -34,22 +34,35 @@ Após a confirmação, aplicar o perfil especializado vigente à versão correta
 
 ## ARQ-08.02 — Quando aceitar a classificação automática de um documento?
 
-**Pendente de aprovação.** Os [perfis por tipo](../ai/PROFILES.md) já permitem definir critérios de identificação e limites de confiança. Falta decidir como tratar uma classificação que supera o limite, mas apresenta sinais contraditórios. Por exemplo, um arquivo chamado “contrato.pdf” pode conter uma apólice e mencionar um contrato em várias páginas.
+Os [perfis por tipo](../ai/PROFILES.md) já permitem definir critérios de identificação e limites de confiança. Uma classificação pode superar o limite e ainda apresentar sinais contraditórios. Por exemplo, um arquivo chamado “contrato.pdf” pode conter uma apólice e mencionar um contrato em várias páginas.
 
 | Opção | Critério | Consequência |
 |---|---|---|
 | A · Limite por tipo | Aceitar o tipo mais bem classificado quando superar o limite do perfil e houver um único vencedor. | Simplifica a decisão, mas pode aceitar um resultado alto mesmo com evidências conflitantes. |
 | B · Limite e verificação de evidências | Exigir também sinais de identificação suficientes, conteúdo legível e ausência de conflito relevante com outro tipo plausível. | Reduz o risco de aplicar um perfil inadequado, mas exige calibrar os critérios e pode aumentar as revisões. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-115](../adr/ADR-115.md)
 
-**Opção B.** Avaliar apenas sinais disponíveis na inspeção autorizada, como títulos, estrutura e qualidade do texto. Tratar o nome do arquivo como pista auxiliar. Por exemplo, a presença de número de apólice, seguradora e vigência pode sustentar a classificação como apólice. Se a evidência for insuficiente ou houver conflito relevante, aplicar o [tratamento provisório](../adr/ADR-114.md) e permitir revisão.
+**Opção B.** Exigir o limite de confiança do tipo, evidências suficientes e legíveis e ausência de conflito relevante. Avaliar apenas sinais disponíveis na inspeção autorizada, como títulos, estrutura e qualidade do texto. Tratar o nome do arquivo como pista auxiliar. Por exemplo, a presença de número de apólice, seguradora e vigência pode sustentar a classificação como apólice. Se algum critério falhar ou não puder ser verificado, aplicar o [tratamento provisório](../adr/ADR-114.md) e permitir revisão.
 
 Versionar os critérios por tipo e registrar o motivo da decisão sem copiar conteúdo privado para a auditoria. Os limites numéricos e a definição de conflito relevante dependem de avaliação com documentos representativos.
 
+## ARQ-08.03 — Como tratar um PDF com vários documentos independentes?
+
+**Pendente de aprovação.** Uma digitalização pode reunir um contrato nas páginas 1 a 5, uma nota fiscal na página 6 e um comprovante na página 7. A [classificação por evidências](../adr/ADR-115.md) pode encontrar tipos conflitantes quando avalia o arquivo inteiro.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Separação manual | Manter o arquivo em revisão e permitir que o usuário indique os intervalos de páginas e seus tipos. | Simplifica a identificação dos limites, mas exige revisar todo o arquivo manualmente. |
+| B · Separação sugerida com revisão | Sugerir intervalos e tipos para o usuário autorizado conferir e corrigir antes de confirmar a divisão. | Poupa trabalho em digitalizações extensas, mas exige detectar limites e evitar separar anexos que pertencem ao mesmo documento. |
+
+### Recomendação para validação
+
+**Opção B.** Preservar o PDF original e vincular cada parte confirmada à versão e às páginas de origem. Permitir ajustar, unir ou rejeitar divisões. Até a confirmação, manter o [tratamento provisório](../adr/ADR-114.md). Depois, aplicar a cada parte o perfil correspondente ao tipo validado, sem ampliar as permissões do original. Preservar a numeração original nas [referências](../adr/ADR-079.md).
+
 ## Pauta proposta para as próximas decisões
 
-- Revisão da classificação e tratamento de arquivos com vários tipos documentais.
+- Revisão e correção da classificação de documentos.
 - Seleção, avaliação, ativação e reversão de perfis por tipo.
 - Extração, OCR, segmentação, preservação de tabelas, localização das fontes e qualidade das citações.
 - Recuperação híbrida, deduplicação, reindexação e validação de qualidade, latência e custo.
