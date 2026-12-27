@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**ARQ-09.01 a ARQ-09.30 aprovadas · encerramento pendente** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -471,4 +471,4 @@ Uma fila está em [alerta crítico](../adr/ADR-172.md) quando o painel deixa de 
 
 ## Revisão de encerramento
 
-A [revisão das 30 decisões](ARQ-09-review.md) aguarda validação do proprietário. As lacunas [L02 e L12](GAPS.md) permanecem abertas. A ARQ-10 e a implementação ainda não foram iniciadas.
+A [revisão das 30 decisões](ARQ-09-review.md) consolida os riscos e as verificações propostas. Em 27/12/2026, o proprietário aprovou o encerramento conceitual da ARQ-09 e autorizou a abertura da [ARQ-10](ARQ-10-security.md). As lacunas [L02 e L12](GAPS.md) permanecem abertas.

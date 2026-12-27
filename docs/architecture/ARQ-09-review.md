@@ -1,6 +1,6 @@
 # ARQ-09 — Revisão de encerramento
 
-**30 decisões aprovadas individualmente · encerramento pendente** · v1.0 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 30 decisões** · v1.1 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [ARQ-09](ARQ-09-events.md) mantém a fila persistente e o Transactional Outbox no PostgreSQL. Cada consumidor acompanha suas entregas e evita repetir efeitos na recuperação. O worker consolidado distribui capacidade entre filas, preservando as reservas para operações prioritárias. A administração acompanha separadamente a espera por uma vaga, os bloqueios e a disponibilidade dos indicadores.
 
@@ -50,10 +50,10 @@ A [ARQ-09](ARQ-09-events.md) mantém a fila persistente e o Transactional Outbox
 | 25 a 27 | Um lote administrativo pode repetir itens concluídos ou incluir recursos sem autorização atual. | Alterar permissões após a seleção e verificar a revalidação e o resultado de cada tarefa. |
 | 28 a 30 | O painel pode confundir bloqueio com saturação ou ausência de leitura com recuperação. | Combinar bloqueios, interromper a coleta durante um alerta crítico e retomá-la com a fila ainda em atraso. |
 
-## Limites e próxima validação
+## Limites e próximos passos
 
 Aplicam-se as [REV-01, REV-03, REV-04, REV-06 e REV-08](REVIEW.md). Workers revalidam acesso ao workspace e ao recurso. Os [MCPs administrativos e de usuário](../adr/ADR-086.md) permanecem separados. O motor financeiro realiza os cálculos e mudanças financeiras sugeridas pela IA exigem confirmação do usuário.
 
 As [lacunas L02 e L12](GAPS.md) seguem abertas para validação com a ARQ-12. Os testes acima ainda não foram executados. Limites de recursos, janelas de alerta e tolerâncias dependem de medições.
 
-**Proposta para o proprietário** — Aprovar o encerramento conceitual da ARQ-09 e autorizar a abertura da ARQ-10, sobre segurança e privacidade. A implementação continua condicionada à conclusão da arquitetura e da especificação.
+**Aprovação** — Em 27/12/2026, o proprietário aprovou o encerramento conceitual da ARQ-09 e autorizou a abertura da [ARQ-10](ARQ-10-security.md), sobre segurança e privacidade. A implementação continua condicionada à conclusão da arquitetura e da especificação.
