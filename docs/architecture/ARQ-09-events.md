@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.27 aprovadas · ARQ-09.28 pendente** · v1.27 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.28 aprovadas · ARQ-09.29 pendente** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -428,18 +428,33 @@ Revalidar cada item antes de iniciar a [nova execução vinculada](../adr/ADR-16
 
 ## ARQ-09.28 — Como distinguir espera por capacidade de outros bloqueios nas filas?
 
-**Pendente de aprovação.** O [painel administrativo](../features/FEATURE-31.md) mostra cem tarefas pendentes. Em um exemplo hipotético, oitenta aguardam revisão humana, quinze dependem de outras etapas e cinco já podem disputar uma vaga. Como identificar se a fila precisa de mais capacidade?
+O [painel administrativo](../features/FEATURE-31.md) mostra cem tarefas pendentes. Em um exemplo hipotético, oitenta aguardam revisão humana, quinze dependem de outras etapas e cinco já podem disputar uma vaga. Como identificar se a fila precisa de mais capacidade?
 
 | Opção | Indicadores | Consequência |
 |---|---|---|
 | A · Por estado da fila | Mostrar quantidades e tempo desde a criação por [estado persistido](ARQ-04-data.md). | Simplifica o relatório, mas pode confundir pendências de revisão com saturação dos workers. |
 | B · Por estado e motivo da espera | Preservar os totais por estado e separar tarefas aptas a disputar uma vaga das que aguardam outra condição. | Ajuda a localizar a causa da demora, mas exige manter os motivos atualizados e evitar contagens duplicadas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-171](../adr/ADR-171.md)
 
 **Opção B.** Mostrar por fila o total pendente, a quantidade elegível e o maior [tempo de espera elegível](../adr/ADR-156.md) entre as tarefas aptas. Distinguir agendamento futuro, intervalo entre tentativas, [pausa da integração](../adr/ADR-150.md), dependência e [revisão humana](../adr/ADR-161.md). Manter a idade total da tarefa disponível separadamente.
 
 Usar um motivo principal por tarefa para reconciliar os totais, preservando bloqueios adicionais no diagnóstico autorizado. Reutilizar os estados existentes e apresentar apenas dados operacionais permitidos. Avaliar o custo de atualização dos indicadores nos testes da [L02](GAPS.md).
+
+## ARQ-09.29 — Quando alertar a administração sobre espera prolongada nas filas?
+
+**Pendente de aprovação.** Após um lote de importações, a [espera elegível máxima](../adr/ADR-171.md) pode ultrapassar o limite por pouco tempo e voltar ao normal sem intervenção. Como distinguir esse pico de uma demora que exige atenção?
+
+| Opção | Gatilho por fila e classe | Consequência |
+|---|---|---|
+| A · Imediato | Alertar na primeira leitura acima do limite. | Resposta rápida, com risco de alertas frequentes por picos breves. |
+| B · Persistência com exceção crítica | Alertar se a espera permanecer acima do limite durante uma janela configurável ou atingir o patamar crítico em uma leitura. | Reduz avisos por oscilações, mas pode atrasar a identificação de uma demora moderada. |
+
+### Recomendação para validação
+
+**Opção B.** Agrupar avisos repetidos do mesmo episódio por fila e classe, sinalizar agravamento crítico imediatamente e comunicar a normalização. Usar apenas dados operacionais autorizados. O alerta orienta a investigação sem alterar automaticamente a capacidade.
+
+Calibrar limites e janelas nos testes da [L02](GAPS.md), considerando a latência das operações financeiras.
 
 ## Pauta proposta para as próximas decisões
 

@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**170 ADRs consolidados** · v1.161 · 27/12/2026 · [Índice](../INDEX.md)
+**171 ADRs consolidados** · v1.162 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.27. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questões ARQ-09.01 a ARQ-09.28. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -174,3 +174,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-08 e nas questõe
 - [ADR-168 — Fila administrativa de revisão para tarefas com tentativas esgotadas](ADR-168.md) · ARQ-09.25
 - [ADR-169 — Reprocessamento seletivo após revisão administrativa](ADR-169.md) · ARQ-09.26
 - [ADR-170 — Reprocessamento administrativo em lote com escopo explícito](ADR-170.md) · ARQ-09.27
+- [ADR-171 — Monitoramento das filas por estado e motivo da espera](ADR-171.md) · ARQ-09.28
