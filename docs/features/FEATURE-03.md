@@ -1,9 +1,10 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo preliminar** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Lançamentos manuais.
 - [Comparar edições concorrentes ao reconectar](../adr/ADR-261.md). Reaplicar somente alterações escolhidas pelo usuário em campos editáveis e revalidar a versão ao salvar.
+- [Em conflito no mesmo campo](../adr/ADR-262.md), mostrar o valor original como referência e permitir escolher entre o valor atual e a edição local. Manter o original apenas na memória da sessão.
 - Lançamentos previstos e realizados.
 - Categorias e subcategorias.
 - Fornecedores.

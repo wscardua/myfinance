@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.26 aprovadas · ARQ-11.27 pendente** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.27 aprovadas · ARQ-11.28 pendente** · v1.27 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -381,16 +381,29 @@ Em ambas as opções, aplicar o [controle de versão](../adr/ADR-044.md), impedi
 
 ## ARQ-11.27 — Como comparar alterações feitas no mesmo campo?
 
-**Pendente de aprovação.** João e Maria partiram de uma despesa editável de R$ 150,00. Maria salvou R$ 165,00 enquanto João alterou o valor localmente para R$ 180,00. Como mostrar o conflito durante a [revisão das edições](../adr/ADR-261.md)?
+João e Maria partiram de uma despesa editável de R$ 150,00. Maria salvou R$ 165,00 enquanto João alterou o valor localmente para R$ 180,00. Como mostrar o conflito durante a [revisão das edições](../adr/ADR-261.md)?
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Dois valores | Mostrar o valor atual de R$ 165,00 e a edição local de R$ 180,00. | Ocupa menos espaço, mas o usuário precisa lembrar o valor de partida. |
 | B · Três valores | Mostrar também os R$ 150,00 que estavam no formulário ao iniciar a edição. | Evidencia o que mudou de cada lado, mas exige manter o valor de partida protegido na memória da sessão. |
 
+### Decisão aprovada · [ADR-262](../adr/ADR-262.md)
+
+**Opção B.** Quando as duas partes alterarem o mesmo campo para valores diferentes, mostrar “Valor original”, “Valor atual” e “Sua edição”. Manter o original apenas na memória da sessão e usá-lo somente como referência. Permitir manter o valor atual ou reaplicar a edição local. Respeitar as [regras de descarte do formulário](../adr/ADR-260.md) e a autorização atual. Não somar diferenças nem sugerir uma média.
+
+## ARQ-11.28 — Como orientar a escolha quando vários campos estão em conflito?
+
+**Pendente de aprovação.** Duas pessoas alteraram tanto o valor quanto a categoria de uma despesa, com resultados diferentes. O usuário quer reaplicar parte da edição local. Como iniciar a [comparação](../adr/ADR-262.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Valor atual pré-selecionado | Começar com a versão do servidor marcada em cada conflito. O usuário indica o que deseja reaplicar. | Reduz cliques, mas uma alteração local pode ser descartada por distração. |
+| B · Escolha explícita por conflito | Iniciar sem seleção e exigir uma escolha em cada campo conflitante antes de salvar a revisão. | Evita decisões implícitas, mas exige mais ações quando há muitos conflitos. |
+
 ### Recomendação para validação
 
-**Opção B.** Exibir o valor de partida apenas como contexto nos campos alterados pelos dois lados. Permitir manter o valor atual ou reaplicar a edição local. Respeitar as [regras de descarte do formulário](../adr/ADR-260.md) e a autorização atual. Não somar diferenças nem sugerir uma média.
+**Opção B.** Indicar quantos conflitos ainda precisam de escolha. Aplicar essa exigência apenas aos campos em conflito. Preservar a opção de [aceitar toda a versão atual sem gravar](../adr/ADR-261.md). Validar o conjunto dos campos no servidor ao salvar.
 
 ## Pauta proposta
 
