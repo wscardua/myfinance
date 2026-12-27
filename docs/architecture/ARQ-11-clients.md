@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.44 aprovadas · ARQ-11.45 pendente** · v1.44 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.45 aprovadas · ARQ-11.46 pendente** · v1.45 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -625,16 +625,29 @@ O usuário deixou os saldos visíveis, fechou a janela e manteve o [desktop em s
 
 ## ARQ-11.45 — Como restaurar uma janela apenas minimizada?
 
-**Pendente de aprovação.** O usuário minimiza a janela para conferir uma planilha e volta ao MyFinance na mesma sessão. A janela permaneceu aberta, diferentemente da [reabertura pela bandeja após fechamento](../adr/ADR-279.md).
+O usuário minimiza a janela para conferir uma planilha e volta ao MyFinance na mesma sessão. A janela permaneceu aberta, diferentemente da [reabertura pela bandeja após fechamento](../adr/ADR-279.md).
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Preservar a escolha | Manter a visibilidade anterior ao restaurar a janela no mesmo workspace e sessão válida. | Facilita alternar entre aplicativos, mas pode revelar saldos se o usuário começou a compartilhar a tela. |
 | B · Ocultar ao restaurar | Restabelecer a privacidade antes de exibir ou anunciar os valores após cada minimização. | Reduz o risco de exposição, mas exige acionar “Mostrar valores” a cada retorno para consultar os montantes. |
 
+### Decisão aprovada · [ADR-280](../adr/ADR-280.md)
+
+**Opção B.** A cada restauração de uma janela minimizada, restabelecer a privacidade antes de exibir ou anunciar os valores. Alternar o foco entre janelas abertas sem minimizar preserva a escolha. Em ambos os casos, exigir nova autenticação se a sessão tiver expirado.
+
+## ARQ-11.46 — Como preparar os clientes para internacionalização na V1.0?
+
+**Pendente de aprovação.** A [L08](GAPS.md) trata de idioma e formatação regional. Para o desktop e o portal administrativo, as duas opções propõem lançar a interface em português brasileiro. Como organizar os textos e formatos?
+
+| Opção | Abordagem | Consequência |
+|---|---|---|
+| A · Formatos fixos na interface | Escrever textos e definir os formatos brasileiros diretamente nas telas. | Reduz o trabalho inicial, mas exige revisar cada tela para incluir novos idiomas ou alterar formatos. |
+| B · Textos e formatos centralizados | Usar um catálogo de mensagens em português brasileiro e funções compartilhadas para apresentar datas, números e moedas. | Facilita manter os clientes consistentes, mas exige organizar as mensagens e testar a formatação desde o início. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar a ocultação somente quando a janela realmente tiver sido minimizada e restaurada. Alternar o foco entre janelas abertas sem minimizar preserva a escolha. Em ambos os casos, exigir nova autenticação se a sessão tiver expirado.
+**Opção B.** Incluir mensagens de erro e rótulos acessíveis no catálogo. Separar idioma, formato regional e moeda da operação. A apresentação deve respeitar a precisão e a moeda de origem, sem conversão cambial ou alteração dos [valores históricos](../adr/ADR-037.md). A proposta prepara a inclusão futura de idiomas adicionais sem exigir traduções na V1.0.
 
 ## Pauta proposta
 

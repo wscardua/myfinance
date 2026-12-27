@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.94 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.95 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -31,6 +31,7 @@
 - [Continuar executando em segundo plano ao fechar a janela](../adr/ADR-278.md) somente por escolha local, independente das notificações. Encerrar por padrão e sempre que faltar controle acessível para abrir e encerrar o aplicativo.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [Reabrir a janela com a privacidade ativa](../adr/ADR-279.md) após fechá-la e manter o aplicativo em segundo plano. Se a sessão expirou, exigir nova autenticação antes de consultar dados.
+- [Restabelecer a privacidade ao restaurar a janela minimizada](../adr/ADR-280.md). Preservar a escolha ao alternar o foco sem minimizar e exigir nova autenticação se a sessão expirou.
 - [A cada troca de workspace](../adr/ADR-267.md), ocultar os valores antes de exibir ou anunciar o destino. Ao cancelar a troca, manter a visibilidade da origem.
 - [Mostrar valores neste formulário](../adr/ADR-268.md) sem alterar a ocultação global. Proteger também a leitura por tecnologias assistivas e encerrar a exibição local ao fechar o formulário.
 - [Ocultar descrições e observações de lançamentos](../adr/ADR-269.md) com a privacidade ativa em consultas e formulários. Revelar apenas o campo escolhido por clique ou teclado, independentemente dos valores. Encerrar a exibição ao sair da tela ou fechar o formulário.
