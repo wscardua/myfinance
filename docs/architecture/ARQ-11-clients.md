@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.27 aprovadas · ARQ-11.28 pendente** · v1.27 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.28 aprovadas · ARQ-11.29 pendente** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -394,16 +394,29 @@ João e Maria partiram de uma despesa editável de R$ 150,00. Maria salvou R$ 16
 
 ## ARQ-11.28 — Como orientar a escolha quando vários campos estão em conflito?
 
-**Pendente de aprovação.** Duas pessoas alteraram tanto o valor quanto a categoria de uma despesa, com resultados diferentes. O usuário quer reaplicar parte da edição local. Como iniciar a [comparação](../adr/ADR-262.md)?
+Duas pessoas alteraram tanto o valor quanto a categoria de uma despesa, com resultados diferentes. O usuário quer reaplicar parte da edição local. Como iniciar a [comparação](../adr/ADR-262.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Valor atual pré-selecionado | Começar com a versão do servidor marcada em cada conflito. O usuário indica o que deseja reaplicar. | Reduz cliques, mas uma alteração local pode ser descartada por distração. |
 | B · Escolha explícita por conflito | Iniciar sem seleção e exigir uma escolha em cada campo conflitante antes de salvar a revisão. | Evita decisões implícitas, mas exige mais ações quando há muitos conflitos. |
 
+### Decisão aprovada · [ADR-263](../adr/ADR-263.md)
+
+**Opção B.** Iniciar sem pré-seleção, mostrar o número de conflitos resolvidos em relação ao total e manter “Salvar alterações” desabilitado até que o usuário escolha uma opção em cada conflito. Aplicar essa exigência apenas aos campos em conflito. Preservar a opção de [aceitar toda a versão atual sem gravar](../adr/ADR-261.md). Validar o conjunto dos campos no servidor ao salvar.
+
+## ARQ-11.29 — Como tratar uma nova alteração durante a revisão de conflitos?
+
+**Pendente de aprovação.** João já escolheu como resolver os conflitos de valor e categoria. Antes de concluir, Maria muda novamente apenas a categoria. O servidor rejeita a versão desatualizada e o aplicativo [renova a comparação](../adr/ADR-261.md). Como tratar as escolhas anteriores?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Reiniciar todas as escolhas | Apresentar novamente todos os conflitos sem seleção. | Simplifica a revisão, mas exige repetir escolhas mesmo quando nada mudou naquele campo. |
+| B · Preservar escolhas ainda válidas | Manter somente as escolhas explícitas cujos valores, permissões e dependências permaneçam inalterados. Reabrir os conflitos novos ou afetados sem seleção. | Evita repetir trabalho, mas exige identificar quando uma alteração afeta outros campos. |
+
 ### Recomendação para validação
 
-**Opção B.** Indicar quantos conflitos ainda precisam de escolha. Aplicar essa exigência apenas aos campos em conflito. Preservar a opção de [aceitar toda a versão atual sem gravar](../adr/ADR-261.md). Validar o conjunto dos campos no servidor ao salvar.
+**Opção B.** Informar que a versão mudou, destacar as escolhas preservadas e atualizar o [progresso](../adr/ADR-263.md). Em caso de dúvida sobre uma dependência, pedir nova escolha nos campos afetados. Retirar da contagem os conflitos que deixaram de existir. Exigir nova ação para salvar e revalidar o conjunto no servidor.
 
 ## Pauta proposta
 

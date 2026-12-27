@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.77 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.78 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -38,6 +38,7 @@
 - [Se a conexão cair antes do envio](../adr/ADR-260.md), ocultar e bloquear o formulário, preservando os campos apenas na memória da sessão. Revalidar a mesma sessão, o espaço de origem, as permissões e os campos antes da revisão. Exigir “Salvar”. Descartar ao fechar o aplicativo, encerrar ou expirar a sessão ou perder a autorização.
 - [Se a versão mudou durante a queda](../adr/ADR-261.md), comparar as divergências autorizadas. Permitir aceitar a versão atual sem gravar ou reaplicar alterações escolhidas e salvar explicitamente. Renovar a comparação se a versão mudar outra vez.
 - [Em conflito no mesmo campo](../adr/ADR-262.md), mostrar o valor original como referência e permitir escolher entre o valor atual e a edição local. Manter o original apenas na memória da sessão.
+- [Exigir escolha explícita por campo conflitante](../adr/ADR-263.md), sem pré-seleção. Mostrar o progresso e bloquear o salvamento enquanto houver conflitos pendentes. Permitir manter toda a versão atual sem gravar.
 - [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
