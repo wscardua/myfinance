@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.19 aprovadas · ARQ-11.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.20 aprovadas · ARQ-11.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -288,16 +288,29 @@ A sessão expira por tempo enquanto o usuário aguarda a confirmação de uma de
 
 ## ARQ-11.20 — O que fazer com as referências quando o usuário encerra a sessão remotamente?
 
-**Pendente de aprovação.** Pelo celular, o usuário [encerra a sessão de um computador](../adr/ADR-193.md) que ficou em outro local. Em ambas as opções, o servidor bloqueia a sessão e [interrompe os fluxos](../adr/ADR-194.md). Se o computador estiver desconectado, a limpeza local depende de ele receber a confirmação do encerramento ou de a referência vencer.
+Pelo celular, o usuário [encerra a sessão de um computador](../adr/ADR-193.md) que ficou em outro local. Em ambas as opções, o servidor bloqueia a sessão e [interrompe os fluxos](../adr/ADR-194.md). Se o computador estiver desconectado, a limpeza local depende de ele receber a confirmação do encerramento ou de a referência vencer.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Preservar até o prazo original | Aplicar a regra de [expiração por tempo](../adr/ADR-254.md) e exigir nova autenticação e autorização para consultar. | Permite recuperar a operação exata, mas mantém o vínculo local após o encerramento deliberado. |
 | B · Apagar ao confirmar o encerramento | Remover no computador as referências vinculadas à sessão encerrada assim que o cliente receber a confirmação. | Reduz os dados mantidos no dispositivo, mas exige conferência manual dos lançamentos ao voltar. |
 
+### Decisão aprovada · [ADR-255](../adr/ADR-255.md)
+
+**Opção B.** Apagar apenas as referências da sessão encerrada assim que o desktop receber a confirmação do servidor, respeitando o vencimento original se ocorrer antes. Preservar outras sessões e contas. Uma falha de rede isolada não comprova encerramento remoto. Não cancelar nem reenviar a gravação.
+
+## ARQ-11.21 — O que fazer com as referências quando o usuário perde acesso a um workspace ou recurso?
+
+**Pendente de aprovação.** O usuário continua conectado, mas perde a permissão de consultar uma conta financeira enquanto aguarda o resultado de um salvamento. Em ambas as opções, o servidor bloqueia o acesso ao resultado conforme a [REV-04](REVIEW.md). O desktop interrompe as consultas afetadas e oculta os dados ao receber a confirmação da revogação.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Preservar até o prazo original | Manter a referência protegida e permitir consulta somente se o acesso for restabelecido e revalidado dentro do prazo. | Facilita a recuperação após uma revogação temporária, mas conserva um vínculo com o recurso restrito. |
+| B · Apagar apenas as referências afetadas | Remover as referências abrangidas pela revogação confirmada e preservar as demais. | Reduz os vínculos locais, mas exige conferência manual se o acesso voltar. |
+
 ### Recomendação para validação
 
-**Opção B.** Respeitar a escolha da sessão específica, preservando outras sessões e contas. Uma falha de rede isolada não comprova encerramento remoto. Não cancelar nem reenviar a gravação.
+**Opção B.** Se o usuário perder acesso ao workspace inteiro, remover as referências dele naquele espaço. Se perder acesso a um único recurso, limitar a limpeza às operações afetadas. Uma falha de conexão não comprova revogação. Preservar as gravações no servidor.
 
 ## Pauta proposta
 
