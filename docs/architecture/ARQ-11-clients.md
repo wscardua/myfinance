@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.05 aprovadas · ARQ-11.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.06 aprovadas · ARQ-11.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -93,16 +93,29 @@ Uma tela apresenta um saldo positivo e o botão “Registrar despesa”. Como di
 
 ## ARQ-11.06 — Como apresentar o fluxo de caixa realizado e projetado no dashboard?
 
-**Pendente de aprovação.** Uma pessoa quer saber como o saldo evoluiu até hoje e se haverá recursos para os próximos vencimentos. Como apresentar as duas informações no [dashboard](../features/FEATURE-01.md) sem confundir a projeção com o saldo efetivo?
+Uma pessoa quer saber como o saldo evoluiu até hoje e se haverá recursos para os próximos vencimentos. Como apresentar as duas informações no [dashboard](../features/FEATURE-01.md) sem confundir a projeção com o saldo efetivo?
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Gráficos separados | Mostrar o histórico realizado e a projeção em gráficos distintos, com a mesma moeda e escala. | Separa os períodos visualmente, mas exige comparar dois gráficos. |
 | B · Gráfico com duas séries | Usar linha contínua para o realizado e tracejada para a projeção, com marcador no instante de referência e rótulos explícitos. | Facilita acompanhar a trajetória do saldo, mas exige distinguir as séries mesmo sem cor. |
 
+### Decisão aprovada · [ADR-241](../adr/ADR-241.md)
+
+**Opção B.** Apresentar um gráfico com linha contínua para o realizado, tracejada para o projetado e marcador vertical no instante de referência. Identificar as séries na legenda. Mostrar data, valor, moeda e natureza do saldo na consulta de cada ponto e na tabela acessível. Usar a mesma moeda e escala. Manter os valores de cada série separados, sem somar previsões ao realizado. Preservar os cálculos dos domínios responsáveis conforme a [REV-03](REVIEW.md). Se a projeção estiver indisponível, exibir o histórico e informar a limitação.
+
+## ARQ-11.07 — Como comparar os cenários de projeção no dashboard?
+
+**Pendente de aprovação.** O [fluxo de caixa](../features/FEATURE-13.md) prevê cenários provável, otimista e pessimista. O usuário quer verificar se o saldo pode ficar negativo no cenário pessimista. Como consultar as alternativas sem sobrecarregar o [gráfico integrado](../adr/ADR-241.md)?
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Um cenário por vez | Exibir o provável por padrão e permitir substituí-lo pelo otimista ou pessimista. | Mantém o gráfico simples, mas exige alternar cenários para comparar uma mesma data. |
+| B · Comparação opcional | Exibir o provável por padrão e permitir acrescentar o otimista, o pessimista ou ambos. | Facilita comparar trajetórias, mas exige distinguir linhas próximas e valores coincidentes. |
+
 ### Recomendação para validação
 
-**Opção B.** Identificar o saldo efetivo e o projetado também na legenda, na consulta de cada ponto e na alternativa em tabela. Usar a mesma moeda e escala. Manter os valores de cada série separados, sem somar previsões ao realizado. Preservar os cálculos dos domínios responsáveis conforme a [REV-03](REVIEW.md). Se a projeção estiver indisponível, exibir o histórico e informar a limitação.
+**Opção B.** Manter uma única linha contínua para o realizado. Quando o usuário ativar a comparação, diferenciar as projeções por padrões de traço e rótulos. Mostrar os saldos dos cenários selecionados para a mesma data na consulta do gráfico e em colunas separadas na tabela. Preservar a mesma moeda e escala, sem somar cenários ou alterar o histórico.
 
 ## Pauta proposta
 

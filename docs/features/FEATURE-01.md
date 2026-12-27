@@ -1,6 +1,6 @@
 # FEATURE 01 — DASHBOARD FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Saldos por conta e instituição.
 - Saldo consolidado multimoedas.
@@ -11,7 +11,7 @@
 - Distribuição das despesas por categoria.
 - Acompanhamento dos orçamentos.
 - Acompanhamento das metas.
-- Projeção do fluxo de caixa.
+- [Gráfico integrado de fluxo de caixa](../adr/ADR-241.md) com linha contínua para o realizado, tracejada para o projetado e marcador vertical de referência. Identificar as séries na legenda, nos detalhes de cada ponto e na tabela acessível. Preservar o histórico se a projeção estiver indisponível.
 - Indicadores inteligentes.
 - [Cores por finalidade](../adr/ADR-240.md) nos dois temas. Distinguir saldos positivos e negativos também por sinais e rótulos. Usar azul nas ações principais e âmbar nos avisos.
 - Alertas.
