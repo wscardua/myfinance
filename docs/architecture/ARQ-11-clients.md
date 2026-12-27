@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.43 aprovadas · ARQ-11.44 pendente** · v1.43 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.44 aprovadas · ARQ-11.45 pendente** · v1.44 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -612,16 +612,29 @@ O usuário quer liberar espaço na tela e continuar recebendo [notificações na
 
 ## ARQ-11.44 — Como proteger os valores ao reabrir a janela pelo ícone do aplicativo?
 
-**Pendente de aprovação.** O usuário deixou os saldos visíveis, fechou a janela e manteve o [desktop em segundo plano](../adr/ADR-278.md). Durante uma reunião, escolhe “Abrir MyFinance”. A sessão continua válida. Como apresentar as consultas financeiras?
+O usuário deixou os saldos visíveis, fechou a janela e manteve o [desktop em segundo plano](../adr/ADR-278.md). Durante uma reunião, escolhe “Abrir MyFinance”. A sessão continua válida. Como apresentar as consultas financeiras?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Preservar a escolha | Manter a visibilidade anterior se a sessão e o workspace continuarem os mesmos. | Facilita retomar o trabalho, mas pode expor saldos em outro ambiente. |
 | B · Ocultar ao reabrir a janela | Restaurar a ocultação antes da primeira exibição ou anúncio acessível, mesmo com o processo ainda em execução. | Evita exposição acidental, mas exige acionar “Mostrar valores” para voltar a ver os montantes. |
 
+### Decisão aprovada · [ADR-279](../adr/ADR-279.md)
+
+**Opção B.** Ao reabrir pela bandeja ou barra de menus, ocultar os valores antes da primeira exibição ou anúncio acessível. Aplicar às consultas a mesma proteção da [abertura do aplicativo](../adr/ADR-266.md). Se a sessão tiver expirado, exigir autenticação antes de consultar dados. A questão abrange a reabertura após fechar a janela e manter o processo ativo. Restaurar uma janela apenas minimizada fica fora desta decisão.
+
+## ARQ-11.45 — Como restaurar uma janela apenas minimizada?
+
+**Pendente de aprovação.** O usuário minimiza a janela para conferir uma planilha e volta ao MyFinance na mesma sessão. A janela permaneceu aberta, diferentemente da [reabertura pela bandeja após fechamento](../adr/ADR-279.md).
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Preservar a escolha | Manter a visibilidade anterior ao restaurar a janela no mesmo workspace e sessão válida. | Facilita alternar entre aplicativos, mas pode revelar saldos se o usuário começou a compartilhar a tela. |
+| B · Ocultar ao restaurar | Restabelecer a privacidade antes de exibir ou anunciar os valores após cada minimização. | Reduz o risco de exposição, mas exige acionar “Mostrar valores” a cada retorno para consultar os montantes. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar às consultas a mesma proteção da [abertura do aplicativo](../adr/ADR-266.md). Se a sessão tiver expirado, exigir autenticação antes de consultar dados. A questão abrange a reabertura após fechar a janela e manter o processo ativo. Restaurar uma janela apenas minimizada fica fora desta decisão.
+**Opção B.** Aplicar a ocultação somente quando a janela realmente tiver sido minimizada e restaurada. Alternar o foco entre janelas abertas sem minimizar preserva a escolha. Em ambos os casos, exigir nova autenticação se a sessão tiver expirado.
 
 ## Pauta proposta
 

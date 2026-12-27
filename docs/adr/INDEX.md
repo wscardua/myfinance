@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**278 ADRs consolidados** · v1.270 · 27/12/2026 · [Índice](../INDEX.md)
+**279 ADRs consolidados** · v1.271 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -282,3 +282,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-276 — Privacidade dos alertas financeiros dentro do desktop](ADR-276.md) · ARQ-11.41
 - [ADR-277 — Notificações financeiras nativas opcionais no desktop](ADR-277.md) · ARQ-11.42
 - [ADR-278 — Execução opcional em segundo plano ao fechar a janela](ADR-278.md) · ARQ-11.43
+- [ADR-279 — Privacidade ao reabrir a janela pela bandeja ou barra de menus](ADR-279.md) · ARQ-11.44
