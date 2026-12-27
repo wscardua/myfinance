@@ -1,6 +1,6 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -15,5 +15,6 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Recomendações priorizadas.
 - Configuração de frequência e canais.
 - Feedback sobre relevância.
+- Após a reativação do workspace, [retomar alertas agendados mediante confirmação](../adr/ADR-213.md), sem enviar alertas acumulados automaticamente. Revalidar permissões e destinatários antes do envio.
 
 [Catálogo](INDEX.md)

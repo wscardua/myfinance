@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.39 aprovadas · ARQ-10.40 pendente** · v1.39 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.40 aprovadas · ARQ-10.41 pendente** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -597,16 +597,29 @@ A delegação não concede exclusão definitiva nem acesso a recursos privados. 
 
 ## ARQ-10.40 — Como retomar as automações após reativar um workspace?
 
-**Pendente de aprovação.** Uma família reativa o espaço após três meses. Havia lembretes semanais e envio mensal de relatórios. Quem reativou o espaço pode não ter permissão para administrar esses envios. O que acontece com as próximas execuções?
+Uma família reativa o espaço após três meses. Havia lembretes semanais e envio mensal de relatórios. Quem reativou o espaço pode não ter permissão para administrar esses envios. O que acontece com as próximas execuções?
 
 | Opção | Retomada | Consequência |
 |---|---|---|
 | A · Automática | Retomar os próximos agendamentos elegíveis após revalidar as permissões. | Evita esquecer lembretes, mas pode reiniciar envios que a família já não deseja. |
 | B · Após revisão | Manter as automações suspensas até que alguém autorizado a gerenciá-las confirme quais retomar. | Evita envios inesperados, mas lembretes podem ficar pausados por esquecimento. |
 
+### Decisão aprovada · [ADR-213](../adr/ADR-213.md)
+
+**Opção B.** Mostrar um aviso de pendências a quem puder gerenciar as automações afetadas. Manter as automações suspensas até confirmação individual ou em lote. Verificar no servidor a autorização para cada automação e recurso. Retomar a partir do próximo horário previsto, sem disparar automaticamente execuções perdidas durante a pausa. Os [workers](ARQ-09-events.md) devem revalidar permissões e destinatários antes de executar. Reativar o espaço não concede permissão para administrar automações.
+
+## ARQ-10.41 — Quem pode excluir definitivamente um workspace compartilhado?
+
+**Pendente de aprovação.** Um membro autorizado a desativar o espaço familiar quer encerrá-lo de vez. O [ADR-212](../adr/ADR-212.md) limita essa delegação às ações reversíveis. Devemos oferecer uma permissão separada de exclusão?
+
+| Opção | Quem pode excluir | Consequência |
+|---|---|---|
+| A · Somente o proprietário | Reservar o pedido e a confirmação ao proprietário atual. | Limita quem pode causar perda definitiva, mas exige a presença do proprietário. |
+| B · Delegação específica | Permitir ao proprietário conceder separadamente a um membro elegível a autoridade para pedir e confirmar a exclusão. | Permite concluir o encerramento na ausência do proprietário, mas um delegado pode excluir o espaço de todos. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar um aviso de pendências a quem puder gerenciar as automações afetadas. Permitir confirmar várias de uma vez, respeitando o acesso a cada recurso. Retomar a partir do próximo horário previsto, sem disparar automaticamente execuções perdidas durante a pausa. Os [workers](ARQ-09-events.md) devem revalidar permissões e destinatários antes de executar. Reativar o espaço não concede permissão para administrar automações.
+**Opção A.** Na V1.0, revalidar a titularidade no servidor ao solicitar e confirmar a exclusão, inclusive com o espaço inativo. Mostrar o impacto conforme o [ADR-211](../adr/ADR-211.md) e registrar a ação em auditoria. A função administrativa da plataforma não concede essa autoridade.
 
 ## Pauta proposta
 
