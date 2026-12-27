@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 e ARQ-11.02 aprovadas · ARQ-11.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.03 aprovadas · ARQ-11.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -52,18 +52,31 @@ A escolha não define a identidade visual final, bibliotecas de gráficos, geren
 
 ## ARQ-11.03 — Quais temas oferecer no desktop e no portal administrativo na V1.0?
 
-**Pendente de aprovação.** Uma pessoa usa o desktop à noite e prefere uma interface escura. Outra quer manter o portal administrativo claro mesmo quando o sistema operacional muda de aparência. Como atender essas preferências?
+Uma pessoa usa o desktop à noite e prefere uma interface escura. Outra quer manter o portal administrativo claro mesmo quando o sistema operacional muda de aparência. Como atender essas preferências?
 
 | Opção | Experiência | Consequência |
 |---|---|---|
 | A · Tema claro | Oferecer apenas o tema claro na V1.0. | Reduz o esforço inicial de validação, mas limita a escolha do usuário. |
 | B · Claro, escuro ou sistema | Seguir o sistema operacional por padrão e permitir escolher claro ou escuro em cada aplicativo. | Atende preferências distintas, mas exige validar os componentes nos dois temas e durante a troca. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-238](../adr/ADR-238.md)
 
-**Opção B.** Usar as variáveis compartilhadas do [ADR-237](../adr/ADR-237.md). No modo sistema, acompanhar as mudanças do sistema operacional. Preservar o tema escolhido manualmente até que o usuário altere a preferência. Conferir contraste, foco e leitura de tabelas e gráficos em ambos os temas. Distinguir valores positivos e negativos também por sinais ou rótulos.
+**Opção B.** Oferecer Claro, Escuro e Sistema em cada aplicativo na V1.0, com Sistema como padrão. Usar as variáveis compartilhadas do [ADR-237](../adr/ADR-237.md). No modo sistema, acompanhar as mudanças do sistema operacional. Preservar o tema escolhido manualmente até que o usuário altere a preferência. Conferir contraste, foco e leitura de tabelas e gráficos em ambos os temas. Distinguir valores positivos e negativos também por sinais ou rótulos.
 
 A paleta final e a sincronização de preferências entre dispositivos ficam para decisões próprias.
+
+## ARQ-11.04 — Como manter a preferência de aparência entre dispositivos?
+
+**Pendente de aprovação.** Uma pessoa escolheu Escuro no desktop do notebook e Claro no portal administrativo. Ao abrir o aplicativo desktop em outro computador, qual preferência deve encontrar?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Preferência local | Salvar a escolha por usuário e aplicativo em cada instalação ou navegador. | Permite escolhas diferentes em cada dispositivo, mas exige repetir a configuração em novos dispositivos. |
+| B · Preferência sincronizada | Salvar a escolha por usuário e aplicativo no servidor e recuperá-la após autenticação. | Mantém a escolha em novos dispositivos, mas uma alteração manual também vale para os demais dispositivos daquele aplicativo. |
+
+### Recomendação para validação
+
+**Opção B.** Sincronizar apenas o modo escolhido no [ADR-238](../adr/ADR-238.md). Em Sistema, cada dispositivo segue sua própria aparência. Manter as escolhas do desktop e do portal separadas e preservar a preferência ao trocar de workspace. Sem preferência salva, usar Sistema. Ao trocar de conta, impedir que o novo usuário herde a escolha anterior.
 
 ## Pauta proposta
 
