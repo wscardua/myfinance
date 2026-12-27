@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.04 aprovadas · ARQ-09.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.05 aprovadas · ARQ-09.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -81,18 +81,33 @@ Reutilizar o PostgreSQL aprovado na [ARQ-04](ARQ-04-data.md). Avaliar volume de 
 
 ## ARQ-09.05 — Como confirmar um efeito local sem duplicá-lo após uma falha?
 
-**Pendente de aprovação.** Um consumidor incrementa um contador de documentos indexados no PostgreSQL. O worker para após gravar o incremento e antes de marcar a [entrega](../adr/ADR-147.md) como concluída. Na retomada, como impedir que o mesmo evento incremente o contador novamente?
+Um consumidor incrementa um contador de documentos indexados no PostgreSQL. O worker para após gravar o incremento e antes de marcar a [entrega](../adr/ADR-147.md) como concluída. Na retomada, como impedir que o mesmo evento incremente o contador novamente?
 
 | Opção | Confirmação de efeitos locais | Consequência |
 |---|---|---|
 | A · Confirmação separada | Gravar o efeito com uma chave única de idempotência na primeira transação. Confirmar a entrega em outra transação, consultando essa chave na retomada. | Permite separar as gravações, mas exige reconciliar entregas pendentes com efeitos já aplicados. |
 | B · Confirmação na mesma transação | Quando o efeito e a entrega puderem compartilhar uma transação curta, validar a entrega, aplicar o efeito e registrar a conclusão juntos. | Evita a divergência entre as duas gravações, mas exige coordenar o acesso concorrente e limitar o tempo de bloqueio. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-148](../adr/ADR-148.md)
 
 **Opção B.** Para efeitos locais compatíveis com a mesma transação PostgreSQL, verificar a autorização, a [ordem exigida](../adr/ADR-144.md) e a identidade da entrega. Garantir que apenas uma tentativa possa aplicar o efeito. Se a transação falhar, desfazer ambas as gravações. Se a confirmação da transação se perder, consultar o estado persistido antes de repetir o trabalho.
 
 Respeitar os contratos públicos dos domínios e as transações curtas da [ARQ-04](ARQ-04-data.md). Manter operações demoradas e chamadas externas fora da transação. O envio a provedores externos requer tratamento próprio conforme a [REV-08](REVIEW.md).
+
+## ARQ-09.06 — Como tratar um resultado incerto em chamadas externas?
+
+**Pendente de aprovação.** Um worker solicita o envio de uma notificação. A conexão cai antes de receber a resposta. O provedor pode ter aceitado a solicitação. A [transação local](../adr/ADR-148.md) não permite concluir se houve aceite externo. Reenviar sem verificar pode duplicar a notificação.
+
+| Opção | Tratamento da incerteza | Consequência |
+|---|---|---|
+| A · Revisão manual | Suspender o reenvio e encaminhar todo resultado incerto para revisão autorizada. | Simplifica a integração, mas pode atrasar notificações e gerar trabalho manual mesmo quando há confirmação disponível. |
+| B · Verificação conforme o provedor | Consultar o resultado quando possível e permitir nova tentativa apenas com evidência de que a operação não foi aceita ou com garantia válida de idempotência. | Pode resolver casos automaticamente, mas exige conhecer as garantias e os limites de cada integração. |
+
+### Recomendação para validação
+
+**Opção B.** Registrar a identidade da operação antes da chamada e preservar a mesma intenção nas tentativas. Se o provedor confirmar o aceite, registrar esse resultado sem reenviar. Distinguir o aceite pelo provedor da entrega ao destinatário. Uma consulta sem resultado pode ser inconclusiva.
+
+Quando a repetição depender de idempotência, reutilizar a mesma chave e os mesmos parâmetros dentro do escopo e do prazo garantidos pelo provedor. Revalidar as permissões e limitar tentativas. Se persistir a dúvida e não houver garantia válida, suspender o reenvio e encaminhar para revisão autorizada. Aplicar a [REV-08](REVIEW.md) e manter as chamadas fora de transações do banco. As garantias de cada integração dependem de verificação na especificação.
 
 ## Pauta proposta para as próximas decisões
 
