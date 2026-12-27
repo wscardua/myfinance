@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -271,6 +271,8 @@ financeiras estruturadas.
 Evitar logs indiscriminados de conteúdos financeiros sensíveis.
 
 ## 9.6. Armazenamento documental
+
+O [ADR-131](../adr/ADR-131.md) permite que versões lógicas de cadastros independentes apontem para o mesmo original imutável no S3 dentro de um workspace, mediante identidade binária e políticas compatíveis. Preservar os derivados por cadastro e verificar referências e retenção antes de excluir o objeto.
 
 **Amazon S3**
 

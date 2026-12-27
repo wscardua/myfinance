@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.17 aprovadas · ARQ-08.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.18 aprovadas · ARQ-08.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -252,22 +252,35 @@ Um usuário envia o mesmo PDF duas vezes, com nomes diferentes. A [FEATURE 28](.
 
 ### Decisão aprovada · [ADR-130](../adr/ADR-130.md)
 
-**Opção B.** Confirmar a identidade binária do arquivo completo e permitir abrir o existente, cancelar ou criar uma cópia independente mediante confirmação explícita. Nome igual ou texto parecido não comprova identidade. Só indicar coincidências que o usuário possa consultar no workspace atual. Se não houver correspondência autorizada, seguir o envio normal sem revelar a existência de cópias privadas. Revalidar as permissões antes de abrir o original. Um cadastro independente terá metadados, categorias, tags, permissões, vínculos e histórico próprios. A estratégia física de armazenamento permanece em aberto.
+**Opção B.** Confirmar a identidade binária do arquivo completo e permitir abrir o existente, cancelar ou criar uma cópia independente mediante confirmação explícita. Nome igual ou texto parecido não comprova identidade. Só indicar coincidências que o usuário possa consultar no workspace atual. Se não houver correspondência autorizada, seguir o envio normal sem revelar a existência de cópias privadas. Revalidar as permissões antes de abrir o original. Um cadastro independente terá metadados, categorias, tags, permissões, vínculos e histórico próprios. O [ADR-131](../adr/ADR-131.md) detalha o armazenamento físico das cópias.
 
 ## ARQ-08.18 — Como armazenar cópias independentes de arquivos idênticos?
 
-**Pendente de aprovação.** O [ADR-130](../adr/ADR-130.md) permite cadastros independentes. A [ARQ-04](ARQ-04-data.md) prevê originais no Amazon S3 e metadados e permissões no PostgreSQL. A questão é se dois cadastros podem apontar para o mesmo conteúdo físico.
+O [ADR-130](../adr/ADR-130.md) permite cadastros independentes. A [ARQ-04](ARQ-04-data.md) prevê originais no Amazon S3 e metadados e permissões no PostgreSQL. A questão é se dois cadastros podem apontar para o mesmo conteúdo físico.
 
 | Opção | Armazenamento | Consequência |
 |---|---|---|
 | A · Objetos separados | Gravar um objeto próprio para cada cópia. | Simplifica a exclusão e o controle de versões, mas repete o armazenamento de arquivos idênticos. |
 | B · Reutilização restrita ao workspace | Permitir que versões independentes apontem para o mesmo objeto imutável quando o conteúdo e as políticas de armazenamento forem compatíveis. | Pode reduzir o volume armazenado, mas exige controlar referências, retenção e exclusões concorrentes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-131](../adr/ADR-131.md)
 
-**Opção B.** Limitar a reutilização ao arquivo original dentro do mesmo workspace. Manter permissões, versões lógicas, histórico e resultados de processamento separados por cadastro. Autorizar cada leitura pelo cadastro solicitado. Usar objetos distintos quando houver incompatibilidade de políticas ou dúvida sobre a identidade do conteúdo.
+**Opção B.** Permitir que versões de cadastros independentes apontem para o mesmo objeto original imutável no S3 apenas no mesmo workspace, com identidade binária comprovada e políticas de armazenamento e retenção compatíveis. Manter permissões, versões lógicas, histórico e resultados de processamento separados por cadastro. Autorizar cada leitura pelo cadastro solicitado. Usar objetos distintos quando houver incompatibilidade de políticas ou dúvida sobre a identidade do conteúdo.
 
 Substituir uma cópia deve preservar o conteúdo das demais. Ao excluir um cadastro, retirar seu acesso e seus derivados conforme a política aplicável. Remover o objeto físico somente após verificar que nenhuma versão ainda depende dele e que a retenção permite o descarte. Verificar a consistência entre S3 e PostgreSQL e respeitar a [L14](GAPS.md). A economia efetiva depende do volume de duplicatas e do custo de gestão das referências.
+
+## ARQ-08.19 — Como identificar uma possível nova versão de um documento?
+
+**Pendente de aprovação.** Um usuário envia um contrato revisado com o mesmo número e uma cláusula alterada. O conteúdo binário é diferente, portanto o [aviso de arquivo idêntico](../adr/ADR-130.md) não se aplica. Um aditivo também pode citar esse número e exigir [vínculo próprio](../adr/ADR-128.md).
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Seleção manual | O usuário localiza o cadastro e escolhe incluir uma nova versão. | Evita sugestões incorretas, mas pode dispersar revisões em cadastros distintos. |
+| B · Sugestão com confirmação | Comparar identificadores, tipo, partes e conteúdo autorizado. Mostrar por que o arquivo pode ser uma revisão e permitir escolher entre nova versão e documento independente. | Facilita manter o histórico, mas exige distinguir revisões de documentos semelhantes ou complementares. |
+
+### Recomendação para validação
+
+**Opção B.** Sugerir apenas cadastros do mesmo workspace que o usuário possa consultar e atualizar. Exigir confirmação antes de acrescentar uma versão, preservar o histórico e permitir cancelar. Quando houver indícios de aditivo, oferecer o fluxo de vínculo entre documentos distintos. Nome ou semelhança textual isolados não justificam substituir o conteúdo. Uma nova versão com conteúdo diferente sempre terá seu próprio original em relação à versão anterior.
 
 ## Pauta proposta para as próximas decisões
 

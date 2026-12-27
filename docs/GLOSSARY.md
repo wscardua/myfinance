@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.70 · 27/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.71 · 27/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -120,6 +120,6 @@
 | [OCR seletivo por página](adr/ADR-122.md) | Reconhecimento óptico de caracteres aplicado conforme a legibilidade e a cobertura do texto extraído de cada página. |
 | [Data de efeito declarada](adr/ADR-129.md) | Data indicada no documento para o início dos efeitos de uma alteração. Pode diferir da data de assinatura. |
 | [Vínculo entre contrato e aditivo](adr/ADR-128.md) | Relação confirmada entre arquivos distintos do mesmo workspace. A vigência de cada informação depende do conteúdo e do período aplicável. |
-| [Cópia documental independente](adr/ADR-130.md) | Novo cadastro confirmado para um arquivo idêntico, com metadados, vínculos, permissões e histórico próprios. |
+| [Cópia documental independente](adr/ADR-130.md) | Novo cadastro confirmado para um arquivo idêntico, com metadados, vínculos, permissões e histórico próprios. Pode [compartilhar o original físico](adr/ADR-131.md) no mesmo workspace. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |
 | ADR | Registro de uma decisão arquitetural, das alternativas e das consequências. |
