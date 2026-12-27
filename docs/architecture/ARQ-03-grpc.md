@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -28,7 +28,7 @@ gRPC tradicional sobre HTTP/2, protegido por TLS em produção.
 - React.
 - TypeScript.
 - Vite.
-- Tailwind e shadcn/ui como candidatos.
+- Tailwind CSS e shadcn/ui, inicialmente candidatos e aprovados na [ARQ-11.02](../adr/ADR-237.md) para a biblioteca compartilhada com o portal administrativo.
 - Zustand e TanStack Query como candidatos.
 - Recharts como candidato.
 

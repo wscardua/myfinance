@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 aprovada · ARQ-11.02 pendente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 e ARQ-11.02 aprovadas · ARQ-11.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -14,7 +14,7 @@ A [ARQ-01](ARQ-01-solution.md) prevê clientes leves conectados ao servidor, com
 | Portal administrativo | V1.0 | React Web e gRPC-Web por camada de compatibilidade ou proxy. Considerar as limitações de streaming do navegador. |
 | Aplicativo móvel | Futuro | Flutter e Dart são candidatos prioritários. A escolha continua pendente. |
 
-Tailwind, shadcn/ui, Zustand, TanStack Query e Recharts continuam como candidatos. A primeira questão trata apenas do compartilhamento de componentes.
+A [ARQ-11.02](../adr/ADR-237.md) confirmou Tailwind CSS e shadcn/ui. Zustand, TanStack Query e Recharts continuam como candidatos.
 
 Aplicar as [REV-03 a REV-05](REVIEW.md). O servidor revalida permissões por workspace, recurso e ação. O motor financeiro preserva a precisão decimal e os valores liquidados. A interface distingue previsões e simulações de movimentações efetivas. Mudanças financeiras sugeridas pela IA exigem [prévia e confirmação](../adr/ADR-046.md). Preservar as funções determinísticas quando faltar IA externa.
 
@@ -37,18 +37,33 @@ No exemplo, o mesmo indicador exibe “Em atendimento” nos dois clientes. O de
 
 ## ARQ-11.02 — Qual base visual usar na biblioteca compartilhada?
 
-**Pendente de aprovação.** Um diálogo de confirmação deve ter comportamento consistente no desktop e no portal, incluindo foco inicial, navegação por teclado e retorno do foco ao fechar. Como construir os componentes aprovados no [ADR-236](../adr/ADR-236.md)?
+Um diálogo de confirmação deve ter comportamento consistente no desktop e no portal, incluindo foco inicial, navegação por teclado e retorno do foco ao fechar. Como construir os componentes aprovados no [ADR-236](../adr/ADR-236.md)?
 
 | Opção | Base visual | Consequência |
 |---|---|---|
 | A · React e CSS Modules | Implementar os componentes internamente e aplicar estilos locais com variáveis CSS compartilhadas. | Maior liberdade de implementação, mas exige construir e manter os comportamentos dos componentes interativos. |
 | B · Tailwind CSS e shadcn/ui | Incorporar seletivamente componentes à biblioteca interna e adaptá-los aos padrões visuais do MyFinance. | Permite partir de uma base comum, mas exige revisar dependências, atualizações e adaptações locais. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-237](../adr/ADR-237.md)
 
-**Opção B.** Centralizar cores, tipografia, espaçamentos e estados visuais em variáveis compartilhadas. Manter uma única versão interna de cada componente nos dois aplicativos. Começar com botão, campo, diálogo e indicador de andamento. Verificar contraste, teclado, leitura assistiva e foco nos dois ambientes antes de ampliar a biblioteca.
+**Opção B.** Adotar Tailwind CSS e incorporar seletivamente componentes do shadcn/ui à biblioteca React interna. Centralizar cores, tipografia, espaçamentos, dimensões e estados visuais em variáveis compartilhadas. Manter uma única versão interna de cada componente nos dois aplicativos. Começar com botão, campo, diálogo e indicador de andamento. Verificar contraste, teclado, leitura assistiva e foco nos dois ambientes antes de ampliar a biblioteca.
 
 A escolha não define a identidade visual final, bibliotecas de gráficos, gerenciamento de estado ou a tecnologia do aplicativo móvel.
+
+## ARQ-11.03 — Quais temas oferecer no desktop e no portal administrativo na V1.0?
+
+**Pendente de aprovação.** Uma pessoa usa o desktop à noite e prefere uma interface escura. Outra quer manter o portal administrativo claro mesmo quando o sistema operacional muda de aparência. Como atender essas preferências?
+
+| Opção | Experiência | Consequência |
+|---|---|---|
+| A · Tema claro | Oferecer apenas o tema claro na V1.0. | Reduz o esforço inicial de validação, mas limita a escolha do usuário. |
+| B · Claro, escuro ou sistema | Seguir o sistema operacional por padrão e permitir escolher claro ou escuro em cada aplicativo. | Atende preferências distintas, mas exige validar os componentes nos dois temas e durante a troca. |
+
+### Recomendação para validação
+
+**Opção B.** Usar as variáveis compartilhadas do [ADR-237](../adr/ADR-237.md). No modo sistema, acompanhar as mudanças do sistema operacional. Preservar o tema escolhido manualmente até que o usuário altere a preferência. Conferir contraste, foco e leitura de tabelas e gráficos em ambos os temas. Distinguir valores positivos e negativos também por sinais ou rótulos.
+
+A paleta final e a sincronização de preferências entre dispositivos ficam para decisões próprias.
 
 ## Pauta proposta
 
