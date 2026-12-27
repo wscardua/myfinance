@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -153,7 +153,9 @@ Quando a classificação for incerta, permitir revisão humana e aplicar o trata
 
 ## 10.4. Versionamento
 
-Na [correção do tipo documental](../adr/ADR-117.md), verificar a compatibilidade por etapa e reprocessar integralmente o escopo autorizado se o impacto for indeterminado. A [ARQ-08.05](../architecture/ARQ-08-documents.md) avalia a aplicação de novas versões de perfil ao acervo existente.
+Na [correção do tipo documental](../adr/ADR-117.md), verificar a compatibilidade por etapa e reprocessar integralmente o escopo autorizado se o impacto for indeterminado.
+
+A ativação vale para novos processamentos. Para o acervo existente, o [plano de atualização por impacto](../adr/ADR-118.md) identifica etapas afetadas e propõe lotes para execução gradual após aprovação administrativa explícita. A [ARQ-08.06](../architecture/ARQ-08-documents.md) avalia o uso de um lote piloto para atualizações de grande impacto.
 
 **O administrador poderá**
 

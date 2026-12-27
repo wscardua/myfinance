@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.04 aprovadas · ARQ-08.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.05 aprovadas · ARQ-08.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -77,18 +77,33 @@ Quando não for possível delimitar o impacto, reprocessar integralmente o escop
 
 ## ARQ-08.05 — Como aplicar uma nova versão de perfil aos documentos existentes?
 
-**Pendente de aprovação.** A [administração de perfis](../ai/PROFILES.md) permite ativar versões e reindexar lotes. Se a segmentação de contratos mudar, como identificar e atualizar os contratos já indexados? Nas duas opções, a versão ativa vale para novos processamentos. Preservar o histórico e respeitar as permissões de cada recurso.
+A [administração de perfis](../ai/PROFILES.md) permite ativar versões e reindexar lotes. Se a segmentação de contratos mudar, como identificar e atualizar os contratos já indexados? Nas duas opções, a versão ativa vale para novos processamentos. Preservar o histórico e respeitar as permissões de cada recurso.
 
 | Opção | Tratamento do acervo | Consequência |
 |---|---|---|
 | A · Seleção manual | O administrador identifica e seleciona os documentos ou lotes a reprocessar. | Dá controle direto, mas pode deixar documentos afetados fora da atualização. |
 | B · Plano de atualização por impacto | O sistema identifica as etapas afetadas e propõe lotes para aprovação administrativa e execução gradual. | Facilita acompanhar o acervo, mas exige rastrear dependências, controlar carga e tratar falhas parciais. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-118](../adr/ADR-118.md)
 
-**Opção B.** Apresentar quantidades e etapas afetadas sem expor conteúdo privado. Permitir aprovar, acompanhar, pausar e retomar lotes. A ativação do perfil, por si só, não inicia o reprocessamento do acervo. Manter a [seleção por compatibilidade](../adr/ADR-117.md) e as prioridades de processamento da [REV-06](REVIEW.md).
+**Opção B.** Identificar o impacto e propor lotes para execução gradual após aprovação administrativa explícita do plano. Apresentar quantidades e etapas afetadas sem expor conteúdo privado. Permitir pausar e retomar lotes e acompanhar progresso, custos, desempenho, falhas e novas tentativas. A ativação do perfil, por si só, não inicia o reprocessamento do acervo. Manter a [seleção por compatibilidade](../adr/ADR-117.md) e as prioridades de processamento da [REV-06](REVIEW.md).
 
 Por exemplo, uma alteração apenas nos pesos de busca pode dispensar reindexação. Uma nova segmentação pode exigir regenerar trechos e vetores, preservando o OCR compatível. Não misturar vetores incompatíveis na [busca documental](ARQ-04-data.md).
+
+## ARQ-08.06 — Como validar uma atualização de grande impacto antes de ampliar o reprocessamento?
+
+**Pendente de aprovação.** Um novo perfil altera a segmentação de muitos contratos. O [plano aprovado](../adr/ADR-118.md) prevê execução gradual. Falta decidir se a expansão deve depender dos resultados de um lote piloto.
+
+| Opção | Execução após aprovação do plano | Consequência |
+|---|---|---|
+| A · Lotes sucessivos | Avançar conforme os limites operacionais, com monitoramento e pausa manual. | Simplifica a execução, mas uma queda na qualidade da busca pode atingir vários lotes antes da intervenção. |
+| B · Piloto com critérios de avanço | Nos planos de grande impacto, começar com uma amostra representativa e liberar os demais lotes somente se os critérios definidos no plano forem atendidos. | Limita o alcance de regressões, mas exige preparar a amostra e avaliar os resultados antes de avançar. |
+
+### Recomendação para validação
+
+**Opção B.** Definir na aprovação do plano quais [métricas do perfil](../ai/PROFILES.md) serão avaliadas e quais limites operacionais devem ser respeitados. Por exemplo, comparar a recuperação de cláusulas e a precisão das citações com a versão anterior, além de acompanhar falhas, latência e custo. Usar somente documentos autorizados e apresentar resultados agregados.
+
+Se os critérios forem atendidos, prosseguir dentro do plano já aprovado. Se houver regressão além do limite ou evidência insuficiente, pausar a expansão para revisão administrativa. A definição de grande impacto, o tamanho da amostra e os limites numéricos ficam para especificação.
 
 ## Pauta proposta para as próximas decisões
 
