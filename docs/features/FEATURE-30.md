@@ -1,12 +1,12 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
-- Recuperação de senha.
+- [Recuperação de senha](../adr/ADR-195.md) com encerramento de todas as sessões anteriores e novo login em cada dispositivo após a redefinição bem-sucedida. O pedido inicial não encerra sessões.
 - [Central de sessões ativas](../adr/ADR-193.md) com destaque para a atual, aplicativo, dispositivo quando identificável e última atividade. Permitir sair, encerrar outra sessão ou encerrar todas as demais. O servidor limita a gestão às sessões do próprio usuário e impede novos acessos e renovações das sessões encerradas.
-- [Interrupção ativa dos fluxos da sessão encerrada](../adr/ADR-194.md) com revalidação antes de cada envio. Preservar outras sessões e tarefas persistentes já aceitas que continuem autorizadas.
+- [Interrupção ativa dos fluxos da sessão encerrada](../adr/ADR-194.md) com revalidação antes de cada envio. Preservar as sessões que permanecerem válidas e as tarefas persistentes já aceitas que continuem autorizadas.
 - Perfil.
 - Preferências.
 - Criação de workspaces.

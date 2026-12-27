@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.21 aprovadas · ARQ-10.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.22 aprovadas · ARQ-10.23 pendente** · v1.22 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -325,18 +325,33 @@ O encerramento do acompanhamento não equivale a um [pedido de cancelamento](../
 
 ## ARQ-10.22 — O que fazer com as sessões ativas após a recuperação de senha?
 
-**Pendente de aprovação.** O usuário esqueceu a senha e concluiu a redefinição pelo celular. Ainda há uma sessão aberta em um computador compartilhado. A decisão trata da recuperação concluída, sem afetar o simples pedido de recuperação ou a troca de senha feita dentro de uma sessão autenticada.
+O usuário esqueceu a senha e concluiu a redefinição pelo celular. Ainda há uma sessão aberta em um computador compartilhado. A decisão trata da recuperação concluída, sem afetar o simples pedido de recuperação ou a troca de senha feita dentro de uma sessão autenticada.
 
 | Opção | Após concluir a recuperação | Consequência |
 |---|---|---|
 | A · Deixar o usuário escolher | Oferecer a opção de encerrar todas as sessões anteriores. | Poupa o usuário de entrar novamente nos dispositivos mantidos, mas o usuário pode deixar ativa uma sessão desconhecida. |
 | B · Encerrar todas automaticamente | Invalidar todas as sessões anteriores da conta e exigir novo login. | Impede o uso das sessões antigas, mas exige nova autenticação em cada dispositivo. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-195](../adr/ADR-195.md)
 
 **Opção B.** Após a redefinição bem-sucedida, invalidar as [sessões anteriores](../adr/ADR-193.md), inclusive no dispositivo usado para a recuperação, e [interromper os fluxos associados](../adr/ADR-194.md). Solicitar novo login sem criar uma sessão automaticamente. O pedido inicial, por si só, não encerra sessões.
 
 O [guia de recuperação de senha da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) descreve as duas alternativas e recomenda invalidar sessões existentes após a recuperação em casos de suspeita de comprometimento.
+
+## ARQ-10.23 — O que acontece com as sessões após uma troca voluntária de senha?
+
+**Pendente de aprovação.** Uma pessoa já autenticada no celular sabe a senha atual e decide alterá-la nas configurações. Também há uma sessão no computador. Após confirmar a senha atual e concluir a troca, ela precisa entrar novamente no celular?
+
+| Opção | Após a troca bem-sucedida | Consequência |
+|---|---|---|
+| A · Pedir novo login em todos os dispositivos | Encerrar todas as sessões e repetir o fluxo de login inclusive no celular. | Uniformiza a saída com a recuperação de senha, mas exige outra autenticação logo após a confirmação. |
+| B · Criar nova sessão apenas no dispositivo da troca | Invalidar todas as sessões anteriores e emitir uma nova somente para o cliente que confirmou a senha atual. | Evita repetir o login nesse cliente, mas exige substituir a sessão sem manter válidas as credenciais antigas. |
+
+### Recomendação para validação
+
+**Opção B.** Exigir a senha atual antes de concluir a alteração. Encerrar também as demais sessões no mesmo dispositivo. Se a nova sessão não puder ser criada após a troca, solicitar novo login. A [recuperação de senha](../adr/ADR-195.md) continua exigindo novo login em todos os dispositivos.
+
+O [guia de gestão de sessões da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) orienta renovar o identificador de sessão em mudanças de senha. A escolha entre as duas opções é uma decisão do produto.
 
 ## Pauta proposta
 

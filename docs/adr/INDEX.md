@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**194 ADRs consolidados** · v1.186 · 27/12/2026 · [Índice](../INDEX.md)
+**195 ADRs consolidados** · v1.187 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.21. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.22. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -198,3 +198,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-192 — MFA como melhoria futura e aproveitamento limitado da verificação](ADR-192.md) · ARQ-10.19 · Melhoria futura
 - [ADR-193 — Gestão individual e conjunta das sessões ativas](ADR-193.md) · ARQ-10.20
 - [ADR-194 — Interrupção dos fluxos de uma sessão encerrada](ADR-194.md) · ARQ-10.21
+- [ADR-195 — Encerramento das sessões após recuperação de senha](ADR-195.md) · ARQ-10.22
