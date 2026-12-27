@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.65 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.66 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -26,6 +26,7 @@
 - Permitir [expandir grupos de forma independente](../adr/ADR-247.md), inclusive pelo teclado. Manter atalhos e rodapé visíveis durante a rolagem central e indicar o grupo da tela ativa mesmo quando recolhido.
 - [Guardar no dispositivo o estado da barra e de cada grupo](../adr/ADR-248.md) por usuário e workspace. Restaurar após autenticação e validação do espaço, respeitando as permissões atuais e sem armazenar dados financeiros.
 - [Alterações não salvas](../adr/ADR-250.md). Identificar origem e destino e permitir salvar na origem e trocar, descartar e trocar ou continuar editando. Se o usuário optar por salvar, aguardar o sucesso confirmado pelo servidor. Em erro ou dúvida, suspender a troca e preservar apenas o preenchimento autorizado.
+- [Verificar o salvamento ao reconectar](../adr/ADR-251.md). Consultar automaticamente a operação original e oferecer “Verificar novamente” se persistir a dúvida. Manter a troca suspensa até confirmar o sucesso e revalidar o pedido e o destino. Não reenviar automaticamente a gravação.
 - [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.

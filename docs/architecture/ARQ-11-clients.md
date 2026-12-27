@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.15 aprovadas · ARQ-11.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.16 aprovadas · ARQ-11.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -236,16 +236,29 @@ O usuário está cadastrando uma despesa no espaço pessoal e seleciona o espaç
 
 ## ARQ-11.16 — Como verificar um salvamento quando a conexão cai antes da resposta?
 
-**Pendente de aprovação.** O usuário escolheu [salvar na origem e trocar](../adr/ADR-250.md). A conexão caiu depois do envio da despesa. O servidor pode ter concluído a gravação. Como recuperar o resultado sem duplicar a despesa?
+O usuário escolheu [salvar na origem e trocar](../adr/ADR-250.md). A conexão caiu depois do envio da despesa. O servidor pode ter concluído a gravação. Como recuperar o resultado sem duplicar a despesa?
 
 | Opção | Verificação | Consequência |
 |---|---|---|
 | A · Manual | Exibir “Verificar salvamento” para o usuário consultar a operação quando a conexão voltar. | Evita consultas automáticas, mas exige uma ação adicional para retomar a troca. |
 | B · Automática com alternativa manual | Consultar o resultado ao reconectar e oferecer verificação manual se a dúvida persistir. | Reduz o esforço do usuário, mas exige limitar as consultas e validar o contexto da operação. |
 
+### Decisão aprovada · [ADR-251](../adr/ADR-251.md)
+
+**Opção B.** Avisar sobre a interrupção e verificar automaticamente ao reconectar. Limitar as consultas automáticas e oferecer “Verificar novamente” se a dúvida persistir. Consultar apenas o resultado da operação original, com a mesma chave e revalidação de usuário, workspace e permissões conforme o [ADR-044](../adr/ADR-044.md). Não reenviar a despesa automaticamente. Manter a troca suspensa enquanto o resultado estiver indefinido. Se o sucesso for confirmado, prosseguir apenas se a solicitação de troca ainda estiver vigente e o destino autorizado. Em caso de falha confirmada, voltar à edição autorizada.
+
+## ARQ-11.17 — Como verificar um salvamento pendente ao reabrir o desktop?
+
+**Pendente de aprovação.** O usuário fecha o aplicativo antes de recuperar a conexão. Ao reabrir, quer saber se a despesa foi registrada. Como preservar a possibilidade de [verificar o resultado](../adr/ADR-251.md) sem armazenar a despesa no dispositivo?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Verificação limitada à sessão | Manter a referência apenas em memória. Após reiniciar, o usuário confere os lançamentos no espaço de origem. | Evita persistência local, mas dificulta distinguir duas despesas semelhantes. |
+| B · Referência local temporária | Guardar no dispositivo apenas a referência técnica da operação pendente e o vínculo mínimo com usuário e espaço. Após autenticação e autorização, consultar o resultado original. | Permite verificar a operação exata, mas exige proteger, isolar e remover as referências locais. |
+
 ### Recomendação para validação
 
-**Opção B.** Consultar apenas o resultado da operação original, com a mesma chave e revalidação de usuário, workspace e permissões conforme o [ADR-044](../adr/ADR-044.md). Não reenviar a despesa automaticamente. Manter a troca suspensa enquanto o resultado estiver indefinido. Se o sucesso for confirmado, prosseguir apenas se a solicitação de troca ainda estiver vigente e o destino autorizado. Em caso de falha confirmada, voltar à edição autorizada.
+**Opção B.** No mesmo dispositivo, preservar apenas a referência necessária para consultar a operação, sem valores, descrições, credenciais ou campos do formulário. Restringir a recuperação ao usuário original autorizado no workspace de origem. Remover a referência após resultado conclusivo ou expiração. Não reenviar a gravação nem retomar automaticamente uma troca de espaço de uma sessão anterior. A duração e a proteção do armazenamento ficam para especificação.
 
 ## Pauta proposta
 

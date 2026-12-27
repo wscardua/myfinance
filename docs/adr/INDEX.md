@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**250 ADRs consolidados** · v1.242 · 27/12/2026 · [Índice](../INDEX.md)
+**251 ADRs consolidados** · v1.243 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.15. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -254,3 +254,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-248 — Preferências locais da barra lateral por usuário e workspace](ADR-248.md) · ARQ-11.13
 - [ADR-249 — Continuidade da seção autorizada ao trocar de workspace](ADR-249.md) · ARQ-11.14
 - [ADR-250 — Alterações não salvas ao trocar de workspace](ADR-250.md) · ARQ-11.15
+- [ADR-251 — Verificação automática de salvamento após reconexão](ADR-251.md) · ARQ-11.16
