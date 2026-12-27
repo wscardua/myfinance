@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.20 aprovadas · ARQ-09.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.21 aprovadas · ARQ-09.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -323,18 +323,33 @@ O agendador ficou indisponível durante três dias. Ao retornar, encontra horár
 
 ## ARQ-09.21 — Como tratar a sobreposição de execuções agendadas?
 
-**Pendente de aprovação.** A conferência de pendências ainda está em andamento quando chega o próximo horário. As duas ocorrências são distintas, mas podem disputar os mesmos recursos. Já duas coletas de cotações para datas diferentes podem precisar de resultados independentes.
+A conferência de pendências ainda está em andamento quando chega o próximo horário. As duas ocorrências são distintas, mas podem disputar os mesmos recursos. Já duas coletas de cotações para datas diferentes podem precisar de resultados independentes.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Execução sequencial por agendamento | Aguardar a conclusão da execução anterior antes de iniciar a seguinte. | Simplifica a coordenação, mas uma rotina lenta pode acumular atrasos mesmo em trabalhos independentes. |
 | B · Política por rotina e escopo | Serializar ocorrências dependentes, consolidar verificações equivalentes e permitir paralelismo limitado quando houver independência comprovada. | Pode reduzir esperas e repetições, mas exige delimitar os recursos compartilhados e comprovar a cobertura das ocorrências. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-164](../adr/ADR-164.md)
 
 **Opção B.** Na dúvida, executar em sequência dentro do escopo afetado. Aplicar a [identidade de cada ocorrência](../adr/ADR-163.md) e os [limites de capacidade](../adr/ADR-157.md). Para verificações equivalentes, se a execução atual já passou pelos dados que precisam ser revistos, manter uma nova conferência pendente que cubra os horários acumulados.
 
 Para cotações, preservar cada data de referência. Admitir processamento paralelo somente quando as operações forem independentes e respeitarem os limites do provedor. Uma execução lenta não deve ser cancelada apenas porque chegou o horário seguinte.
+
+## ARQ-09.22 — Como registrar a ocorrência e incluir o trabalho na fila?
+
+**Pendente de aprovação.** O agendador identifica uma coleta diária de cotações e o processo é interrompido durante a gravação. Como evitar que a ocorrência fique registrada sem trabalho correspondente ou que o reinício gere duas tarefas para o mesmo horário?
+
+| Opção | Registro e encaminhamento | Consequência |
+|---|---|---|
+| A · Encaminhamento pelo outbox | Gravar a ocorrência e o evento de agendamento na mesma transação. O dispatcher encaminha o evento para inclusão idempotente na fila. | Permite separar as etapas, mas exige acompanhar a entrega intermediária e suas tentativas. |
+| B · Inclusão direta na mesma transação | Quando Automation e a fila compartilham o PostgreSQL, gravar a ocorrência e criar a tarefa ou vinculá-la a uma tarefa compatível na mesma transação curta. | Evita uma entrega intermediária, mas exige coordenar a concorrência e manter a transação curta. |
+
+### Recomendação para validação
+
+**Opção B.** Usar a [identidade estável da ocorrência](../adr/ADR-163.md) com unicidade no banco e aplicar a [política de sobreposição](../adr/ADR-164.md). Registrar o motivo quando um horário expirado puder ser descartado. Se a confirmação da transação se perder, consultar o registro pela mesma identidade antes de tentar novamente.
+
+Usar o contrato da [fila PostgreSQL](../adr/ADR-008.md) e preservar o [Transactional Outbox](../adr/ADR-009.md) para eventos críticos. Manter o processamento e as chamadas externas fora da transação. A unicidade do agendamento não dispensa a idempotência dos efeitos executados pelos workers.
 
 ## Pauta proposta para as próximas decisões
 
