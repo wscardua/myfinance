@@ -1,6 +1,6 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Arquivos OFX.
 - CSV.
@@ -12,7 +12,7 @@
 - Identificação de conta e moeda.
 - Reconhecimento de categorias e fornecedores existentes.
 - Sugestão de novos cadastros quando necessário.
-- Pré-visualização.
+- Pré-visualização. Mostrar quem poderá consultar cada nova conta, carteira, documento ou projeto com titular identificado e indicar a visibilidade no resumo do lote. Aplicar [privacidade por padrão](../adr/ADR-175.md) sem escolha explícita de público.
 - Validação.
 - Histórico de importações.
 - Reversão controlada de lotes.

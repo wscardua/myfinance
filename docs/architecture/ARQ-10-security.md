@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 aprovada · ARQ-10.02 pendente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 e ARQ-10.02 aprovadas · ARQ-10.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -27,22 +27,37 @@ No exemplo, testar que o terceiro participante não encontra o extrato pelo nome
 
 ## ARQ-10.02 — Qual deve ser a visibilidade inicial de um novo recurso?
 
-**Pendente de aprovação.** Uma pessoa importa um extrato em um workspace familiar e o vincula a uma conta compartilhada. O [ADR-174](../adr/ADR-174.md) separa as permissões dos dois recursos. Como definir o público do extrato durante a importação?
+Uma pessoa importa um extrato em um workspace familiar e o vincula a uma conta compartilhada. O [ADR-174](../adr/ADR-174.md) separa as permissões dos dois recursos. Como definir o público do extrato durante a importação?
 
 | Opção | Criação ou importação | Consequência |
 |---|---|---|
 | A · Escolha obrigatória | Exigir uma escolha explícita de visibilidade antes de concluir o cadastro ou lote. | Torna a escolha visível, mas pode interromper importações sem interação. |
 | B · Privado por padrão | Na ausência de escolha explícita, salvar o recurso como privado para o titular identificado. | Permite concluir a importação, mas o titular pode esquecer de compartilhar o recurso. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-175](../adr/ADR-175.md)
 
 **Opção B.** Mostrar quem poderá consultar o recurso antes da confirmação e indicar a visibilidade no resumo da importação. Permitir a escolha explícita de outro público durante o cadastro ou depois, conforme as permissões. Manter o extrato privado se a única informação disponível sobre o público for o vínculo com a conta compartilhada.
 
-A proposta abrange novos recursos com titular identificado. Atribuição de titularidade em rotinas automáticas e alterações de recursos existentes ficam fora desta decisão.
+A decisão abrange novos recursos com titular identificado. Atribuição de titularidade em rotinas automáticas e alterações de recursos existentes ficam fora desta decisão.
+
+## ARQ-10.03 — Quem pode alterar o público de um recurso após a criação?
+
+**Pendente de aprovação.** A titular de um projeto familiar quer que outro membro possa incluir ou remover participantes durante sua ausência. O [ADR-174](../adr/ADR-174.md) separa consulta e compartilhamento. Devemos permitir essa delegação na V1.0?
+
+| Opção | Regra | Consequência |
+|---|---|---|
+| A · Apenas o titular | Reservar ao titular as mudanças de visibilidade e de membros selecionados. | Simplifica o controle, mas o grupo depende da disponibilidade do titular. |
+| B · Delegação explícita por recurso | Permitir ao titular autorizar um membro elegível a administrar a lista de um recurso restrito. | Facilita a colaboração, mas o delegado pode incluir alguém indevidamente. Exige limites, revogação e histórico. |
+
+### Recomendação para validação
+
+**Opção B.** Limitar a delegação a um recurso restrito e a membros já autorizados a consultá-lo cujo papel permita gerir compartilhamentos. O delegado pode incluir ou remover outros membros elegíveis. Apenas o titular pode trocar a modalidade de visibilidade, conceder ou revogar delegações. Impedir que o delegado altere o próprio acesso ou o do titular.
+
+Revalidar a autorização no servidor a cada mudança e registrar autor, recurso e alteração sem copiar conteúdo privado. Revogar a delegação impede novas ações do delegado. Mostrar ao titular a lista atual para revisar acessos já concedidos.
 
 ## Pauta proposta
 
-- Responsáveis pelo compartilhamento, permissões por ação e efeitos de mudanças de papel.
+- Titularidade em rotinas automáticas, permissões por ação e efeitos de mudanças de papel.
 - Autenticação, recuperação de acesso, múltiplos fatores, sessões e dispositivos.
 - Privacidade por funcionalidade de IA, proteção contra instruções em documentos e acesso administrativo.
 - Exportação, portabilidade, retenção, desativação e exclusão coordenada de dados e derivados.

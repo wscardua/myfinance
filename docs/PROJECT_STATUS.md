@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.169 · 27/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.170 · 27/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-10.02 · Visibilidade inicial de novos recursos](architecture/ARQ-10-security.md).
+**Próxima validação** — [ARQ-10.03 · Delegação do compartilhamento por recurso](architecture/ARQ-10-security.md).
 
-**Última aprovação** — A ARQ-10.01 aprovou a [visibilidade privada, compartilhada ou restrita por recurso](adr/ADR-174.md).
+**Última aprovação** — A ARQ-10.02 aprovou a [privacidade por padrão na criação e importação](adr/ADR-175.md). A ARQ-10.01 aprovou a [visibilidade privada, compartilhada ou restrita por recurso](adr/ADR-174.md).
 
 **Decisões de processamento assíncrono** — A ARQ-09.30 aprovou a [sinalização de falhas na coleta dos indicadores de fila](adr/ADR-173.md). A ARQ-09.29 aprovou os [alertas de espera prolongada nas filas](adr/ADR-172.md). A ARQ-09.28 aprovou o [monitoramento das filas por estado e motivo da espera](adr/ADR-171.md). A ARQ-09.27 aprovou o [reprocessamento administrativo em lote com escopo explícito](adr/ADR-170.md). A ARQ-09.26 aprovou o [reprocessamento seletivo após revisão administrativa](adr/ADR-169.md). A ARQ-09.25 aprovou a [fila administrativa de revisão para tarefas com tentativas esgotadas](adr/ADR-168.md). A ARQ-09.24 aprovou a [retomada configurável após pausa administrativa](adr/ADR-167.md). A ARQ-09.23 aprovou a [vigência explícita das alterações de horário de rotinas agendadas](adr/ADR-166.md). A ARQ-09.22 aprovou o [registro atômico da ocorrência e do vínculo com a tarefa](adr/ADR-165.md). A ARQ-09.21 aprovou a [política de sobreposição por rotina e escopo](adr/ADR-164.md). A ARQ-09.20 aprovou a [recuperação de agendamentos perdidos por finalidade](adr/ADR-163.md). A ARQ-09.19 aprovou a [liberação após revisão humana por evento e reconciliação periódica](adr/ADR-162.md). A ARQ-09.18 aprovou a [pendência de revisão humana vinculada à tarefa](adr/ADR-161.md). A ARQ-09.17 aprovou o [isolamento de falhas por unidade em lotes divisíveis](adr/ADR-160.md). A ARQ-09.16 aprovou os [lotes adaptativos para etapas divisíveis](adr/ADR-159.md). A ARQ-09.15 aprovou a [estimativa de recursos por tipo e porte da etapa](adr/ADR-158.md). A ARQ-09.14 aprovou a [capacidade compartilhada entre filas com limites de concorrência](adr/ADR-157.md). A ARQ-09.13 aprovou o [aumento gradual de prioridade por tempo de espera elegível](adr/ADR-156.md). A ARQ-09.12 aprovou o [reaproveitamento de resultados de leitura após cancelamento](adr/ADR-155.md). A ARQ-09.11 aprovou o [cancelamento com confirmação da parada local](adr/ADR-154.md). A ARQ-09.10 aprovou os [pontos de retomada validados para tarefas interrompidas](adr/ADR-153.md). A ARQ-09.09 aprovou a [reserva renovável para tarefas longas](adr/ADR-152.md). A ARQ-09.08 aprovou o [estado compartilhado do circuit breaker no PostgreSQL](adr/ADR-151.md). A ARQ-09.07 aprovou o [circuit breaker por operação da integração e escopo da falha](adr/ADR-150.md). A ARQ-09.06 aprovou a [verificação de resultados incertos conforme as garantias do provedor](adr/ADR-149.md). A ARQ-09.05 aprovou a [confirmação atômica de efeitos locais no PostgreSQL](adr/ADR-148.md). A ARQ-09.04 aprovou o [registro individual de entrega por evento e consumidor](adr/ADR-147.md). A ARQ-09.03 aprovou a [retenção de eventos por categoria para recuperação](adr/ADR-146.md). A ARQ-09.02 aprovou a [recuperação direcionada de eventos anteriores obrigatórios](adr/ADR-145.md). A ARQ-09.01 aprovou a [ordenação de eventos por recurso e consumidor](adr/ADR-144.md). O proprietário aprovou o [encerramento conceitual da ARQ-08](architecture/ARQ-08-review.md) com as 30 decisões e autorizou a abertura da [ARQ-09](architecture/ARQ-09-events.md).
 
@@ -35,7 +35,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-07 — Memória e personalização](architecture/ARQ-07-memory.md) | Aprovada conceitualmente · 23 de 23 |
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
-| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 aprovada · ARQ-10.02 pendente |
+| [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Em análise · ARQ-10.01 e ARQ-10.02 aprovadas · ARQ-10.03 pendente |
 | ARQ-11 — Arquitetura dos clientes | Pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
@@ -227,3 +227,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 27/12/2026 — ARQ-09.30 aprovada com a opção B. O ADR-173 separa a recuperação da coleta da normalização da espera. Revisão das 30 decisões disponível para validação do proprietário.
 - 27/12/2026 — Proprietário aprovou o encerramento conceitual da ARQ-09 com as 30 decisões e autorizou a abertura da ARQ-10. L02 e L12 permanecem abertas. A ARQ-10.01 discute a granularidade da consulta por recurso prevista na REV-04.
 - 27/12/2026 — ARQ-10.01 aprovada com a opção B. O ADR-174 permite selecionar membros elegíveis por conta, projeto, documento e carteira de criptoativos. ARQ-10.02 em análise.
+- 27/12/2026 — ARQ-10.02 aprovada com a opção B. O ADR-175 define visibilidade privada para novos recursos com titular identificado sem escolha explícita de público. ARQ-10.03 em análise.

@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.39 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -8,7 +8,7 @@ O usuário possui muitos documentos pessoais que precisam ser
 organizados. A gestão documental tem valor próprio mesmo fora
 do contexto financeiro.
 
-A [visibilidade de cada documento](../adr/ADR-174.md) é independente da conta vinculada e se aplica também à busca e aos trechos recuperados pela IA.
+A [visibilidade de cada documento](../adr/ADR-174.md) é independente da conta vinculada e se aplica também à busca e aos trechos recuperados pela IA. Com titular identificado, o documento começa [privado por padrão](../adr/ADR-175.md), inclusive quando importado para uma conta compartilhada.
 
 **Tipos documentais**
 
