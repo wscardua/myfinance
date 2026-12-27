@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.13 aprovadas · ARQ-08.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.14 aprovadas · ARQ-08.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -202,16 +202,31 @@ Um extrato reconstruído tem centenas de movimentações. Uma consulta pode busc
 
 ## ARQ-08.14 — Como recuperar cláusulas que fazem referência a outras partes de um contrato?
 
-**Pendente de aprovação.** Em um contrato fictício, a cláusula 8 descreve uma multa e remete às exceções da cláusula 12. Uma busca pela palavra “multa” pode encontrar apenas a primeira. Os [perfis documentais](../ai/PROFILES.md) já preveem segmentação por cláusulas e preservação da hierarquia como exemplo para contratos.
+Em um contrato fictício, a cláusula 8 descreve uma multa e remete às exceções da cláusula 12. Uma busca pela palavra “multa” pode encontrar apenas a primeira. Os [perfis documentais](../ai/PROFILES.md) já preveem segmentação por cláusulas e preservação da hierarquia como exemplo para contratos.
 
 | Opção | Recuperação | Consequência |
 |---|---|---|
 | A · Busca complementar | Ao encontrar uma referência relevante, procurar a cláusula citada pelo número e pela seção durante a consulta. | Simplifica a indexação, mas exige resolver a referência a cada consulta. |
 | B · Vínculos entre cláusulas | Identificar referências explícitas na indexação e vincular os trechos da mesma versão. Consultar apenas os destinos pertinentes e autorizados. | Facilita recuperar condições e exceções, mas exige validar os vínculos após alterações e limitar referências circulares. |
 
+### Decisão aprovada · [ADR-127](../adr/ADR-127.md)
+
+**Opção B.** Mapear referências explícitas durante a indexação e revalidar os vínculos após alterações. Recuperar apenas os destinos pertinentes da mesma versão e controlar os trechos visitados para interromper ciclos. Usar a numeração e a hierarquia da versão consultada para identificar referências inequívocas. Revalidar o acesso e respeitar os [limites da tarefa](../adr/ADR-063.md). Se as duas cláusulas sustentarem a resposta, [citar ambas](../adr/ADR-079.md). Se a referência for ambígua ou não puder ser verificada, sinalizar a limitação sem presumir o teor da exceção nem revelar conteúdo restrito.
+
+## ARQ-08.15 — Como vincular um contrato a aditivos em arquivos distintos?
+
+**Pendente de aprovação.** Um aditivo menciona o número de um contrato e altera uma cláusula. Os arquivos foram enviados separadamente. O [ADR-127](../adr/ADR-127.md) cobre referências internas à mesma versão. Aqui a questão é como estabelecer um vínculo persistente entre documentos distintos.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Vínculo manual | O usuário autorizado localiza os dois arquivos e registra a relação. | Simplifica a implementação, mas exige que o usuário encontre cada aditivo. |
+| B · Sugestão com confirmação | Identificar possíveis relações por referências explícitas, apresentar as evidências e permitir confirmar, corrigir ou rejeitar a sugestão. | Facilita localizar aditivos, mas exige evitar associações incorretas e proteger documentos privados. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar a numeração e a hierarquia da versão consultada para identificar referências inequívocas. Revalidar o acesso e respeitar os [limites da tarefa](../adr/ADR-063.md). Se as duas cláusulas sustentarem a resposta, [citar ambas](../adr/ADR-079.md). Se a referência for ambígua ou não puder ser verificada, sinalizar a limitação sem presumir o teor da exceção nem revelar conteúdo restrito.
+**Opção B.** Verificar o acesso aos dois documentos no mesmo workspace antes de sugerir, confirmar ou consultar o vínculo. Conferir o identificador citado, as partes e o objeto do contrato. Exigir confirmação para salvar a relação. Reavaliar o vínculo se a origem mudar.
+
+A confirmação indica que os documentos estão relacionados. Para determinar qual informação se aplica, verificar o período e o conteúdo pertinente. Se persistir dúvida, apresentar a [divergência entre fontes autorizadas](../adr/ADR-080.md) com as respectivas páginas. A data de envio isolada não determina a vigência.
 
 ## Pauta proposta para as próximas decisões
 
