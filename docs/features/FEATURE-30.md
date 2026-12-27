@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.54 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.55 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -16,7 +16,7 @@
 - Perfil.
 - Preferências.
 - Criação de workspaces.
-- Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual.
+- Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
 - Espaços individuais e compartilhados.
 - Convite de membros. O [retorno por novo convite após a saída](../adr/ADR-182.md) cria outro vínculo. Preservar o histórico e exigir nova inclusão em cada recurso restrito de terceiros, mesmo que o papel seja o mesmo.

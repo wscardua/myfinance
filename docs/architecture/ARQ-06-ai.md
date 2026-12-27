@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -583,6 +583,8 @@ A [FEATURE 30](../features/FEATURE-30.md) já prevê a criação do espaço pess
 **Opção B.** Oferecer orientação adaptativa opcional e formulário manual equivalente no espaço pessoal já criado. Perguntar primeiro o que o usuário deseja organizar. Para quem quer controlar gastos, sugerir moeda de referência, fuso, contas, cartões e categorias. Para quem só deseja acompanhar criptoativos, oferecer a configuração da carteira sem custódia. Metas, recorrências, orçamento e importação são etapas opcionais.
 
 Permitir pular, voltar, salvar progresso privado e retomar em outro dispositivo autenticado, inclusive sem IA generativa, sem duplicar cadastros. Nunca solicitar senha bancária, chave privada ou frase de recuperação. Exibir resumo editável e aplicar apenas escolhas confirmadas e autorizadas. Saldos iniciais e demais efeitos financeiros passam pelo motor e pela [prévia versionada](../adr/ADR-046.md). Convites exigem ação explícita. Não transformar respostas temporárias em preferências permanentes sem escolha do usuário.
+
+O servidor escolhe a próxima etapa. A [ARQ-10.55](../adr/ADR-228.md) limita a explicação externa ao objetivo estruturado, às etapas concluídas pertinentes e à etapa sugerida. Usar orientação interna se a política impedir o envio ou o provedor estiver indisponível.
 
 **Verificação proposta.** Interromper a configuração, retomar sem IA e reenviar a confirmação. Verificar que existe um único espaço pessoal, sem contas ou saldos duplicados.
 

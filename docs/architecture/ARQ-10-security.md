@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.54 aprovadas · ARQ-10.55 pendente** · v1.54 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.55 aprovadas · ARQ-10.56 pendente** · v1.55 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -800,16 +800,29 @@ Um caso fica aberto por meses sem conclusão. O usuário ainda não retirou a au
 
 ## ARQ-10.55 — Quais dados enviar à IA externa para orientar a próxima etapa da configuração inicial?
 
-**Pendente de aprovação.** O usuário escolheu organizar gastos e cadastrou uma conta com saldo inicial. O [assistente](../adr/ADR-088.md) precisa sugerir a próxima etapa. Como aplicar a [matriz de privacidade](../adr/ADR-067.md) à geração dessa orientação?
+O usuário escolheu organizar gastos e cadastrou uma conta com saldo inicial. O [assistente](../adr/ADR-088.md) precisa sugerir a próxima etapa. Como aplicar a [matriz de privacidade](../adr/ADR-067.md) à geração dessa orientação?
 
 | Opção | Orientação | Consequência |
 |---|---|---|
 | A · Roteiro interno | Selecionar a próxima etapa no servidor e apresentar textos predefinidos, sem chamada externa nessa tarefa. | Evita envio de dados, mas exige manter textos para as variações do percurso. |
 | B · Contexto mínimo | Selecionar a próxima etapa no servidor e permitir à IA externa explicar a sugestão usando apenas o objetivo estruturado e as etapas pertinentes concluídas e sugeridas. | Permite adaptar a explicação, mas revela o objetivo e parte do progresso ao provedor autorizado. |
 
+### Decisão aprovada · [ADR-228](../adr/ADR-228.md)
+
+**Opção B.** O servidor escolhe a próxima etapa. Para explicá-la, a IA externa pode receber apenas o objetivo estruturado, as etapas concluídas pertinentes e a etapa sugerida, em categorias predefinidas permitidas para essa tarefa e destino. Por exemplo, “controle de gastos”, “conta cadastrada” e “configurar categorias”. Excluir saldos, nomes, identificadores, documentos, texto livre e histórico da conversa. Se a política impedir o envio ou o provedor estiver indisponível, usar a orientação interna. Preservar o formulário manual e a confirmação das mudanças financeiras.
+
+## ARQ-10.56 — Como explicar variações de gastos sem expor detalhes das movimentações?
+
+**Pendente de aprovação.** O usuário pergunta por que gastou mais neste mês. O motor financeiro compara as despesas efetivas de dois períodos equivalentes na mesma moeda e identifica as categorias que mais contribuíram para a variação. Quais dados a [matriz de privacidade](../adr/ADR-067.md) deve permitir na geração externa da explicação?
+
+| Opção | Dados enviados ao provedor autorizado | Consequência |
+|---|---|---|
+| A · Totais agregados | Totais por período e categoria, com referências temporárias no lugar dos nomes. | Facilita redigir uma comparação detalhada, mas expõe valores financeiros exatos. |
+| B · Tendências e referências | Direção da variação, ordem de contribuição e referências temporárias às categorias. | Mantém os valores no servidor, mas exige associar a explicação aos números na apresentação. |
+
 ### Recomendação para validação
 
-**Opção B.** Enviar somente categorias predefinidas permitidas para essa tarefa e destino. Por exemplo, “controle de gastos”, “conta cadastrada” e “configurar categorias”. Excluir saldos, nomes, identificadores, documentos, texto livre e histórico da conversa. Se a política impedir o envio ou o provedor estiver indisponível, usar a orientação interna. Preservar o formulário manual e a confirmação das mudanças financeiras.
+**Opção B.** O servidor associa as [referências temporárias](../adr/ADR-068.md) aos nomes autorizados e mostra os valores exatos calculados pelo motor financeiro. O provedor recebe apenas tendências e referências, sem nomes, valores, lançamentos, documentos ou texto livre. Restringir a explicação às contribuições demonstradas pelos cálculos. Se a geração externa falhar, mostrar a comparação calculada.
 
 ## Pauta proposta
 
