@@ -1,6 +1,6 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo preliminar** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -20,6 +20,6 @@ O sistema deverá aprender continuamente com cada usuário.
 
 Não queremos uma inteligência genérica ou estática.
 
-O [ADR-091](../adr/ADR-091.md) permite sugestões explicáveis e descartáveis de baixo impacto. Aceitar uma sugestão para um item mantém a escolha restrita a ele. Salvar uma regra permanente exige autorização explícita separada. O [ADR-092](../adr/ADR-092.md) define os critérios de confiança por tarefa. O [ADR-093](../adr/ADR-093.md) exige reavaliar padrões afetados por mudanças ou vencimento. O [ADR-094](../adr/ADR-094.md) permite estender orientações de apresentação à conversa por solicitação explícita. O [ADR-095](../adr/ADR-095.md) permite um padrão pessoal global com exceções de apresentação por workspace. O [ADR-096](../adr/ADR-096.md) permite compartilhar regras de classificação mediante publicação explícita. O [ADR-097](../adr/ADR-097.md) permite salvar uma preferência pessoal para o mesmo conflito mediante aceite separado. O [ADR-098](../adr/ADR-098.md) reúne a gestão das memórias na central e nos controles contextuais. O [ADR-099](../adr/ADR-099.md) permite bloquear sugestões automáticas por finalidade e contexto ao excluir uma memória. Remover o bloqueio em Minhas Memórias preserva a exclusão. A [ARQ-07.10](../architecture/ARQ-07-memory.md) discute pedidos pontuais durante o bloqueio.
+O [ADR-091](../adr/ADR-091.md) permite sugestões explicáveis e descartáveis de baixo impacto. Aceitar uma sugestão para um item mantém a escolha restrita a ele. Salvar uma regra permanente exige autorização explícita separada. O [ADR-092](../adr/ADR-092.md) define os critérios de confiança por tarefa. O [ADR-093](../adr/ADR-093.md) exige reavaliar padrões afetados por mudanças ou vencimento. O [ADR-094](../adr/ADR-094.md) permite estender orientações de apresentação à conversa por solicitação explícita. O [ADR-095](../adr/ADR-095.md) permite um padrão pessoal global com exceções de apresentação por workspace. O [ADR-096](../adr/ADR-096.md) permite compartilhar regras de classificação mediante publicação explícita. O [ADR-097](../adr/ADR-097.md) permite salvar uma preferência pessoal para o mesmo conflito mediante aceite separado. O [ADR-098](../adr/ADR-098.md) reúne a gestão das memórias na central e nos controles contextuais. O [ADR-099](../adr/ADR-099.md) permite bloquear sugestões automáticas por finalidade e contexto ao excluir uma memória. Remover o bloqueio em Minhas Memórias preserva a exclusão. O [ADR-100](../adr/ADR-100.md) permite atender ao pedido explícito para um item e exige informar que o bloqueio continua ativo. A [ARQ-07.11](../architecture/ARQ-07-memory.md) discute a prioridade das memórias opcionais quando o contexto é limitado.
 
 [Catálogo](INDEX.md)

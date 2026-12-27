@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.09 aprovadas · ARQ-07.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.10 aprovadas · ARQ-07.11 pendente** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -163,16 +163,29 @@ Enquanto o bloqueio estiver ativo, omitir sugestões automáticas no escopo esco
 
 ## ARQ-07.10 — Como atender um pedido pontual durante um bloqueio de sugestões?
 
-**Pendente de aprovação.** Um usuário bloqueou sugestões de categoria para um fornecedor e depois perguntou “Qual categoria você sugere para esta compra?”. O [ADR-099](../adr/ADR-099.md) impede sugestões automáticas. Falta decidir como atender uma solicitação direta sem alterar a configuração pessoal.
+Um usuário bloqueou sugestões de categoria para um fornecedor e depois perguntou “Qual categoria você sugere para esta compra?”. O [ADR-099](../adr/ADR-099.md) impede sugestões automáticas. O pedido direto se refere a uma única compra.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Exigir desbloqueio | Orientar o usuário a remover o bloqueio na central antes de sugerir. | Simplifica a aplicação do bloqueio, mas obriga o usuário a reconfigurá-lo para voltar a evitar sugestões automáticas. |
 | B · Atender somente ao pedido explícito | Sugerir apenas para o item solicitado e informar que o bloqueio continua ativo. | Preserva a preferência e exige distinguir um pedido direto de uma simples menção à compra. |
 
+### Decisão aprovada · [ADR-100](../adr/ADR-100.md)
+
+**Opção B.** Aplicar a [escolha explícita atual](../adr/ADR-077.md) somente ao item indicado. Informar que o bloqueio continua ativo. A simples menção de outra compra não autoriza nova sugestão. Usar os dados autorizados do pedido, sem recuperar a memória excluída nem reconstruir o padrão descartado. Se houver ambiguidade, [pedir esclarecimento](../adr/ADR-066.md). Manter a [prévia e a confirmação](../adr/ADR-046.md) para qualquer mudança financeira.
+
+## ARQ-07.11 — Como escolher entre memórias relevantes quando o contexto é limitado?
+
+**Pendente de aprovação.** Depois de aplicar a [matriz de privacidade](../adr/ADR-067.md) e reservar espaço para os dados indispensáveis, pode faltar espaço para todas as memórias opcionais pertinentes. Os [limites da tarefa](../adr/ADR-063.md) continuam valendo. O servidor aplica permissões, bloqueios e escolhas explícitas independentemente do espaço disponível para personalização.
+
+| Opção | Critério | Consequência |
+|---|---|---|
+| A · Ordem fixa | Usar a mesma ordem de prioridade entre tipos de memória em todas as tarefas. | Facilita a validação, mas uma preferência genérica pode ocupar o espaço de uma mais útil para o pedido. |
+| B · Prioridade por tarefa | Definir por tarefa quais memórias opcionais têm prioridade e como resolver empates. | Adapta a seleção à finalidade, mas exige manter e testar critérios para cada tarefa. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar a [escolha explícita atual](../adr/ADR-077.md) somente ao item indicado. Usar os dados autorizados do pedido, sem recuperar a memória excluída nem reconstruir o padrão descartado. Se houver ambiguidade, [pedir esclarecimento](../adr/ADR-066.md). Manter a [prévia e a confirmação](../adr/ADR-046.md) para qualquer mudança financeira.
+**Opção B.** Por exemplo, ao revisar uma compra, priorizar uma preferência de classificação aplicável ao fornecedor. Ao resumir o mês, priorizar a preferência de apresentação do resumo. Considerar apenas memórias válidas, autorizadas e necessárias à etapa. Omitir personalização opcional quando faltar espaço. Se faltarem dados indispensáveis, seguir o ADR-067 e interromper a chamada.
 
 ## Pauta proposta para as próximas decisões
 
