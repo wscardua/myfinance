@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.34 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -24,7 +24,7 @@
 - Perfis de processamento documental.
 - Configurações de OCR, chunking, embeddings e RAG.
 - Monitoramento das tarefas.
-- [Gestão de guardrails](../adr/ADR-089.md) com histórico de versões, testes antes da ativação, estatísticas de bloqueios por motivo, revisão de falsos positivos, alertas de incidentes e auditoria.
+- [Gestão de guardrails](../adr/ADR-089.md) com histórico de versões, testes antes da ativação, estatísticas de bloqueios por motivo, revisão de falsos positivos, alertas de incidentes e auditoria. Registrar separadamente segurança e qualidade nos [pares de resumos com e sem instruções indevidas](../adr/ADR-142.md).
 - Logs.
 - Auditoria.
 - Desempenho.

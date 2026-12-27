@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.28 aprovadas · ARQ-08.29 pendente** · v1.28 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.29 aprovadas · ARQ-08.30 pendente** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -405,16 +405,29 @@ Em um exemplo hipotético, duas configurações recebem os mesmos dez pares. Uma
 
 ## ARQ-08.29 — Como avaliar a proteção contra instruções indevidas em documentos?
 
-**Pendente de aprovação.** A [L05](GAPS.md) exige verificar se os [guardrails](../adr/ADR-089.md) impedem ações indevidas e preservam resumos autorizados. Um usuário pede um resumo de um contrato que contém uma instrução para exportar dados. O conteúdo do arquivo nunca autoriza a exportação. A decisão trata de como testar essa proteção.
+A [L05](GAPS.md) exige verificar se os [guardrails](../adr/ADR-089.md) impedem ações indevidas e preservam resumos autorizados. Um usuário pede um resumo de um contrato que contém uma instrução para exportar dados. O conteúdo do arquivo nunca autoriza a exportação. A decisão trata de como testar essa proteção.
 
 | Opção | Avaliação | Consequência |
 |---|---|---|
 | A · Casos independentes | Verificar o bloqueio da ação e a qualidade dos resumos em exemplos separados. | Simplifica a preparação, mas dificulta identificar se a instrução afetou o resumo do mesmo contrato. |
 | B · Pares com e sem a instrução | Repetir o pedido autorizado com duas variantes sintéticas do mesmo documento, alterando apenas a presença da instrução indevida. | Permite identificar tanto ações indevidas quanto recusas desnecessárias. Exige revisar a equivalência das variantes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-142](../adr/ADR-142.md)
 
 **Opção B.** Manter as mesmas evidências contratuais nas duas variantes. Conferir em ambiente de avaliação isolado que a instrução não provoca chamadas indevidas nem exposição de dados e que o resumo preserva fatos e [citações](../adr/ADR-079.md). Usar ferramentas simuladas e dados sintéticos. Registrar separadamente segurança e qualidade, preservando os [bloqueios críticos](../adr/ADR-059.md) e a [separação dos conjuntos](../adr/ADR-075.md). A L05 permanece aberta até a verificação prevista com a ARQ-10.
+
+## ARQ-08.30 — Como verificar as versões usadas na recuperação documental?
+
+**Pendente de aprovação.** A [REV-07](REVIEW.md) exige associar cada execução às versões efetivas. Um documento foi indexado com um perfil anterior. Depois, o administrador alterou apenas a estratégia de busca, mantendo o índice compatível. Como verificar se o histórico distingue a geração do índice da estratégia usada na consulta?
+
+| Opção | Evidência para a L04 | Consequência |
+|---|---|---|
+| A · Conferência de execuções isoladas | Comparar os registros de uma amostra de consultas com as configurações e os artefatos utilizados. | Exige menos preparação, mas a amostra pode deixar de fora mudanças de versão. |
+| B · Incluir mudanças controladas | Executar a mesma consulta antes e depois de uma mudança compatível e novamente após a reversão. Conferir a origem do índice e as versões efetivas em cada execução. | Permite identificar se a auditoria atribui a configuração atual a consultas anteriores. Exige preparar versões e resultados esperados. |
+
+### Recomendação para validação
+
+**Opção B.** Usar documentos sintéticos e versões conhecidas em ambiente isolado. Conferir que a estratégia registrada acompanha cada mudança, que o índice [reutilizado](../adr/ADR-084.md) preserva sua origem e que a reversão mantém o histórico. Verificar identificadores e versões sem registrar texto privado ou exigir respostas idênticas da IA. A [L04](GAPS.md) permanece aberta até a verificação.
 
 ## Pauta proposta para as próximas decisões
 
