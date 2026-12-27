@@ -1,10 +1,11 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo preliminar** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Lançamentos manuais.
 - [Revelar valores apenas no formulário](../adr/ADR-268.md) quando a ocultação global estiver ativa. Permitir corrigir a categoria sem revelar o montante e exigir revisão antes de confirmar qualquer alteração monetária.
 - [Ocultar descrições e observações de lançamentos](../adr/ADR-269.md) com a privacidade ativa em consultas e formulários. Revelar apenas o campo escolhido por clique ou teclado, independentemente dos valores. Encerrar a exibição ao sair da tela ou fechar o formulário.
+- [Proteger a lista de anexos](../adr/ADR-270.md) com rótulos genéricos e sem prévias quando a privacidade estiver ativa. Listar e contar apenas documentos autorizados. Permitir revelar cada nome sem abrir o arquivo e ocultá-lo ao sair da tela ou fechar o formulário.
 - [Comparar edições concorrentes ao reconectar](../adr/ADR-261.md). Reaplicar somente alterações escolhidas pelo usuário em campos editáveis e revalidar a versão ao salvar.
 - [Em conflito no mesmo campo](../adr/ADR-262.md), mostrar o valor original como referência e permitir escolher entre o valor atual e a edição local. Manter o original apenas na memória da sessão.
 - [Exigir escolha explícita por campo conflitante](../adr/ADR-263.md), sem pré-seleção. Mostrar o progresso e bloquear o salvamento enquanto houver conflitos pendentes. Permitir manter toda a versão atual sem gravar.

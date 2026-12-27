@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.34 aprovadas · ARQ-11.35 pendente** · v1.34 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.35 aprovadas · ARQ-11.36 pendente** · v1.35 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -485,7 +485,7 @@ Uma despesa tem a observação “Entrada de R$ 2.000,00 para a reforma”. Mesm
 
 ## ARQ-11.35 — Como apresentar os anexos de um lançamento com a privacidade ativa?
 
-**Pendente de aprovação.** O usuário abre uma despesa durante uma reunião. O nome de um comprovante inclui o beneficiário e o valor pago. Como listar os anexos sem expor o conteúdo dos arquivos?
+O usuário abre uma despesa durante uma reunião. O nome de um comprovante inclui o beneficiário e o valor pago. Como listar os anexos sem expor o conteúdo dos arquivos?
 
 Em ambas as opções, respeitar a [autorização independente por documento](../adr/ADR-174.md). Listar e contar apenas anexos autorizados. Ocultar miniaturas e trechos extraídos. A abertura do documento original fica para decisão separada.
 
@@ -494,9 +494,22 @@ Em ambas as opções, respeitar a [autorização independente por documento](../
 | A · Exibir os nomes | Mostrar os nomes originais sem prévias. | Facilita identificar o arquivo, mas o nome pode revelar informações pessoais ou valores. |
 | B · Usar rótulos genéricos | Mostrar “Anexo 1”, “Anexo 2” e permitir revelar cada nome individualmente. | Protege os nomes durante a navegação, mas exige uma ação adicional para diferenciar arquivos. |
 
+### Decisão aprovada · [ADR-270](../adr/ADR-270.md)
+
+**Opção B.** Numerar apenas os anexos autorizados com rótulos genéricos, sem exibir nomes originais ou prévias. Oferecer “Mostrar nome” por clique ou teclado sem abrir o arquivo. Aplicar a proteção também aos leitores de tela e às dicas por foco ou ponteiro. Voltar a ocultar o nome ao sair da tela ou fechar o formulário, como nas [descrições e observações](../adr/ADR-269.md).
+
+## ARQ-11.36 — Como abrir um documento original com a privacidade ativa?
+
+**Pendente de aprovação.** Depois de [identificar um anexo](../adr/ADR-270.md), o usuário decide abrir um comprovante durante uma reunião. O original pode conter nomes, valores e dados bancários. Em ambas as opções, revalidar no servidor o [acesso ao documento](../adr/ADR-174.md) e avisar que o conteúdo original será exibido integralmente.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Desativação global | Exigir que o usuário desative a privacidade antes de abrir o documento. | Simplifica a regra, mas expõe também os dados das consultas ao fundo. |
+| B · Confirmação por documento | Oferecer “Abrir apenas este documento” e “Cancelar”. Manter a privacidade global ativa. | Limita a exposição ao arquivo escolhido, mas exige confirmação a cada abertura. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer “Mostrar nome” por clique ou teclado sem abrir o arquivo. Aplicar a proteção também aos leitores de tela e às dicas por foco ou ponteiro. Voltar a ocultar o nome ao sair da tela ou fechar o formulário, como nas [descrições e observações](../adr/ADR-269.md).
+**Opção B.** Antes da confirmação, manter conteúdo, miniaturas e texto extraído ocultos, inclusive para leitores de tela. Ao confirmar, abrir somente o original autorizado. Ao fechar, voltar à lista protegida. Cancelar mantém o conteúdo fechado. A confirmação vale apenas para aquela abertura e não concede permissão de [exportação](../adr/ADR-202.md).
 
 ## Pauta proposta
 
