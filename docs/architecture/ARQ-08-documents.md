@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.12 aprovadas · ARQ-08.13 pendente** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.13 aprovadas · ARQ-08.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -189,16 +189,29 @@ Um extrato começa com as colunas Data, Descrição e Valor. Na página seguinte
 
 ## ARQ-08.13 — Como segmentar tabelas extensas para busca e RAG?
 
-**Pendente de aprovação.** Um extrato reconstruído tem centenas de movimentações. Uma consulta pode buscar uma compra específica ou várias operações relacionadas. Nas duas opções, preservar cabeçalhos, campos estruturados e [origens por linha](../adr/ADR-125.md). Aplicar os limites do perfil documental.
+Um extrato reconstruído tem centenas de movimentações. Uma consulta pode buscar uma compra específica ou várias operações relacionadas. Nas duas opções, preservar cabeçalhos, campos estruturados e [origens por linha](../adr/ADR-125.md). Aplicar os limites do perfil documental.
 
 | Opção | Segmentação | Consequência |
 |---|---|---|
 | A · Um trecho por linha | Indexar cada movimentação separadamente com o contexto das colunas. | Facilita localizar uma operação, mas repete cabeçalhos e pode gerar muitos trechos pequenos. |
 | B · Blocos de linhas com acesso individual | Agrupar linhas consecutivas da mesma tabela conforme o perfil e manter cada linha acessível pelos campos estruturados. | Preserva contexto para consultas amplas, mas exige selecionar as linhas pertinentes e evitar incluir dados desnecessários nas respostas. |
 
+### Decisão aprovada · [ADR-126](../adr/ADR-126.md)
+
+**Opção B.** Agrupar linhas consecutivas em blocos configuráveis por perfil e manter o acesso individual pelos campos estruturados. Respeitar limites de tabela, conta, moeda e documento. Para uma compra específica, recuperar apenas a linha pertinente e o contexto necessário à interpretação. Para uma consulta mais ampla, recuperar blocos autorizados e citar as linhas usadas. Preservar a [matriz de privacidade](../adr/ADR-067.md) e manter os cálculos no motor financeiro. O tamanho dos blocos e o impacto na qualidade e no custo dependem de avaliação por perfil.
+
+## ARQ-08.14 — Como recuperar cláusulas que fazem referência a outras partes de um contrato?
+
+**Pendente de aprovação.** Em um contrato fictício, a cláusula 8 descreve uma multa e remete às exceções da cláusula 12. Uma busca pela palavra “multa” pode encontrar apenas a primeira. Os [perfis documentais](../ai/PROFILES.md) já preveem segmentação por cláusulas e preservação da hierarquia como exemplo para contratos.
+
+| Opção | Recuperação | Consequência |
+|---|---|---|
+| A · Busca complementar | Ao encontrar uma referência relevante, procurar a cláusula citada pelo número e pela seção durante a consulta. | Simplifica a indexação, mas exige resolver a referência a cada consulta. |
+| B · Vínculos entre cláusulas | Identificar referências explícitas na indexação e vincular os trechos da mesma versão. Consultar apenas os destinos pertinentes e autorizados. | Facilita recuperar condições e exceções, mas exige validar os vínculos após alterações e limitar referências circulares. |
+
 ### Recomendação para validação
 
-**Opção B.** Respeitar limites de tabela, conta, moeda e documento. Para uma compra específica, recuperar apenas a linha pertinente e o contexto necessário à interpretação. Para uma consulta mais ampla, recuperar blocos autorizados e citar as linhas usadas. Preservar a [matriz de privacidade](../adr/ADR-067.md) e manter os cálculos no motor financeiro. O tamanho dos blocos e o impacto na qualidade e no custo dependem de avaliação por perfil.
+**Opção B.** Usar a numeração e a hierarquia da versão consultada para identificar referências inequívocas. Revalidar o acesso e respeitar os [limites da tarefa](../adr/ADR-063.md). Se as duas cláusulas sustentarem a resposta, [citar ambas](../adr/ADR-079.md). Se a referência for ambígua ou não puder ser verificada, sinalizar a limitação sem presumir o teor da exceção nem revelar conteúdo restrito.
 
 ## Pauta proposta para as próximas decisões
 

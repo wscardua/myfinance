@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -76,6 +76,6 @@ O [OCR seletivo](../adr/ADR-122.md) preserva o texto digital legível, combina f
 
 No [reprocessamento](../adr/ADR-124.md), preservar correções humanas compatíveis, sinalizar divergências e permitir nova revisão junto ao original.
 
-A [reconstrução de tabelas entre páginas](../adr/ADR-125.md) preserva os cabeçalhos, as movimentações distintas e todas as referências de cada linha. Encaminhar junções ambíguas para revisão. A [ARQ-08.13](../architecture/ARQ-08-documents.md) avalia a segmentação de tabelas extensas para busca e RAG.
+A [reconstrução de tabelas entre páginas](../adr/ADR-125.md) preserva os cabeçalhos, as movimentações distintas e todas as referências de cada linha. Encaminhar junções ambíguas para revisão. A [segmentação de tabelas extensas](../adr/ADR-126.md) combina blocos de linhas para busca temática com consulta estruturada e referências por movimentação. A [ARQ-08.14](../architecture/ARQ-08-documents.md) avalia referências entre cláusulas de um contrato.
 
 [Catálogo](INDEX.md)
