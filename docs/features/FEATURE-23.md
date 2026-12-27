@@ -1,6 +1,6 @@
 # FEATURE 23 — ANÁLISE COMPORTAMENTAL
 
-**V1.0 · escopo preliminar** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -13,6 +13,6 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Comparação com o próprio histórico.
 - Oportunidades de economia.
 
-A [suspensão do aprendizado pessoal](../adr/ADR-105.md) preserva as análises solicitadas. As atividades excluídas permanecem fora das inferências pessoais futuras, inclusive em indicadores derivados usados para personalização.
+A [suspensão do aprendizado pessoal](../adr/ADR-105.md) preserva as análises solicitadas. As atividades do período de suspensão e as [compras excluídas individualmente](../adr/ADR-108.md) permanecem fora das inferências pessoais futuras, inclusive em indicadores derivados usados para personalização.
 
 [Catálogo](INDEX.md)

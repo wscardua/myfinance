@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.17 aprovadas · ARQ-07.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.18 aprovadas · ARQ-07.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -267,16 +267,29 @@ Uma compra anterior à suspensão aparece na [prévia de importação](../featur
 
 ## ARQ-07.18 — O usuário pode excluir uma compra específica do aprendizado pessoal?
 
-**Pendente de aprovação.** Um usuário compra um eletrodoméstico para um familiar. Quer manter a despesa nos relatórios e evitar que ela influencie seus hábitos inferidos, sem [suspender o aprendizado](../adr/ADR-105.md) das demais compras.
+Um usuário compra um eletrodoméstico para um familiar. Quer manter a despesa nos relatórios e evitar que ela influencie seus hábitos inferidos, sem [suspender o aprendizado](../adr/ADR-105.md) das demais compras.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Manter os controles existentes | Permitir suspender o aprendizado por período e revisar padrões na [central](../adr/ADR-098.md). | Simplifica o controle das evidências, mas uma compra isolada pode influenciar vários padrões. |
 | B · Permitir exclusão individual | Oferecer a ação pessoal “Não usar esta compra para aprender meus hábitos”. | Preserva o aprendizado das demais compras, mas exige identificar e reavaliar os padrões afetados. |
 
+### Decisão aprovada · [ADR-108](../adr/ADR-108.md)
+
+**Opção B.** Permitir excluir uma compra específica do aprendizado pessoal pelo lançamento. Aplicar a escolha apenas ao usuário e à compra naquele workspace. [Reavaliar os padrões dependentes](../adr/ADR-093.md) e preservar a escolha ao reimportar a mesma compra identificada. Permitir desfazer a exclusão individual sem anular o [filtro de suspensão](../adr/ADR-106.md) ou as permissões vigentes. Manter intactos o lançamento, os saldos, os orçamentos, os relatórios e as preferências dos demais membros.
+
+## ARQ-07.19 — Onde revisar as compras excluídas individualmente do aprendizado?
+
+**Pendente de aprovação.** O [ADR-108](../adr/ADR-108.md) permite desfazer a exclusão no lançamento. Meses depois, o usuário pode querer rever suas escolhas sem lembrar a data ou o fornecedor de cada compra.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Revisar no lançamento | Consultar e desfazer a escolha ao abrir a compra. | Simplifica a interface, mas exige localizar cada lançamento. |
+| B · Revisar também na central | Reunir as exclusões individuais do usuário no workspace atual em [Minhas Memórias](../adr/ADR-098.md), com acesso ao lançamento e reversão por item. | Facilita a revisão, mas exige revalidar o acesso a cada compra na listagem e nas ações. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar a escolha apenas ao usuário e à compra naquele workspace. [Reavaliar os padrões dependentes](../adr/ADR-093.md) e preservar a escolha ao reimportar a mesma compra identificada. Permitir desfazer a exclusão individual sem anular o [filtro de suspensão](../adr/ADR-106.md) ou as permissões vigentes. Manter intactos o lançamento, os saldos, os relatórios e as preferências dos demais membros.
+**Opção B.** Mostrar apenas compras ainda autorizadas, sem revelar itens restritos por meio de filtros ou contagens. Antes da reversão, indicar quando a [suspensão por período](../adr/ADR-106.md) continuará impedindo o uso daquela compra. A proposta preserva o controle no lançamento e mantém a reversão individual.
 
 ## Pauta proposta para as próximas decisões
 
