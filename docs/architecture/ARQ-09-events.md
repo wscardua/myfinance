@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.24 aprovadas · ARQ-09.25 pendente** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.25 aprovadas · ARQ-09.26 pendente** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -383,18 +383,33 @@ Distinguir os horários suspensos das tarefas já admitidas e das falhas técnic
 
 ## ARQ-09.25 — Como acompanhar tarefas que esgotaram as tentativas automáticas?
 
-**Pendente de aprovação.** Uma coleta diária falha mesmo após a última tentativa permitida. A [fila PostgreSQL](ARQ-04-data.md) já prevê o estado FAILED e o histórico da tarefa. Como distinguir uma falha que ainda exige intervenção de outra já analisada?
+Uma coleta diária falha mesmo após a última tentativa permitida. A [fila PostgreSQL](ARQ-04-data.md) já prevê o estado FAILED e o histórico da tarefa. Como distinguir uma falha que ainda exige intervenção de outra já analisada?
 
 | Opção | Acompanhamento | Consequência |
 |---|---|---|
 | A · Histórico de falhas | Consultar tarefas em FAILED com filtros por rotina, motivo e período. | Requer menos controle adicional, mas o histórico por si só não mostra quais casos continuam pendentes de análise. |
 | B · Fila lógica de revisão | Manter FAILED na execução e acompanhar separadamente a revisão operacional vinculada à tarefa original. | Permite identificar pendências, responsáveis e decisões, mas exige controlar acesso, duplicidade e encerramento da revisão. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-168](../adr/ADR-168.md)
 
 **Opção B.** Usar o PostgreSQL existente e uma visão administrativa restrita. Identificar a execução, a rotina, a categoria do erro, as tentativas e o momento da última falha. Evitar cópias de documentos, parâmetros privados, credenciais ou respostas brutas dos provedores. Impedir que a mesma falha gere pendências duplicadas.
 
 A entrada em revisão não reinicia a tarefa nem amplia o orçamento. Qualquer nova tentativa deve respeitar autorização, validade, [idempotência](../adr/ADR-148.md) e a [verificação de resultados externos incertos](../adr/ADR-149.md). Distinguir a revisão operacional da [revisão de conteúdo pelo usuário](../adr/ADR-161.md).
+
+## ARQ-09.26 — Qual parte de uma tarefa reprocessar após revisão administrativa?
+
+**Pendente de aprovação.** Uma coleta diária de dez criptoativos terminou em FAILED. O sistema confirmou nove preços, mas a fonte recusou a consulta do décimo ativo. Após a correção da causa, o administrador autorizado solicita o reprocessamento. Como representar o trabalho adicional sem modificar a execução original?
+
+| Opção | Escopo da nova execução | Consequência |
+|---|---|---|
+| A · Etapa completa | Reexecutar a etapa de coleta inteira, respeitando a idempotência e os limites do provedor. | Simplifica a seleção das entradas, mas pode repetir consultas já atendidas e consumir cota. |
+| B · Unidades afetadas e dependências | Revalidar os resultados anteriores e refazer apenas as unidades pendentes ou incompatíveis e as etapas que dependem delas. | Pode reduzir consumo e tempo de processamento, mas exige comprovar a compatibilidade dos resultados reutilizados. |
+
+### Recomendação para validação
+
+**Opção B.** Para [lotes divisíveis](../adr/ADR-160.md), mostrar o escopo antes de autorizar uma nova execução vinculada à [revisão](../adr/ADR-168.md). Preservar o histórico, as datas de referência e os efeitos confirmados. Revalidar acesso, versões, [pontos de retomada](../adr/ADR-153.md), prazo e orçamento. Se o impacto não puder ser delimitado, exigir revisão do escopo antes de ampliar o reprocessamento.
+
+Manter indivisíveis as operações atômicas. Não reenviar chamadas externas de [resultado incerto](../adr/ADR-149.md) sem as garantias exigidas. Para [cotações](../adr/ADR-087.md), usar o preço da data correspondente e sinalizar a lacuna se ele estiver indisponível.
 
 ## Pauta proposta para as próximas decisões
 

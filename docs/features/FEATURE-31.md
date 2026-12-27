@@ -1,8 +1,9 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.37 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
+- [Fila restrita de revisão de falhas](../adr/ADR-168.md) para tarefas com tentativas esgotadas. Acompanhar execução, rotina, categoria do erro, tentativas, última falha, responsável, situação e justificativa da resolução. Preservar o histórico original e exigir autorização específica para reprocessar.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
 - [Interface MCP administrativa](../adr/ADR-086.md) com acesso restrito por rotina, identidades próprias para agentes e auditoria. Sem acesso implícito a dados privados.
 - Usuários.
