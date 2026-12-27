@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.24 aprovadas · ARQ-11.25 pendente** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.25 aprovadas · ARQ-11.26 pendente** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -353,16 +353,31 @@ O usuário consultava a lista de contas quando a conexão com o servidor caiu. A
 
 ## ARQ-11.25 — Como tratar um formulário ainda não enviado quando a conexão cai?
 
-**Pendente de aprovação.** O usuário preenche uma nova despesa e perde a conexão antes de clicar em “Salvar”. Nenhuma gravação foi enviada. O aplicativo permanece aberto. A [ARQ-01](ARQ-01-solution.md) exige conexão com o servidor. Em ambas as opções, bloquear a edição e o envio durante a queda, sem gravar o formulário em disco ou criar uma fila de envios.
+O usuário preenche uma nova despesa e perde a conexão antes de clicar em “Salvar”. Nenhuma gravação foi enviada. O aplicativo permanece aberto. A [ARQ-01](ARQ-01-solution.md) exige conexão com o servidor. Em ambas as opções, bloquear a edição e o envio durante a queda, sem gravar o formulário em disco ou criar uma fila de envios.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Reiniciar o preenchimento | Descartar os campos ao perder a conexão e reabrir o formulário vazio após a revalidação. | Reduz a permanência dos dados em memória, mas exige redigitar tudo mesmo após uma queda breve. |
 | B · Preservar na memória da sessão | Ocultar o formulário durante a queda e manter os campos apenas na memória da sessão ativa. Após reconectar, revalidar o acesso e permitir revisar o preenchimento. | Evita redigitação, mas exige descartar dados se a sessão terminar ou o acesso for revogado. |
 
+### Decisão aprovada · [ADR-260](../adr/ADR-260.md)
+
+**Opção B.** Ocultar e bloquear o formulário durante a queda e preservar o preenchimento exclusivamente na memória da sessão. Permitir a revisão apenas na mesma sessão e no workspace de origem, após revalidar as permissões e os campos no servidor. Exigir que o usuário escolha “Salvar”. Descartar o preenchimento ao fechar o aplicativo, encerrar ou expirar a sessão ou perder a autorização necessária. Se a gravação já tiver sido enviada, aplicar a [verificação da operação original](../adr/ADR-251.md).
+
+## ARQ-11.26 — Como tratar edições concorrentes após reconectar?
+
+**Pendente de aprovação.** Duas pessoas editam uma despesa compartilhada. Uma delas perde a conexão antes de salvar. Enquanto isso, a outra salva uma alteração. Ao [retomar o formulário](../adr/ADR-260.md), o servidor detecta que a versão mudou. A primeira pessoa ainda tem permissão para consultar e editar a despesa.
+
+Em ambas as opções, aplicar o [controle de versão](../adr/ADR-044.md), impedir a gravação desatualizada e exigir nova ação explícita para salvar. Não mesclar alterações automaticamente.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Recarregar e reeditar | Avisar sobre o conflito e pedir confirmação antes de descartar a edição local e carregar a versão atual. | Simplifica a tela, mas exige redigitar as alterações desejadas. |
+| B · Comparar e revisar | Exibir os campos divergentes da versão atual e da edição local. Permitir reaplicar alterações escolhidas sobre a versão atual antes de salvar. | Reduz a redigitação e torna o conflito visível, mas exige validar a combinação dos campos. |
+
 ### Recomendação para validação
 
-**Opção B.** Retomar apenas na mesma sessão e no workspace de origem, após revalidar as permissões e os campos no servidor. Exigir que o usuário escolha “Salvar”. Descartar o preenchimento ao fechar o aplicativo, encerrar ou expirar a sessão ou perder a autorização necessária. Se a gravação já tiver sido enviada, aplicar a [verificação da operação original](../adr/ADR-251.md).
+**Opção B.** Mostrar apenas campos autorizados. Permitir aceitar a versão atual sem gravar ou revisar os campos editáveis que o usuário deseja reaplicar. Ao salvar, revalidar versão, permissões e regras financeiras no servidor. Se houver outra alteração concorrente, renovar a comparação.
 
 ## Pauta proposta
 
