@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.23 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -34,7 +34,7 @@ do contexto financeiro.
 - Extração de texto.
 - Metadados inteligentes.
 - [Deduplicação de arquivos idênticos](../adr/ADR-130.md) no workspace atual. Para correspondências autorizadas, permitir abrir o existente, cancelar ou confirmar uma cópia independente. O [original físico](../adr/ADR-131.md) pode ser reutilizado no mesmo workspace sob políticas compatíveis, com permissões e resultados independentes.
-- Controle de versões. A [ARQ-08.19](../architecture/ARQ-08-documents.md) avalia sugestões de nova versão para arquivos semelhantes.
+- [Sugestão de nova versão](../adr/ADR-132.md) com evidências e confirmação explícita. Permitir criar um documento independente ou cancelar. Preservar o original e o histórico de processamento de cada versão. A [ARQ-08.20](../architecture/ARQ-08-documents.md) avalia a versão de referência para busca e RAG.
 - Visualizador integrado.
 - Busca textual.
 - Busca semântica.

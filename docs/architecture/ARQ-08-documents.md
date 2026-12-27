@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.18 aprovadas · ARQ-08.19 pendente** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.19 aprovadas · ARQ-08.20 pendente** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -271,16 +271,29 @@ Substituir uma cópia deve preservar o conteúdo das demais. Ao excluir um cadas
 
 ## ARQ-08.19 — Como identificar uma possível nova versão de um documento?
 
-**Pendente de aprovação.** Um usuário envia um contrato revisado com o mesmo número e uma cláusula alterada. O conteúdo binário é diferente, portanto o [aviso de arquivo idêntico](../adr/ADR-130.md) não se aplica. Um aditivo também pode citar esse número e exigir [vínculo próprio](../adr/ADR-128.md).
+Um usuário envia um contrato revisado com o mesmo número e uma cláusula alterada. O conteúdo binário é diferente, portanto o [aviso de arquivo idêntico](../adr/ADR-130.md) não se aplica. Um aditivo também pode citar esse número e exigir [vínculo próprio](../adr/ADR-128.md).
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Seleção manual | O usuário localiza o cadastro e escolhe incluir uma nova versão. | Evita sugestões incorretas, mas pode dispersar revisões em cadastros distintos. |
 | B · Sugestão com confirmação | Comparar identificadores, tipo, partes e conteúdo autorizado. Mostrar por que o arquivo pode ser uma revisão e permitir escolher entre nova versão e documento independente. | Facilita manter o histórico, mas exige distinguir revisões de documentos semelhantes ou complementares. |
 
+### Decisão aprovada · [ADR-132](../adr/ADR-132.md)
+
+**Opção B.** Comparar tipo, identificadores, partes, metadados, estrutura e conteúdo autorizado. Apresentar as evidências e oferecer a escolha entre nova versão e cadastro independente. Sugerir apenas cadastros do mesmo workspace que o usuário possa consultar e atualizar. Exigir confirmação antes de acrescentar uma versão, preservar o histórico e permitir cancelar. Quando houver indícios de aditivo, oferecer o fluxo de vínculo entre documentos distintos. Nome ou semelhança textual isolados não justificam substituir o conteúdo. Uma nova versão com conteúdo diferente sempre terá seu próprio original em relação à versão anterior.
+
+## ARQ-08.20 — Qual versão usar na busca e no RAG quando o usuário não especificar uma?
+
+**Pendente de aprovação.** Um contrato assinado já consta do cadastro. Depois, o usuário inclui uma [nova versão](../adr/ADR-132.md) com uma proposta de alteração ainda em negociação. Qual versão priorizar em uma consulta geral sobre o contrato?
+
+| Opção | Versão de referência | Consequência |
+|---|---|---|
+| A · Última versão incluída | Priorizar a última versão adicionada, identificando sua origem e situação conhecida. | Simplifica a seleção, mas uma minuta recente pode receber destaque indevido. |
+| B · Escolha explícita | Permitir que um usuário autorizado indique a versão de referência do cadastro. Ao incluir uma revisão, preservar a escolha anterior até alteração explícita. | Evita trocar a referência ao enviar uma minuta, mas exige manter a indicação atualizada. |
+
 ### Recomendação para validação
 
-**Opção B.** Sugerir apenas cadastros do mesmo workspace que o usuário possa consultar e atualizar. Exigir confirmação antes de acrescentar uma versão, preservar o histórico e permitir cancelar. Quando houver indícios de aditivo, oferecer o fluxo de vínculo entre documentos distintos. Nome ou semelhança textual isolados não justificam substituir o conteúdo. Uma nova versão com conteúdo diferente sempre terá seu próprio original em relação à versão anterior.
+**Opção B.** Usar a referência como preferência de consulta. Continuar permitindo pesquisas históricas e comparações de versões autorizadas. Quando a referência estiver indisponível ou não tiver sido escolhida e houver ambiguidade relevante, pedir esclarecimento sem revelar versões restritas. Identificar a [versão citada](../adr/ADR-079.md) e considerar o período solicitado, os [aditivos pertinentes](../adr/ADR-128.md) e as [divergências](../adr/ADR-080.md). A escolha da referência, por si só, não comprova vigência.
 
 ## Pauta proposta para as próximas decisões
 
