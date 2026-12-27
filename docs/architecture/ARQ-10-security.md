@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.07 aprovadas · ARQ-10.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.08 aprovadas · ARQ-10.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -113,16 +113,31 @@ Uma rotina importa extratos da conta A. A inclusão da conta B aguarda [nova ace
 
 ## ARQ-10.08 — Como corrigir uma proposta que ainda aguarda aceitação?
 
-**Pendente de aprovação.** O titular abriu uma proposta para incluir a conta B. Antes de ele confirmar, quem configurou a rotina percebe que deveria ter indicado a conta C. Como corrigir a solicitação sem permitir que a confirmação da tela antiga autorize C?
+O titular abriu uma proposta para incluir a conta B. Antes de ele confirmar, quem configurou a rotina percebe que deveria ter indicado a conta C. Como corrigir a solicitação sem permitir que a confirmação da tela antiga autorize C?
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Cancelar e reenviar | Exigir o cancelamento da proposta de B antes de criar outra para C. | Fluxo simples, mas a correção exige duas ações e pode ficar incompleta. |
 | B · Substituir em uma única ação | Registrar uma nova versão para C e invalidar a proposta de B na mesma operação. | Facilita correções, mas exige coordenar a substituição com uma possível aceitação simultânea. |
 
+### Decisão aprovada · [ADR-181](../adr/ADR-181.md)
+
+**Opção B.** Registrar a nova versão e invalidar a anterior em uma única operação. Vincular a aceitação à versão apresentada ao titular. Se a substituição ocorrer primeiro, recusar a confirmação antiga e mostrar as diferenças para nova avaliação. Se o aceite ocorrer primeiro, exigir que a correção parta da configuração já aceita. Preservar o histórico das propostas e aplicar o [ADR-180](../adr/ADR-180.md) à rotina em execução.
+
+## ARQ-10.09 — Quem retorna ao workspace recupera os acessos individuais anteriores?
+
+**Pendente de aprovação.** Uma pessoa saiu de um workspace familiar e perdeu o acesso a um extrato [restrito](../adr/ADR-174.md) de outro titular. Meses depois, aceita um novo convite com o mesmo papel. A seleção anterior deve voltar a valer?
+
+| Opção | Efeito do novo vínculo | Consequência |
+|---|---|---|
+| A · Recuperar seleções anteriores | Restaurar as seleções de consulta ainda registradas se o novo papel permitir. | Facilita o retorno, mas pode reabrir documentos que o titular não pretendia compartilhar novamente. |
+| B · Exigir nova seleção | Encerrar as seleções individuais com a saída e exigir nova inclusão por recurso restrito. | Evita restaurar acessos antigos, mas exige revisar os recursos que precisam ser compartilhados novamente. |
+
 ### Recomendação para validação
 
-**Opção B.** Vincular a aceitação à versão apresentada ao titular. Se a substituição ocorrer primeiro, recusar a confirmação antiga e mostrar as diferenças para nova avaliação. Se o aceite ocorrer primeiro, exigir que a correção parta da configuração já aceita. Preservar o histórico das propostas e aplicar o [ADR-180](../adr/ADR-180.md) à rotina em execução.
+**Opção B.** Tratar o novo convite aceito como um novo vínculo. Manter o histórico das seleções antigas e exigir que o titular ou um [delegado autorizado](../adr/ADR-176.md) inclua novamente o membro em cada recurso restrito. Recursos compartilhados com todo o espaço seguem as permissões do novo papel.
+
+Esta questão trata da consulta a recursos restritos de terceiros após o encerramento do vínculo. A titularidade de recursos próprios e a suspensão temporária do vínculo ficam fora da proposta.
 
 ## Pauta proposta
 

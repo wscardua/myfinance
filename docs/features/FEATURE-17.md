@@ -1,6 +1,6 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Arquivos OFX.
 - CSV.
@@ -17,6 +17,7 @@
 - Nas importações automáticas, [revalidar o titular e as permissões a cada execução](../adr/ADR-178.md) antes de acessar a origem. Se a titularidade estiver pendente ou inválida, suspender a criação afetada e solicitar revisão sem expor dados privados.
 - [Comparar a configuração proposta com o escopo aceito](../adr/ADR-179.md). Incluir outra conta exige nova aceitação do titular, mesmo que o horário também mude.
 - [Manter a importação na versão aceita](../adr/ADR-180.md) sem usar contas ou parâmetros da proposta pendente. Se faltar autorização ou isolamento entre versões, suspender a execução afetada e solicitar revisão.
+- Ao [corrigir uma proposta pendente](../adr/ADR-181.md), exigir aceite da nova versão. A confirmação de uma tela antiga não autoriza importar de outra conta.
 - Histórico de importações.
 - Reversão controlada de lotes.
 
