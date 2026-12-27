@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.24 aprovadas · ARQ-10.25 pendente** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.25 aprovadas · ARQ-10.26 pendente** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -370,18 +370,33 @@ O [guia da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password
 
 ## ARQ-10.25 — Como confirmar a troca do e-mail de acesso?
 
-**Pendente de aprovação.** Uma pessoa autenticada quer substituir o e-mail usado para entrar e recuperar a conta. Ela tem acesso aos dois endereços. Quais confirmações devem ser exigidas antes de efetivar a mudança?
+Uma pessoa autenticada quer substituir o e-mail usado para entrar e recuperar a conta. Ela tem acesso aos dois endereços. Quais confirmações devem ser exigidas antes de efetivar a mudança?
 
 | Opção | Após validar a sessão e a senha atual | Consequência |
 |---|---|---|
 | A · Confirmar o novo endereço | Exigir confirmação no novo e-mail e apenas avisar o endereço atual. | Simplifica a troca, mas a alteração pode ser concluída sem a participação de quem controla o endereço atual. |
 | B · Confirmar ambos os endereços | Manter a alteração pendente até receber confirmações separadas no e-mail atual e no novo. | Exige acesso às duas caixas de entrada e um fluxo separado para quem perdeu acesso à antiga. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-198](../adr/ADR-198.md)
 
-**Opção B.** Manter o endereço atual para login e recuperação até concluir as duas confirmações da mesma solicitação. Usar confirmações individuais com prazo de validade. Se a solicitação expirar ou for cancelada, manter o cadastro anterior.
+**Opção B.** Validar a sessão e a senha atual. Enviar uma confirmação a cada endereço. Manter o endereço atual para login e recuperação até concluir as duas confirmações da mesma solicitação. Usar confirmações individuais com prazo de validade. Se a solicitação expirar ou for cancelada, manter o cadastro anterior.
 
 A [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) recomenda confirmar ambos os endereços quando a conta não utiliza autenticação multifator. O [adiamento do MFA](../adr/ADR-192.md) permanece vigente. A recuperação sem acesso à caixa anterior fica para decisão separada.
+
+## ARQ-10.26 — Como trocar o e-mail quando o usuário perdeu acesso à caixa anterior?
+
+**Pendente de aprovação.** Uma pessoa ainda sabe a senha da plataforma, mas perdeu a caixa de entrada da antiga empresa. Ela consegue confirmar um novo e-mail, porém não consegue concluir a [troca convencional](../adr/ADR-198.md).
+
+| Opção | Recuperação | Consequência |
+|---|---|---|
+| A · Recuperar primeiro a caixa antiga | Manter a dupla confirmação como único caminho na V1.0. | Simplifica o fluxo, mas pode impedir a troca definitivamente se o provedor desativou o endereço. |
+| B · Código de recuperação prévio | Permitir substituir a confirmação da caixa antiga por um código de recuperação de uso único obtido antes da perda. Exigir também a senha atual e a confirmação do novo e-mail. | Permite recuperar o acesso sem depender do provedor anterior, mas exige guardar o código em segurança e controlar sua emissão. |
+
+### Recomendação para validação
+
+**Opção B.** Oferecer o código enquanto o usuário ainda controla o e-mail cadastrado. Vincular sua emissão à verificação desse endereço. Limitar tentativas, invalidar o código usado e fornecer um substituto. Avisar o endereço anterior sobre a troca sem incluir o código. A proposta não altera o login cotidiano.
+
+O [NIST SP 800-63B-4, seção 4.2.1.1](https://pages.nist.gov/800-63-4/sp800-63b.html) descreve códigos de recuperação guardados pelo usuário fora do serviço. A combinação com senha atual e confirmação do novo endereço é uma proposta do produto. O caso sem código e sem acesso à caixa antiga permanece em aberto.
 
 ## Pauta proposta
 
