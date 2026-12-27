@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.20 aprovadas · ARQ-11.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.21 aprovadas · ARQ-11.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -301,16 +301,29 @@ Pelo celular, o usuário [encerra a sessão de um computador](../adr/ADR-193.md)
 
 ## ARQ-11.21 — O que fazer com as referências quando o usuário perde acesso a um workspace ou recurso?
 
-**Pendente de aprovação.** O usuário continua conectado, mas perde a permissão de consultar uma conta financeira enquanto aguarda o resultado de um salvamento. Em ambas as opções, o servidor bloqueia o acesso ao resultado conforme a [REV-04](REVIEW.md). O desktop interrompe as consultas afetadas e oculta os dados ao receber a confirmação da revogação.
+O usuário continua conectado, mas perde a permissão de consultar uma conta financeira enquanto aguarda o resultado de um salvamento. Em ambas as opções, o servidor bloqueia o acesso ao resultado conforme a [REV-04](REVIEW.md). O desktop interrompe as consultas afetadas e oculta os dados ao receber a confirmação da revogação.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Preservar até o prazo original | Manter a referência protegida e permitir consulta somente se o acesso for restabelecido e revalidado dentro do prazo. | Facilita a recuperação após uma revogação temporária, mas conserva um vínculo com o recurso restrito. |
 | B · Apagar apenas as referências afetadas | Remover as referências abrangidas pela revogação confirmada e preservar as demais. | Reduz os vínculos locais, mas exige conferência manual se o acesso voltar. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-256](../adr/ADR-256.md)
 
 **Opção B.** Se o usuário perder acesso ao workspace inteiro, remover as referências dele naquele espaço. Se perder acesso a um único recurso, limitar a limpeza às operações afetadas. Uma falha de conexão não comprova revogação. Preservar as gravações no servidor.
+
+## ARQ-11.22 — Para onde ir quando o usuário perde acesso ao workspace ativo?
+
+**Pendente de aprovação.** O usuário está no espaço familiar e perde o acesso a ele, mas continua autenticado. Após a [revogação confirmada](../adr/ADR-256.md), limpar a tela e as seleções do espaço anterior, descartar respostas tardias e consultar os espaços autorizados. A questão trata da perda de acesso ao espaço inteiro.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Abrir outro espaço automaticamente | Avisar e abrir a visão inicial do último espaço ainda autorizado. | Reduz os passos, mas pode exibir dados pessoais durante uma apresentação do espaço familiar. |
+| B · Solicitar escolha explícita | Exibir uma tela neutra com um aviso e um seletor de espaços autorizados, mesmo que reste apenas um. | Evita abrir dados financeiros de outro espaço sem intenção do usuário, mas exige uma escolha adicional. |
+
+### Recomendação para validação
+
+**Opção B.** Informar que o acesso ao espaço foi encerrado. Revalidar o destino escolhido no servidor antes de abrir a [visão autorizada](../adr/ADR-249.md). Se não houver espaços disponíveis, informar essa condição e oferecer acesso ao [suporte](../adr/ADR-235.md). Distinguir indisponibilidade de rede de uma lista vazia confirmada.
 
 ## Pauta proposta
 
