@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.41 aprovadas · ARQ-10.42 pendente** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.42 aprovadas · ARQ-10.43 pendente** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -623,18 +623,33 @@ Um membro autorizado a desativar o espaço familiar quer encerrá-lo de vez. O [
 
 ## ARQ-10.42 — Como verificar a exclusão de um workspace?
 
-**Pendente de aprovação.** O proprietário confirmou a exclusão. O acesso foi bloqueado e as automações encerradas conforme o [ADR-211](../adr/ADR-211.md). Os arquivos foram removidos, mas a limpeza do índice de busca falhou. Como identificar o que falta?
+O proprietário confirmou a exclusão. O acesso foi bloqueado e as automações encerradas conforme o [ADR-211](../adr/ADR-211.md). Os arquivos foram removidos, mas a limpeza do índice de busca falhou. Como identificar o que falta?
 
 | Opção | Acompanhamento | Consequência |
 |---|---|---|
 | A · Estado único | Manter a operação pendente até uma verificação geral confirmar o resultado. Repetir a verificação completa após falhas. | Simplifica o registro, mas dificulta localizar a falha e repete verificações. |
 | B · Por domínio e etapa | Registrar o resultado de cada etapa aplicável e repetir apenas as pendências. | Facilita a recuperação parcial, mas exige consolidar os resultados dos domínios envolvidos. |
 
+### Decisão aprovada · [ADR-215](../adr/ADR-215.md)
+
+**Opção B.** Manter o bloqueio desde a confirmação. Acompanhar pelos contratos públicos dos domínios as etapas aplicáveis, incluindo arquivos, índices e memórias. Usar o [processamento assíncrono](ARQ-09-events.md) com tentativas idempotentes e autorização limitada à operação e ao workspace. Registrar os resultados por domínio e etapa sem copiar conteúdo privado. Repetir apenas as etapas pendentes elegíveis.
+
+No exemplo, manter a exclusão pendente e repetir a limpeza do índice. Distinguir falhas técnicas das retenções previstas em política. Enquanto houver dados retidos, informar essa condição sem declarar remoção integral. Os prazos de retenção continuam em aberto na [L14](GAPS.md).
+
+## ARQ-10.43 — Como definir a retenção de dados após a exclusão de um workspace?
+
+**Pendente de aprovação.** Um documento, seu índice de busca e o registro de auditoria da exclusão têm finalidades diferentes. Como determinar o que pode permanecer armazenado durante o processo acompanhado pelo [ADR-215](../adr/ADR-215.md)?
+
+| Opção | Política | Consequência |
+|---|---|---|
+| A · Regra geral com exceções | Aplicar um prazo padrão de remoção e documentar exceções. | Simplifica a gestão inicial, mas pode manter dados derivados além do necessário. |
+| B · Regras por categoria e finalidade | Definir para cada categoria o que remover, o motivo de eventual retenção e quando ela termina. | Permite reduzir o volume retido, mas exige manter as regras atualizadas em cada domínio. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter o bloqueio desde a confirmação. Acompanhar pelos contratos públicos dos domínios as etapas aplicáveis, incluindo arquivos, índices e memórias. Usar o [processamento assíncrono](ARQ-09-events.md) com tentativas idempotentes e autorização limitada à operação e ao workspace. Registrar resultados sem copiar conteúdo privado.
+**Opção B.** Remover os dados sem finalidade de retenção aprovada. Para cada exceção, registrar a justificativa, o escopo mínimo, quem pode acessar e o prazo ou evento que encerra a retenção. Ao término, verificar a remoção pelo fluxo do [ADR-215](../adr/ADR-215.md).
 
-No exemplo, manter a exclusão pendente e repetir a limpeza do índice. Distinguir falha de retenção prevista por política. Enquanto houver dados retidos, informar essa condição sem declarar remoção integral. Os prazos de retenção continuam em aberto na [L14](GAPS.md).
+Por exemplo, preservar um registro de auditoria não justificaria por si só conservar o documento, seus trechos indexados ou memórias da IA. Os prazos específicos e as justificativas aplicáveis a cada categoria ficam para validação própria.
 
 ## Pauta proposta
 
