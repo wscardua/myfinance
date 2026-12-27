@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -15,6 +15,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Recomendações personalizadas. A [escolha explícita no pedido atual](../adr/ADR-077.md) prevalece sobre uma preferência salva quando for clara, válida e autorizada.
 - Preparação de ações com [prévia versionada e confirmação explícita](../adr/ADR-046.md).
 - Respostas sobre documentos com [referências junto às informações relevantes](../adr/ADR-079.md) e indicação de evidências insuficientes. Apresentar [divergências entre fontes](../adr/ADR-080.md) e esclarecer o dado antes de preparar uma operação que dependa dele.
+- [Interface MCP de usuário](../adr/ADR-086.md) limitada ao workspace e aos recursos autorizados, sem efetivação financeira pelo modelo.
 - Acesso aos serviços financeiros e documentais por [ferramentas selecionadas a cada etapa](../adr/ADR-064.md), com [validação das entradas e respostas](../adr/ADR-065.md) no servidor.
 
 O assistente deverá estar integrado à experiência do aplicativo. A [orquestração híbrida](../adr/ADR-056.md) permite combinar consultas e simulações autorizadas e informar resultados parciais quando uma etapa falhar.
@@ -23,4 +24,4 @@ O assistente deverá estar integrado à experiência do aplicativo. A [orquestra
 
 ## Proposta pendente · 27/12/2026
 
-[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.31 e ARQ-06.33 a ARQ-06.35 — ferramentas MCP do usuário, configuração assistida, guardrails e avaliação por resposta.
+[Arquitetura de IA](../architecture/ARQ-06-ai.md) · ARQ-06.33 a ARQ-06.35 — configuração assistida, guardrails e avaliação por resposta.

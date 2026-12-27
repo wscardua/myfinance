@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**ARQ-06.01 a ARQ-06.30 aprovadas · ARQ-06.31 a ARQ-06.35 pendentes** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
+**ARQ-06.01 a ARQ-06.31 aprovadas · ARQ-06.32 a ARQ-06.35 pendentes** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -526,18 +526,20 @@ Comparar apenas itens com escopo, moeda e critérios compatíveis. Solicitar os 
 
 ## Propostas adicionais de 27/12/2026
 
-O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. As cinco questões abaixo estão em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 requer revisão específica do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
+O proprietário solicitou ferramentas MCP administrativas e de usuário, orientação na configuração inicial, prevenção de uso indevido e avaliação das respostas. A segregação das interfaces MCP foi aprovada. As quatro questões seguintes permanecem em análise. A inclusão da coleta automática de preços de criptoativos na V1.0 requer revisão específica do [ADR-054](../adr/ADR-054.md). As demais decisões aprovadas continuam vigentes.
 
 ## ARQ-06.31 — Como separar as ferramentas MCP administrativas e de usuário?
 
-**Pendente de aprovação.** O Model Context Protocol (MCP) será avaliado como interface para o [catálogo de ferramentas](../adr/ADR-064.md). Preservar os contratos públicos dos oito domínios e a comunicação interna da [ARQ-03](ARQ-03-grpc.md).
+Adotar o Model Context Protocol (MCP) como interface para o [catálogo de ferramentas](../adr/ADR-064.md). Preservar os contratos públicos dos oito domínios e a comunicação interna da [ARQ-03](ARQ-03-grpc.md).
 
 | Opção | Organização | Consequência |
 |---|---|---|
 | A | Um ponto de acesso com ferramentas filtradas por permissão. | Menos configuração. Um erro de filtragem pode expor operações administrativas. |
 | B | Duas interfaces MCP isoladas, com credenciais, permissões e listas de ferramentas distintas. | Reduz a exposição entre públicos. Exige testar e auditar as duas interfaces. |
 
-**Recomendação B.** Reutilizar o backend modular e os contratos versionados. Separar os acessos sem exigir dois novos serviços. Exemplos de ferramentas propostas:
+### Decisão aprovada · [ADR-086](../adr/ADR-086.md)
+
+**Opção B.** Segregar interfaces, credenciais, permissões e ferramentas de administração e de usuário. Reutilizar o backend modular e os contratos versionados. Separar os acessos sem exigir dois novos serviços. Exemplos de ferramentas propostas:
 
 | Público | Ferramentas ilustrativas | Limites |
 |---|---|---|
@@ -624,7 +626,7 @@ Usar padrões recorrentes para propor casos sintéticos de regressão e submetê
 
 ## Pendências para a especificação e a verificação
 
-A [revisão de encerramento](ARQ-06-review.md) reúne as 30 decisões aprovadas. O fechamento depende da validação das cinco propostas adicionais e do conjunto pelo proprietário.
+A [revisão de encerramento](ARQ-06-review.md) reúne as 31 decisões aprovadas. O fechamento depende da validação das quatro propostas restantes e do conjunto pelo proprietário.
 
 - Avaliação de provedores e modelos concretos, limites de uso, custo e latência.
 - Verificação das políticas de privacidade nas integrações.

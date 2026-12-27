@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.76 · 27/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.77 · 27/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-06.31 a ARQ-06.35](architecture/ARQ-06-ai.md) — ferramentas MCP, cotações diárias, configuração inicial assistida, prevenção de uso indevido e avaliação das respostas. O [encerramento da ARQ-06](architecture/ARQ-06-review.md) aguarda essas decisões. O [ADR-054](adr/ADR-054.md) permanece vigente até decisão explícita sobre preços automáticos de criptoativos.
+**Próxima validação** — [ARQ-06.32 · Cotações diárias de moedas e criptoativos](architecture/ARQ-06-ai.md). Ainda faltam a configuração inicial assistida, a prevenção de uso indevido e a avaliação das respostas. O [encerramento da ARQ-06](architecture/ARQ-06-review.md) aguarda essas decisões. O [ADR-054](adr/ADR-054.md) permanece vigente até decisão explícita sobre preços automáticos de criptoativos.
 
-**Última aprovação** — A ARQ-06.30 aprovou o [resumo das mudanças entre análises](adr/ADR-085.md).
+**Última aprovação** — A ARQ-06.31 aprovou as [interfaces MCP segregadas](adr/ADR-086.md). A ARQ-06.30 aprovou o [resumo das mudanças entre análises](adr/ADR-085.md).
 
 **Atualizações e análises** — A ARQ-06.29 aprovou o [reaproveitamento seletivo na atualização de análises](adr/ADR-084.md). A ARQ-06.28 aprovou o [instante de referência fixo](adr/ADR-083.md). A ARQ-06.27 aprovou as [análises extensas em segundo plano](adr/ADR-082.md). A ARQ-06.26 aprovou a [conferência guiada de comprovantes e lançamentos](adr/ADR-081.md). A ARQ-06.25 aprovou a [apresentação das divergências entre fontes](adr/ADR-080.md). A ARQ-06.24 aprovou as [referências junto às afirmações documentais](adr/ADR-079.md). A ARQ-06.23 aprovou o [destaque do cartão preferido sem pré-seleção](adr/ADR-078.md). A ARQ-06.22 aprovou a [prioridade da escolha explícita no pedido atual](adr/ADR-077.md). A ARQ-06.21 aprovou as [repetições por risco na avaliação de estabilidade](adr/ADR-076.md). A ARQ-06.20 aprovou os [casos reservados para validação final](adr/ADR-075.md). A ARQ-06.19 aprovou a [triagem seguida de avaliação completa](adr/ADR-074.md). A ARQ-06.18 aprovou a [avaliação inicial no Amazon Bedrock e expansão por necessidade](adr/ADR-073.md).
 
@@ -23,7 +23,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-03 — Comunicação e contratos gRPC](architecture/ARQ-03-grpc.md) | Aprovada conceitualmente |
 | [ARQ-04 — Arquitetura de dados](architecture/ARQ-04-data.md) | Aprovada conceitualmente |
 | [ARQ-05 — Motor financeiro](architecture/ARQ-05-financial.md) | Aprovada conceitualmente · 36 de 36 |
-| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | ARQ-06.01 a ARQ-06.30 aprovadas · ARQ-06.31 a ARQ-06.35 pendentes |
+| [ARQ-06 — Arquitetura de IA](architecture/ARQ-06-ai.md) | ARQ-06.01 a ARQ-06.31 aprovadas · ARQ-06.32 a ARQ-06.35 pendentes |
 | ARQ-07 — Memória e personalização | Pendente |
 | ARQ-08 — Arquitetura documental e RAG | Pendente |
 | ARQ-09 — Eventos e processamento assíncrono | Pendente |
@@ -126,3 +126,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 26/12/2026 — ARQ-06.29 aprovada com a opção B. ARQ-06.30 em análise.
 - 26/12/2026 — ARQ-06.30 aprovada com a opção B. Revisão de encerramento das 30 decisões preparada para validação. ARQ-07 pendente.
 - 27/12/2026 — Incluídas cinco propostas adicionais antes do encerramento da ARQ-06. Preservadas as 30 decisões anteriores, a versão manual da carteira e a ARQ-07 pendente.
+- 27/12/2026 — ARQ-06.31 aprovada com a opção B. ARQ-06.32 em análise. O ADR-054 permanece vigente.
