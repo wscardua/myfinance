@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.14 aprovadas · ARQ-11.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.15 aprovadas · ARQ-11.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -219,20 +219,33 @@ Uma pessoa consulta os cartões do espaço pessoal e muda para o familiar. A [ba
 
 ### Decisão aprovada · [ADR-249](../adr/ADR-249.md)
 
-**Opção B.** Abrir a tela inicial da mesma funcionalidade quando autorizada no destino. Caso contrário, abrir o dashboard autorizado ou a visão inicial permitida. Restaurar o menu do novo workspace. No exemplo, abrir a lista de cartões do espaço familiar se o usuário tiver acesso. Manter somente a seção, sem transportar o cartão selecionado, filtros ou dados do espaço pessoal. Limpar o conteúdo anterior, ignorar respostas atrasadas e revalidar no servidor o acesso ao novo workspace e aos recursos. Manter o espaço ativo visível no cabeçalho. O tratamento de alterações não salvas fica para decisão própria.
+**Opção B.** Abrir a tela inicial da mesma funcionalidade quando autorizada no destino. Caso contrário, abrir o dashboard autorizado ou a visão inicial permitida. Restaurar o menu do novo workspace. No exemplo, abrir a lista de cartões do espaço familiar se o usuário tiver acesso. Manter somente a seção, sem transportar o cartão selecionado, filtros ou dados do espaço pessoal. Limpar o conteúdo anterior, ignorar respostas atrasadas e revalidar no servidor o acesso ao novo workspace e aos recursos. Manter o espaço ativo visível no cabeçalho. Aplicar o [ADR-250](../adr/ADR-250.md) antes de limpar um formulário com alterações não salvas.
 
 ## ARQ-11.15 — Como tratar alterações não salvas ao trocar de workspace?
 
-**Pendente de aprovação.** O usuário está cadastrando uma despesa no espaço pessoal e seleciona o espaço familiar antes de salvar. Como evitar a perda do preenchimento ou o registro no espaço errado?
+O usuário está cadastrando uma despesa no espaço pessoal e seleciona o espaço familiar antes de salvar. Como evitar a perda do preenchimento ou o registro no espaço errado?
 
 | Opção | Ações no aviso | Consequência |
 |---|---|---|
 | A · Duas ações | Continuar editando ou descartar as alterações e trocar. | Mantém o aviso simples, mas exige voltar ao formulário para salvar e solicitar a troca novamente. |
 | B · Salvar na origem e trocar | Além das duas ações, permitir salvar no espaço de origem e prosseguir após a confirmação do servidor. | Evita repetir a navegação, mas exige identificar a origem com clareza e tratar falhas de salvamento. |
 
+### Decisão aprovada · [ADR-250](../adr/ADR-250.md)
+
+**Opção B.** Identificar os dois espaços no aviso. Oferecer “Salvar no espaço pessoal e trocar”, “Descartar e trocar” e “Continuar editando”. Só oferecer salvamento quando o fluxo permitir, preservando validações, permissões e a [confirmação de propostas da IA](../adr/ADR-046.md). Salvar exclusivamente na origem e aguardar o sucesso confirmado pelo servidor antes de trocar. Se houver erro ou resultado incerto, suspender a troca e preservar o preenchimento enquanto houver autorização. Nunca transferir os campos para o destino. Ao prosseguir, aplicar o [ADR-249](../adr/ADR-249.md).
+
+## ARQ-11.16 — Como verificar um salvamento quando a conexão cai antes da resposta?
+
+**Pendente de aprovação.** O usuário escolheu [salvar na origem e trocar](../adr/ADR-250.md). A conexão caiu depois do envio da despesa. O servidor pode ter concluído a gravação. Como recuperar o resultado sem duplicar a despesa?
+
+| Opção | Verificação | Consequência |
+|---|---|---|
+| A · Manual | Exibir “Verificar salvamento” para o usuário consultar a operação quando a conexão voltar. | Evita consultas automáticas, mas exige uma ação adicional para retomar a troca. |
+| B · Automática com alternativa manual | Consultar o resultado ao reconectar e oferecer verificação manual se a dúvida persistir. | Reduz o esforço do usuário, mas exige limitar as consultas e validar o contexto da operação. |
+
 ### Recomendação para validação
 
-**Opção B.** Identificar os dois espaços no aviso. Oferecer “Salvar no espaço pessoal e trocar”, “Descartar e trocar” e “Continuar editando”. Só oferecer salvamento quando o fluxo permitir, preservando validações, permissões e a [confirmação de propostas da IA](../adr/ADR-046.md). Se houver erro ou resultado incerto, suspender a troca e preservar o preenchimento enquanto houver autorização. Nunca transferir os campos para o destino. Ao prosseguir, aplicar o [ADR-249](../adr/ADR-249.md).
+**Opção B.** Consultar apenas o resultado da operação original, com a mesma chave e revalidação de usuário, workspace e permissões conforme o [ADR-044](../adr/ADR-044.md). Não reenviar a despesa automaticamente. Manter a troca suspensa enquanto o resultado estiver indefinido. Se o sucesso for confirmado, prosseguir apenas se a solicitação de troca ainda estiver vigente e o destino autorizado. Em caso de falha confirmada, voltar à edição autorizada.
 
 ## Pauta proposta
 
