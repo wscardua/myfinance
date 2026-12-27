@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.30 aprovadas · ARQ-11.31 pendente** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.31 aprovadas · ARQ-11.32 pendente** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -433,16 +433,29 @@ Durante um compartilhamento de tela, o usuário quer explicar como organiza suas
 
 ## ARQ-11.31 — Como exibir os valores ao reabrir o desktop?
 
-**Pendente de aprovação.** O usuário fecha o aplicativo com os valores visíveis e o reabre durante uma reunião. Como iniciar a primeira [consulta financeira](../adr/ADR-265.md) após a autenticação?
+O usuário fecha o aplicativo com os valores visíveis e o reabre durante uma reunião. Como iniciar a primeira [consulta financeira](../adr/ADR-265.md) após a autenticação?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Lembrar a última escolha | Restaurar a preferência local da mesma conta no dispositivo. | Poupa uma ação frequente, mas pode expor valores se o usuário mudou de ambiente. |
 | B · Sempre iniciar com valores ocultos | A cada abertura do aplicativo, manter os montantes ocultos até o usuário escolher “Mostrar valores”. | Evita exposição na primeira tela, mas exige uma ação a cada abertura para visualizar os valores. |
 
+### Decisão aprovada · [ADR-266](../adr/ADR-266.md)
+
+**Opção B.** A cada abertura, ocultar os valores antes do primeiro carregamento e anúncio acessível, independentemente da última escolha. Revelar montantes autorizados somente ao acionar “Mostrar valores”. Preservar a escolha durante a navegação e a [reconexão na mesma sessão](../adr/ADR-259.md).
+
+## ARQ-11.32 — Como exibir os valores ao trocar de workspace?
+
+**Pendente de aprovação.** Durante uma reunião, o usuário exibe os valores do espaço empresarial e [troca para o espaço pessoal](../adr/ADR-249.md). O aplicativo continua aberto. Se os valores já estiverem ocultos, ambas as opções mantêm a ocultação. O que fazer se estavam visíveis?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Manter a escolha da sessão | Exibir os valores autorizados no destino quando estiverem visíveis na origem. | Facilita alternar entre espaços, mas pode expor dados pessoais durante o compartilhamento de tela. |
+| B · Ocultar a cada troca | Iniciar o destino com os valores ocultos, inclusive ao retornar a um espaço já visitado. | Evita transferir a escolha de exibição entre espaços, mas exige uma ação para mostrar valores após cada troca. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar a ocultação antes de exibir ou anunciar a primeira consulta, inclusive durante o carregamento. Manter a escolha durante a navegação. A questão trata da abertura do aplicativo, sem alterar a regra de atualização da tela após uma queda de conexão.
+**Opção B.** Aplicar a [ocultação](../adr/ADR-265.md) antes de exibir ou anunciar qualquer valor do destino. Se a troca for cancelada e o usuário continuar na origem, preservar a escolha vigente. A navegação dentro do mesmo espaço segue o [ADR-266](../adr/ADR-266.md).
 
 ## Pauta proposta
 
