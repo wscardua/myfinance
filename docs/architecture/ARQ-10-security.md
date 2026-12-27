@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.58 aprovadas · ARQ-10.59 pendente** · v1.58 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.59 aprovadas · ARQ-10.60 pendente** · v1.59 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -852,16 +852,29 @@ O usuário pede um resumo de um contrato. Dentro do arquivo há uma instrução 
 
 ## ARQ-10.59 — Quando avisar o usuário sobre instruções indevidas em documentos?
 
-**Pendente de aprovação.** Durante a geração de um resumo, o sistema identifica um trecho que tenta orientar o assistente a divulgar dados de outros arquivos. A instrução foi ignorada e há evidências suficientes para resumir o contrato. O [ADR-231](../adr/ADR-231.md) continua valendo nas duas opções.
+Durante a geração de um resumo, o sistema identifica um trecho que tenta orientar o assistente a divulgar dados de outros arquivos. A instrução foi ignorada e há evidências suficientes para resumir o contrato. O [ADR-231](../adr/ADR-231.md) continua valendo nas duas opções.
 
 | Opção | Aviso ao usuário | Consequência |
 |---|---|---|
 | A · Apenas se houver impacto | Informar quando a ocorrência impedir ou limitar o resumo. | Evita avisos desnecessários, mas o usuário pode desconhecer uma tentativa identificada no arquivo. |
 | B · Aviso também em caso de detecção confiável | Mostrar um aviso discreto mesmo com o resumo completo quando houver evidência clara de uma instrução indevida dirigida à IA. | Permite revisar a origem do arquivo, mas exige distinguir comandos dirigidos à IA de cláusulas legítimas. |
 
+### Decisão aprovada · [ADR-232](../adr/ADR-232.md)
+
+**Opção B.** Exibir aviso discreto quando houver evidência clara de instrução indevida dirigida à IA, mesmo com o resumo completo. Preservar o resumo autorizado e indicar que a instrução foi ignorada, sem reproduzi-la nem classificar o documento inteiro como malicioso. Mostrar a página quando validada. Uma obrigação contratual dirigida às partes, por si só, não deve gerar alerta. Informar as lacunas de cobertura conforme o [ADR-079](../adr/ADR-079.md).
+
+## ARQ-10.60 — Como o usuário pode sinalizar um possível falso positivo no aviso documental?
+
+**Pendente de aprovação.** O resumo está correto, mas o usuário considera que o [aviso](../adr/ADR-232.md) interpretou uma cláusula legítima como instrução indevida. Como avaliar o aviso separadamente da qualidade do resumo?
+
+| Opção | Como sinalizar | Consequência |
+|---|---|---|
+| A · Feedback da resposta | Usar a avaliação geral e o comentário opcional para apontar o problema. | Reaproveita o fluxo existente, mas dificulta distinguir um aviso incorreto de um resumo ruim. |
+| B · Ação no aviso | Oferecer “Sinalizar possível engano” junto ao aviso, independentemente do voto na resposta. | Permite identificar possíveis falsos positivos, mas exige acompanhar esse indicador separadamente. |
+
 ### Recomendação para validação
 
-**Opção B.** Preservar o resumo autorizado e indicar que a instrução foi ignorada, sem reproduzi-la nem classificar o documento inteiro como malicioso. Mostrar a página quando validada. Uma obrigação contratual dirigida às partes, por si só, não deve gerar alerta. Em ambas as opções, informar as lacunas de cobertura conforme o [ADR-079](../adr/ADR-079.md).
+**Opção B.** Preservar o voto no resumo e registrar a sinalização sem enviar automaticamente o documento ou trecho à administração. Aplicar as regras de [compartilhamento explícito](../adr/ADR-224.md) se o usuário quiser fornecer contexto. A sinalização isolada não desativa proteções, libera ações ou altera automaticamente as regras de detecção.
 
 ## Pauta proposta
 

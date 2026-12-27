@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.37 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.38 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -31,6 +31,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Recomendações personalizadas. A [escolha explícita no pedido atual](../adr/ADR-077.md) prevalece sobre uma preferência salva quando for clara, válida e autorizada.
 - Preparação de ações com [prévia versionada e confirmação explícita](../adr/ADR-046.md).
 - [Gerar resumos sem ferramentas](../adr/ADR-231.md), inclusive sem chamadas MCP pelo modelo. O servidor prepara os trechos do documento selecionado, valida as referências e indica lacunas.
+- [Avisar sobre instruções indevidas dirigidas à IA](../adr/ADR-232.md) quando houver evidência clara, mesmo com resumo completo. Informar que a instrução foi ignorada sem reproduzi-la. Indicar a página apenas quando validada.
 - Respostas sobre documentos com [referências junto às informações relevantes](../adr/ADR-079.md) e indicação de evidências insuficientes. Apresentar [divergências entre fontes](../adr/ADR-080.md) e esclarecer o dado antes de preparar uma operação que dependa dele.
 - [Interface MCP de usuário](../adr/ADR-086.md) limitada ao workspace e aos recursos autorizados, sem efetivação financeira pelo modelo.
 - Acesso aos serviços financeiros e documentais por [ferramentas selecionadas a cada etapa](../adr/ADR-064.md), com [validação das entradas e respostas](../adr/ADR-065.md) no servidor.

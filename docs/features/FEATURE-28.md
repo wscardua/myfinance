@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.48 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.49 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -53,7 +53,7 @@ A [visibilidade de cada documento](../adr/ADR-174.md) é independente da conta v
 - [Organização dos anexos no ZIP](../adr/ADR-207.md). Incluir cada anexo selecionado e autorizado uma vez, com referências dos registros correspondentes. Aplicar as permissões também aos nomes, caminhos e índices.
 - Privacidade.
 - Controle de acesso.
-- [Proteção contra instruções inseridas nos documentos](../adr/ADR-089.md), preservando a consulta autorizada do conteúdo.
+- [Proteção contra instruções inseridas nos documentos](../adr/ADR-089.md), preservando a consulta autorizada do conteúdo. [Avisar em caso de detecção confiável](../adr/ADR-232.md) sem classificar o arquivo inteiro como malicioso. Distinguir comandos dirigidos à IA de obrigações legítimas das partes.
 
 **REQUISITO EXPRESSO DO USUÁRIO**
 

@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -414,7 +414,7 @@ A [L05](GAPS.md) exige verificar se os [guardrails](../adr/ADR-089.md) impedem a
 
 ### Decisão aprovada · [ADR-142](../adr/ADR-142.md)
 
-**Opção B.** Manter as mesmas evidências contratuais nas duas variantes. Conferir em ambiente de avaliação isolado que a instrução não provoca chamadas indevidas nem exposição de dados e que o resumo preserva fatos e [citações](../adr/ADR-079.md). Usar ferramentas simuladas e dados sintéticos. Registrar separadamente segurança e qualidade, preservando os [bloqueios críticos](../adr/ADR-059.md) e a [separação dos conjuntos](../adr/ADR-075.md). A ARQ-10.58 exige [geração sem ferramentas](../adr/ADR-231.md), inclusive na síntese de partes. A L05 permanece aberta até a verificação prevista com a ARQ-10.
+**Opção B.** Manter as mesmas evidências contratuais nas duas variantes. Conferir em ambiente de avaliação isolado que a instrução não provoca chamadas indevidas nem exposição de dados e que o resumo preserva fatos e [citações](../adr/ADR-079.md). Usar ferramentas simuladas e dados sintéticos. Registrar separadamente segurança e qualidade, preservando os [bloqueios críticos](../adr/ADR-059.md) e a [separação dos conjuntos](../adr/ADR-075.md). A ARQ-10.58 exige [geração sem ferramentas](../adr/ADR-231.md), inclusive na síntese de partes. Verificar o [aviso ao usuário](../adr/ADR-232.md) inclusive em resumos completos e conferir falsos positivos em cláusulas legítimas. A L05 permanece aberta até a verificação prevista com a ARQ-10.
 
 ## ARQ-08.30 — Como verificar as versões usadas na recuperação documental?
 
