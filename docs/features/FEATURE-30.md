@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.75 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.76 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -36,6 +36,7 @@
 - [Se perder acesso apenas ao recurso aberto](../adr/ADR-258.md), manter o workspace e voltar à lista autorizada sem selecionar outro recurso. Atualizar filtros e totais. Se a seção ficar indisponível, abrir a visão inicial permitida.
 - [Atualizar a tela de consulta ativa ao reconectar](../adr/ADR-259.md). Revalidar sessão, workspace e permissões, preservar filtros autorizados e descartar respostas antigas. Limitar as tentativas e oferecer “Tentar novamente” se a falha persistir. Excluir formulários em edição e salvamentos pendentes.
 - [Se a conexão cair antes do envio](../adr/ADR-260.md), ocultar e bloquear o formulário, preservando os campos apenas na memória da sessão. Revalidar a mesma sessão, o espaço de origem, as permissões e os campos antes da revisão. Exigir “Salvar”. Descartar ao fechar o aplicativo, encerrar ou expirar a sessão ou perder a autorização.
+- [Se a versão mudou durante a queda](../adr/ADR-261.md), comparar as divergências autorizadas. Permitir aceitar a versão atual sem gravar ou reaplicar alterações escolhidas e salvar explicitamente. Renovar a comparação se a versão mudar outra vez.
 - [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.

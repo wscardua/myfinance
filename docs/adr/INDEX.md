@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**260 ADRs consolidados** · v1.252 · 27/12/2026 · [Índice](../INDEX.md)
+**261 ADRs consolidados** · v1.253 · 27/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -264,3 +264,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-258 — Retorno à lista autorizada após perda de acesso ao recurso aberto](ADR-258.md) · ARQ-11.23
 - [ADR-259 — Atualização automática da tela de consulta após reconexão](ADR-259.md) · ARQ-11.24
 - [ADR-260 — Preservação em memória de formulário ainda não enviado](ADR-260.md) · ARQ-11.25
+- [ADR-261 — Comparação de edições concorrentes após reconexão](ADR-261.md) · ARQ-11.26

@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.25 aprovadas · ARQ-11.26 pendente** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.26 aprovadas · ARQ-11.27 pendente** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -366,7 +366,7 @@ O usuário preenche uma nova despesa e perde a conexão antes de clicar em “Sa
 
 ## ARQ-11.26 — Como tratar edições concorrentes após reconectar?
 
-**Pendente de aprovação.** Duas pessoas editam uma despesa compartilhada. Uma delas perde a conexão antes de salvar. Enquanto isso, a outra salva uma alteração. Ao [retomar o formulário](../adr/ADR-260.md), o servidor detecta que a versão mudou. A primeira pessoa ainda tem permissão para consultar e editar a despesa.
+Duas pessoas editam uma despesa compartilhada. Uma delas perde a conexão antes de salvar. Enquanto isso, a outra salva uma alteração. Ao [retomar o formulário](../adr/ADR-260.md), o servidor detecta que a versão mudou. A primeira pessoa ainda tem permissão para consultar e editar a despesa.
 
 Em ambas as opções, aplicar o [controle de versão](../adr/ADR-044.md), impedir a gravação desatualizada e exigir nova ação explícita para salvar. Não mesclar alterações automaticamente.
 
@@ -375,9 +375,22 @@ Em ambas as opções, aplicar o [controle de versão](../adr/ADR-044.md), impedi
 | A · Recarregar e reeditar | Avisar sobre o conflito e pedir confirmação antes de descartar a edição local e carregar a versão atual. | Simplifica a tela, mas exige redigitar as alterações desejadas. |
 | B · Comparar e revisar | Exibir os campos divergentes da versão atual e da edição local. Permitir reaplicar alterações escolhidas sobre a versão atual antes de salvar. | Reduz a redigitação e torna o conflito visível, mas exige validar a combinação dos campos. |
 
+### Decisão aprovada · [ADR-261](../adr/ADR-261.md)
+
+**Opção B.** Comparar a versão atual e o preenchimento local somente nos campos autorizados. Preservar a versão atual em todos os campos que o usuário não escolher reaplicar. Permitir aceitar a versão atual sem gravar ou revisar os campos editáveis que o usuário deseja reaplicar. Ao salvar, revalidar versão, permissões e regras financeiras no servidor. Se houver outra alteração concorrente, renovar a comparação.
+
+## ARQ-11.27 — Como comparar alterações feitas no mesmo campo?
+
+**Pendente de aprovação.** João e Maria partiram de uma despesa editável de R$ 150,00. Maria salvou R$ 165,00 enquanto João alterou o valor localmente para R$ 180,00. Como mostrar o conflito durante a [revisão das edições](../adr/ADR-261.md)?
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Dois valores | Mostrar o valor atual de R$ 165,00 e a edição local de R$ 180,00. | Ocupa menos espaço, mas o usuário precisa lembrar o valor de partida. |
+| B · Três valores | Mostrar também os R$ 150,00 que estavam no formulário ao iniciar a edição. | Evidencia o que mudou de cada lado, mas exige manter o valor de partida protegido na memória da sessão. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar apenas campos autorizados. Permitir aceitar a versão atual sem gravar ou revisar os campos editáveis que o usuário deseja reaplicar. Ao salvar, revalidar versão, permissões e regras financeiras no servidor. Se houver outra alteração concorrente, renovar a comparação.
+**Opção B.** Exibir o valor de partida apenas como contexto nos campos alterados pelos dois lados. Permitir manter o valor atual ou reaplicar a edição local. Respeitar as [regras de descarte do formulário](../adr/ADR-260.md) e a autorização atual. Não somar diferenças nem sugerir uma média.
 
 ## Pauta proposta
 
