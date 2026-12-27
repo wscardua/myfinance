@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.06 aprovadas · ARQ-07.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.07 aprovadas · ARQ-07.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -118,18 +118,33 @@ Por exemplo, no espaço familiar, sugerir “Moradia” para contas de energia. 
 
 ## ARQ-07.07 — Como tratar conflitos recorrentes entre regras de classificação?
 
-**Pendente de aprovação.** O [ADR-096](../adr/ADR-096.md) exige esclarecer a escolha quando regras aplicáveis divergem. Após resolver o item atual, resta decidir se o usuário poderá registrar uma preferência para futuras ocorrências do mesmo conflito.
+O [ADR-096](../adr/ADR-096.md) exige esclarecer a escolha quando regras aplicáveis divergem. A escolha para o item atual e a preferência para futuras ocorrências do mesmo conflito são decisões separadas.
 
 | Opção | Tratamento | Consequência |
 |---|---|---|
 | A · Resolver por ocorrência | Pedir a escolha sempre que o conflito reaparecer sem indicação explícita. | Mantém cada decisão restrita ao item, mas pode repetir perguntas em despesas recorrentes. |
 | B · Oferecer exceção pessoal | Após esclarecer a categoria, oferecer separadamente a opção de salvar uma preferência para o mesmo conflito no workspace. | Evita repetições, mas exige delimitar a exceção e revalidá-la quando as regras mudarem. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-097](../adr/ADR-097.md)
 
-**Opção B.** Por exemplo, a regra familiar sugere Moradia para a companhia de energia e a pessoal sugere Serviços. Perguntar qual categoria usar nesta conta. Se o usuário escolher Serviços, oferecer salvar essa escolha como sugestão pessoal para futuros conflitos entre essas regras. Sem aceite separado, manter a decisão apenas no lançamento atual.
+**Opção B.** Oferecer uma preferência pessoal opcional para o mesmo conflito. Por exemplo, a regra familiar sugere Moradia para a companhia de energia e a pessoal sugere Serviços. Perguntar qual categoria usar nesta conta. Se o usuário escolher Serviços, oferecer salvar essa escolha como sugestão pessoal para futuros conflitos entre essas regras. Sem aceite separado, manter a decisão apenas no lançamento atual.
 
 Vincular a exceção ao usuário, ao workspace e às condições das regras envolvidas. Permitir consultá-la e removê-la. Se uma regra mudar ou perder validade, reavaliar o conflito antes de sugerir. Respeitar sempre a escolha explícita atual. Preservar a regra compartilhada e as sugestões dos demais membros, sem reclassificar lançamentos antigos.
+
+## ARQ-07.08 — Como o usuário poderá consultar e gerenciar as memórias?
+
+**Pendente de aprovação.** A [FEATURE 26](../features/FEATURE-26.md) já prevê corrigir e excluir memórias. A questão é como encontrar e revisar informações que influenciam o assistente, inclusive quando não apareceram nas conversas recentes.
+
+| Opção | Acesso | Consequência |
+|---|---|---|
+| A · Controles no contexto | Permitir consultar, corrigir e excluir memórias na conversa e nas telas de origem. | Facilita ajustes imediatos, mas exige procurar em vários lugares para revisar o conjunto. |
+| B · Central de memórias e controles no contexto | Manter os atalhos e reunir as memórias autorizadas em uma área de consulta e gestão. | Facilita revisar o que está ativo. Exige filtrar fontes, explicações e ações por permissão. |
+
+### Recomendação para validação
+
+**Opção B.** Permitir filtrar por tipo, estado e escopo, distinguindo preferências pessoais globais das vinculadas ao workspace atual. Mostrar o que foi salvo ou inferido, o motivo, a última validação e as ações disponíveis. Exibir a origem apenas se o acesso continuar autorizado, conforme a [REV-04](REVIEW.md).
+
+Por exemplo, o usuário poderia localizar e remover uma [preferência de classificação](../adr/ADR-097.md) sem procurar a conversa em que a salvou. Indicar o efeito antes da remoção. Preservar as regras originais, os lançamentos financeiros e as preferências de outros membros. A apresentação das telas fica para a ARQ-11 e a política de retenção e exclusão para detalhamento com a ARQ-10.
 
 ## Pauta proposta para as próximas decisões
 
