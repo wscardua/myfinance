@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.58 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.59 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -16,6 +16,7 @@
 - Perfil.
 - Preferências.
   - Aparência no desktop. Oferecer [Claro, Escuro e Sistema](../adr/ADR-238.md). Seguir o sistema operacional por padrão e preservar escolhas manuais até nova seleção.
+  - [Sincronizar o modo por usuário e aplicativo](../adr/ADR-239.md) no servidor após autenticação. Trocar de workspace preserva a preferência. Trocar de conta não transfere a escolha anterior.
 - [Central de Ajuda e Sugestões](../adr/ADR-235.md) integrada ao aplicativo, com [canais independentes do feedback](../adr/ADR-234.md) e sem envio automático de histórico privado.
   - **Sugerir melhoria** permite enviar título e descrição ao administrador geral e acompanhar a avaliação.
   - **Solicitar suporte** permite abrir um chamado e trocar mensagens com a equipe autorizada.

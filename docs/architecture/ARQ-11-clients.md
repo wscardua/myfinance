@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.03 aprovadas · ARQ-11.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.04 aprovadas · ARQ-11.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -63,20 +63,33 @@ Uma pessoa usa o desktop à noite e prefere uma interface escura. Outra quer man
 
 **Opção B.** Oferecer Claro, Escuro e Sistema em cada aplicativo na V1.0, com Sistema como padrão. Usar as variáveis compartilhadas do [ADR-237](../adr/ADR-237.md). No modo sistema, acompanhar as mudanças do sistema operacional. Preservar o tema escolhido manualmente até que o usuário altere a preferência. Conferir contraste, foco e leitura de tabelas e gráficos em ambos os temas. Distinguir valores positivos e negativos também por sinais ou rótulos.
 
-A paleta final e a sincronização de preferências entre dispositivos ficam para decisões próprias.
+A sincronização foi definida no [ADR-239](../adr/ADR-239.md). A paleta final continua em análise.
 
 ## ARQ-11.04 — Como manter a preferência de aparência entre dispositivos?
 
-**Pendente de aprovação.** Uma pessoa escolheu Escuro no desktop do notebook e Claro no portal administrativo. Ao abrir o aplicativo desktop em outro computador, qual preferência deve encontrar?
+Uma pessoa escolheu Escuro no desktop do notebook e Claro no portal administrativo. Ao abrir o aplicativo desktop em outro computador, qual preferência deve encontrar?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Preferência local | Salvar a escolha por usuário e aplicativo em cada instalação ou navegador. | Permite escolhas diferentes em cada dispositivo, mas exige repetir a configuração em novos dispositivos. |
 | B · Preferência sincronizada | Salvar a escolha por usuário e aplicativo no servidor e recuperá-la após autenticação. | Mantém a escolha em novos dispositivos, mas uma alteração manual também vale para os demais dispositivos daquele aplicativo. |
 
+### Decisão aprovada · [ADR-239](../adr/ADR-239.md)
+
+**Opção B.** Salvar a preferência no servidor por usuário e aplicativo e recuperá-la automaticamente após autenticação. Sincronizar apenas o modo escolhido no [ADR-238](../adr/ADR-238.md). Em Sistema, cada dispositivo segue sua própria aparência. Manter as escolhas do desktop e do portal separadas e preservar a preferência ao trocar de workspace. Sem preferência salva, usar Sistema. Ao trocar de conta, impedir que o novo usuário herde a escolha anterior.
+
+## ARQ-11.05 — Como diferenciar as cores das ações e dos indicadores financeiros?
+
+**Pendente de aprovação.** Uma tela apresenta um saldo positivo e o botão “Registrar despesa”. Como distinguir uma ação principal de um resultado financeiro nos [temas claro e escuro](../adr/ADR-238.md)?
+
+| Opção | Uso das cores | Consequência |
+|---|---|---|
+| A · Verde como cor principal | Usar verde nos botões principais e nos valores positivos. | Simplifica a paleta, mas aproxima visualmente ações e resultados financeiros de significados diferentes. |
+| B · Azul para ações e cores próprias para indicadores | Usar azul em ações principais e seleções, verde em valores positivos, vermelho em negativos e âmbar em avisos. | Diferencia as funções, mas exige ajustar contraste e intensidade nos dois temas. |
+
 ### Recomendação para validação
 
-**Opção B.** Sincronizar apenas o modo escolhido no [ADR-238](../adr/ADR-238.md). Em Sistema, cada dispositivo segue sua própria aparência. Manter as escolhas do desktop e do portal separadas e preservar a preferência ao trocar de workspace. Sem preferência salva, usar Sistema. Ao trocar de conta, impedir que o novo usuário herde a escolha anterior.
+**Opção B.** Usar superfícies neutras e definir as cores por finalidade na [biblioteca compartilhada](../adr/ADR-237.md). Manter sinais e rótulos legíveis mesmo sem cor. Por exemplo, o botão “Registrar despesa” usa azul, enquanto o saldo positivo é apresentado com sinal de mais e verde. Os tons exatos e a paleta de séries dos gráficos ficam para validação visual.
 
 ## Pauta proposta
 
