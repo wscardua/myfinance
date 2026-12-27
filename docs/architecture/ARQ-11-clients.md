@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.67 aprovadas · ARQ-11.68 pendente** · v1.67 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.68 aprovadas · ARQ-11.69 pendente** · v1.68 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -928,16 +928,29 @@ Para as [cinco combinações aprovadas](../adr/ADR-301.md), como comunicar quais
 
 ## ARQ-11.68 — Como avisar sobre o fim de suporte a uma versão do sistema operacional?
 
-**Pendente de aprovação.** A [matriz de compatibilidade](../adr/ADR-302.md) prevê a retirada de suporte a uma versão do sistema. Como garantir que o usuário afetado tenha tempo para se preparar?
+A [matriz de compatibilidade](../adr/ADR-302.md) prevê a retirada de suporte a uma versão do sistema. Como garantir que o usuário afetado tenha tempo para se preparar?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Aviso único | Exibir um aviso antecipado e manter os detalhes nas configurações. | Reduz interrupções, mas o usuário pode esquecer a data. |
 | B · Avisos por etapas | Exibir o aviso inicial, um lembrete próximo da data e a situação atualizada após o encerramento. | Ajuda no planejamento, mas exige limitar repetições. |
 
+### Decisão aprovada · [ADR-303](../adr/ADR-303.md)
+
+**Opção B.** Comunicar a mudança por etapas, com aviso inicial, lembretes e atualização da situação após o encerramento. Mostrar no aplicativo a configuração afetada, a data e as alternativas de migração. Permitir dispensar cada aviso e consultar os detalhes nas configurações. O fim de suporte ao sistema operacional, por si só, não altera a [versão mínima do aplicativo](../adr/ADR-298.md).
+
+## ARQ-11.69 — Como distribuir atualizações opcionais do desktop?
+
+**Pendente de aprovação.** Uma nova versão passou pelas verificações de compatibilidade. Como oferecê-la pelo [atualizador](../adr/ADR-294.md) se ainda houver risco de falha em condições específicas de uso?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Liberação simultânea | Oferecer a versão a todas as instalações compatíveis de uma vez. | Simplifica a distribuição, mas uma falha pode atingir todos os usuários antes da suspensão. |
+| B · Liberação gradual | Oferecer a versão a grupos de instalações compatíveis, ampliando ou pausando a oferta conforme os resultados. | Limita o impacto de falhas, mas exige acompanhar cada etapa e pode atrasar o acesso para parte dos usuários. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar no aplicativo a configuração afetada, a data e as alternativas de migração. Permitir dispensar cada aviso e consultar os detalhes nas configurações. O fim de suporte ao sistema operacional, por si só, não altera a [versão mínima do aplicativo](../adr/ADR-298.md).
+**Opção B.** Aplicar a liberação gradual às atualizações opcionais oferecidas pelo aplicativo. Preservar a escolha de [quando instalar](../adr/ADR-296.md) e manter as [atualizações obrigatórias](../adr/ADR-298.md) sob a política de risco. Detalhar critérios de expansão e pausa na ARQ-12.
 
 ## Pauta proposta
 
