@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.04 aprovadas · ARQ-07.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.05 aprovadas · ARQ-07.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -86,20 +86,35 @@ O alcance aprovado limita-se à apresentação. Cada pedido continua sujeito às
 
 ## ARQ-07.05 — Uma preferência pessoal de apresentação pode variar por workspace?
 
-**Pendente de aprovação.** A [ARQ-04](ARQ-04-data.md) atribui as preferências pessoais ao usuário. O [ADR-094](../adr/ADR-094.md) permite uma orientação temporária por conversa. A questão agora é se o usuário pode salvar uma exceção pessoal de apresentação para determinado workspace, válida em conversas futuras.
+A [ARQ-04](ARQ-04-data.md) atribui as preferências pessoais ao usuário. O [ADR-094](../adr/ADR-094.md) permite uma orientação temporária por conversa. A questão agora é se o usuário pode salvar uma exceção pessoal de apresentação para determinado workspace, válida em conversas futuras.
 
 | Opção | Preferência permanente | Consequência |
 |---|---|---|
 | A · Padrão pessoal único | Usar o mesmo formato em todos os espaços, com exceções temporárias por pedido ou conversa. | Simplifica a configuração. Pode exigir repetir a orientação em cada nova conversa de um espaço. |
 | B · Padrão pessoal com exceções por espaço | Permitir ao usuário salvar um formato próprio para cada workspace, mantendo o padrão geral para os demais. | Evita repetições. Exige indicar qual configuração está ativa e permitir remover a exceção. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-095](../adr/ADR-095.md)
 
-**Opção B.** Aplicar primeiro a instrução do pedido, depois a orientação da conversa, a preferência pessoal salva para o workspace e, por fim, o padrão pessoal geral. Ao salvar uma preferência, esclarecer o alcance quando houver ambiguidade. Remover a exceção local restaura o padrão geral sem afetar os outros membros.
+**Opção B.** Permitir exceções pessoais permanentes por workspace. Para cada aspecto da apresentação, aplicar primeiro a instrução do pedido, depois a orientação da conversa, a preferência pessoal salva para o workspace e, por fim, o padrão pessoal geral. Ao salvar uma preferência, esclarecer o alcance quando houver ambiguidade. Remover a exceção local restaura o padrão geral sem afetar os outros membros.
 
 Por exemplo, o usuário pode preferir resumos em geral e pedir “Neste espaço familiar, sempre mostre as despesas em tabela”. Nas próximas conversas desse espaço, apenas ele receberia o formato salvo. Uma instrução para usar texto corrido em uma resposta continuaria valendo só para aquele pedido.
 
-A proposta trata apenas de apresentação. Dados financeiros, padrões derivados, documentos e permissões permanecem sujeitos ao escopo autorizado de origem. A preferência local não concede acesso a recursos nem modifica o padrão dos demais usuários.
+A decisão trata apenas de apresentação. Dados financeiros, padrões derivados, documentos e permissões permanecem sujeitos ao escopo autorizado de origem. A preferência local não concede acesso a recursos nem modifica o padrão dos demais usuários.
+
+## ARQ-07.06 — Os membros podem compartilhar regras de classificação no workspace?
+
+**Pendente de aprovação.** O [ADR-095](../adr/ADR-095.md) mantém a apresentação individual. Esta questão trata de regras que orientam [sugestões de categoria](../features/FEATURE-21.md) para despesas compartilhadas. A [REV-10](REVIEW.md) exige separar regras e personalizações e impedir a publicação automática de dados privados.
+
+| Opção | Alcance | Consequência |
+|---|---|---|
+| A · Regras individuais | Cada membro salva suas próprias regras no espaço. | Simplifica a privacidade, mas pode exigir que várias pessoas configurem a mesma sugestão. |
+| B · Compartilhamento explícito | Manter as regras individuais por padrão e permitir criar uma regra compartilhada mediante autorização específica. | Facilita a consistência entre membros. Exige controlar quem pode publicar, alterar, consultar e desativar regras. |
+
+### Recomendação para validação
+
+**Opção B.** Permitir que um membro autorizado revise e publique somente a condição e a categoria sugerida, usando recursos compartilháveis no workspace. Manter privados o histórico que originou a sugestão, as conversas e as inferências pessoais. Exigir acesso atual à regra e aos recursos envolvidos. Registrar autoria e alterações e permitir desativação.
+
+Por exemplo, no espaço familiar, sugerir “Moradia” para contas de energia. Respeitar a escolha explícita do pedido e preservar as regras individuais. Em caso de conflito sem escolha clara, pedir esclarecimento. Compartilhar uma regra não altera lançamentos existentes nem autoriza aplicação em lote, conforme o [ADR-091](../adr/ADR-091.md).
 
 ## Pauta proposta para as próximas decisões
 
