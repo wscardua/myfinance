@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.40 aprovadas · ARQ-10.41 pendente** · v1.40 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.41 aprovadas · ARQ-10.42 pendente** · v1.41 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -610,16 +610,31 @@ Uma família reativa o espaço após três meses. Havia lembretes semanais e env
 
 ## ARQ-10.41 — Quem pode excluir definitivamente um workspace compartilhado?
 
-**Pendente de aprovação.** Um membro autorizado a desativar o espaço familiar quer encerrá-lo de vez. O [ADR-212](../adr/ADR-212.md) limita essa delegação às ações reversíveis. Devemos oferecer uma permissão separada de exclusão?
+Um membro autorizado a desativar o espaço familiar quer encerrá-lo de vez. O [ADR-212](../adr/ADR-212.md) limita essa delegação às ações reversíveis. Devemos oferecer uma permissão separada de exclusão?
 
 | Opção | Quem pode excluir | Consequência |
 |---|---|---|
 | A · Somente o proprietário | Reservar o pedido e a confirmação ao proprietário atual. | Limita quem pode causar perda definitiva, mas exige a presença do proprietário. |
 | B · Delegação específica | Permitir ao proprietário conceder separadamente a um membro elegível a autoridade para pedir e confirmar a exclusão. | Permite concluir o encerramento na ausência do proprietário, mas um delegado pode excluir o espaço de todos. |
 
+### Decisão aprovada · [ADR-214](../adr/ADR-214.md)
+
+**Opção A.** Na V1.0, reservar a exclusão definitiva ao proprietário atual do workspace compartilhado, sem delegação. Revalidar a titularidade no servidor ao solicitar e confirmar a exclusão, inclusive com o espaço inativo. Mostrar o impacto conforme o [ADR-211](../adr/ADR-211.md) e registrar a ação em auditoria. A função administrativa da plataforma não concede essa autoridade.
+
+## ARQ-10.42 — Como verificar a exclusão de um workspace?
+
+**Pendente de aprovação.** O proprietário confirmou a exclusão. O acesso foi bloqueado e as automações encerradas conforme o [ADR-211](../adr/ADR-211.md). Os arquivos foram removidos, mas a limpeza do índice de busca falhou. Como identificar o que falta?
+
+| Opção | Acompanhamento | Consequência |
+|---|---|---|
+| A · Estado único | Manter a operação pendente até uma verificação geral confirmar o resultado. Repetir a verificação completa após falhas. | Simplifica o registro, mas dificulta localizar a falha e repete verificações. |
+| B · Por domínio e etapa | Registrar o resultado de cada etapa aplicável e repetir apenas as pendências. | Facilita a recuperação parcial, mas exige consolidar os resultados dos domínios envolvidos. |
+
 ### Recomendação para validação
 
-**Opção A.** Na V1.0, revalidar a titularidade no servidor ao solicitar e confirmar a exclusão, inclusive com o espaço inativo. Mostrar o impacto conforme o [ADR-211](../adr/ADR-211.md) e registrar a ação em auditoria. A função administrativa da plataforma não concede essa autoridade.
+**Opção B.** Manter o bloqueio desde a confirmação. Acompanhar pelos contratos públicos dos domínios as etapas aplicáveis, incluindo arquivos, índices e memórias. Usar o [processamento assíncrono](ARQ-09-events.md) com tentativas idempotentes e autorização limitada à operação e ao workspace. Registrar resultados sem copiar conteúdo privado.
+
+No exemplo, manter a exclusão pendente e repetir a limpeza do índice. Distinguir falha de retenção prevista por política. Enquanto houver dados retidos, informar essa condição sem declarar remoção integral. Os prazos de retenção continuam em aberto na [L14](GAPS.md).
 
 ## Pauta proposta
 
