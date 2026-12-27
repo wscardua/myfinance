@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.06 aprovadas · ARQ-11.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.07 aprovadas · ARQ-11.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -106,16 +106,29 @@ Uma pessoa quer saber como o saldo evoluiu até hoje e se haverá recursos para 
 
 ## ARQ-11.07 — Como comparar os cenários de projeção no dashboard?
 
-**Pendente de aprovação.** O [fluxo de caixa](../features/FEATURE-13.md) prevê cenários provável, otimista e pessimista. O usuário quer verificar se o saldo pode ficar negativo no cenário pessimista. Como consultar as alternativas sem sobrecarregar o [gráfico integrado](../adr/ADR-241.md)?
+O [fluxo de caixa](../features/FEATURE-13.md) prevê cenários provável, otimista e pessimista. O usuário quer verificar se o saldo pode ficar negativo no cenário pessimista. Como consultar as alternativas sem sobrecarregar o [gráfico integrado](../adr/ADR-241.md)?
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Um cenário por vez | Exibir o provável por padrão e permitir substituí-lo pelo otimista ou pessimista. | Mantém o gráfico simples, mas exige alternar cenários para comparar uma mesma data. |
 | B · Comparação opcional | Exibir o provável por padrão e permitir acrescentar o otimista, o pessimista ou ambos. | Facilita comparar trajetórias, mas exige distinguir linhas próximas e valores coincidentes. |
 
+### Decisão aprovada · [ADR-242](../adr/ADR-242.md)
+
+**Opção B.** Exibir o cenário provável por padrão e permitir acrescentar o otimista, o pessimista ou ambos. Manter uma única linha contínua para o realizado. Quando o usuário ativar a comparação, diferenciar as projeções por padrões de traço e rótulos. Mostrar os saldos dos cenários selecionados para a mesma data na consulta do gráfico e em colunas separadas na tabela. Preservar a mesma moeda e escala, sem somar cenários ou alterar o histórico.
+
+## ARQ-11.08 — Como destacar déficits projetados no dashboard?
+
+**Pendente de aprovação.** Na [comparação de cenários](../adr/ADR-242.md), o saldo provável permanece positivo, mas o pessimista fica negativo por alguns dias. Como mostrar quando o risco começa e qual a dimensão do déficit?
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Destaque no gráfico | Destacar os trechos abaixo de zero e identificar os saldos negativos na tabela. | Ocupa menos espaço, mas exige consultar vários pontos para localizar o menor saldo. |
+| B · Destaque e resumo por cenário | Além do destaque, mostrar a primeira data com saldo negativo e o menor saldo projetado com sua data para cada cenário visível com déficit. | Facilita avaliar o risco, mas acrescenta informações ao dashboard. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter uma única linha contínua para o realizado. Quando o usuário ativar a comparação, diferenciar as projeções por padrões de traço e rótulos. Mostrar os saldos dos cenários selecionados para a mesma data na consulta do gráfico e em colunas separadas na tabela. Preservar a mesma moeda e escala, sem somar cenários ou alterar o histórico.
+**Opção B.** Usar um resumo compacto por cenário afetado no período exibido. Identificar explicitamente a projeção e usar os indicadores fornecidos por Planning. Distinguir saldo negativo de saldo zero. Preservar a leitura por sinais e rótulos, sem depender apenas de cor. Essa decisão trata da apresentação no dashboard. Notificações seguem as regras dos [alertas proativos](../features/FEATURE-24.md).
 
 ## Pauta proposta
 

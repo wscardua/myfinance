@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**241 ADRs consolidados** · v1.233 · 27/12/2026 · [Índice](../INDEX.md)
+**242 ADRs consolidados** · v1.234 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.06. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.07. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -245,3 +245,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-239 — Sincronização da aparência por usuário e aplicativo](ADR-239.md) · ARQ-11.04
 - [ADR-240 — Cores por finalidade no desktop e no portal administrativo](ADR-240.md) · ARQ-11.05
 - [ADR-241 — Gráfico integrado de fluxo de caixa realizado e projetado](ADR-241.md) · ARQ-11.06
+- [ADR-242 — Comparação opcional de cenários no fluxo de caixa](ADR-242.md) · ARQ-11.07

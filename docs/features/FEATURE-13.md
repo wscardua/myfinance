@@ -1,6 +1,6 @@
 # FEATURE 13 — FLUXO DE CAIXA E PROJEÇÕES
 
-**V1.0 · escopo preliminar** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Fluxo realizado.
 - Fluxo previsto.
@@ -10,7 +10,7 @@
 - Compromissos futuros.
 - Parcelamentos.
 - Estimativas de despesas variáveis.
-- Cenários provável, otimista e pessimista.
+- [Cenários provável, otimista e pessimista](../adr/ADR-242.md). Mostrar juntos os saldos selecionados para a mesma data no gráfico e em colunas distintas na tabela acessível. Manter a mesma moeda e escala, sem somar cenários.
 - Identificação de déficits.
 - Consolidação multimoedas.
 - Revisão contínua.
