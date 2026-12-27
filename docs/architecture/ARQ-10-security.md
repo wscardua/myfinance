@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.31 aprovadas · ARQ-10.32 pendente** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.32 aprovadas · ARQ-10.33 pendente** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -475,7 +475,7 @@ A decisão trata apenas dos [pacotes do workspace](../adr/ADR-202.md). A titular
 
 ## ARQ-10.32 — Como tratar uma revogação durante a exportação?
 
-**Pendente de aprovação.** O usuário solicitou um pacote com uma conta própria e um extrato de terceiro. Antes do download, o titular revogou a [permissão de exportar o extrato](../adr/ADR-203.md). Como tratar os dados que ainda podem ser exportados?
+O usuário solicitou um pacote com uma conta própria e um extrato de terceiro. Antes do download, o titular revogou a [permissão de exportar o extrato](../adr/ADR-203.md). Como tratar os dados que ainda podem ser exportados?
 
 Em ambas as opções, revalidar as [permissões por recurso](../adr/ADR-204.md) durante a geração e antes de liberar o arquivo. Bloquear qualquer pacote que ainda contenha dados revogados.
 
@@ -484,9 +484,24 @@ Em ambas as opções, revalidar as [permissões por recurso](../adr/ADR-204.md) 
 | A · Cancelar o pedido | Invalidar o pacote e exigir nova solicitação. | Simplifica a operação, mas o usuário precisa refazer a seleção. |
 | B · Revisar a seleção restante | Apresentar um resumo atualizado dos itens ainda autorizados e gerar outro pacote após confirmação. | Preserva os filtros escolhidos, mas exige revisar vínculos e impedir o acesso ao arquivo anterior. |
 
+### Decisão aprovada · [ADR-205](../adr/ADR-205.md)
+
+**Opção B.** Invalidar o pacote anterior e preservar os filtros. Restringir o novo resumo à seleção original ainda autorizada, sem revelar detalhes dos itens removidos. Exigir nova confirmação antes de gerar outro pacote. Revalidar as permissões na geração e antes de liberar o download. Se o vínculo com o workspace tiver terminado ou nenhum item permanecer elegível, encerrar o pedido sem oferecer download.
+
+## ARQ-10.33 — Quais formatos oferecer para os dados exportados?
+
+**Pendente de aprovação.** Uma pessoa quer analisar as movimentações em uma planilha. Outra quer levar os dados para um sistema que precisa reconstruir os vínculos entre contas, faturas e lançamentos. Quais formatos oferecer na V1.0?
+
+| Opção | Formatos | Consequência |
+|---|---|---|
+| A · CSV | Um arquivo tabular por conjunto de dados, com campos de referência para relacionar os registros. | Simplifica a geração, mas exige cruzar tabelas para reconstruir os vínculos. |
+| B · CSV e JSON | Permitir escolher CSV, JSON estruturado ou ambos na mesma solicitação. | Atende planilhas e integrações, mas exige verificar a equivalência dos dois formatos. |
+
 ### Recomendação para validação
 
-**Opção B.** Restringir o novo resumo à seleção original ainda autorizada, sem revelar detalhes dos itens removidos. Revalidar as permissões novamente ao gerar e entregar o pacote. Se o vínculo com o workspace tiver terminado ou nenhum item permanecer elegível, encerrar o pedido sem oferecer download.
+**Opção B.** Usar a mesma [seleção autorizada](../adr/ADR-205.md) nos dois formatos. Preservar valores decimais, moedas, datas, vínculos permitidos e valores históricos liquidados conforme o [motor financeiro](ARQ-05-financial.md). Separar previsões de movimentações efetivas. No JSON, representar valores decimais como texto para preservar a precisão.
+
+A escolha de formato se aplica aos dados estruturados. Documentos e anexos continuam sujeitos à [seleção explícita](../adr/ADR-202.md). O empacotamento e a entrega permanecem pendentes.
 
 ## Pauta proposta
 

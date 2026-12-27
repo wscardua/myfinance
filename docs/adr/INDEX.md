@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**204 ADRs consolidados** · v1.196 · 27/12/2026 · [Índice](../INDEX.md)
+**205 ADRs consolidados** · v1.197 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.31. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.32. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -208,3 +208,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-202 — Exportação integral ou seletiva por workspace](ADR-202.md) · ARQ-10.29
 - [ADR-203 — Autorização específica para exportar recursos de terceiros](ADR-203.md) · ARQ-10.30
 - [ADR-204 — Permissões separadas para exportar recursos próprios e de terceiros](ADR-204.md) · ARQ-10.31
+- [ADR-205 — Revisão da exportação após revogação de acesso](ADR-205.md) · ARQ-10.32
