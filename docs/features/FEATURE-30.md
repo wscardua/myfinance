@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.107 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.108 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -41,6 +41,7 @@
 - [Recuperar instalações incompletas](../adr/ADR-299.md) mesmo quando o aplicativo não abrir. Preservar dados e configurações, permitir nova tentativa sem ciclos e restaurar apenas uma versão validada, compatível e permitida. Orientar a reinstalação manual se necessário.
 - [Sugerir o instalador](../adr/ADR-300.md) na página oficial quando a identificação for confiável. Manter a escolha manual e orientar em caso de dúvida. Mostrar sistema, arquitetura, versão, tamanho e notas da versão. Aguardar ação do usuário para baixar.
 - [Distribuir o desktop na V1.0](../adr/ADR-301.md) para Windows x64 e ARM64, macOS Intel e Apple Silicon e Linux x64. Validar cada pacote antes da publicação.
+- [Publicar a matriz de compatibilidade por lançamento](../adr/ADR-302.md) e manter o histórico. Avisar antecipadamente sobre o fim de suporte e orientar os usuários afetados. Verificar a compatibilidade antes de oferecer atualizações e impedir instalações incompatíveis.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [Reabrir a janela com a privacidade ativa](../adr/ADR-279.md) após fechá-la e manter o aplicativo em segundo plano. Se a sessão expirou, exigir nova autenticação antes de consultar dados.
 - [Restabelecer a privacidade ao restaurar a janela minimizada](../adr/ADR-280.md). Preservar a escolha ao alternar o foco sem minimizar e exigir nova autenticação se a sessão expirou.

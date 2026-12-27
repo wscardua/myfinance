@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.66 aprovadas · ARQ-11.67 pendente** · v1.66 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.67 aprovadas · ARQ-11.68 pendente** · v1.67 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -915,16 +915,29 @@ O [ADR-277](../adr/ADR-277.md) contempla notificações nativas em Windows, macO
 
 ## ARQ-11.67 — Como manter a lista de versões dos sistemas operacionais suportadas?
 
-**Pendente de aprovação.** Para as [cinco combinações aprovadas](../adr/ADR-301.md), como comunicar quais versões dos sistemas são compatíveis com cada lançamento do desktop?
+Para as [cinco combinações aprovadas](../adr/ADR-301.md), como comunicar quais versões dos sistemas são compatíveis com cada lançamento do desktop?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Requisitos fixos na V1.0 | Definir os requisitos no lançamento e mantê-los durante toda a V1.0. | Facilita o planejamento do usuário, mas pode limitar a atualização dos componentes. |
 | B · Compatibilidade por lançamento | Publicar as versões validadas por sistema e arquitetura a cada lançamento, com aviso prévio de retirada de suporte. | Permite acompanhar mudanças de compatibilidade e exige manter os testes e a documentação em dia. |
 
+### Decisão aprovada · [ADR-302](../adr/ADR-302.md)
+
+**Opção B.** Publicar os requisitos na página de downloads e preservar o histórico por lançamento. Avisar e orientar os usuários afetados antes de retirar o suporte. Conferir a compatibilidade antes de oferecer atualizações e impedir a instalação de pacotes incompatíveis. Definir as versões mínimas e distribuições Linux após validar os componentes. A [versão mínima do aplicativo](../adr/ADR-298.md) continua sob controle do servidor.
+
+## ARQ-11.68 — Como avisar sobre o fim de suporte a uma versão do sistema operacional?
+
+**Pendente de aprovação.** A [matriz de compatibilidade](../adr/ADR-302.md) prevê a retirada de suporte a uma versão do sistema. Como garantir que o usuário afetado tenha tempo para se preparar?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Aviso único | Exibir um aviso antecipado e manter os detalhes nas configurações. | Reduz interrupções, mas o usuário pode esquecer a data. |
+| B · Avisos por etapas | Exibir o aviso inicial, um lembrete próximo da data e a situação atualizada após o encerramento. | Ajuda no planejamento, mas exige limitar repetições. |
+
 ### Recomendação para validação
 
-**Opção B.** Exibir os requisitos na página de downloads e avisar os usuários afetados antes de retirar o suporte. Evitar oferecer um pacote incompatível como atualização. Definir as versões mínimas e distribuições Linux após validar os componentes. A [versão mínima do aplicativo](../adr/ADR-298.md) continua sob controle do servidor.
+**Opção B.** Mostrar no aplicativo a configuração afetada, a data e as alternativas de migração. Permitir dispensar cada aviso e consultar os detalhes nas configurações. O fim de suporte ao sistema operacional, por si só, não altera a [versão mínima do aplicativo](../adr/ADR-298.md).
 
 ## Pauta proposta
 
