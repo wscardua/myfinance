@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.58 aprovadas · ARQ-11.59 pendente** · v1.58 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.59 aprovadas · ARQ-11.60 pendente** · v1.59 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -811,16 +811,29 @@ O usuário escolheu [manter o registro atual](../adr/ADR-292.md) de R$ 150,00. A
 
 ## ARQ-11.59 — Como verificar se há uma nova versão do desktop?
 
-**Pendente de aprovação.** A [L10](GAPS.md) abrange distribuição, atualização e recuperação do aplicativo Electron. Como avisar o usuário de que há uma nova versão disponível na V1.0?
+A [L10](GAPS.md) abrange distribuição, atualização e recuperação do aplicativo Electron. Como avisar o usuário de que há uma nova versão disponível na V1.0?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Consulta manual | Disponibilizar “Verificar atualizações” nas configurações. | Reduz as consultas em segundo plano, mas depende de o usuário lembrar de procurar novas versões. |
 | B · Consulta automática e manual | Verificar em segundo plano ao iniciar e periodicamente durante o uso. Manter a ação manual. | Facilita descobrir novas versões, mas exige limitar a frequência e tratar falhas de conexão. |
 
+### Decisão aprovada · [ADR-294](../adr/ADR-294.md)
+
+**Opção B.** Verificar em segundo plano ao iniciar e periodicamente durante o uso, com frequência controlada. Manter “Verificar atualizações” nas configurações. Preservar o trabalho em andamento e exibir um aviso discreto com a versão disponível e acesso às notas da versão. Distinguir falha na consulta de confirmação de que o aplicativo está atualizado. A verificação não inicia o download, a instalação ou o reinício. Definir esses comportamentos separadamente e coordenar a infraestrutura de distribuição e recuperação com a ARQ-12.
+
+## ARQ-11.60 — Como iniciar o download de uma atualização do desktop?
+
+**Pendente de aprovação.** A [verificação de atualizações](../adr/ADR-294.md) encontrou uma nova versão. O usuário pode estar em uma conexão com franquia de dados. Como decidir quando baixar o pacote?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Sempre manual | Exigir “Baixar atualização” para cada nova versão. | Dá controle sobre cada transferência, mas exige uma ação a cada versão. |
+| B · Automação opcional | Começar com download manual e permitir ativar “Baixar atualizações automaticamente” neste dispositivo. | Poupa ações recorrentes, mas pode consumir dados e espaço em disco sem novo aviso prévio após a ativação. |
+
 ### Recomendação para validação
 
-**Opção B.** Exibir um aviso discreto com a versão disponível e acesso às notas da versão. Distinguir falha na consulta de confirmação de que o aplicativo está atualizado. A verificação não inicia o download, a instalação ou o reinício. Definir esses comportamentos separadamente e coordenar a infraestrutura de distribuição e recuperação com a ARQ-12.
+**Opção B.** Separar a preferência de download da verificação de disponibilidade. Mostrar o tamanho do pacote quando conhecido, o progresso e a opção de cancelar a transferência. A conclusão do download não autoriza instalar ou reiniciar. Definir a instalação e a recuperação de falhas separadamente.
 
 ## Pauta proposta
 
