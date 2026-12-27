@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 e ARQ-10.02 aprovadas · ARQ-10.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.03 aprovadas · ARQ-10.04 pendente** · v1.3 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -42,18 +42,31 @@ A decisão abrange novos recursos com titular identificado. Atribuição de titu
 
 ## ARQ-10.03 — Quem pode alterar o público de um recurso após a criação?
 
-**Pendente de aprovação.** A titular de um projeto familiar quer que outro membro possa incluir ou remover participantes durante sua ausência. O [ADR-174](../adr/ADR-174.md) separa consulta e compartilhamento. Devemos permitir essa delegação na V1.0?
+A titular de um projeto familiar quer que outro membro possa incluir ou remover participantes durante sua ausência. O [ADR-174](../adr/ADR-174.md) separa consulta e compartilhamento. Devemos permitir essa delegação na V1.0?
 
 | Opção | Regra | Consequência |
 |---|---|---|
 | A · Apenas o titular | Reservar ao titular as mudanças de visibilidade e de membros selecionados. | Simplifica o controle, mas o grupo depende da disponibilidade do titular. |
 | B · Delegação explícita por recurso | Permitir ao titular autorizar um membro elegível a administrar a lista de um recurso restrito. | Facilita a colaboração, mas o delegado pode incluir alguém indevidamente. Exige limites, revogação e histórico. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-176](../adr/ADR-176.md)
 
 **Opção B.** Limitar a delegação a um recurso restrito e a membros já autorizados a consultá-lo cujo papel permita gerir compartilhamentos. O delegado pode incluir ou remover outros membros elegíveis. Apenas o titular pode trocar a modalidade de visibilidade, conceder ou revogar delegações. Impedir que o delegado altere o próprio acesso ou o do titular.
 
 Revalidar a autorização no servidor a cada mudança e registrar autor, recurso e alteração sem copiar conteúdo privado. Revogar a delegação impede novas ações do delegado. Mostrar ao titular a lista atual para revisar acessos já concedidos.
+
+## ARQ-10.04 — A delegação volta a valer quando o membro recupera o papel anterior?
+
+**Pendente de aprovação.** Um delegado passa a exercer um papel que permite apenas consulta. O [ADR-176](../adr/ADR-176.md) impede que ele continue gerindo participantes. Meses depois, ele recupera um papel que permite compartilhar. O titular não revogou a delegação durante esse período.
+
+| Opção | Ao perder a permissão de gerir compartilhamentos | Consequência |
+|---|---|---|
+| A · Suspender | Suspender a delegação e reativá-la quando todos os requisitos voltarem a ser atendidos, desde que o titular não a tenha revogado. | Facilita mudanças temporárias, mas pode restaurar uma autorização antiga sem o titular perceber. |
+| B · Encerrar | Encerrar as delegações afetadas e exigir nova concessão explícita pelo titular de cada recurso. | Evita a retomada automática, mas exige reconfirmar a gestão mesmo após uma mudança breve. |
+
+### Recomendação para validação
+
+**Opção B.** Registrar o encerramento por perda da permissão e mostrar ao titular quais delegações foram afetadas. Preservar a consulta enquanto os requisitos do [ADR-174](../adr/ADR-174.md) continuarem atendidos. Se o papel mudar e mantiver a permissão de gerir compartilhamentos, a troca de nome ou função por si só não encerra a delegação.
 
 ## Pauta proposta
 
