@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.34 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.35 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Dashboard administrativo.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
@@ -36,7 +36,7 @@
 
 O [perfil genérico provisório](../adr/ADR-114.md) exige versionamento e rastreabilidade na transição para o perfil especializado. Permitir configurar e versionar por tipo os [critérios de confiança, identificação, legibilidade e conflito](../adr/ADR-115.md). Após a [divisão confirmada de um PDF](../adr/ADR-116.md), rastrear o perfil efetivo por parte e tipo validado.
 
-Rastrear versões e dependências de cada etapa no [reprocessamento seletivo após correção de tipo](../adr/ADR-117.md).
+[Verificar o histórico de versões](../adr/ADR-143.md) antes e depois de uma mudança compatível de estratégia e de sua reversão. Rastrear versões e dependências de cada etapa no [reprocessamento seletivo após correção de tipo](../adr/ADR-117.md).
 
 Revisar e aprovar o [plano de atualização por impacto](../adr/ADR-118.md) separadamente da ativação do perfil. Acompanhar progresso, custos, desempenho, falhas e novas tentativas, com pausa e retomada de lotes sem expor conteúdo privado. Definir os critérios de avanço do [lote piloto](../adr/ADR-119.md) no plano de grande impacto. Exibir resultados agregados e o motivo da pausa quando faltarem evidências ou algum critério obrigatório falhar.
 

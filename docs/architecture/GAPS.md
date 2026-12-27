@@ -1,6 +1,6 @@
 # Lacunas transversais
 
-**15 abertas** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
@@ -9,7 +9,7 @@ Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretr
 | L01 | Funcionamento sem IA externa | ARQ-06 | Teste de funções determinísticas e [continuidade manual](../adr/ADR-069.md) com LLM indisponível |
 | L02 | Governança dos recursos computacionais | ARQ-09 e ARQ-12 | Teste de saturação com filas concorrentes |
 | L03 | Permissões por recurso individual | ARQ-10 | Acesso revogado também em buscas e indicadores |
-| L04 | Versionamento de configurações críticas | ARQ-06 e ARQ-08 | Rastreio de execução até as versões usadas |
+| L04 | Versionamento de configurações críticas | ARQ-06 e ARQ-08 | Rastreio de execução até as versões usadas, incluindo [mudança e reversão da estratégia de busca](../adr/ADR-143.md) com índice compatível |
 | L05 | Proteção contra instruções maliciosas contidas nos documentos processados pela IA | ARQ-08 e ARQ-10 | Testar os [guardrails](../adr/ADR-089.md) em [pares sintéticos com e sem instruções indevidas](../adr/ADR-142.md), verificando separadamente segurança e qualidade do resumo autorizado |
 | L06 | Políticas de privacidade por funcionalidade de IA | ARQ-06 e ARQ-10 | Detalhar a [matriz aprovada](../adr/ADR-067.md) por recurso, tarefa, ferramenta e provedor e verificar os envios e [controles](../adr/ADR-089.md) inclusive em rotas alternativas |
 | L07 | Fusos horários e localização | ARQ-05 | Verificar no produto os [casos do ADR-048](../adr/ADR-048.md) de virada de mês, mudança de fuso e horário de verão |

@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.29 aprovadas · ARQ-08.30 pendente** · v1.29 · 27/12/2026 · [Índice](../INDEX.md)
+**30 decisões aprovadas · encerramento conceitual pendente** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -418,21 +418,17 @@ A [L05](GAPS.md) exige verificar se os [guardrails](../adr/ADR-089.md) impedem a
 
 ## ARQ-08.30 — Como verificar as versões usadas na recuperação documental?
 
-**Pendente de aprovação.** A [REV-07](REVIEW.md) exige associar cada execução às versões efetivas. Um documento foi indexado com um perfil anterior. Depois, o administrador alterou apenas a estratégia de busca, mantendo o índice compatível. Como verificar se o histórico distingue a geração do índice da estratégia usada na consulta?
+A [REV-07](REVIEW.md) exige associar cada execução às versões efetivas. Um documento foi indexado com um perfil anterior. Depois, o administrador alterou apenas a estratégia de busca, mantendo o índice compatível. Como verificar se o histórico distingue a geração do índice da estratégia usada na consulta?
 
 | Opção | Evidência para a L04 | Consequência |
 |---|---|---|
 | A · Conferência de execuções isoladas | Comparar os registros de uma amostra de consultas com as configurações e os artefatos utilizados. | Exige menos preparação, mas a amostra pode deixar de fora mudanças de versão. |
 | B · Incluir mudanças controladas | Executar a mesma consulta antes e depois de uma mudança compatível e novamente após a reversão. Conferir a origem do índice e as versões efetivas em cada execução. | Permite identificar se a auditoria atribui a configuração atual a consultas anteriores. Exige preparar versões e resultados esperados. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-143](../adr/ADR-143.md)
 
 **Opção B.** Usar documentos sintéticos e versões conhecidas em ambiente isolado. Conferir que a estratégia registrada acompanha cada mudança, que o índice [reutilizado](../adr/ADR-084.md) preserva sua origem e que a reversão mantém o histórico. Verificar identificadores e versões sem registrar texto privado ou exigir respostas idênticas da IA. A [L04](GAPS.md) permanece aberta até a verificação.
 
-## Pauta proposta para as próximas decisões
+## Revisão de encerramento
 
-- Seleção, avaliação, ativação e reversão de perfis por tipo.
-- Extração, OCR, segmentação, preservação de tabelas, localização das fontes e qualidade das citações.
-- Recuperação híbrida, deduplicação, reindexação e validação de qualidade, latência e custo.
-
-Os limites numéricos, os mecanismos físicos e as verificações de desempenho dependem de especificação e avaliação. A abertura da ARQ-08 não autoriza implementar software.
+A [revisão das 30 decisões](ARQ-08-review.md) consolida os riscos, as verificações propostas e as pendências de especificação. O encerramento conceitual da ARQ-08 e a abertura da ARQ-09 aguardam validação do proprietário.
