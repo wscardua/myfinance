@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.63 aprovadas · ARQ-11.64 pendente** · v1.63 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.64 aprovadas · ARQ-11.65 pendente** · v1.64 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -833,7 +833,7 @@ A [verificação de atualizações](../adr/ADR-294.md) encontrou uma nova versã
 
 ### Decisão aprovada · [ADR-295](../adr/ADR-295.md)
 
-**Opção B.** Manter o download manual e oferecer automação por dispositivo, desativada por padrão e independente da verificação de disponibilidade. Baixar em segundo plano sem interromper o trabalho. Mostrar o tamanho do pacote quando conhecido, o progresso e a opção de cancelar a transferência. A conclusão do download não autoriza instalar ou reiniciar. Definir a instalação e a recuperação de falhas separadamente.
+**Opção B.** Manter o download manual e oferecer automação por dispositivo, desativada por padrão e independente da verificação de disponibilidade. Baixar em segundo plano sem interromper o trabalho. Mostrar o tamanho do pacote quando conhecido, o progresso e a opção de cancelar a transferência. A conclusão do download não autoriza instalar ou reiniciar. Ver instalação na ARQ-11.61 e recuperação na ARQ-11.64.
 
 ## ARQ-11.61 — Quando instalar uma atualização opcional do desktop?
 
@@ -846,7 +846,7 @@ O [download](../adr/ADR-295.md) terminou enquanto o usuário revisava uma import
 
 ### Decisão aprovada · [ADR-296](../adr/ADR-296.md)
 
-**Opção B.** Oferecer “Instalar e reiniciar agora”, “Instalar ao encerrar” e “Lembrar depois”. Permitir cancelar o agendamento da versão escolhida. Antes de interromper a sessão de trabalho, tratar alterações não salvas e operações em andamento. Ao escolher “Instalar ao encerrar”, aguardar o encerramento efetivo do aplicativo. Minimizar ou [fechar a janela mantendo o processo ativo](../adr/ADR-278.md) não dispara a instalação. A ARQ-11.63 define as atualizações obrigatórias. A recuperação de falhas segue em análise.
+**Opção B.** Oferecer “Instalar e reiniciar agora”, “Instalar ao encerrar” e “Lembrar depois”. Permitir cancelar o agendamento da versão escolhida. Antes de interromper a sessão de trabalho, tratar alterações não salvas e operações em andamento. Ao escolher “Instalar ao encerrar”, aguardar o encerramento efetivo do aplicativo. Minimizar ou [fechar a janela mantendo o processo ativo](../adr/ADR-278.md) não dispara a instalação. A ARQ-11.63 define as atualizações obrigatórias. A ARQ-11.64 define a recuperação assistida.
 
 ## ARQ-11.62 — Como tratar pendências antes da instalação no desktop?
 
@@ -876,16 +876,29 @@ Como tratar uma versão que perderá suporte enquanto o usuário ainda trabalha 
 
 ## ARQ-11.64 — Como recuperar o desktop após uma falha de atualização?
 
-**Pendente de aprovação.** Uma instalação falhou e o aplicativo não abre. Como permitir a recuperação sem liberar operações em uma [versão bloqueada](../adr/ADR-298.md)?
+Uma instalação falhou e o aplicativo não abre. Como permitir a recuperação sem liberar operações em uma [versão bloqueada](../adr/ADR-298.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Recuperação manual | Orientar o usuário a baixar e reinstalar uma versão permitida. | Simplifica a distribuição, mas exige intervenção manual mesmo em falhas recuperáveis. |
 | B · Recuperação assistida | Oferecer nova tentativa e, quando viável, restaurar a versão anterior validada, compatível com os dados locais e ainda permitida. Manter a reinstalação manual como alternativa. | Reduz a dependência de suporte, mas exige verificar compatibilidade e testar a recuperação mesmo quando o aplicativo não abre. |
 
+### Decisão aprovada · [ADR-299](../adr/ADR-299.md)
+
+**Opção B.** Detectar instalações incompletas e oferecer nova tentativa mesmo quando o aplicativo não abrir. Preservar dados e configurações locais e evitar tentativas em ciclo. Restaurar apenas uma versão anterior validada, compatível e permitida. Se a versão anterior estiver bloqueada ou sua compatibilidade for incerta, orientar a reinstalação de uma versão permitida. Detalhar o mecanismo de recuperação na ARQ-12.
+
+## ARQ-11.65 — Como orientar a escolha do instalador do desktop?
+
+**Pendente de aprovação.** Tanto na primeira instalação quanto na [reinstalação manual](../adr/ADR-299.md), como ajudar o usuário a obter o pacote correto na página oficial de downloads?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Lista manual | Listar os instaladores por sistema operacional e arquitetura do processador. | Simplifica a página, mas exige que o usuário identifique a configuração do computador. |
+| B · Sugestão com escolha manual | Destacar o pacote recomendado quando houver informação suficiente e manter todos os instaladores disponíveis para seleção manual. | Facilita a escolha, mas exige tratar detecções incertas e downloads para outro computador. |
+
 ### Recomendação para validação
 
-**Opção B.** Preservar os dados locais e evitar tentativas em ciclo. Se a versão anterior estiver bloqueada ou sua compatibilidade for incerta, orientar a reinstalação de uma versão permitida. Detalhar o mecanismo de recuperação na ARQ-12.
+**Opção B.** Mostrar sistema, arquitetura e versão antes de baixar. Se houver dúvida, apresentar as opções com instruções para identificar o computador de destino. Iniciar o download somente por ação do usuário.
 
 ## Pauta proposta
 
