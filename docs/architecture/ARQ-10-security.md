@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.35 aprovadas · ARQ-10.36 pendente** · v1.35 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.36 aprovadas · ARQ-10.37 pendente** · v1.36 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -516,7 +516,7 @@ Uma pessoa solicitou [CSV e JSON](../adr/ADR-206.md) e selecionou comprovantes d
 
 **Opção B.** Reunir em um ZIP os formatos escolhidos e os anexos autorizados, separados em pastas. Incluir cada anexo selecionado uma única vez e usar referências para relacioná-lo aos registros autorizados. Incluir um índice legível em texto e um arquivo de inventário em JSON com a versão do formato, os caminhos e as contagens por conjunto.
 
-Aplicar a [revisão após revogação](../adr/ADR-205.md) também aos índices e nomes dos arquivos. O [ADR-208](../adr/ADR-208.md) define o canal de entrega. O prazo para download permanece em análise.
+Aplicar a [revisão após revogação](../adr/ADR-205.md) também aos índices e nomes dos arquivos. O [ADR-208](../adr/ADR-208.md) define o canal de entrega. O prazo segue o [ADR-209](../adr/ADR-209.md).
 
 ## ARQ-10.35 — Como entregar o pacote de exportação ao solicitante?
 
@@ -533,22 +533,37 @@ Nas duas opções, disponibilizar o download apenas ao solicitante em sessão v�
 
 **Opção B.** Ao concluir a geração em segundo plano, avisar o solicitante no aplicativo e pelo e-mail verificado da conta. Usar o e-mail apenas para informar a disponibilidade, sem anexar o ZIP, incluir link direto de download ou identificar o workspace, os arquivos ou os valores. Exibir a situação atual do pedido no aplicativo. Se o pacote tiver sido invalidado após o aviso, impedir o download e aplicar a revisão da seleção quando cabível.
 
-O prazo de disponibilidade e a exclusão do arquivo temporário ficam para decisão posterior.
+O [ADR-209](../adr/ADR-209.md) define o prazo de disponibilidade e a exclusão do arquivo temporário.
 
 ## ARQ-10.36 — Por quanto tempo manter o ZIP disponível para download?
 
-**Pendente de aprovação.** A [central de exportações](../adr/ADR-208.md) informa que o ZIP está pronto. O usuário só poderá baixá-lo no dia seguinte. Qual prazo oferecer na V1.0?
+A [central de exportações](../adr/ADR-208.md) informa que o ZIP está pronto. O usuário só poderá baixá-lo no dia seguinte. Qual prazo oferecer na V1.0?
 
 | Opção | Prazo a partir da disponibilização | Consequência |
 |---|---|---|
 | A · Sete dias | Manter o ZIP disponível por até sete dias. | Dá mais tempo ao usuário e reduz pedidos repetidos, mas mantém uma cópia dos dados por mais tempo. |
 | B · 24 horas | Manter o ZIP disponível por até 24 horas. | Reduz a retenção temporária, mas quem perder o prazo precisará solicitar nova geração. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-209](../adr/ADR-209.md)
 
-**Opção B.** Mostrar no aplicativo a data e a hora de expiração. Permitir que o solicitante exclua o pacote antes do prazo. Ao expirar ou ser excluído, bloquear novos downloads imediatamente e remover automaticamente o ZIP temporário do servidor. Se a remoção falhar, manter o bloqueio e repetir a limpeza.
+**Opção B.** Contar 24 horas a partir da disponibilização do ZIP. Mostrar no aplicativo a data e a hora de expiração. Após o vencimento, exigir nova solicitação de exportação. Permitir que o solicitante exclua o pacote antes do prazo. Ao expirar ou ser excluído, bloquear novos downloads imediatamente e remover automaticamente o ZIP temporário do servidor. Se a remoção falhar, manter o bloqueio e repetir a limpeza.
 
 Preservar os dados e documentos de origem. Os downloads não prorrogam o prazo. A [revogação de acesso](../adr/ADR-205.md) continua bloqueando o pacote mesmo antes da expiração. O prazo técnico de remoção e a retenção do histórico de pedidos ficam para especificação.
+
+## ARQ-10.37 — O que acontece se o ZIP expirar durante um download?
+
+**Pendente de aprovação.** O usuário inicia o download de um pacote grande um minuto antes do [vencimento](../adr/ADR-209.md). A transferência ainda está ativa quando as 24 horas terminam. Como tratar essa conexão?
+
+| Opção | Transferência em andamento | Consequência |
+|---|---|---|
+| A · Interromper no vencimento | Encerrar a transferência assim que o prazo terminar. | Simplifica a remoção do ZIP, mas pode exigir nova exportação mesmo quando faltava pouco para concluir. |
+| B · Permitir conclusão com limite | Dar um prazo adicional limitado apenas à transferência ativa iniciada antes do vencimento. | Evita interromper downloads próximos do fim, mas exige controlar a conexão e limitar o tempo de retenção adicional. |
+
+### Recomendação para validação
+
+**Opção B.** Propor até 15 minutos a partir do vencimento para concluir a mesma transferência, sem permitir novo download, reinício ou reconexão. Manter o bloqueio de novas solicitações de download desde o vencimento. Concluir a limpeza assim que a transferência terminar ou atingir o limite.
+
+A tolerância se aplicaria somente à expiração por tempo. Interromper a transferência em caso de exclusão antecipada, [encerramento da sessão](../adr/ADR-194.md) ou [revogação de acesso](../adr/ADR-205.md). O limite de 15 minutos é uma proposta para validação, sem medição de desempenho realizada.
 
 ## Pauta proposta
 
