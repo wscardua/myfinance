@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.72 aprovadas · ARQ-11.73 pendente** · v1.72 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.73 aprovadas · ARQ-11.74 pendente** · v1.73 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -993,16 +993,29 @@ O usuário viu o [aviso](../adr/ADR-306.md) e precisa de ajuda. Como facilitar a
 
 ## ARQ-11.73 — Como avisar o usuário sobre novas respostas do suporte?
 
-**Pendente de aprovação.** O usuário enviou um chamado e voltou ao trabalho. Como indicar que há uma resposta na [Central de Ajuda e Sugestões](../adr/ADR-235.md)?
+O usuário enviou um chamado e voltou ao trabalho. Como indicar que há uma resposta na [Central de Ajuda e Sugestões](../adr/ADR-235.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Consulta manual | Mostrar as respostas em “Minhas solicitações”. | Simplifica a interface, mas exige que o usuário consulte a lista periodicamente. |
 | B · Indicador no aplicativo | Sinalizar respostas não lidas na Central e destacar os chamados correspondentes em “Minhas solicitações”. | Facilita o acompanhamento e exige controlar a leitura por usuário. |
 
+### Decisão aprovada · [ADR-308](../adr/ADR-308.md)
+
+**Opção B.** Usar um indicador discreto na Central e destacar os chamados com respostas não lidas em “Minhas solicitações”, sem expor assunto ou conteúdo fora do chamado. Marcar a resposta como lida quando o autor abrir o chamado e visualizar a resposta. Revalidar a autoria no servidor conforme a [REV-04](REVIEW.md).
+
+## ARQ-11.74 — Como avisar sobre respostas do suporte com o desktop minimizado?
+
+**Pendente de aprovação.** Além do [indicador na Central](../adr/ADR-308.md), devemos oferecer notificações pelo sistema operacional enquanto o aplicativo estiver em execução?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Apenas no aplicativo | Manter o indicador e o destaque em “Minhas solicitações”. | Evita avisos na tela do sistema, mas o usuário só percebe a resposta ao voltar ao aplicativo. |
+| B · Notificação nativa opcional | Permitir ativação por usuário e dispositivo, separada dos [alertas financeiros](../adr/ADR-277.md). Exibir uma mensagem genérica. | Avisa mesmo com o aplicativo minimizado, mas pode revelar a existência de uma interação em uma tela compartilhada. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar um indicador discreto no desktop, sem expor assunto ou conteúdo fora do chamado. Marcar a resposta como lida quando o autor abrir o chamado e visualizar a resposta. Revalidar a autoria no servidor conforme a [REV-04](REVIEW.md).
+**Opção B.** Começar com o canal desativado e respeitar a permissão do sistema. Exibir “Você tem uma nova resposta no MyFinance.” sem assunto, protocolo ou conteúdo. Ao acionar o aviso, revalidar sessão e autoria no servidor antes de abrir o chamado. Registrar a leitura somente após visualizar a resposta.
 
 ## Pauta proposta
 
