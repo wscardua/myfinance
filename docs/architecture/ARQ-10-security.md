@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.06 aprovadas · ARQ-10.07 pendente** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.07 aprovadas · ARQ-10.08 pendente** · v1.7 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -100,16 +100,29 @@ A aceitação não concede acesso à origem nem substitui as [permissões de com
 
 ## ARQ-10.07 — A rotina continua enquanto o titular avalia a nova configuração?
 
-**Pendente de aprovação.** Uma rotina importa extratos da conta A. A inclusão da conta B aguarda [nova aceitação](../adr/ADR-179.md) quando chega o próximo horário de importação. O que fazer com a conta A?
+Uma rotina importa extratos da conta A. A inclusão da conta B aguarda [nova aceitação](../adr/ADR-179.md) quando chega o próximo horário de importação. O que fazer com a conta A?
 
 | Opção | Tratamento da versão anterior | Consequência |
 |---|---|---|
 | A · Pausar a rotina | Aguardar a decisão do titular antes da próxima importação. | Simplifica o controle de versões, mas pode interromper importações ainda autorizadas. |
 | B · Manter a versão aceita enquanto válida | Executar somente a configuração anterior, se ainda autorizada e independente da proposta. | Preserva a continuidade, mas exige separar as versões e impedir o uso de parâmetros pendentes. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-180](../adr/ADR-180.md)
 
 **Opção B.** Importar apenas a conta A após revalidar o escopo anterior e as permissões atuais. Manter a conta B fora da execução até o aceite. Se a versão anterior não puder ser isolada ou tiver perdido a autorização, suspender a execução afetada e solicitar revisão. Respeitar imediatamente qualquer revogação de acesso ou pausa explícita.
+
+## ARQ-10.08 — Como corrigir uma proposta que ainda aguarda aceitação?
+
+**Pendente de aprovação.** O titular abriu uma proposta para incluir a conta B. Antes de ele confirmar, quem configurou a rotina percebe que deveria ter indicado a conta C. Como corrigir a solicitação sem permitir que a confirmação da tela antiga autorize C?
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Cancelar e reenviar | Exigir o cancelamento da proposta de B antes de criar outra para C. | Fluxo simples, mas a correção exige duas ações e pode ficar incompleta. |
+| B · Substituir em uma única ação | Registrar uma nova versão para C e invalidar a proposta de B na mesma operação. | Facilita correções, mas exige coordenar a substituição com uma possível aceitação simultânea. |
+
+### Recomendação para validação
+
+**Opção B.** Vincular a aceitação à versão apresentada ao titular. Se a substituição ocorrer primeiro, recusar a confirmação antiga e mostrar as diferenças para nova avaliação. Se o aceite ocorrer primeiro, exigir que a correção parta da configuração já aceita. Preservar o histórico das propostas e aplicar o [ADR-180](../adr/ADR-180.md) à rotina em execução.
 
 ## Pauta proposta
 
