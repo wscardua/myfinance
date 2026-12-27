@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.25 aprovadas · ARQ-08.26 pendente** · v1.25 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.26 aprovadas · ARQ-08.27 pendente** · v1.26 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -366,16 +366,29 @@ Respeitar os [limites acumulados](../adr/ADR-063.md), evitar consultas repetidas
 
 ## ARQ-08.26 — Como avaliar se a busca distingue trechos semelhantes?
 
-**Pendente de aprovação.** Um contrato prevê prazos para cancelamento pelo cliente e para reajuste pelo fornecedor. Os dois trechos mencionam aviso prévio. Como verificar se a resposta usa a cláusula correta e reconhece quando ela está ausente?
+Um contrato prevê prazos para cancelamento pelo cliente e para reajuste pelo fornecedor. Os dois trechos mencionam aviso prévio. Como verificar se a resposta usa a cláusula correta e reconhece quando ela está ausente?
 
 | Opção | Casos de avaliação | Consequência |
 |---|---|---|
 | A · Casos independentes | Avaliar perguntas com e sem resposta em documentos representativos do perfil. | Exige menos preparação, mas diferenças entre documentos podem dificultar a identificação da causa de um erro. |
 | B · Incluir pares de casos | Repetir a mesma pergunta em dois cenários controlados. Manter o trecho semelhante nos dois e retirar a evidência correta em um deles. | Permite verificar se o sistema cita a fonte certa e reconhece a lacuna. Exige preparar e revisar os pares. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-139](../adr/ADR-139.md)
 
 **Opção B.** Incluir pares nos [casos versionados](../adr/ADR-058.md) para confusões relevantes de cada perfil. Conferir se nenhuma outra passagem responde à pergunta no cenário sem evidência. Avaliar separadamente os trechos recuperados, as citações e o reconhecimento da lacuna após a busca complementar. Manter os dois casos de cada par na mesma divisão entre desenvolvimento e [validação final reservada](../adr/ADR-075.md). Preservar os [mínimos por tarefa](../adr/ADR-059.md) e as métricas da [REV-09](REVIEW.md).
+
+## ARQ-08.27 — Como medir o desempenho nos pares de cenários?
+
+**Pendente de aprovação.** Em um exemplo hipotético com dois pares, uma configuração acerta os dois cenários do primeiro par e erra os dois do segundo. Outra acerta apenas o cenário com evidência em cada par. Ambas acertam dois dos quatro casos, mas só a primeira resolve um par completo.
+
+| Opção | Medição | Consequência |
+|---|---|---|
+| A · Resultados individuais | Acompanhar acertos e erros por cenário e dimensão. | Simplifica o relatório, mas exige cruzar resultados para identificar os pares resolvidos. |
+| B · Resultados individuais e por par | Informar também a proporção de pares em que ambos os cenários atendem aos critérios. | Mostra se a configuração responde quando há suporte e reconhece a lacuna quando ele falta. Exige acompanhar pares incompletos. |
+
+### Recomendação para validação
+
+**Opção B.** Calcular por perfil e configuração a proporção de pares aprovados entre os pares com resultados conclusivos nos dois cenários. Mostrar também quantos pares foram previstos, concluídos e ficaram inconclusivos. Sem pares conclusivos, indicar que a taxa está indisponível. Consolidar primeiro as [repetições de cada caso](../adr/ADR-076.md). Manter os resultados individuais, os [mínimos por tarefa e bloqueios críticos](../adr/ADR-059.md). A métrica proposta é complementar e não cria um novo limite de aprovação.
 
 ## Pauta proposta para as próximas decisões
 

@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.30 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -38,7 +38,7 @@ do contexto financeiro.
 - [Versão de referência para busca e RAG](../adr/ADR-133.md) escolhida explicitamente por usuário autorizado. Incluir uma revisão preserva a referência anterior. Permitir pesquisas históricas e comparações com identificação das fontes.
 - Visualizador integrado.
 - Busca textual.
-- Busca semântica. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. O [ADR-135](../adr/ADR-135.md) permite consolidar sobreposições comprovadas no contexto da IA, preservando as partes exclusivas e suas fontes. O [ADR-136](../adr/ADR-136.md) orienta a recuperação seletiva de trechos vizinhos por perfil e exige indicar lacunas relevantes. O [ADR-137](../adr/ADR-137.md) prioriza evidências por fonte e critério em comparações explícitas e exige identificar lacunas. O [ADR-138](../adr/ADR-138.md) permite reformular a consulta apenas para a fonte e o critério pendentes, respeitando o perfil e os limites da tarefa. A [ARQ-08.26](../architecture/ARQ-08-documents.md) avalia o uso de pares de casos com trechos semelhantes.
+- Busca semântica. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. O [ADR-135](../adr/ADR-135.md) permite consolidar sobreposições comprovadas no contexto da IA, preservando as partes exclusivas e suas fontes. O [ADR-136](../adr/ADR-136.md) orienta a recuperação seletiva de trechos vizinhos por perfil e exige indicar lacunas relevantes. O [ADR-137](../adr/ADR-137.md) prioriza evidências por fonte e critério em comparações explícitas e exige identificar lacunas. O [ADR-138](../adr/ADR-138.md) permite reformular a consulta apenas para a fonte e o critério pendentes, respeitando o perfil e os limites da tarefa. O [ADR-139](../adr/ADR-139.md) inclui pares de cenários com trechos semelhantes para avaliar a recuperação, a interpretação e as citações com e sem evidência suficiente. A [ARQ-08.27](../architecture/ARQ-08-documents.md) avalia a medição dos resultados por par.
 - Busca por metadados.
 - RAG.
 - Respostas com [referências às fontes e páginas junto a cada informação relevante](../adr/ADR-079.md). Permitir abrir a página quando disponível e revalidar o acesso ao documento.
