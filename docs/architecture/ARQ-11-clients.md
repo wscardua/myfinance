@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.04 aprovadas · ARQ-11.05 pendente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.05 aprovadas · ARQ-11.06 pendente** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -63,7 +63,7 @@ Uma pessoa usa o desktop à noite e prefere uma interface escura. Outra quer man
 
 **Opção B.** Oferecer Claro, Escuro e Sistema em cada aplicativo na V1.0, com Sistema como padrão. Usar as variáveis compartilhadas do [ADR-237](../adr/ADR-237.md). No modo sistema, acompanhar as mudanças do sistema operacional. Preservar o tema escolhido manualmente até que o usuário altere a preferência. Conferir contraste, foco e leitura de tabelas e gráficos em ambos os temas. Distinguir valores positivos e negativos também por sinais ou rótulos.
 
-A sincronização foi definida no [ADR-239](../adr/ADR-239.md). A paleta final continua em análise.
+A sincronização foi definida no [ADR-239](../adr/ADR-239.md). O [ADR-240](../adr/ADR-240.md) define as cores por finalidade. Os tons exatos continuam em análise.
 
 ## ARQ-11.04 — Como manter a preferência de aparência entre dispositivos?
 
@@ -80,16 +80,29 @@ Uma pessoa escolheu Escuro no desktop do notebook e Claro no portal administrati
 
 ## ARQ-11.05 — Como diferenciar as cores das ações e dos indicadores financeiros?
 
-**Pendente de aprovação.** Uma tela apresenta um saldo positivo e o botão “Registrar despesa”. Como distinguir uma ação principal de um resultado financeiro nos [temas claro e escuro](../adr/ADR-238.md)?
+Uma tela apresenta um saldo positivo e o botão “Registrar despesa”. Como distinguir uma ação principal de um resultado financeiro nos [temas claro e escuro](../adr/ADR-238.md)?
 
 | Opção | Uso das cores | Consequência |
 |---|---|---|
 | A · Verde como cor principal | Usar verde nos botões principais e nos valores positivos. | Simplifica a paleta, mas aproxima visualmente ações e resultados financeiros de significados diferentes. |
 | B · Azul para ações e cores próprias para indicadores | Usar azul em ações principais e seleções, verde em valores positivos, vermelho em negativos e âmbar em avisos. | Diferencia as funções, mas exige ajustar contraste e intensidade nos dois temas. |
 
+### Decisão aprovada · [ADR-240](../adr/ADR-240.md)
+
+**Opção B.** Usar azul para a identidade principal, ações primárias, seleções e navegação ativa. Reservar verde para valores positivos e sucesso, vermelho para valores negativos, erros e ações destrutivas, e âmbar para avisos. Usar superfícies neutras e definir as cores por finalidade na [biblioteca compartilhada](../adr/ADR-237.md). Manter sinais e rótulos legíveis mesmo sem cor. Por exemplo, o botão “Registrar despesa” usa azul, enquanto o saldo positivo é apresentado com sinal de mais e verde. Os tons exatos e a paleta de séries dos gráficos ficam para validação visual.
+
+## ARQ-11.06 — Como apresentar o fluxo de caixa realizado e projetado no dashboard?
+
+**Pendente de aprovação.** Uma pessoa quer saber como o saldo evoluiu até hoje e se haverá recursos para os próximos vencimentos. Como apresentar as duas informações no [dashboard](../features/FEATURE-01.md) sem confundir a projeção com o saldo efetivo?
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Gráficos separados | Mostrar o histórico realizado e a projeção em gráficos distintos, com a mesma moeda e escala. | Separa os períodos visualmente, mas exige comparar dois gráficos. |
+| B · Gráfico com duas séries | Usar linha contínua para o realizado e tracejada para a projeção, com marcador no instante de referência e rótulos explícitos. | Facilita acompanhar a trajetória do saldo, mas exige distinguir as séries mesmo sem cor. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar superfícies neutras e definir as cores por finalidade na [biblioteca compartilhada](../adr/ADR-237.md). Manter sinais e rótulos legíveis mesmo sem cor. Por exemplo, o botão “Registrar despesa” usa azul, enquanto o saldo positivo é apresentado com sinal de mais e verde. Os tons exatos e a paleta de séries dos gráficos ficam para validação visual.
+**Opção B.** Identificar o saldo efetivo e o projetado também na legenda, na consulta de cada ponto e na alternativa em tabela. Usar a mesma moeda e escala. Manter os valores de cada série separados, sem somar previsões ao realizado. Preservar os cálculos dos domínios responsáveis conforme a [REV-03](REVIEW.md). Se a projeção estiver indisponível, exibir o histórico e informar a limitação.
 
 ## Pauta proposta
 

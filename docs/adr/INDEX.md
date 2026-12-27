@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**239 ADRs consolidados** · v1.231 · 27/12/2026 · [Índice](../INDEX.md)
+**240 ADRs consolidados** · v1.232 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.04. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.05. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -243,3 +243,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-237 — Tailwind CSS e shadcn/ui na biblioteca compartilhada](ADR-237.md) · ARQ-11.02
 - [ADR-238 — Modos Claro, Escuro e Sistema no desktop e no portal administrativo](ADR-238.md) · ARQ-11.03
 - [ADR-239 — Sincronização da aparência por usuário e aplicativo](ADR-239.md) · ARQ-11.04
+- [ADR-240 — Cores por finalidade no desktop e no portal administrativo](ADR-240.md) · ARQ-11.05
