@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 aprovada · ARQ-09.02 pendente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 e ARQ-09.02 aprovadas · ARQ-09.03 pendente** · v1.2 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -36,18 +36,33 @@ Para uma operação indivisível que afete vários recursos, como uma transferê
 
 ## ARQ-09.02 — Como recuperar um evento anterior obrigatório?
 
-**Pendente de aprovação.** Um consumidor que precisa registrar cada transição recebeu a criação e o estorno de um lançamento. A alteração intermediária, exigida pelo contrato, ainda não chegou. Consultar apenas o estado estornado não permite reconstruir a alteração.
+Um consumidor que precisa registrar cada transição recebeu a criação e o estorno de um lançamento. A alteração intermediária, exigida pelo contrato, ainda não chegou. Consultar apenas o estado estornado não permite reconstruir a alteração.
 
 | Opção | Tratamento da lacuna | Consequência |
 |---|---|---|
 | A · Aguardar a reentrega | Manter o estorno pendente e aguardar as tentativas normais de entrega. Encaminhar para revisão ao atingir o limite. | Evita consultas adicionais, mas prolonga a espera se a entrega normal não recuperar a alteração. |
 | B · Recuperação direcionada | Após uma espera limitada, solicitar ao domínio de origem o evento necessário pelo contrato público, se disponível. | Pode resolver a lacuna sem intervenção manual, mas exige controle de tentativas e tratamento de entregas simultâneas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-145](../adr/ADR-145.md)
 
 **Opção B.** Confirmar primeiro que o antecedente pertence à assinatura e ainda está ausente. Suspender apenas a sequência afetada para aquele consumidor, sem manter bloqueios no banco. Revalidar as permissões e limitar as tentativas. Se a entrega normal e a recuperação coincidirem, aplicar o efeito uma única vez conforme o [ADR-144](../adr/ADR-144.md).
 
 Se a origem não puder fornecer o evento, preservar a pendência e sinalizar a necessidade de revisão autorizada. Evitar inventar a transição ou pular uma etapa obrigatória. O [Transactional Outbox](../adr/ADR-009.md) não pressupõe retenção histórica ilimitada. Disponibilidade do histórico, prazos e limites de tentativas ainda dependem de especificação.
+
+## ARQ-09.03 — Por quanto tempo manter eventos disponíveis para recuperação?
+
+**Pendente de aprovação.** Um consumidor precisa de cada alteração de um lançamento. Outro usa apenas o estado atual de um documento. Se ambos ficarem indisponíveis, o primeiro pode precisar de uma transição histórica específica, enquanto o segundo pode consultar a versão vigente autorizada.
+
+| Opção | Retenção para recuperação após a entrega | Consequência |
+|---|---|---|
+| A · Prazo comum | Aplicar uma janela operacional uniforme aos eventos elegíveis. | Simplifica a limpeza e o monitoramento, mas pode guardar dados além do necessário ou deixar consumidores sem histórico suficiente. |
+| B · Prazo por categoria de evento | Considerar quais consumidores exigem cada transição, o tempo de recuperação necessário e a sensibilidade dos dados. | Permite adequar a retenção à finalidade, mas exige manter e revisar os critérios de cada categoria. |
+
+### Recomendação para validação
+
+**Opção B.** Definir a janela por categoria com base nas dependências dos consumidores. Preservar apenas os dados necessários à recuperação autorizada. Quando uma referência a uma versão histórica disponível for suficiente, evitar copiar o conteúdo do recurso. Se a janela expirar e a origem não puder fornecer uma transição obrigatória, aplicar a [revisão prevista no ADR-145](../adr/ADR-145.md).
+
+Distinguir a janela de recuperação após entrega das regras para entregas pendentes, controle de duplicatas, registros financeiros oficiais e auditoria. Nenhuma das opções autoriza descartar entregas pendentes pela simples expiração dessa janela. Respeitar as regras de privacidade e exclusão a detalhar na ARQ-10. Os prazos numéricos e o armazenamento dependem de especificação e avaliação de volume e custo.
 
 ## Pauta proposta para as próximas decisões
 
