@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Em análise · ARQ-07.01 a ARQ-07.20 aprovadas · ARQ-07.21 pendente** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-07.01 a ARQ-07.21 aprovadas · ARQ-07.22 pendente** · v1.21 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -306,16 +306,29 @@ Em um workspace familiar, uma pessoa pode importar o extrato de uma conta conjun
 
 ## ARQ-07.21 — Qual valor de uma compra compartilhada pode orientar hábitos pessoais?
 
-**Pendente de aprovação.** Um membro [incluiu explicitamente](../adr/ADR-110.md) no aprendizado uma compra de R$ 300 feita em conjunto. Essa indicação, por si só, não informa quanto do gasto corresponde a ele.
+Um membro [incluiu explicitamente](../adr/ADR-110.md) no aprendizado uma compra de R$ 300 feita em conjunto. Essa indicação, por si só, não informa quanto do gasto corresponde a ele.
 
 | Opção | Critério | Consequência |
 |---|---|---|
 | A · Usar apenas dados não monetários | Considerar, por exemplo, categoria e frequência, sem usar o valor da compra nas inferências pessoais. | Evita atribuições monetárias incorretas, mas perde informação mesmo quando a parte individual é conhecida. |
 | B · Usar somente a parte individual confirmada | Considerar o valor pessoal apenas quando houver uma parte individual confirmada e autorizada nos registros financeiros. Na ausência dela, seguir a opção A. | Permite reconhecer padrões de valor, mas exige verificar a origem e reavaliar alterações na divisão. |
 
+### Decisão aprovada · [ADR-111](../adr/ADR-111.md)
+
+**Opção B.** Usar apenas a parte individual confirmada e autorizada. Se o motor financeiro informar uma parte individual confirmada de R$ 120, usar somente esse valor para os padrões monetários do membro. Sem essa informação, considerar apenas dados não monetários autorizados, sem presumir divisão igual ou atribuir o total. Reavaliar os padrões afetados por alterações na divisão. Preservar os R$ 300 no relatório do espaço. A decisão mantém os cálculos no [motor financeiro](ARQ-05-financial.md) e não cria um novo fluxo de rateio.
+
+## ARQ-07.22 — Como explicar que um padrão monetário abrange apenas parte das compras?
+
+**Pendente de aprovação.** Um usuário incluiu dez compras compartilhadas no aprendizado pessoal. Todas podem orientar a frequência, mas somente seis têm [parte individual confirmada](../adr/ADR-111.md). Como indicar a diferença ao apresentar uma média pessoal?
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Aviso geral | Informar que a média considera apenas compras com valor individual confirmado. | Mantém a resposta curta, mas deixa o usuário sem saber quantas compras sustentam a média. |
+| B · Aviso com contagem | Informar quantas compras contribuíram para a média em relação às compras elegíveis para frequência no mesmo período e contexto. | Facilita interpretar a média, mas exige conferir se as duas contagens são comparáveis e autorizadas. |
+
 ### Recomendação para validação
 
-**Opção B.** Se o motor financeiro informar uma parte individual confirmada de R$ 120, usar somente esse valor para os padrões monetários do membro. Sem essa informação, evitar presumir divisão igual ou atribuir o total. Preservar os R$ 300 no relatório do espaço. A proposta mantém os cálculos no [motor financeiro](ARQ-05-financial.md) e não cria um novo fluxo de rateio.
+**Opção B.** Por exemplo, “A média considera 6 das 10 compras deste período. As outras 4 não têm valor individual confirmado disponível.” Usar somente contagens autorizadas e comparáveis fornecidas pelos domínios responsáveis. Se não for possível comparar com segurança, usar o aviso geral. Preservar os [critérios de confiança](../adr/ADR-092.md) e omitir o padrão quando faltar evidência suficiente.
 
 ## Pauta proposta para as próximas decisões
 

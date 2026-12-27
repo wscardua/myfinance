@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**110 ADRs consolidados** · v1.100 · 27/12/2026 · [Índice](../INDEX.md)
+**111 ADRs consolidados** · v1.101 · 27/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-06 e nas questões ARQ-07.01 a ARQ-07.20. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-06 e nas questões ARQ-07.01 a ARQ-07.21. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -114,3 +114,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-06 e nas questõe
 - [ADR-108 — Exclusão individual de uma compra do aprendizado pessoal](ADR-108.md) · ARQ-07.18
 - [ADR-109 — Revisão das exclusões individuais em Minhas Memórias](ADR-109.md) · ARQ-07.19
 - [ADR-110 — Participação explícita de compras compartilhadas no aprendizado pessoal](ADR-110.md) · ARQ-07.20
+- [ADR-111 — Parte individual confirmada nas inferências sobre compras compartilhadas](ADR-111.md) · ARQ-07.21
