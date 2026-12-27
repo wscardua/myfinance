@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.48 aprovadas · ARQ-10.49 pendente** · v1.48 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.49 aprovadas · ARQ-10.50 pendente** · v1.49 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -722,16 +722,29 @@ O último destinatário aceita a transferência vários dias após a abertura do
 
 ## ARQ-10.49 — Até quando o pedido pode aguardar a confirmação final?
 
-**Pendente de aprovação.** O solicitante recebeu o [aviso de confirmação final](../adr/ADR-221.md) e voltou à plataforma meses depois. O pedido antigo ainda deve permitir a confirmação?
+O solicitante recebeu o [aviso de confirmação final](../adr/ADR-221.md) e voltou à plataforma meses depois. O pedido antigo ainda deve permitir a confirmação?
 
 | Opção | Validade do pedido | Consequência |
 |---|---|---|
 | A · Sem vencimento | Manter o pedido até confirmação ou cancelamento, atualizando o resumo e revalidando as pendências. | Facilita a retomada, mas mantém pedidos antigos em aberto. |
 | B · Com vencimento | Contar um prazo a partir da disponibilização da confirmação final. Após o vencimento, encerrar apenas o pedido e exigir nova solicitação. | Evita confirmações de pedidos antigos, mas exige reiniciar o fluxo se o solicitante demorar. |
 
+### Decisão aprovada · [ADR-222](../adr/ADR-222.md)
+
+**Opção B.** Contar o prazo a partir da disponibilização da confirmação final. Informar o vencimento no aviso e na tela de confirmação. Conferir a validade no servidor, inclusive para uma tela já aberta. Ao vencer, manter a conta ativa e preservar transferências concluídas e exclusões definitivas já confirmadas. Encerrar automaticamente apenas o pedido sem confirmação e exigir nova solicitação para excluir a conta. A duração do prazo fica para a ARQ-10.50.
+
+## ARQ-10.50 — Qual deve ser o prazo para confirmar a exclusão da conta?
+
+**Pendente de aprovação.** A confirmação final ficou disponível na sexta-feira à tarde. O solicitante só volta à plataforma na segunda-feira à noite. Qual prazo adotar a partir do instante definido no [ADR-222](../adr/ADR-222.md)?
+
+| Opção | Prazo corrido | Consequência |
+|---|---|---|
+| A · 72 horas | Três dias | Encerra pedidos sem resposta mais cedo, mas no exemplo o usuário precisaria iniciar outro pedido. |
+| B · 168 horas | Sete dias | Permite retornar no mesmo dia da semana seguinte antes do horário limite, mas mantém o pedido pendente por mais quatro dias. |
+
 ### Recomendação para validação
 
-**Opção B.** Informar o vencimento no aviso e na tela de confirmação. Conferir a validade no servidor, inclusive para uma tela já aberta. Ao vencer, manter a conta ativa e preservar transferências concluídas e exclusões definitivas já confirmadas. A proposta se limita à etapa de confirmação final. A duração do prazo fica para decisão própria.
+**Opção B.** Propor sete dias corridos para acomodar quem consulta a plataforma semanalmente. Se a confirmação ficar disponível na sexta-feira às 15h, em um fuso sem mudança de horário, o pedido vence na sexta-feira seguinte às 15h. O vencimento mantém a conta ativa.
 
 ## Pauta proposta
 
