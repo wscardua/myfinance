@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.11 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
@@ -13,7 +13,7 @@
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
 - Espaços individuais e compartilhados.
-- Convite de membros.
+- Convite de membros. O [retorno por novo convite após a saída](../adr/ADR-182.md) cria outro vínculo. Preservar o histórico e exigir nova inclusão em cada recurso restrito de terceiros, mesmo que o papel seja o mesmo.
 - [Visibilidade privada, compartilhada ou restrita](../adr/ADR-174.md) por conta, projeto, documento e carteira de criptoativos. A seleção de membros respeita o vínculo ativo e a permissão de consulta pelo papel.
 - [Privacidade por padrão](../adr/ADR-175.md) para novos recursos desses quatro tipos com titular identificado. Mostrar o público antes da confirmação.
 - [Delegação explícita por recurso restrito](../adr/ADR-176.md) para gerir participantes, com histórico e revisão dos acessos pelo titular após revogação. Somente o titular altera a modalidade de visibilidade e concede ou revoga delegações.

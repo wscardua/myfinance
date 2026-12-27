@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.08 aprovadas · ARQ-10.09 pendente** · v1.8 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.09 aprovadas · ARQ-10.10 pendente** · v1.9 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -126,18 +126,35 @@ O titular abriu uma proposta para incluir a conta B. Antes de ele confirmar, que
 
 ## ARQ-10.09 — Quem retorna ao workspace recupera os acessos individuais anteriores?
 
-**Pendente de aprovação.** Uma pessoa saiu de um workspace familiar e perdeu o acesso a um extrato [restrito](../adr/ADR-174.md) de outro titular. Meses depois, aceita um novo convite com o mesmo papel. A seleção anterior deve voltar a valer?
+Uma pessoa saiu de um workspace familiar e perdeu o acesso a um extrato [restrito](../adr/ADR-174.md) de outro titular. Meses depois, aceita um novo convite com o mesmo papel. A seleção anterior deve voltar a valer?
 
 | Opção | Efeito do novo vínculo | Consequência |
 |---|---|---|
 | A · Recuperar seleções anteriores | Restaurar as seleções de consulta ainda registradas se o novo papel permitir. | Facilita o retorno, mas pode reabrir documentos que o titular não pretendia compartilhar novamente. |
 | B · Exigir nova seleção | Encerrar as seleções individuais com a saída e exigir nova inclusão por recurso restrito. | Evita restaurar acessos antigos, mas exige revisar os recursos que precisam ser compartilhados novamente. |
 
+### Decisão aprovada · [ADR-182](../adr/ADR-182.md)
+
+**Opção B.** Encerrar as seleções individuais quando o vínculo terminar. Tratar o novo convite aceito como um novo vínculo. Manter o histórico das seleções antigas e exigir que o titular ou um [delegado autorizado](../adr/ADR-176.md) inclua novamente o membro em cada recurso restrito. Recursos compartilhados com todo o espaço seguem as permissões do novo papel.
+
+Esta questão trata da consulta a recursos restritos de terceiros após o encerramento do vínculo. A titularidade de recursos próprios e a suspensão temporária do vínculo ficam fora desta decisão.
+
+## ARQ-10.10 — Como tratar a consulta a recursos restritos após suspensão temporária?
+
+**Pendente de aprovação.** Uma pessoa teve o vínculo suspenso temporariamente, sem sair do workspace. Durante a suspensão, o titular retirou seu acesso a um dos dois documentos restritos que ela podia consultar. O que acontece com o segundo documento ao reativar o mesmo vínculo?
+
+Durante a suspensão, o membro não tem acesso ao workspace. O [ADR-182](../adr/ADR-182.md) continua valendo quando o vínculo é encerrado e há novo convite.
+
+| Opção | Reativação do mesmo vínculo | Consequência |
+|---|---|---|
+| A · Exigir nova seleção | Encerrar as seleções de consulta ao suspender o vínculo. | Exige revisão de todos os acessos, inclusive após pausas breves. |
+| B · Revalidar seleções mantidas | Preservar as seleções durante a suspensão e conferir as permissões atuais na reativação. | Reduz o trabalho de reconfiguração, mas pode restabelecer uma seleção antiga que o titular esqueceu de remover. |
+
 ### Recomendação para validação
 
-**Opção B.** Tratar o novo convite aceito como um novo vínculo. Manter o histórico das seleções antigas e exigir que o titular ou um [delegado autorizado](../adr/ADR-176.md) inclua novamente o membro em cada recurso restrito. Recursos compartilhados com todo o espaço seguem as permissões do novo papel.
+**Opção B.** Permitir ao titular revisar e retirar seleções durante a suspensão. Na reativação, verificar o mesmo vínculo, o papel atual e a lista vigente de cada recurso conforme o [ADR-174](../adr/ADR-174.md). No exemplo, liberar apenas o segundo documento se todos os requisitos continuarem atendidos.
 
-Esta questão trata da consulta a recursos restritos de terceiros após o encerramento do vínculo. A titularidade de recursos próprios e a suspensão temporária do vínculo ficam fora da proposta.
+Esta proposta trata apenas da consulta a recursos restritos de terceiros. As [delegações encerradas por perda de permissão](../adr/ADR-177.md) continuam exigindo nova concessão.
 
 ## Pauta proposta
 
