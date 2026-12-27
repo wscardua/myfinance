@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Em análise · ARQ-10.01 a ARQ-10.16 aprovadas · ARQ-10.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-10.01 a ARQ-10.17 aprovadas · ARQ-10.18 pendente** · v1.17 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -248,18 +248,33 @@ Aplicar a regra também à [regularização](../adr/ADR-186.md) e à [sucessão]
 
 ## ARQ-10.17 — Quando exigir autenticação multifator na V1.0?
 
-**Pendente de aprovação.** A [FEATURE 30](../features/FEATURE-30.md) prevê autenticação multifator (MFA). Uma pessoa que acabou de criar uma conta precisa configurar o segundo fator antes de começar a usar seu espaço pessoal?
+A [FEATURE 30](../features/FEATURE-30.md) prevê autenticação multifator (MFA). Uma pessoa que acabou de criar uma conta precisa configurar o segundo fator antes de começar a usar seu espaço pessoal?
 
 | Opção | Exigência para pessoas | Consequência |
 |---|---|---|
 | A · Desde o primeiro acesso | Exigir MFA de todos antes de acessar qualquer workspace ou a administração da plataforma. | Uniformiza a regra, mas exige configurar o segundo fator já no primeiro acesso. |
 | B · Por tipo de acesso e ação | Exigir MFA no acesso administrativo e em ações sensíveis dos usuários. Deixar a ativação opcional para o acesso cotidiano dos demais usuários. | Permite começar sem configurar o segundo fator, mas exige definir as ações protegidas e deixa consultas comuns disponíveis com apenas um fator. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-190](../adr/ADR-190.md)
 
-**Opção B.** Permitir ativação voluntária desde o cadastro. Exigir MFA para acesso humano à [administração da plataforma](../features/FEATURE-31.md) e antes de concluir ações sensíveis. Se faltar configuração, interromper a ação até que o usuário conclua a configuração e a verificação.
+**Opção B.** Permitir ativação voluntária para todos os acessos desde o cadastro. Para usuários comuns, manter o MFA opcional nas consultas cotidianas. Exigir MFA para acesso humano à [administração da plataforma](../features/FEATURE-31.md) e antes de concluir ações sensíveis. Se faltar configuração, interromper a ação até que o usuário conclua a configuração e a verificação.
 
 Exportação integral de dados e transferência de titularidade são exemplos propostos. A lista de ações, os métodos aceitos e a recuperação de acesso ficam para decisões específicas. As [identidades de execução das automações](../adr/ADR-086.md) ficam fora desta questão.
+
+## ARQ-10.18 — Quais ações dos usuários exigem MFA na V1.0?
+
+**Pendente de aprovação.** Um usuário pode consultar o próprio saldo sem ter ativado o [MFA para todos os acessos](../adr/ADR-190.md). Se ele decidir compartilhar um extrato privado, deve concluir a verificação antes de liberar o documento?
+
+| Opção | Ações protegidas | Consequência |
+|---|---|---|
+| A · Conta, exportação e titularidade | Exigir MFA para alterar senha, e-mail de acesso ou fatores de autenticação, excluir a conta, exportar todos os dados e transferir titularidade de projeto. | Reduz interrupções, mas permite ampliar o acesso a dados privados com apenas um fator. |
+| B · Incluir ampliações de acesso | Proteger também convites ao workspace, inclusão de leitores, ampliação de visibilidade ou papel, concessão de edição e delegação de compartilhamento. | Acrescenta uma verificação ao conceder acesso ou privilégios a terceiros, com impacto sobre a colaboração frequente. |
+
+### Recomendação para validação
+
+**Opção B.** Exigir MFA antes de efetivar as ações das duas linhas. Abranger também a indicação de sucessor e as confirmações que efetivam uma mudança de titularidade. Preservar as verificações de papel, vínculo e recurso. Uma retirada de acesso sem ampliação simultânea deve continuar disponível sem exigência adicional de MFA por esta regra.
+
+O cadastro inicial e a consulta cotidiana de saldo seguem o ADR-190. A recuperação de acesso em caso de perda de um fator e a possibilidade de aproveitar uma verificação recente serão tratadas separadamente.
 
 ## Pauta proposta
 

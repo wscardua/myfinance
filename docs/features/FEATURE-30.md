@@ -1,11 +1,11 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.20 · 27/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - Autenticação.
 - Recuperação de senha.
-- Autenticação multifator.
+- [Autenticação multifator (MFA)](../adr/ADR-190.md) opcional desde o cadastro para todos os acessos cotidianos do usuário comum e obrigatória para ações sensíveis. Se necessário, interromper a ação até concluir a configuração e a verificação.
 - Sessões e dispositivos.
 - Perfil.
 - Preferências.
