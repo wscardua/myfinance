@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Em análise · ARQ-08.01 a ARQ-08.15 aprovadas · ARQ-08.16 pendente** · v1.15 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-08.01 a ARQ-08.16 aprovadas · ARQ-08.17 pendente** · v1.16 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -230,16 +230,29 @@ A confirmação indica que os documentos estão relacionados. Para determinar qu
 
 ## ARQ-08.16 — Como apresentar o histórico de alterações de um contrato?
 
-**Pendente de aprovação.** Um contrato tem três [aditivos vinculados](../adr/ADR-128.md). O primeiro altera o valor mensal, o segundo prorroga o prazo e o terceiro muda as condições de cancelamento. O usuário quer saber como o valor mensal mudou ao longo do tempo.
+Um contrato tem três [aditivos vinculados](../adr/ADR-128.md). O primeiro altera o valor mensal, o segundo prorroga o prazo e o terceiro muda as condições de cancelamento. O usuário quer saber como o valor mensal mudou ao longo do tempo.
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Histórico por documento | Listar os arquivos relacionados com as datas identificadas e as respectivas fontes. | Facilita consultar os originais, mas exige localizar a cláusula relevante em cada arquivo. |
 | B · Histórico por cláusula | Agrupar as alterações explicitamente identificadas por cláusula ou assunto, com o trecho anterior, a alteração, a data de efeito e a fonte quando disponíveis. | Facilita acompanhar uma condição específica, mas exige conferir correspondências e sinalizar lacunas ou conflitos. |
 
+### Decisão aprovada · [ADR-129](../adr/ADR-129.md)
+
+**Opção B.** Agrupar alterações comprovadas por cláusula ou assunto, apresentando o trecho anterior, a mudança e as fontes disponíveis. Distinguir a data de assinatura da data de efeito declarada. Quando a correspondência ou a data for incerta, manter a informação sinalizada sem inventar uma sequência. Preservar o acesso aos originais e às [referências por página](../adr/ADR-079.md). Limitar o histórico às fontes autorizadas e aplicar o [tratamento de divergências](../adr/ADR-080.md). A apresentação do histórico não altera registros financeiros.
+
+## ARQ-08.17 — Como tratar um novo envio de arquivo idêntico?
+
+**Pendente de aprovação.** Um usuário envia o mesmo PDF duas vezes, com nomes diferentes. A [FEATURE 28](../features/FEATURE-28.md) prevê deduplicação. Conforme a [REV-08](REVIEW.md), uma repetição técnica do mesmo pedido deve preservar o resultado sem criar outro documento. A escolha abaixo trata de um novo envio intencional.
+
+| Opção | Tratamento | Consequência |
+|---|---|---|
+| A · Reutilizar o cadastro | Quando houver um arquivo idêntico acessível no mesmo workspace, direcionar o usuário ao documento existente. | Evita duplicatas, mas limita a organização de cópias que precisam de permissões ou históricos independentes. |
+| B · Avisar e oferecer escolha | Permitir abrir o documento existente, cancelar o envio ou criar um cadastro independente com confirmação explícita. | Atende a finalidades distintas, mas pode gerar duplicatas intencionais e exigir processamento adicional. |
+
 ### Recomendação para validação
 
-**Opção B.** Distinguir a data de assinatura da data de efeito declarada. Quando a correspondência ou a data for incerta, manter a informação sinalizada sem inventar uma sequência. Preservar o acesso aos originais e às [referências por página](../adr/ADR-079.md). Limitar o histórico às fontes autorizadas e aplicar o [tratamento de divergências](../adr/ADR-080.md). A apresentação do histórico não altera registros financeiros.
+**Opção B.** Comparar o conteúdo integral do arquivo. Nome igual ou texto parecido não comprova identidade. Só indicar coincidências que o usuário possa consultar no workspace atual. Se não houver correspondência autorizada, seguir o envio normal sem revelar a existência de cópias privadas. Revalidar as permissões antes de abrir o original. Um cadastro independente terá permissões, vínculos e histórico próprios. A estratégia física de armazenamento permanece em aberto.
 
 ## Pauta proposta para as próximas decisões
 

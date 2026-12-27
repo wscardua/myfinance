@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · detalhamento na ARQ-08** · v1.18 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · detalhamento na ARQ-08** · v1.19 · 27/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -82,7 +82,7 @@ A [reconstrução entre páginas](../adr/ADR-125.md) considera cabeçalhos, colu
 
 O [ADR-126](../adr/ADR-126.md) agrupa linhas consecutivas em blocos configuráveis por perfil, preservando o acesso individual, os cabeçalhos e os limites de documento, tabela, conta e moeda.
 
-Para contratos, o [ADR-127](../adr/ADR-127.md) exige mapear referências explícitas e inequívocas pela numeração e hierarquia da mesma versão. Para [contratos e aditivos em arquivos distintos](../adr/ADR-128.md), conferir identificador, partes, objeto e cláusulas citadas antes de sugerir uma relação sujeita à confirmação humana. A [ARQ-08.16](../architecture/ARQ-08-documents.md) avalia o histórico de alterações contratuais por cláusula.
+Para contratos, o [ADR-127](../adr/ADR-127.md) exige mapear referências explícitas e inequívocas pela numeração e hierarquia da mesma versão. Para [contratos e aditivos em arquivos distintos](../adr/ADR-128.md), conferir identificador, partes, objeto e cláusulas citadas antes de sugerir uma relação sujeita à confirmação humana. Para o [histórico por cláusula e assunto](../adr/ADR-129.md), distinguir assinatura e data de efeito e preservar os trechos e localizadores das alterações identificadas.
 
 - Estratégia.
 - Tamanho-alvo.

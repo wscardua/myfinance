@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.68 · 27/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.69 · 27/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -118,6 +118,7 @@
 | [Geração anterior do índice](adr/ADR-121.md) | Geração que já esteve em uso e fica temporariamente reservada para restauração após verificar integridade, compatibilidade, origem e permissões atuais. |
 | [Geração do índice em avaliação](adr/ADR-120.md) | Conjunto de trechos e índices do piloto reservado a testes, isolado das consultas dos usuários até a aprovação e a revalidação da origem e das permissões. |
 | [OCR seletivo por página](adr/ADR-122.md) | Reconhecimento óptico de caracteres aplicado conforme a legibilidade e a cobertura do texto extraído de cada página. |
+| [Data de efeito declarada](adr/ADR-129.md) | Data indicada no documento para o início dos efeitos de uma alteração. Pode diferir da data de assinatura. |
 | [Vínculo entre contrato e aditivo](adr/ADR-128.md) | Relação confirmada entre arquivos distintos do mesmo workspace. A vigência de cada informação depende do conteúdo e do período aplicável. |
 | Perfil documental | Conjunto versionado de parâmetros de processamento e recuperação por tipo documental. |
 | ADR | Registro de uma decisão arquitetural, das alternativas e das consequências. |
