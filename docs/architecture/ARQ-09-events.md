@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Em análise · ARQ-09.01 a ARQ-09.13 aprovadas · ARQ-09.14 pendente** · v1.13 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-09.01 a ARQ-09.14 aprovadas · ARQ-09.15 pendente** · v1.14 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -216,18 +216,33 @@ Excluir da contagem o período anterior ao agendamento, os intervalos obrigatór
 
 ## ARQ-09.14 — Como distribuir a capacidade de execução entre filas?
 
-**Pendente de aprovação.** A fila de importações está vazia, mas vários documentos aguardam OCR. As [REV-01 e REV-06](REVIEW.md) já exigem capacidade reservada para tarefas prioritárias, limites de concorrência e proteção das operações financeiras. Como distribuir a capacidade restante do worker consolidado?
+A fila de importações está vazia, mas vários documentos aguardam OCR. As [REV-01 e REV-06](REVIEW.md) já exigem capacidade reservada para tarefas prioritárias, limites de concorrência e proteção das operações financeiras. Como distribuir a capacidade restante do worker consolidado?
 
 | Opção | Distribuição das vagas não reservadas | Consequência |
 |---|---|---|
 | A · Cotas fixas por fila | Dividir as vagas entre as filas e manter cada parcela exclusiva. | Facilita prever a capacidade de cada fila, mas vagas podem ficar ociosas enquanto outra fila acumula trabalho. |
 | B · Vagas compartilhadas com limites | Permitir que filas com demanda disputem as vagas disponíveis até seus limites individuais e globais. | Pode reduzir a ociosidade, mas uma fila que volte a receber trabalho pode precisar aguardar a liberação de uma vaga. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-157](../adr/ADR-157.md)
 
 **Opção B.** Manter as vagas reservadas fora da disputa. A cada liberação de capacidade, selecionar entre tarefas elegíveis pelo [critério de prioridade e espera](../adr/ADR-156.md). Conferir os limites da fila e do workspace, além da disponibilidade de CPU, memória e conexões. Uma vaga de importação ociosa, por si só, não garante recursos suficientes para mais um OCR.
 
 Evitar interromper tarefas em andamento apenas para redistribuir vagas. Comparar, nos testes da [L02](GAPS.md), a utilização de recursos, a espera de uma fila que volta a receber trabalho e a latência financeira. Quantidades e limites dependem de medição.
+
+## ARQ-09.15 — Como estimar os recursos necessários antes de iniciar uma tarefa?
+
+**Pendente de aprovação.** Na mesma fila documental, extrair texto de um PDF digital e executar OCR em imagens de alta resolução podem exigir quantidades diferentes de CPU e memória. Como decidir se uma tarefa cabe na [capacidade disponível](../adr/ADR-157.md)?
+
+| Opção | Estimativa de consumo | Consequência |
+|---|---|---|
+| A · Por tipo de tarefa | Usar uma estimativa fixa de CPU, memória e conexões para cada tipo, como OCR ou extração de texto. | Simplifica a configuração, mas pode superestimar lotes pequenos e subestimar os mais exigentes. |
+| B · Por tipo e porte da etapa | Ajustar a estimativa com base em características já conhecidas do lote que será processado, como resolução e quantidade de páginas simultâneas. | Permite distinguir cargas do mesmo tipo, mas exige calibrar as faixas e tratar entradas desconhecidas. |
+
+### Recomendação para validação
+
+**Opção B.** Usar dados disponíveis antes da execução e uma estimativa conservadora quando faltarem informações. Considerar o volume processado simultaneamente. O número total de páginas, isoladamente, pode indicar duração maior sem implicar aumento proporcional do pico de memória.
+
+Preservar os limites de concorrência e as vagas reservadas. Comparar estimativas e consumo observado nos [testes de saturação da L02](GAPS.md) antes de fixar faixas e margens. Verificar também o tempo de espera de tarefas grandes quando tarefas leves ocupam a capacidade disponível.
 
 ## Pauta proposta para as próximas decisões
 
