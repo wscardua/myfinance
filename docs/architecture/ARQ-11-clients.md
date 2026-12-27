@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.56 aprovadas · ARQ-11.57 pendente** · v1.56 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.57 aprovadas · ARQ-11.58 pendente** · v1.57 · 27/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -783,7 +783,7 @@ Ao [reenviar a planilha](../adr/ADR-290.md) para corrigir três pendências do l
 
 ## ARQ-11.57 — Como apresentar divergências em registros já efetivados no reenvio?
 
-**Pendente de aprovação.** Um lançamento já contabilizado de R$ 150,00 aparece no arquivo reenviado com o mesmo identificador de origem e o valor de R$ 180,00. A correspondência é segura. Como orientar o usuário?
+Um lançamento já contabilizado de R$ 150,00 aparece no arquivo reenviado com o mesmo identificador de origem e o valor de R$ 180,00. A correspondência é segura. Como orientar o usuário?
 
 Em ambas as opções, preservar o histórico e excluir a linha do [lote de novos registros](../adr/ADR-291.md). Uma correção financeira exige revisão explícita e segue as [regras de reversão vinculada](../adr/ADR-024.md).
 
@@ -792,9 +792,22 @@ Em ambas as opções, preservar o histórico e excluir a linha do [lote de novos
 | A · Sinalizar no resumo | Informar a divergência e orientar o usuário a localizar o lançamento no histórico. | Simplifica a prévia, mas exige localizar o registro e comparar os dados manualmente. |
 | B · Comparar e encaminhar para revisão | Mostrar os campos divergentes lado a lado e oferecer acesso à revisão do lançamento autorizado. | Facilita a conferência, mas exige separar a correção financeira das confirmações da importação. |
 
+### Decisão aprovada · [ADR-292](../adr/ADR-292.md)
+
+**Opção B.** Comparar lado a lado os campos divergentes do registro atual e do arquivo recebido. Exigir confirmação da correção separada da importação. Permitir manter o registro atual ou abrir a revisão, com revalidação das permissões. Abrir a revisão não efetiva correções. Se a identidade da linha for incerta, resolver a [correspondência](../adr/ADR-290.md) antes de oferecer a comparação.
+
+## ARQ-11.58 — Como apresentar uma divergência já revisada em outro reenvio?
+
+**Pendente de aprovação.** O usuário escolheu [manter o registro atual](../adr/ADR-292.md) de R$ 150,00. Ao reenviar a planilha para corrigir outra linha, a mesma despesa aparece novamente com R$ 180,00. Como evitar trabalho repetido sem ocultar mudanças?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Revisar a cada reenvio | Apresentar a divergência novamente como pendente. | Simplifica o controle, mas exige repetir uma escolha mesmo quando os dados são idênticos. |
+| B · Identificar como já revisada | No mesmo lote, mostrar a decisão anterior e permitir reabrir a revisão quando a origem, a versão do lançamento e os dados comparados permanecerem iguais. | Evita repetir a escolha, mas exige detectar mudanças nos dois lados da comparação. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar o valor contabilizado e o recebido. Permitir manter o registro atual ou abrir a revisão, com revalidação das permissões. Abrir a revisão não efetiva correções. Se a identidade da linha for incerta, resolver a [correspondência](../adr/ADR-290.md) antes de oferecer a comparação.
+**Opção B.** Manter a divergência visível no resumo, sem exigir nova decisão para o mesmo usuário autorizado. Se mudar a versão do lançamento, a interpretação dos dados ou o conteúdo recebido, solicitar nova revisão. Se a identidade da linha estiver incerta, [verificar a correspondência](../adr/ADR-290.md). Revalidar as permissões e nunca aplicar uma correção automaticamente.
 
 ## Pauta proposta
 
