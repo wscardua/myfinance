@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**333 ADRs consolidados** · v1.325 · 28/12/2026 · [Índice](../INDEX.md)
+**334 ADRs consolidados** · v1.326 · 28/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -337,3 +337,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-331 — Categoria opcional na abertura de chamados de suporte](ADR-331.md) · ARQ-11.96
 - [ADR-332 — Impacto informado pelo autor na triagem de chamados](ADR-332.md) · ARQ-11.97
 - [ADR-333 — Quatro níveis de prioridade dos chamados de suporte](ADR-333.md) · ARQ-11.98
+- [ADR-334 — Escalonamento automático de chamados críticos](ADR-334.md) · ARQ-11.99

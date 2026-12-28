@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.98 aprovadas · ARQ-11.99 pendente** · v1.98 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.99 aprovadas · ARQ-11.100 pendente** · v1.99 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1331,16 +1331,29 @@ Depois de avaliar o [impacto informado pelo autor](../adr/ADR-332.md), como a eq
 
 ## ARQ-11.99 — Como escalonar um chamado classificado como crítico?
 
-**Pendente de aprovação.** A equipe autorizada confirmou a [prioridade Crítica](../adr/ADR-333.md). Como garantir que os responsáveis pelo atendimento percebam a ocorrência?
+A equipe autorizada confirmou a [prioridade Crítica](../adr/ADR-333.md). Como garantir que os responsáveis pelo atendimento percebam a ocorrência?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Escalonamento manual | O atendente sinaliza o caso aos responsáveis pelo portal. | Permite avaliar cada encaminhamento, mas depende de uma ação adicional. |
 | B · Alerta interno automático | Ao confirmar a prioridade Crítica, destacar o chamado na fila e avisar os responsáveis autorizados no portal. | Reduz o risco de esquecimento, mas exige evitar alertas duplicados e verificar os destinatários. |
 
+### Decisão aprovada · [ADR-334](../adr/ADR-334.md)
+
+**Opção B.** Após a confirmação da prioridade Crítica pela equipe autorizada, destacar imediatamente o chamado na fila e alertar os responsáveis autorizados no portal. Registrar a data e a hora do escalonamento. Revalidar a permissão sobre o chamado antes de notificar e ao abrir o protocolo. Registrar quem assumiu o atendimento e evitar novos avisos pela repetição da mesma operação, conforme as [REV-04 e REV-08](REVIEW.md). Definir prazos de atendimento separadamente.
+
+## ARQ-11.100 — Como acompanhar o tempo até a primeira resposta do suporte?
+
+**Pendente de aprovação.** A fila já distingue [quatro prioridades](../adr/ADR-333.md). Como ajudar a equipe a perceber quando um chamado aguarda a primeira resposta há tempo demais?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Tempo de espera | Exibir o tempo desde a abertura e a prioridade na fila. | Simplifica a operação, mas cada atendente precisa avaliar quando intervir. |
+| B · Metas internas por prioridade | Exibir o tempo de espera e destacar chamados próximos da meta ou acima dela. | Facilita identificar atrasos, mas exige definir metas adequadas à capacidade da equipe. |
+
 ### Recomendação para validação
 
-**Opção B.** Disparar o aviso somente após a classificação pela equipe. Revalidar a permissão sobre o chamado antes de notificar e ao abrir o protocolo. Registrar quem assumiu o atendimento e evitar novos avisos pela repetição da mesma operação, conforme as [REV-04 e REV-08](REVIEW.md). Definir prazos de atendimento separadamente.
+**Opção B.** Medir da abertura até a primeira resposta de um atendente ao autor. Excluir confirmações automáticas, atribuições e alertas internos. Manter o [escalonamento de chamados críticos](../adr/ADR-334.md) imediato. As metas orientam a equipe sem prometer prazos ao usuário. Definir valores e horários de contagem separadamente.
 
 ## Pauta proposta
 
