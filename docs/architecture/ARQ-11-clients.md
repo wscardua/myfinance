@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.115 deliberadas · ARQ-11.116 pendente** · v1.115 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.116 deliberadas · ARQ-11.117 pendente** · v1.116 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1569,16 +1569,29 @@ Um diálogo pode funcionar bem isoladamente e, ao fechar, deixar o foco em um po
 
 ## ARQ-11.116 — Como adaptar as telas quando o usuário amplia a interface?
 
-**Pendente de aprovação.** Ao aumentar o zoom, o usuário pode perder de vista o botão de confirmação de um formulário. Como preservar o acesso aos controles nos [fluxos essenciais](../adr/ADR-350.md)?
+Ao aumentar o zoom, o usuário pode perder de vista o botão de confirmação de um formulário. Como preservar o acesso aos controles nos [fluxos essenciais](../adr/ADR-350.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Manter a disposição | Preservar as colunas e permitir rolagem horizontal e vertical quando necessário. | Simplifica a disposição dos elementos, mas pode afastar os controles dos respectivos campos. |
 | B · Reorganizar pelo espaço disponível | Empilhar campos e ações quando faltar largura. Nas tabelas que precisem manter colunas lado a lado, limitar a rolagem horizontal à própria tabela. | Facilita acompanhar o formulário ampliado, mas exige conferir a ordem de leitura e do foco em cada disposição. |
 
+### Decisão aprovada · [ADR-351](../adr/ADR-351.md)
+
+**Opção B.** No desktop e no portal, empilhar campos e ações quando faltar largura. Limitar a rolagem horizontal às tabelas que precisem manter colunas lado a lado. Preservar dados digitados, foco e acesso às ações ao ampliar a interface ou redimensionar a janela. Conferir o comportamento no lançamento manual e na resposta ao chamado, inclusive com mensagens de erro visíveis.
+
+## ARQ-11.117 — Como oferecer controles de zoom no desktop?
+
+**Pendente de aprovação.** Com a [reorganização das telas](../adr/ADR-351.md) definida, como o usuário poderá ajustar a ampliação no aplicativo desktop?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Atalhos de teclado | Oferecer atalhos para ampliar, reduzir e restaurar o zoom padrão. | Exige poucos controles, mas o usuário precisa conhecer ou consultar os atalhos. |
+| B · Menu e atalhos | Oferecer as mesmas ações pelo teclado e no menu “Exibir”, com indicação do zoom atual. | Facilita descobrir as ações e conferir o nível de zoom, mas exige manter o menu e os atalhos sincronizados. |
+
 ### Recomendação para validação
 
-**Opção B.** Preservar dados digitados, foco e acesso às ações ao ampliar a interface ou redimensionar a janela. Conferir o comportamento no lançamento manual e na resposta ao chamado, inclusive com mensagens de erro visíveis.
+**Opção B.** Mostrar “Ampliar”, “Reduzir” e “Restaurar zoom” no menu “Exibir”, com os atalhos correspondentes e o percentual atual. Manter o ajuste disponível sem sair da tarefa em andamento.
 
 ## Pauta proposta
 

@@ -1,9 +1,10 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo preliminar** · v1.12 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.13 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Lançamentos manuais.
 - [Validar com teclado e leitor de tela](../adr/ADR-350.md) o cadastro, a correção de erros, a conferência e a confirmação de um lançamento manual. Respeitar a ocultação de dados também nos anúncios acessíveis.
+- [Reorganizar campos e ações conforme a largura disponível](../adr/ADR-351.md) ao alterar o zoom ou redimensionar a janela. Preservar o preenchimento e o foco no lançamento manual, com acesso aos erros e à confirmação.
 - [Revelar valores apenas no formulário](../adr/ADR-268.md) quando a ocultação global estiver ativa. Permitir corrigir a categoria sem revelar o montante e exigir revisão antes de confirmar qualquer alteração monetária.
 - [Ocultar descrições e observações de lançamentos](../adr/ADR-269.md) com a privacidade ativa em consultas e formulários. Revelar apenas o campo escolhido por clique ou teclado, independentemente dos valores. Encerrar a exibição ao sair da tela ou fechar o formulário.
 - [Proteger a lista de anexos](../adr/ADR-270.md) com rótulos genéricos e sem prévias quando a privacidade estiver ativa. Listar e contar apenas documentos autorizados. Permitir revelar cada nome sem abrir o arquivo e ocultá-lo ao sair da tela ou fechar o formulário.
