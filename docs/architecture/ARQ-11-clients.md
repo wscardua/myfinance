@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.91 aprovadas · ARQ-11.92 pendente** · v1.91 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.92 aprovadas · ARQ-11.93 pendente** · v1.92 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1240,16 +1240,29 @@ Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), como indicar ao autor e �
 
 ## ARQ-11.92 — Quando encerrar um chamado resolvido?
 
-**Pendente de aprovação.** A equipe apresentou uma solução e o chamado está [Resolvido](../adr/ADR-326.md). Como proceder se o autor não responder?
+A equipe apresentou uma solução e o chamado está [Resolvido](../adr/ADR-326.md). Como proceder se o autor não responder?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Confirmação do autor | Manter o chamado resolvido até o autor confirmar a solução. | Evita encerrar sem retorno, mas pode deixar atendimentos pendentes indefinidamente. |
 | B · Confirmação ou prazo com aviso | Permitir ao autor confirmar a solução ou informar que o problema persiste. Na ausência de resposta, avisar antes de encerrar automaticamente após um prazo. | Reduz o acúmulo de chamados resolvidos, mas o autor pode precisar de mais tempo para verificar a solução. |
 
+### Decisão aprovada · [ADR-327](../adr/ADR-327.md)
+
+**Opção B.** Encerrar quando o autor confirmar a solução. Somente em “Resolvido”, enviar lembrete prévio e encerrar automaticamente se o prazo vencer sem resposta. Se o autor informar que o problema persiste, cancelar o encerramento previsto e retornar a “Aguardando suporte”. Antes de encerrar, conferir a situação e as respostas registradas no servidor. Distinguir no histórico a confirmação do autor do encerramento por prazo. Definir a duração e as regras de reabertura separadamente.
+
+## ARQ-11.93 — Qual prazo adotar para o encerramento automático?
+
+**Pendente de aprovação.** Quanto tempo o autor terá para testar a solução antes do [encerramento por ausência de resposta](../adr/ADR-327.md)?
+
+| Opção | Prazo a partir da entrada em “Resolvido” | Consequência |
+|---|---|---|
+| A · Três dias corridos | Enviar lembrete 24 horas antes do encerramento. | Reduz mais cedo a fila de resolvidos, mas um fim de semana pode consumir boa parte do prazo. |
+| B · Sete dias corridos | Enviar lembrete 48 horas antes do encerramento. | Dá ao autor uma semana para testar a solução, mas mantém o protocolo em acompanhamento por mais tempo. |
+
 ### Recomendação para validação
 
-**Opção B.** Aplicar o prazo somente a chamados resolvidos. Se o autor informar que o problema persiste, cancelar o encerramento previsto e devolver o chamado à equipe. Antes de encerrar, conferir a situação e as respostas registradas no servidor. Distinguir no histórico a confirmação do autor do encerramento por prazo. Definir a duração e as regras de reabertura separadamente.
+**Opção B.** Informar a data e a hora previstas ao apresentar a solução. Se o lembrete atrasar, garantir pelo menos 48 horas após o envio efetivo do aviso. Contar um novo prazo quando a equipe apresentar uma nova solução após a retomada do atendimento.
 
 ## Pauta proposta
 
