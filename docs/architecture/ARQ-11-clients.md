@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.95 aprovadas · ARQ-11.96 pendente** · v1.95 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.96 aprovadas · ARQ-11.97 pendente** · v1.96 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1292,16 +1292,29 @@ Após o [prazo de reabertura](../adr/ADR-329.md), o autor abriu outro chamado so
 
 ## ARQ-11.96 — Como classificar os chamados de suporte na abertura?
 
-**Pendente de aprovação.** Ao [solicitar suporte](../adr/ADR-235.md), como o autor pode ajudar a equipe a identificar a área do problema sem precisar conhecer a organização interna do atendimento?
+Ao [solicitar suporte](../adr/ADR-235.md), como o autor pode ajudar a equipe a identificar a área do problema sem precisar conhecer a organização interna do atendimento?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Triagem pela equipe | O autor descreve o problema e a equipe define a categoria ao iniciar o atendimento. | Simplifica a abertura, mas exige ler cada descrição para organizar a fila por assunto. |
 | B · Categoria opcional | Oferecer categorias em linguagem simples, com “Não sei” e “Outro”. Permitir que a equipe autorizada ajuste a classificação. | Ajuda a organizar a fila desde a abertura, mas exige tratar escolhas imprecisas. |
 
+### Decisão aprovada · [ADR-331](../adr/ADR-331.md)
+
+**Opção B.** Oferecer uma categoria opcional com “Outro” e “Não sei identificar”. Permitir o envio sem escolher uma categoria e a reclassificação pela equipe autorizada. Usar a classificação para filtrar a fila, sem alterar as permissões de atendimento nem o histórico de mensagens. Definir a lista de categorias na especificação.
+
+## ARQ-11.97 — Como identificar o impacto do problema na triagem de chamados?
+
+**Pendente de aprovação.** Dois chamados da mesma [categoria](../adr/ADR-331.md) podem ter impactos diferentes. Um autor tem uma dúvida sobre importação e outro está impedido de concluir a tarefa. Como ajudar a equipe a distinguir esses casos?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Avaliação pela equipe | A equipe avalia o impacto e define a prioridade pela descrição do chamado. | Simplifica a abertura, mas pode exigir nova mensagem para entender o impedimento. |
+| B · Impacto informado pelo autor | Oferecer uma pergunta opcional sobre o que o autor ainda consegue fazer. A equipe avalia a resposta e define a prioridade. | Ajuda na triagem inicial, mas a percepção do autor pode exigir revisão. |
+
 ### Recomendação para validação
 
-**Opção B.** Permitir o envio sem escolher uma categoria. Usar a classificação para filtrar a fila, sem alterar as permissões de atendimento nem o histórico de mensagens. Definir a lista de categorias na especificação.
+**Opção B.** Permitir abrir o chamado sem responder. Distinguir dúvida, dificuldade com alternativa e impedimento de concluir a tarefa. Reservar à equipe autorizada a definição da prioridade, sem prometer prazo ou alterar a fila automaticamente pela resposta do autor.
 
 ## Pauta proposta
 

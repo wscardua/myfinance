@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**330 ADRs consolidados** · v1.322 · 28/12/2026 · [Índice](../INDEX.md)
+**331 ADRs consolidados** · v1.323 · 28/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -334,3 +334,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-328 — Prazo e lembrete para encerramento de chamados resolvidos](ADR-328.md) · ARQ-11.93
 - [ADR-329 — Reabertura de chamados encerrados](ADR-329.md) · ARQ-11.94
 - [ADR-330 — Navegação bidirecional entre chamados vinculados](ADR-330.md) · ARQ-11.95
+- [ADR-331 — Categoria opcional na abertura de chamados de suporte](ADR-331.md) · ARQ-11.96
