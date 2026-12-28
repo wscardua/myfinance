@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**351 ADRs consolidados** · v1.343 · 28/12/2026 · [Índice](../INDEX.md)
+**352 ADRs consolidados** · v1.344 · 28/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.116. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.117. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -355,3 +355,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-349 — Falhas parciais por indicador no painel administrativo](ADR-349.md) · ARQ-11.114
 - [ADR-350 — Validação de acessibilidade por componente e fluxo essencial](ADR-350.md) · ARQ-11.115
 - [ADR-351 — Reorganização da interface ao ampliar ou redimensionar a janela](ADR-351.md) · ARQ-11.116
+- [ADR-352 — Controles de zoom pelo menu Exibir e pelo teclado](ADR-352.md) · ARQ-11.117

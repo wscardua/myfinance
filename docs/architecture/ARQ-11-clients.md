@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.116 deliberadas · ARQ-11.117 pendente** · v1.116 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.117 deliberadas · ARQ-11.118 pendente** · v1.117 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1582,16 +1582,29 @@ Ao aumentar o zoom, o usuário pode perder de vista o botão de confirmação de
 
 ## ARQ-11.117 — Como oferecer controles de zoom no desktop?
 
-**Pendente de aprovação.** Com a [reorganização das telas](../adr/ADR-351.md) definida, como o usuário poderá ajustar a ampliação no aplicativo desktop?
+Com a [reorganização das telas](../adr/ADR-351.md) definida, como o usuário poderá ajustar a ampliação no aplicativo desktop?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Atalhos de teclado | Oferecer atalhos para ampliar, reduzir e restaurar o zoom padrão. | Exige poucos controles, mas o usuário precisa conhecer ou consultar os atalhos. |
 | B · Menu e atalhos | Oferecer as mesmas ações pelo teclado e no menu “Exibir”, com indicação do zoom atual. | Facilita descobrir as ações e conferir o nível de zoom, mas exige manter o menu e os atalhos sincronizados. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-352](../adr/ADR-352.md)
 
 **Opção B.** Mostrar “Ampliar”, “Reduzir” e “Restaurar zoom” no menu “Exibir”, com os atalhos correspondentes e o percentual atual. Manter o ajuste disponível sem sair da tarefa em andamento.
+
+## ARQ-11.118 — Como tratar a preferência de zoom entre sessões no desktop?
+
+**Pendente de aprovação.** Um usuário amplia a interface no notebook e usa o nível padrão em outro computador. Ao voltar ao notebook, como o aplicativo deve recuperar o [zoom](../adr/ADR-352.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Voltar ao padrão | Iniciar cada sessão no nível padrão. | Dispensa armazenamento, mas exige repetir o ajuste a cada entrada. |
+| B · Lembrar por usuário e dispositivo | Guardar localmente o último nível escolhido e restaurá-lo após a autenticação da mesma conta no dispositivo. | Evita ajustes repetidos e exige separar preferências entre contas no mesmo computador. |
+
+### Recomendação para validação
+
+**Opção B.** Usar o mesmo zoom nos workspaces da conta naquele dispositivo. Guardar apenas o percentual, sem sincronização entre computadores. Ao trocar de conta, aplicar a preferência do novo usuário ou o padrão se não houver ajuste salvo. “Restaurar zoom” também apaga a preferência local dessa conta.
 
 ## Pauta proposta
 
