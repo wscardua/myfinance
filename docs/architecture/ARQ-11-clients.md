@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.104 aprovadas · ARQ-11.105 pendente** · v1.104 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.105 aprovadas · ARQ-11.106 pendente** · v1.105 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1409,16 +1409,29 @@ Antes de [devolver um chamado à fila](../adr/ADR-338.md), o atendente quer regi
 
 ## ARQ-11.105 — Como corrigir uma nota interna de suporte?
 
-**Pendente de aprovação.** Um atendente percebe que registrou uma informação incorreta em uma [nota interna](../adr/ADR-339.md). Como indicar a correção sem perder o contexto das decisões anteriores?
+Um atendente percebe que registrou uma informação incorreta em uma [nota interna](../adr/ADR-339.md). Como indicar a correção sem perder o contexto das decisões anteriores?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Edição com histórico | O autor edita a nota e o portal mantém as versões anteriores para consulta autorizada. | Facilita ler o texto atualizado, mas exige comparar versões para entender uma mudança. |
 | B · Correção vinculada | O atendente autorizado registra uma correção vinculada à nota original. O portal destaca a correção e sinaliza a nota corrigida. | Preserva a sequência das decisões, mas pode alongar a leitura quando há várias correções. |
 
+### Decisão aprovada · [ADR-340](../adr/ADR-340.md)
+
+**Opção B.** Preservar a nota original, sinalizá-la como corrigida e destacar a correção vinculada com autor, data e hora. Permitir que outro atendente autorizado corrija uma orientação anterior. Manter ambas restritas ao atendimento. Tratar a remoção de conteúdo sensível separadamente das correções comuns.
+
+## ARQ-11.106 — Como tratar conteúdo sensível registrado por engano em uma nota interna?
+
+**Pendente de aprovação.** Uma [nota ou correção](../adr/ADR-340.md) contém uma credencial ou informação financeira desnecessária. Como interromper a exposição sem reproduzir o dado no histórico?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Remoção integral | Ocultar imediatamente o registro sinalizado e, após revisão autorizada, remover todo o texto se a exposição for confirmada. | Simplifica a remoção, mas pode eliminar orientações úteis. |
+| B · Remoção seletiva ou integral | Ocultar imediatamente o registro sinalizado. Após revisão autorizada, remover os trechos sensíveis ou o texto inteiro quando não for possível separá-los com segurança. | Pode preservar orientações úteis, mas exige conferir o texto restante antes de liberá-lo. |
+
 ### Recomendação para validação
 
-**Opção B.** Exibir a correção junto à nota original, com autor, data e hora. Permitir que o novo responsável autorizado corrija uma orientação anterior. Manter ambas restritas ao atendimento. Tratar a remoção de conteúdo sensível separadamente das correções comuns.
+**Opção B.** Restringir a revisão a quem tiver permissão específica sobre o chamado. Conferir também as correções vinculadas. Registrar responsável, data, hora e motivo da ação sem copiar o conteúdo sensível. Aplicar a restrição no servidor e manter as demais notas autorizadas disponíveis.
 
 ## Pauta proposta
 
