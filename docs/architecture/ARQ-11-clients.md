@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.107 aprovadas · ARQ-11.108 pendente** · v1.107 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.108 aprovadas · ARQ-11.109 pendente** · v1.108 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1448,16 +1448,29 @@ A [ocultação imediata](../adr/ADR-341.md) já está aprovada. Quem pode recebe
 
 ## ARQ-11.108 — Quem pode sinalizar conteúdo sensível em notas internas?
 
-**Pendente de aprovação.** Um atendente encontra uma credencial em uma nota de outro colega. Quem pode iniciar a [ocultação imediata](../adr/ADR-341.md)?
+Um atendente encontra uma credencial em uma nota de outro colega. Quem pode iniciar a [ocultação imediata](../adr/ADR-341.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Apenas revisores | Reservar a sinalização a quem já pode revisar o registro. | Reduz ocultações indevidas, mas o texto fica exposto até a intervenção de um revisor. |
 | B · Qualquer atendente com acesso à nota | Permitir que o atendente sinalize a nota ou correção e indique o motivo sem repetir o dado. | Interrompe a exposição mais cedo, mas um engano pode ocultar temporariamente uma orientação útil. |
 
+### Decisão aprovada · [ADR-343](../adr/ADR-343.md)
+
+**Opção B.** Qualquer atendente com acesso à nota ou correção pode sinalizá-la. Validar o acesso ao registro no servidor, ocultá-lo imediatamente e registrar quem sinalizou e o motivo predefinido sem copiar o texto. A sinalização por si só não concede [permissão para revisar ou remover o conteúdo](../adr/ADR-342.md).
+
+## ARQ-11.109 — Como tratar uma sinalização improcedente?
+
+**Pendente de aprovação.** Um [revisor autorizado](../adr/ADR-342.md) confirma que o código sinalizado é apenas um identificador de exemplo. Quando a equipe poderá consultar a nota novamente?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Segunda revisão | Exigir a confirmação de outro revisor autorizado antes de liberar o registro. | Reduz o risco de reexposição por engano, mas pode bloquear a liberação se houver apenas um revisor disponível. |
+| B · Liberação pelo revisor | Permitir que o próprio revisor justifique a decisão e restabeleça a visibilidade do registro. | Recupera a orientação mais cedo, mas uma avaliação incorreta pode expor o dado novamente. |
+
 ### Recomendação para validação
 
-**Opção B.** Validar no servidor o acesso à nota, registrar quem sinalizou e usar motivos predefinidos. A sinalização por si só não concede [permissão para revisar ou remover o conteúdo](../adr/ADR-342.md).
+**Opção B.** Revalidar a permissão no servidor e liberar apenas o registro conferido, respeitando os acessos atuais. Manter outras ocorrências pendentes ocultas. Registrar responsável, data, hora e justificativa sem copiar o texto da nota ou correção.
 
 ## Pauta proposta
 
