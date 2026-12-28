@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.96 aprovadas · ARQ-11.97 pendente** · v1.96 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.97 aprovadas · ARQ-11.98 pendente** · v1.97 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1305,16 +1305,29 @@ Ao [solicitar suporte](../adr/ADR-235.md), como o autor pode ajudar a equipe a i
 
 ## ARQ-11.97 — Como identificar o impacto do problema na triagem de chamados?
 
-**Pendente de aprovação.** Dois chamados da mesma [categoria](../adr/ADR-331.md) podem ter impactos diferentes. Um autor tem uma dúvida sobre importação e outro está impedido de concluir a tarefa. Como ajudar a equipe a distinguir esses casos?
+Dois chamados da mesma [categoria](../adr/ADR-331.md) podem ter impactos diferentes. Um autor tem uma dúvida sobre importação e outro está impedido de concluir a tarefa. Como ajudar a equipe a distinguir esses casos?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Avaliação pela equipe | A equipe avalia o impacto e define a prioridade pela descrição do chamado. | Simplifica a abertura, mas pode exigir nova mensagem para entender o impedimento. |
 | B · Impacto informado pelo autor | Oferecer uma pergunta opcional sobre o que o autor ainda consegue fazer. A equipe avalia a resposta e define a prioridade. | Ajuda na triagem inicial, mas a percepção do autor pode exigir revisão. |
 
+### Decisão aprovada · [ADR-332](../adr/ADR-332.md)
+
+**Opção B.** Permitir abrir o chamado sem responder. Distinguir dúvida, dificuldade de uso, impedimento de concluir uma tarefa, impossibilidade de usar o aplicativo e “Não sei identificar”. Destacar o relato na fila e permitir à equipe revisar o impacto. Reservar à equipe autorizada a definição da prioridade, sem prometer prazo ou alterar a fila automaticamente pela resposta do autor.
+
+## ARQ-11.98 — Quais níveis de prioridade usar na fila de suporte?
+
+**Pendente de aprovação.** Depois de avaliar o [impacto informado pelo autor](../adr/ADR-332.md), como a equipe autorizada deve diferenciar um bloqueio individual de uma indisponibilidade generalizada?
+
+| Opção | Níveis | Consequência |
+|---|---|---|
+| A · Três níveis | Baixa, Normal e Alta. | Simplifica a classificação, mas reúne bloqueios individuais e incidentes de grande alcance no mesmo nível. |
+| B · Quatro níveis | Baixa, Normal, Alta e Crítica. | Permite distinguir incidentes graves, mas exige critérios claros para evitar o uso excessivo de “Crítica”. |
+
 ### Recomendação para validação
 
-**Opção B.** Permitir abrir o chamado sem responder. Distinguir dúvida, dificuldade com alternativa e impedimento de concluir a tarefa. Reservar à equipe autorizada a definição da prioridade, sem prometer prazo ou alterar a fila automaticamente pela resposta do autor.
+**Opção B.** Considerar impacto, alcance e existência de alternativa. Reservar “Crítica” para incidentes graves, como indisponibilidade generalizada ou risco de perda de dados. Manter a decisão com a equipe autorizada. A prioridade não representa compromisso de prazo.
 
 ## Pauta proposta
 

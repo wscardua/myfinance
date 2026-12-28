@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.135 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.136 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -24,6 +24,7 @@
 - [Central de Ajuda e Sugestões](../adr/ADR-235.md) integrada ao aplicativo, com [canais independentes do feedback](../adr/ADR-234.md) e sem envio automático de histórico privado.
   - **Sugerir melhoria** permite enviar título e descrição ao administrador geral e acompanhar a [avaliação em “Minhas solicitações”](../adr/ADR-310.md). Mostrar ao autor as mensagens destinadas a ele e a situação atual entre Recebida, Em análise, Planejada, Em desenvolvimento, Implementada e Não priorizada. Mesmo em [envios em lote](../adr/ADR-314.md), cada mensagem aparece no histórico privado da própria solicitação, sem lista de destinatários. O planejamento não garante prazo. O [agrupamento interno por tema](../adr/ADR-311.md) preserva o acompanhamento individual sem expor grupos, totais ou outros autores.
   - **Solicitar suporte** permite abrir um chamado e trocar mensagens com a equipe autorizada. Oferecer [categoria opcional](../adr/ADR-331.md) com “Outro” e “Não sei identificar”. Permitir o envio sem preencher o campo. A partir do aviso de versão retirada, abrir um [rascunho local](../adr/ADR-307.md) com versão, sistema e arquitetura editáveis e removíveis. Enviar somente após confirmação explícita.
+  - [Informar opcionalmente o impacto](../adr/ADR-332.md) na abertura do chamado. Permitir o envio sem resposta ou com “Não sei identificar”. A equipe avalia a prioridade sem conceder preferência automática pela resposta do autor.
   - [Acompanhar a situação do chamado](../adr/ADR-326.md) e seu histórico em “Minhas solicitações”. Usar Aberto, Em atendimento, Aguardando usuário, Aguardando suporte, Resolvido e Encerrado. Distinguir a solução apresentada do fim do atendimento.
   - Em [chamados resolvidos](../adr/ADR-327.md), permitir confirmar a solução ou solicitar a continuidade do atendimento. Informar a data e a hora de encerramento por ausência de resposta. Aplicar [sete dias corridos com lembrete 48 horas antes](../adr/ADR-328.md). Se o aviso atrasar, informar a nova data e garantir 48 horas após o envio efetivo. Mostrar o motivo no histórico.
   - [Reabrir o mesmo chamado](../adr/ADR-329.md) mediante descrição do motivo em até sete dias corridos após o encerramento automático ou confirmado. Depois, oferecer novo chamado vinculado para o mesmo problema. Orientar a abertura separada para outro problema.

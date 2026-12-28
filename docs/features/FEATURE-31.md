@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.70 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.71 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
@@ -20,6 +20,7 @@
 - Devolver o [chamado reaberto](../adr/ADR-329.md) à fila em “Aguardando suporte”. Registrar data e motivo da reabertura e preservar o protocolo, as mensagens e os encerramentos anteriores.
 - [Navegar entre chamados vinculados](../adr/ADR-330.md) nos dois sentidos somente quando o atendente tiver acesso a ambos. Revalidar cada abertura e omitir referências sem autorização. Manter históricos separados.
 - [Filtrar a fila por categoria](../adr/ADR-331.md), localizar chamados sem classificação e permitir à equipe autorizada atribuir ou corrigir a categoria. Preservar histórico e permissões. Restringir os resultados e totais à fila autorizada.
+- [Destacar o impacto informado pelo autor](../adr/ADR-332.md) com rótulo legível na fila. Permitir à equipe autorizada revisar o impacto e definir a prioridade, preservando o relato original. A resposta do autor por si só não reordena a fila.
 - Somente o administrador geral pode [agrupar sugestões por tema](../adr/ADR-311.md), consultar os originais e os totais por grupo e vincular ou desvincular solicitações manualmente. Preservar a situação e o histórico de cada sugestão.
 - O administrador geral pode [pedir à IA recomendações de temas](../adr/ADR-312.md), revisar as justificativas e confirmar cada vínculo, escolher outro tema ou ignorar a proposta. Filtrar os dados e validar permissões, orçamento e propostas no servidor. Manter a triagem manual disponível.
 - Reservar ao administrador geral a [atualização em lote da situação](../adr/ADR-313.md) com seleção explícita e revisão antes da confirmação. Manter a edição individual. Validar cada item no servidor, preservar alterações concorrentes e informar resultados por protocolo, sem enviar mensagens automaticamente.
