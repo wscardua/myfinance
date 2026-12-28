@@ -1,9 +1,10 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.86 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.87 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - [Painel inicial de pendências](../adr/ADR-347.md) com contagens que abrem diretamente as listas filtradas pelos mesmos critérios. Aplicar permissões antes da contagem e revalidar o acesso na abertura. Omitir áreas sem autorização, prévias de mensagens e dados privados.
+- [Atualizar as pendências](../adr/ADR-348.md) ao entrar no portal, voltar ao painel ou acionar “Atualizar”. Revalidar permissões em cada consulta, sem consultas periódicas. Em caso de falha, informar o erro e permitir nova tentativa sem exibir zero indevidamente.
 - [Menu lateral compacto e recolhível](../adr/ADR-346.md) com destinos autorizados. Para o administrador geral, abrir a lista de chamados diretamente em “Suporte” e manter “Sugestões” e “Feedback da IA” separados. Revalidar cada acesso no servidor.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
 - [Escolher o formato regional](../adr/ADR-282.md) entre Brasil (padrão) e Estados Unidos, com exemplos antes da alteração. Preservar idioma, moedas, precisão, fuso financeiro e formatos de exportação.

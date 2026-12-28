@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.112 deliberadas · ARQ-11.113 pendente** · v1.112 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.113 deliberadas · ARQ-11.114 pendente** · v1.113 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1530,16 +1530,29 @@ Com o [menu lateral](../adr/ADR-346.md) disponível, como ajudar o administrador
 
 ## ARQ-11.113 — Quando atualizar as contagens do painel administrativo?
 
-**Pendente de aprovação.** O administrador respondeu a um chamado e voltou ao [painel de pendências](../adr/ADR-347.md). Quando deve ver a nova contagem?
+O administrador respondeu a um chamado e voltou ao [painel de pendências](../adr/ADR-347.md). Quando deve ver a nova contagem?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Atualização manual após a entrada | Carregar ao entrar no portal e oferecer “Atualizar” para novas consultas. | Reduz consultas, mas pode manter contagens antigas após uma ação. |
 | B · Atualização ao voltar ao painel | Carregar ao entrar, consultar novamente ao voltar de outra área e manter “Atualizar” disponível. | Reflete as ações recentes ao retornar, com uma consulta adicional por retorno. |
 
+### Decisão aprovada · [ADR-348](../adr/ADR-348.md)
+
+**Opção B.** Atualizar ao entrar no portal, ao retornar ao painel de outra área e pelo botão “Atualizar”. Revalidar as permissões em cada consulta, sem consultas periódicas em segundo plano. Indicar quando a atualização falhar e permitir nova tentativa, sem apresentar uma falha como zero pendências.
+
+## ARQ-11.114 — Como apresentar uma falha parcial no painel administrativo?
+
+**Pendente de aprovação.** Durante a [atualização](../adr/ADR-348.md), as contagens de chamados e sugestões chegam normalmente, mas a consulta de falhas de rotinas fica indisponível. O que mostrar?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Aviso único | Substituir todas as contagens por um aviso com a opção de tentar novamente. | Simplifica a apresentação, mas interrompe o acesso pelo painel às listas que continuam disponíveis. |
+| B · Aviso por indicador | Mostrar as contagens confirmadas e marcar apenas o indicador afetado como “Indisponível”. | Mantém os atalhos úteis, mas exige distinguir o resultado de cada indicador. |
+
 ### Recomendação para validação
 
-**Opção B.** Revalidar as permissões em cada consulta, sem consultas periódicas em segundo plano. Indicar quando a atualização falhar e permitir nova tentativa, sem apresentar uma falha como zero pendências.
+**Opção B.** Usar o botão “Atualizar” já previsto para tentar novamente. Mostrar o aviso individual apenas para áreas com acesso confirmado. Se a autorização não puder ser verificada, omitir os indicadores correspondentes.
 
 ## Pauta proposta
 
