@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.94 aprovadas · ARQ-11.95 pendente** · v1.94 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.95 aprovadas · ARQ-11.96 pendente** · v1.95 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1279,16 +1279,29 @@ O autor percebe que o mesmo problema voltou após o [encerramento por confirmaç
 
 ## ARQ-11.95 — Como consultar o histórico de chamados vinculados?
 
-**Pendente de aprovação.** Após o [prazo de reabertura](../adr/ADR-329.md), o autor abriu outro chamado sobre o mesmo problema. Como facilitar a consulta ao atendimento anterior sem expor dados a quem não tem acesso?
+Após o [prazo de reabertura](../adr/ADR-329.md), o autor abriu outro chamado sobre o mesmo problema. Como facilitar a consulta ao atendimento anterior sem expor dados a quem não tem acesso?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Referência por protocolo | Mostrar o número do chamado relacionado quando autorizado e exigir pesquisa manual para consultá-lo. | Simplifica a interface, mas exige localizar o atendimento anterior em outra consulta. |
 | B · Navegação entre protocolos | Oferecer acesso direto ao chamado anterior e ao posterior quando autorizados, com históricos separados. | Facilita retomar o contexto, mas exige verificar as permissões de cada destino. |
 
+### Decisão aprovada · [ADR-330](../adr/ADR-330.md)
+
+**Opção B.** Permitir navegação nos dois sentidos nos detalhes do aplicativo e do portal apenas a quem puder consultar os dois protocolos. Preservar os históricos individuais. Revalidar o acesso no servidor antes da abertura. Manter as mensagens no chamado de origem, sem cópia automática. Vincular protocolos não amplia as permissões do atendente.
+
+## ARQ-11.96 — Como classificar os chamados de suporte na abertura?
+
+**Pendente de aprovação.** Ao [solicitar suporte](../adr/ADR-235.md), como o autor pode ajudar a equipe a identificar a área do problema sem precisar conhecer a organização interna do atendimento?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Triagem pela equipe | O autor descreve o problema e a equipe define a categoria ao iniciar o atendimento. | Simplifica a abertura, mas exige ler cada descrição para organizar a fila por assunto. |
+| B · Categoria opcional | Oferecer categorias em linguagem simples, com “Não sei” e “Outro”. Permitir que a equipe autorizada ajuste a classificação. | Ajuda a organizar a fila desde a abertura, mas exige tratar escolhas imprecisas. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar os vínculos nos detalhes do aplicativo e do portal apenas a quem puder consultar os dois protocolos. Revalidar o acesso no servidor antes da abertura. Manter as mensagens no chamado de origem, sem cópia automática. Vincular protocolos não amplia as permissões do atendente.
+**Opção B.** Permitir o envio sem escolher uma categoria. Usar a classificação para filtrar a fila, sem alterar as permissões de atendimento nem o histórico de mensagens. Definir a lista de categorias na especificação.
 
 ## Pauta proposta
 

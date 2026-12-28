@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.133 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.134 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -27,6 +27,7 @@
   - [Acompanhar a situação do chamado](../adr/ADR-326.md) e seu histórico em “Minhas solicitações”. Usar Aberto, Em atendimento, Aguardando usuário, Aguardando suporte, Resolvido e Encerrado. Distinguir a solução apresentada do fim do atendimento.
   - Em [chamados resolvidos](../adr/ADR-327.md), permitir confirmar a solução ou solicitar a continuidade do atendimento. Informar a data e a hora de encerramento por ausência de resposta. Aplicar [sete dias corridos com lembrete 48 horas antes](../adr/ADR-328.md). Se o aviso atrasar, informar a nova data e garantir 48 horas após o envio efetivo. Mostrar o motivo no histórico.
   - [Reabrir o mesmo chamado](../adr/ADR-329.md) mediante descrição do motivo em até sete dias corridos após o encerramento automático ou confirmado. Depois, oferecer novo chamado vinculado para o mesmo problema. Orientar a abertura separada para outro problema.
+  - [Navegar entre chamados vinculados](../adr/ADR-330.md) nos dois sentidos. Validar a autoria de ambos no servidor antes de mostrar o vínculo e ao abrir o destino. Preservar os históricos sem copiar mensagens.
   - **Minhas solicitações** reúne protocolo, histórico e andamento apenas dos próprios envios. Separar os indicadores de [respostas do suporte não lidas](../adr/ADR-308.md) e [novidades nas sugestões](../adr/ADR-315.md). Somar os protocolos destacados na Central, contando cada um apenas uma vez. Registrar a leitura ao visualizar a novidade. Manter as mensagens privadas e excluir notas internas e mudanças de grupo dos avisos. Validar a autoria no servidor a cada consulta, resposta ou registro de leitura.
   - [Pesquisar por protocolo, título ou assunto](../adr/ADR-319.md) e combinar filtros por tipo, situação, período e novidades não lidas. Filtrar o período pela [última atualização visível ao autor ou pela data de abertura](../adr/ADR-320.md). Usar a última atualização visível como padrão do filtro e sempre para a ordenação decrescente. Ignorar notas internas e mudanças de grupo. Permitir limpar os filtros. Restringir resultados e totais ao autor sem alterar a leitura.
   - [Carregar mais solicitações](../adr/ADR-321.md) por botão acessível com paginação por cursor. Preservar filtros, ordenação, posição e foco. Anunciar quantidades e fim da lista. Permitir nova tentativa sem duplicar protocolos.
