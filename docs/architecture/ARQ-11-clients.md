@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.78 aprovadas · ARQ-11.79 pendente** · v1.78 · 27/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.79 aprovadas · ARQ-11.80 pendente** · v1.79 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1071,16 +1071,29 @@ Uma melhoria foi disponibilizada, mas atende apenas parte das [sugestões agrupa
 
 ## ARQ-11.79 — Como comunicar uma melhoria aos autores de várias sugestões?
 
-**Pendente de aprovação.** Após [atualizar a situação de várias sugestões](../adr/ADR-313.md), o administrador geral quer explicar aos autores como usar a melhoria. Como evitar que uma mensagem revele dados de outras solicitações?
+Após [atualizar a situação de várias sugestões](../adr/ADR-313.md), o administrador geral quer explicar aos autores como usar a melhoria. Como evitar que uma mensagem revele dados de outras solicitações?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Mensagens individuais | Redigir e enviar a resposta em cada protocolo. | Facilita personalizar cada resposta, mas exige repetir orientações comuns. |
 | B · Mensagem em lote com entrega individual | Selecionar protocolos, revisar o texto comum e confirmar o envio separadamente da atualização de situação. Registrar a mensagem em cada solicitação selecionada. | Reduz a repetição, mas exige conferir a seleção, isolar os destinatários e evitar duplicidades. |
 
+### Decisão aprovada · [ADR-314](../adr/ADR-314.md)
+
+**Opção B.** Manter o envio individual e restringir o lote ao administrador geral. Exigir seleção explícita, prévia do texto e contagem dos protocolos antes de confirmar o envio separadamente da mudança de situação. Registrar cada mensagem no histórico individual. Revalidar cada destino no servidor. Exibir ao autor apenas a mensagem em sua própria solicitação, sem lista de destinatários ou notas internas. Informar ao administrador o resultado por protocolo e permitir repetir apenas os envios pendentes sem duplicar mensagens.
+
+## ARQ-11.80 — Como avisar o autor sobre novidades em suas sugestões?
+
+**Pendente de aprovação.** Uma sugestão [mudou de situação](../adr/ADR-310.md) ou recebeu uma [mensagem do administrador geral](../adr/ADR-314.md). Como facilitar o acompanhamento no desktop?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Consulta manual | Mostrar a situação e as mensagens ao consultar “Minhas solicitações”. | Simplifica a interface, mas o autor pode demorar a perceber uma atualização. |
+| B · Indicador na Central | Destacar sugestões com mudanças de situação ou mensagens ainda não vistas, separadamente das [respostas do suporte](../adr/ADR-308.md). | Facilita o acompanhamento e exige controlar quais novidades o autor visualizou. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter o envio individual e restringir o lote ao administrador geral. Mostrar a prévia e a quantidade de protocolos antes da confirmação. Revalidar cada destino no servidor. Exibir ao autor apenas a mensagem em sua própria solicitação, sem lista de destinatários ou notas internas. Informar ao administrador o resultado por protocolo e permitir repetir apenas os envios pendentes sem duplicar mensagens.
+**Opção B.** Mostrar um indicador discreto na Central de Ajuda e Sugestões e destacar cada protocolo afetado uma única vez até a visualização. Preservar o conteúdo das mensagens dentro da solicitação. Revalidar a autoria no servidor e excluir notas internas e mudanças de agrupamento dos avisos.
 
 ## Pauta proposta
 

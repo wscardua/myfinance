@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.117 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.118 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -22,7 +22,7 @@
   - Aparência no desktop. Oferecer [Claro, Escuro e Sistema](../adr/ADR-238.md). Seguir o sistema operacional por padrão e preservar escolhas manuais até nova seleção.
   - [Sincronizar o modo por usuário e aplicativo](../adr/ADR-239.md) no servidor após autenticação. Trocar de workspace preserva a preferência. Trocar de conta não transfere a escolha anterior.
 - [Central de Ajuda e Sugestões](../adr/ADR-235.md) integrada ao aplicativo, com [canais independentes do feedback](../adr/ADR-234.md) e sem envio automático de histórico privado.
-  - **Sugerir melhoria** permite enviar título e descrição ao administrador geral e acompanhar a [avaliação em “Minhas solicitações”](../adr/ADR-310.md). Mostrar ao autor as mensagens destinadas a ele e a situação atual entre Recebida, Em análise, Planejada, Em desenvolvimento, Implementada e Não priorizada. O planejamento não garante prazo. O [agrupamento interno por tema](../adr/ADR-311.md) preserva o acompanhamento individual sem expor grupos, totais ou outros autores.
+  - **Sugerir melhoria** permite enviar título e descrição ao administrador geral e acompanhar a [avaliação em “Minhas solicitações”](../adr/ADR-310.md). Mostrar ao autor as mensagens destinadas a ele e a situação atual entre Recebida, Em análise, Planejada, Em desenvolvimento, Implementada e Não priorizada. Mesmo em [envios em lote](../adr/ADR-314.md), cada mensagem aparece no histórico privado da própria solicitação, sem lista de destinatários. O planejamento não garante prazo. O [agrupamento interno por tema](../adr/ADR-311.md) preserva o acompanhamento individual sem expor grupos, totais ou outros autores.
   - **Solicitar suporte** permite abrir um chamado e trocar mensagens com a equipe autorizada. A partir do aviso de versão retirada, abrir um [rascunho local](../adr/ADR-307.md) com versão, sistema e arquitetura editáveis e removíveis. Enviar somente após confirmação explícita.
   - **Minhas solicitações** reúne protocolo, histórico e andamento apenas dos próprios envios. Destacar os chamados com [respostas do suporte não lidas](../adr/ADR-308.md) e exibir um indicador na Central sem expor assunto ou conteúdo. Registrar a leitura quando o autor visualizar a resposta. Validar a autoria no servidor a cada consulta, resposta ou registro de leitura.
 - Criação de workspaces.

@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.63 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.64 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
@@ -17,6 +17,7 @@
 - Somente o administrador geral pode [agrupar sugestões por tema](../adr/ADR-311.md), consultar os originais e os totais por grupo e vincular ou desvincular solicitações manualmente. Preservar a situação e o histórico de cada sugestão.
 - O administrador geral pode [pedir à IA recomendações de temas](../adr/ADR-312.md), revisar as justificativas e confirmar cada vínculo, escolher outro tema ou ignorar a proposta. Filtrar os dados e validar permissões, orçamento e propostas no servidor. Manter a triagem manual disponível.
 - Reservar ao administrador geral a [atualização em lote da situação](../adr/ADR-313.md) com seleção explícita e revisão antes da confirmação. Manter a edição individual. Validar cada item no servidor, preservar alterações concorrentes e informar resultados por protocolo, sem enviar mensagens automaticamente.
+- Permitir exclusivamente ao administrador geral [enviar mensagens em lote](../adr/ADR-314.md) com seleção explícita de protocolos, prévia e confirmação independente da situação. Registrar entregas privadas, apresentar resultados por protocolo e reprocessar pendências sem duplicar mensagens.
 - [Indicadores agregados de feedback](../adr/ADR-090.md) por tarefa, provedor, modelo, prompt, política e período. Acompanhar participação, satisfação e motivos, sem expor conversas privadas.
 - Acompanhar [avisos documentais sinalizados](../adr/ADR-233.md) em indicador agregado próprio. Separar relatos de erros confirmados e da satisfação com o resumo. Preservar a privacidade e exigir revisão antes de alterar proteções.
 - [Revisão de feedback restrita ao administrador geral responsável pelo caso](../adr/ADR-224.md). Mostrar apenas dados mínimos na fila. A cada leitura, validar o compartilhamento explícito, papel, autorização e atribuição. Encerrar o acesso anterior na troca de responsável e auditar cada consulta sem copiar o trecho. Bloquear imediatamente novas leituras após [revogação ou retirada do voto](../adr/ADR-225.md), inclusive em casos abertos.
