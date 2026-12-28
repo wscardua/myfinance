@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.90 aprovadas · ARQ-11.91 pendente** · v1.90 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.91 aprovadas · ARQ-11.92 pendente** · v1.91 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1227,16 +1227,29 @@ O autor clicou em “Enviar” e a conexão caiu antes da confirmação. Como di
 
 ## ARQ-11.91 — Quais situações apresentar nos chamados de suporte?
 
-**Pendente de aprovação.** Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), como indicar ao autor e à equipe de suporte quem precisa agir e se a solução já foi confirmada?
+Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), como indicar ao autor e à equipe de suporte quem precisa agir e se o atendimento já terminou?
 
 | Opção | Situações | Consequência |
 |---|---|---|
 | A · Fluxo simples | Aberto, Em atendimento e Encerrado. | Exige menos atualizações, mas o autor precisa consultar o histórico para saber se há algo a fazer. |
 | B · Fluxo detalhado | Aberto, Em atendimento, Aguardando usuário, Aguardando suporte, Resolvido e Encerrado. | Explicita quem deve responder e separa a solução proposta do encerramento. Exige manter os estados coerentes nos dois clientes. |
 
+### Decisão aprovada · [ADR-326](../adr/ADR-326.md)
+
+**Opção B.** Registrar o histórico por protocolo nos dois clientes. Distinguir “Aberto” de “Em atendimento” pelo início da análise. Usar “Aguardando usuário” quando a equipe pedir informações e “Aguardando suporte” quando a resposta do autor estiver registrada e depender de retorno da equipe. Usar “Resolvido” para uma solução apresentada e “Encerrado” para o fim do atendimento. Manter os [estados das sugestões](../adr/ADR-310.md) independentes. Definir as regras de encerramento e reabertura separadamente.
+
+## ARQ-11.92 — Quando encerrar um chamado resolvido?
+
+**Pendente de aprovação.** A equipe apresentou uma solução e o chamado está [Resolvido](../adr/ADR-326.md). Como proceder se o autor não responder?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Confirmação do autor | Manter o chamado resolvido até o autor confirmar a solução. | Evita encerrar sem retorno, mas pode deixar atendimentos pendentes indefinidamente. |
+| B · Confirmação ou prazo com aviso | Permitir ao autor confirmar a solução ou informar que o problema persiste. Na ausência de resposta, avisar antes de encerrar automaticamente após um prazo. | Reduz o acúmulo de chamados resolvidos, mas o autor pode precisar de mais tempo para verificar a solução. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar “Aguardando usuário” quando a equipe pedir informações e “Aguardando suporte” quando a resposta do autor estiver registrada e depender de retorno da equipe. Usar “Resolvido” para uma solução apresentada e “Encerrado” para o fim do atendimento. Manter os [estados das sugestões](../adr/ADR-310.md) independentes. Definir as regras de encerramento e reabertura separadamente.
+**Opção B.** Aplicar o prazo somente a chamados resolvidos. Se o autor informar que o problema persiste, cancelar o encerramento previsto e devolver o chamado à equipe. Antes de encerrar, conferir a situação e as respostas registradas no servidor. Distinguir no histórico a confirmação do autor do encerramento por prazo. Definir a duração e as regras de reabertura separadamente.
 
 ## Pauta proposta
 
