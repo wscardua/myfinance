@@ -1,8 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.341 · 28/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.342 · 28/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.111 · Navegação do portal administrativo](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.112 · Painel inicial do portal administrativo](architecture/ARQ-11-clients.md).
+
+**Última aprovação** — A ARQ-11.111 aprovou o [menu lateral compacto e recolhível do portal administrativo](adr/ADR-346.md).
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -44,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.110 deliberadas · ARQ-11.111 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.111 deliberadas · ARQ-11.112 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -407,3 +409,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 28/12/2026 — ARQ-11.108 aprovada com a opção B. Registrar quem sinalizou e o motivo predefinido. Ocultar imediatamente a nota ou correção sem conceder permissão de revisão. ARQ-11.109 em análise.
 - 28/12/2026 — ARQ-11.109 aprovada com a opção B. Exigir justificativa para a liberação, preservar o histórico e os acessos vigentes e manter ocultas as demais ocorrências pendentes. ARQ-11.110 em análise.
 - 28/12/2026 — ARQ-11.110 definida pelo proprietário. Atendimento direto pelo administrador geral. Substitui a distribuição de chamados e a delegação das ARQ-11.101 a 103 e 107. Adapta alertas e notas internas ao atendimento individual. ARQ-11.111 em análise.
+- 28/12/2026 — ARQ-11.111 aprovada com a opção B. Menu lateral recolhível com acesso direto ao suporte, sugestões e feedback da IA em destinos separados e autorização no servidor. ARQ-11.112 em análise.

@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.110 deliberadas · ARQ-11.111 pendente** · v1.110 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.111 deliberadas · ARQ-11.112 pendente** · v1.111 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1504,16 +1504,29 @@ Esta decisão substitui as ARQ-11.101 a ARQ-11.103 e a ARQ-11.107 na V1.0. As AR
 
 ## ARQ-11.111 — Como organizar a navegação do portal administrativo?
 
-**Pendente de aprovação.** Como acessar as áreas da [administração da plataforma](../features/FEATURE-31.md) sem expor funções restritas?
+Como acessar as áreas da [administração da plataforma](../features/FEATURE-31.md) sem expor funções restritas?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Página inicial com atalhos | Abrir cada área a partir do painel inicial. | Poupa espaço, mas exige voltar ao painel para mudar de área. |
 | B · Menu lateral compacto | Manter as áreas autorizadas acessíveis em um menu lateral recolhível. | Permite trocar de área diretamente, mas ocupa espaço quando aberto. |
 
+### Decisão aprovada · [ADR-346](../adr/ADR-346.md)
+
+**Opção B.** Usar um menu lateral compacto e recolhível. Para o administrador geral, abrir a lista de chamados diretamente em “Suporte”. Manter “Sugestões” e “Feedback da IA” separados. Mostrar somente destinos autorizados e revalidar cada acesso no servidor.
+
+## ARQ-11.112 — O que mostrar no painel inicial do portal administrativo?
+
+**Pendente de aprovação.** Com o [menu lateral](../adr/ADR-346.md) disponível, como ajudar o administrador a identificar o que exige atenção ao entrar no portal?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Indicadores gerais | Mostrar totais de atividade por área autorizada. | Oferece uma visão geral, mas exige abrir cada área para localizar pendências. |
+| B · Pendências com acesso direto | Mostrar contagens de pendências que abrem as listas correspondentes já filtradas. | Reduz os passos até a ação, mas exige manter os critérios de contagem e os filtros alinhados. |
+
 ### Recomendação para validação
 
-**Opção B.** Dar acesso direto a “Suporte” no menu do administrador geral. Manter “Sugestões” e “Feedback da IA” separados. Mostrar somente destinos autorizados e revalidar cada acesso no servidor.
+**Opção B.** Começar com poucos indicadores, como chamados aguardando resposta do administrador, sugestões recebidas e falhas de rotinas que exigem intervenção. Contar somente itens autorizados no servidor, sem prévias de mensagens ou dados privados. Revalidar o acesso ao abrir a lista.
 
 ## Pauta proposta
 

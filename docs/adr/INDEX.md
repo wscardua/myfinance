@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**345 ADRs consolidados** · v1.337 · 28/12/2026 · [Índice](../INDEX.md)
+**346 ADRs consolidados** · v1.338 · 28/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.110. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.111. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -349,3 +349,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-343 — Sinalização de conteúdo sensível por atendentes](ADR-343.md) · ARQ-11.108 · Ajustada na V1.0 pelo ADR-345
 - [ADR-344 — Liberação de notas após sinalização improcedente](ADR-344.md) · ARQ-11.109 · Ajustada na V1.0 pelo ADR-345
 - [ADR-345 — Atendimento direto pelo administrador geral na V1.0](ADR-345.md) · ARQ-11.110
+- [ADR-346 — Menu lateral compacto do portal administrativo](ADR-346.md) · ARQ-11.111
