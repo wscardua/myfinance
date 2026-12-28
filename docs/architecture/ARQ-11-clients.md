@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.102 aprovadas · ARQ-11.103 pendente** · v1.102 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.103 aprovadas · ARQ-11.104 pendente** · v1.103 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1383,16 +1383,29 @@ Um atendente [assumiu um chamado](../adr/ADR-336.md) e depois perdeu a permissã
 
 ## ARQ-11.103 — Como devolver chamados antes de uma ausência planejada?
 
-**Pendente de aprovação.** Um atendente vai sair de férias e precisa [devolver à fila](../adr/ADR-336.md) vários chamados sob sua responsabilidade. Como facilitar essa operação sem transferir chamados diretamente a terceiros?
+Um atendente vai sair de férias e precisa [devolver à fila](../adr/ADR-336.md) vários chamados sob sua responsabilidade. Como facilitar essa operação sem transferir chamados diretamente a terceiros?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Devolução individual | Devolver cada chamado separadamente. | Facilita a revisão de cada caso, mas exige repetir a operação em todos os protocolos. |
 | B · Devolução individual ou em lote | Permitir ao atendente selecionar seus chamados, revisar a lista e confirmar a devolução em conjunto. | Reduz a repetição, mas exige validar cada protocolo e informar eventuais falhas. |
 
+### Decisão aprovada · [ADR-338](../adr/ADR-338.md)
+
+**Opção B.** Permitir a devolução individual ou em lote dos próprios chamados. Exigir seleção explícita, revisão e confirmação pelo atendente. Revalidar no servidor a permissão e a responsabilidade atual por protocolo. Preservar situação, prioridade e histórico. Mostrar quais chamados retornaram à fila e quais exigem revisão. Manter a escolha voluntária de quem assumirá cada atendimento.
+
+## ARQ-11.104 — Como registrar orientações para quem retomar um atendimento?
+
+**Pendente de aprovação.** Antes de [devolver um chamado à fila](../adr/ADR-338.md), o atendente quer registrar o que já verificou e quais etapas ainda faltam. Onde o próximo responsável poderá consultar essas informações?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Histórico da conversa | Usar as mensagens trocadas com o autor para retomar o caso. | Simplifica a interface, mas pode levar à repetição de verificações internas. |
+| B · Notas internas por chamado | Permitir à equipe autorizada registrar verificações e próximos passos em uma área separada das respostas ao autor. | Facilita a continuidade, mas exige separar os dois tipos de comunicação e restringir o acesso. |
+
 ### Recomendação para validação
 
-**Opção B.** Exigir seleção explícita e confirmação pelo próprio atendente. Revalidar no servidor a permissão e a responsabilidade atual por protocolo. Preservar situação, prioridade e histórico. Mostrar quais chamados retornaram à fila e quais exigem revisão. Manter a escolha voluntária de quem assumirá cada atendimento.
+**Opção B.** Identificar autor, data e hora de cada nota. Exigir permissão sobre o chamado em cada consulta e registro. Manter as notas fora das mensagens, pesquisas e notificações do usuário. Preservar o acesso exclusivo do administrador geral às [notas de sugestões](../adr/ADR-310.md) e ao [feedback administrativo](../adr/ADR-234.md).
 
 ## Pauta proposta
 
