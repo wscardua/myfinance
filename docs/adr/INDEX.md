@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**323 ADRs consolidados** · v1.315 · 28/12/2026 · [Índice](../INDEX.md)
+**324 ADRs consolidados** · v1.316 · 28/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -327,3 +327,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-321 — Carregamento progressivo em Minhas solicitações](ADR-321.md) · ARQ-11.86
 - [ADR-322 — Novidades durante a consulta de solicitações](ADR-322.md) · ARQ-11.87
 - [ADR-323 — Painel lateral expansível para detalhes de solicitações](ADR-323.md) · ARQ-11.88
+- [ADR-324 — Rascunhos temporários de respostas em chamados de suporte](ADR-324.md) · ARQ-11.89

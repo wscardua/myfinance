@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.88 aprovadas · ARQ-11.89 pendente** · v1.88 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.89 aprovadas · ARQ-11.90 pendente** · v1.89 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1201,16 +1201,29 @@ O autor está consultando uma [lista filtrada](../adr/ADR-319.md) e quer ler o h
 
 ## ARQ-11.89 — Como proteger uma resposta de suporte ainda não enviada?
 
-**Pendente de aprovação.** O autor começa a escrever em um chamado e tenta fechar o [painel](../adr/ADR-323.md) ou consultar outro protocolo. Como evitar a perda do texto ou seu envio ao chamado errado?
+O autor começa a escrever em um chamado e tenta fechar o [painel](../adr/ADR-323.md) ou consultar outro protocolo. Como evitar a perda do texto ou seu envio ao chamado errado?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Confirmar a saída | Oferecer “Continuar editando” ou “Descartar e sair”. | Simplifica o tratamento do texto, mas exige concluir ou descartar a resposta antes de consultar outro chamado. |
 | B · Rascunho temporário por chamado | Manter o texto em memória durante a sessão e restaurá-lo ao voltar ao mesmo protocolo autorizado. Permitir descarte explícito. | Facilita consultar outras solicitações, mas exige isolar os textos e limpá-los ao encerrar a sessão. |
 
+### Decisão aprovada · [ADR-324](../adr/ADR-324.md)
+
+**Opção B.** Guardar o rascunho exclusivamente em memória por sessão, autor e protocolo. Ao voltar ao chamado, restaurar automaticamente após revalidar o acesso. Descartar o texto após envio confirmado, descarte explícito, revogação de acesso ou fim da sessão. Informar que o rascunho não sobrevive ao encerramento do aplicativo. Nunca enviar automaticamente.
+
+## ARQ-11.90 — Como confirmar o envio de uma resposta após falha de conexão?
+
+**Pendente de aprovação.** O autor clicou em “Enviar” e a conexão caiu antes da confirmação. Como distinguir uma mensagem já registrada de um [rascunho](../adr/ADR-324.md) que ainda precisa ser enviado?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Verificação manual | Indicar “Envio não confirmado” e oferecer “Verificar envio” ao reconectar. | Evita consultas automáticas, mas depende da iniciativa do autor. |
+| B · Verificação automática | Consultar o resultado do envio original ao reconectar e manter a opção de verificação manual. | Reduz a incerteza e exige limitar as consultas e tratar respostas tardias. |
+
 ### Recomendação para validação
 
-**Opção B.** Associar o rascunho à sessão, ao autor e ao protocolo. Revalidar o acesso antes de restaurar. Descartar o texto após envio confirmado, descarte explícito, revogação de acesso ou fim da sessão. Informar que o rascunho não sobrevive ao encerramento do aplicativo. Nunca enviar automaticamente.
+**Opção B.** Revalidar sessão e autoria no servidor e consultar a operação original sem reenviar a mensagem. Se o envio for confirmado, atualizar o histórico uma única vez e limpar o rascunho correspondente. Se houver falha confirmada, permitir revisar e reenviar por ação explícita. Enquanto o resultado permanecer incerto, manter a indicação de pendência e evitar duplicidades, conforme as [REV-04 e REV-08](REVIEW.md).
 
 ## Pauta proposta
 
