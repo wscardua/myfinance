@@ -1,6 +1,6 @@
 # FEATURE 01 — DASHBOARD FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.21 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.22 · 28/12/2026 · [Índice](../INDEX.md)
 
 - [Ocultar valores pelo cabeçalho](../adr/ADR-265.md) em indicadores, gráficos, tabelas acessíveis e detalhes. Manter a ocultação ao navegar para outras consultas.
 - [Iniciar com os valores ocultos](../adr/ADR-266.md) antes de exibir ou anunciar o dashboard a cada abertura do desktop.
@@ -34,6 +34,7 @@
 - [Personalizar dashboard](../adr/ADR-366.md) por usuário e workspace. Permitir mostrar, ocultar, mover para cima ou para baixo e restaurar a disposição padrão dos indicadores opcionais autorizados. Oferecer controles por teclado e preservar a ocultação de valores.
 - [Sincronizar a disposição dos indicadores entre dispositivos](../adr/ADR-367.md). Adaptar as colunas à largura disponível, preservando a ordem escolhida, a sequência de leitura e a ocultação de valores.
 - [Novos indicadores opcionais em dashboards personalizados](../adr/ADR-368.md). Sinalizar o botão “Personalizar dashboard” e usar o selo “Novo” na lista. Preservar a disposição personalizada até o usuário escolher o que adicionar.
+- [Retirada do selo “Novo” por indicador](../adr/ADR-369.md). Oferecer “Adicionar ao dashboard”, “Marcar como visto” e “Marcar todos como vistos”. Abrir a lista preserva os selos. Marcar como visto mantém a disposição e permite inclusão posterior.
 - Destaques selecionados de acordo com o contexto do usuário.
 
 [Catálogo](INDEX.md)

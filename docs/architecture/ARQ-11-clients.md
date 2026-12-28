@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.133 deliberadas · ARQ-11.134 pendente** · v1.133 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.134 deliberadas · ARQ-11.135 pendente** · v1.134 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1803,16 +1803,29 @@ Uma atualização disponibiliza um novo indicador autorizado para um usuário qu
 
 ## ARQ-11.134 — Quando retirar o selo “Novo” dos indicadores?
 
-**Pendente de aprovação.** O usuário abre a [lista de personalização](../adr/ADR-368.md) e consulta apenas a primeira de três novidades. Quais avisos devem permanecer?
+O usuário abre a [lista de personalização](../adr/ADR-368.md) e consulta apenas a primeira de três novidades. Quais avisos devem permanecer?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Ao abrir a lista | Retirar todos os selos e o aviso do botão ao abrir a personalização. | Simplifica o fluxo, mas itens fora da área visível podem passar despercebidos. |
 | B · Por indicador | Retirar o selo ao adicionar o indicador ou marcá-lo como visto. Oferecer “Marcar todos como vistos”. | Preserva o destaque dos itens pendentes, mas exige acompanhar quais novidades cada usuário já viu. |
 
+### Decisão aprovada · [ADR-369](../adr/ADR-369.md)
+
+**Opção B.** Retirar o selo ao adicionar o indicador ou marcá-lo como visto. Oferecer “Marcar todos como vistos”. Manter o aviso do botão enquanto houver novidades autorizadas pendentes naquele workspace. Marcar como visto apenas remove o selo. O indicador continua disponível para inclusão posterior.
+
+## ARQ-11.135 — Como tratar as marcações de novidades entre dispositivos?
+
+**Pendente de aprovação.** O usuário [marcou um indicador como visto](../adr/ADR-369.md) no notebook sem adicioná-lo. Ao abrir o mesmo workspace em outro computador, o selo deve reaparecer?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Marcação local | Registrar a marcação por usuário e workspace em cada dispositivo. | Simplifica o armazenamento no servidor, mas o aviso pode reaparecer em outra instalação. |
+| B · Marcação sincronizada | Registrar no servidor quais novidades o usuário já marcou como vistas em cada workspace. | Evita avisos repetidos entre dispositivos, mas exige validar o acesso na leitura e na atualização das marcações. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter o aviso do botão enquanto houver novidades autorizadas pendentes naquele workspace. Marcar como visto apenas remove o selo. O indicador continua disponível para inclusão posterior.
+**Opção B.** Recuperar as marcações após autenticação e validação do acesso ao workspace. Manter a marcação separada da [disposição dos indicadores](../adr/ADR-367.md) para que dispensar um aviso não inclua o indicador no dashboard. Sincronizar somente as referências necessárias, sem valores financeiros.
 
 ## Pauta proposta
 
