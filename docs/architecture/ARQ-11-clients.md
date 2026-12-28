@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.128 deliberadas · ARQ-11.129 pendente** · v1.128 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.129 deliberadas · ARQ-11.130 pendente** · v1.129 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1738,16 +1738,29 @@ Como facilitar a consulta de períodos recorrentes pelo filtro geral do [dashboa
 
 ## ARQ-11.129 — Qual período mostrar ao abrir o dashboard em uma nova sessão?
 
-**Pendente de aprovação.** Com os [atalhos de período](../adr/ADR-363.md) disponíveis, como definir a primeira consulta do usuário em cada workspace?
+Com os [atalhos de período](../adr/ADR-363.md) disponíveis, como definir a primeira consulta do usuário em cada workspace?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Mês atual | Abrir sempre no mês atual do workspace. | Oferece uma abertura previsível, mas quem acompanha o ano precisa mudar o filtro a cada sessão. |
 | B · Atalho inicial configurável | Começar no mês atual e permitir ao usuário escolher explicitamente um dos três atalhos como padrão para aquele workspace. | Evita ajustes repetidos, mas exige separar a preferência das consultas temporárias. |
 
+### Decisão aprovada · [ADR-364](../adr/ADR-364.md)
+
+**Opção B.** Abrir no mês atual por padrão. Permitir escolher explicitamente “Mês atual”, “Mês anterior” ou “Ano atual”. Guardar apenas o atalho escolhido por usuário e workspace. Determinar as datas a cada nova sessão pelo fuso financeiro do espaço. Consultas pontuais, intervalos personalizados e ampliações do gráfico preservam a preferência. Manter a [ocultação inicial dos valores](../adr/ADR-266.md).
+
+## ARQ-11.130 — Como recuperar o período inicial do dashboard em outro dispositivo?
+
+**Pendente de aprovação.** O usuário definiu [“Ano atual” como período inicial](../adr/ADR-364.md) no notebook. O que deve acontecer ao abrir o mesmo workspace em outro computador?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Preferência local | Guardar o atalho por usuário e workspace em cada dispositivo. | Permite padrões distintos por computador, mas exige repetir a configuração em cada instalação. |
+| B · Preferência sincronizada | Guardar o atalho no servidor por usuário e workspace e recuperá-lo após autenticar e validar o acesso. | Mantém a escolha entre computadores, mas exige controlar a leitura e a alteração da preferência no servidor. |
+
 ### Recomendação para validação
 
-**Opção B.** Guardar apenas o atalho escolhido por usuário e workspace. Determinar as datas a cada nova sessão pelo fuso financeiro do espaço. Consultas pontuais, intervalos personalizados e ampliações do gráfico preservam a preferência. Manter a [ocultação inicial dos valores](../adr/ADR-266.md).
+**Opção B.** Sincronizar apenas o atalho escolhido. Preservar os filtros temporários de sessões já abertas. Restringir a leitura e a alteração ao próprio usuário com acesso ao workspace e descartar respostas de uma sessão ou espaço anterior.
 
 ## Pauta proposta
 

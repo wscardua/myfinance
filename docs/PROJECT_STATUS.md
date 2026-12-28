@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.359 · 28/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.360 · 28/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.129 · Período inicial do dashboard](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.130 · Sincronização do período inicial entre dispositivos](architecture/ARQ-11-clients.md).
 
-**Última aprovação** — A ARQ-11.128 aprovou os [atalhos de período e as datas personalizadas do dashboard](adr/ADR-363.md).
+**Última aprovação** — A ARQ-11.129 aprovou o [período inicial do dashboard por usuário e workspace](adr/ADR-364.md).
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.128 deliberadas · ARQ-11.129 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.129 deliberadas · ARQ-11.130 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -427,3 +427,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 28/12/2026 — ARQ-11.126 aprovada com a opção B. Separar a ampliação visual da aplicação do período ao dashboard. Atualizar os dados pelo servidor e preservar os demais filtros e cenários autorizados. ARQ-11.127 em análise.
 - 28/12/2026 — ARQ-11.127 aprovada com a opção B. Guardar apenas o período anterior em memória e consultar o servidor ao desfazer. Limpar a referência ao mudar o filtro de datas manualmente, sair do dashboard, trocar de workspace ou encerrar a sessão. ARQ-11.128 em análise.
 - 28/12/2026 — ARQ-11.128 aprovada com a opção B. Mostrar as datas dos atalhos no fuso financeiro do workspace antes da aplicação e preservar a distinção entre realizado e projetado. ARQ-11.129 em análise.
+- 28/12/2026 — ARQ-11.129 aprovada com a opção B. Usar o mês atual por padrão e permitir escolher um atalho inicial por usuário e workspace. Preservar a preferência nas consultas pontuais. ARQ-11.130 em análise.

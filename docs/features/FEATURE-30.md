@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.144 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.145 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -63,6 +63,7 @@
 - [Distribuir atualizações opcionais por etapas](../adr/ADR-304.md) no aplicativo. Acompanhar falhas de instalação e inicialização por sistema e arquitetura. Permitir pausar a expansão e retirar versões problemáticas, preservando a escolha de quando instalar.
 - [Confirmar a liberação com o servidor](../adr/ADR-305.md) antes de instalar agora ou ao encerrar. Se a versão foi retirada, impedir a instalação, cancelar o agendamento e avisar o usuário. Se a consulta falhar, adiar sem cancelar o agendamento nem impedir a saída.
 - [Avisar quem já instalou uma versão retirada](../adr/ADR-306.md) no aplicativo e nas configurações. Informar impactos conhecidos, orientações temporárias e disponibilidade da correção. Preservar o trabalho sem reversão automática. O servidor decide o bloqueio conforme o risco.
+- [Guardar o atalho inicial do dashboard](../adr/ADR-364.md) separadamente por usuário e workspace. Alterar a preferência apenas por escolha explícita, sem guardar datas fixas ou intervalos personalizados como padrão.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [Reabrir a janela com a privacidade ativa](../adr/ADR-279.md) após fechá-la e manter o aplicativo em segundo plano. Se a sessão expirou, exigir nova autenticação antes de consultar dados.
 - [Restabelecer a privacidade ao restaurar a janela minimizada](../adr/ADR-280.md). Preservar a escolha ao alternar o foco sem minimizar e exigir nova autenticação se a sessão expirou.
