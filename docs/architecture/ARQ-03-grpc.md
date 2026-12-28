@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.4 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.5 · 28/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -47,7 +47,7 @@ Evitar exposição direta de APIs privilegiadas do Electron.
 **Mobile futuro**
 
 - Flutter e Dart como proposta prioritária.
-- Decisão definitiva na ARQ-11.
+- A escolha definitiva, antes prevista para a ARQ-11, foi [adiada pela ARQ-11.119](../adr/ADR-354.md) para o planejamento da versão móvel, fora da V1.0.
 
 **Administração**
 

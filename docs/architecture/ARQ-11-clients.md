@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.118 deliberadas · ARQ-11.119 pendente** · v1.118 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.119 deliberadas · ARQ-11.120 pendente** · v1.119 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -12,7 +12,7 @@ A [ARQ-01](ARQ-01-solution.md) prevê clientes leves conectados ao servidor, com
 |---|---|---|
 | Aplicativo desktop | V1.0 | Electron, React, TypeScript e Vite. Preferir gRPC no processo principal. Expor à interface somente operações específicas via preload e IPC com isolamento de contexto. |
 | Portal administrativo | V1.0 | React Web e gRPC-Web por camada de compatibilidade ou proxy. Considerar as limitações de streaming do navegador. |
-| Aplicativo móvel | Futuro | Flutter e Dart são candidatos prioritários. A escolha continua pendente. |
+| Aplicativo móvel | Futuro | Flutter e Dart são candidatos prioritários. [Escolha adiada para o planejamento móvel](../adr/ADR-354.md). |
 
 A [ARQ-11.02](../adr/ADR-237.md) confirmou Tailwind CSS e shadcn/ui. Zustand, TanStack Query e Recharts continuam como candidatos.
 
@@ -1608,16 +1608,29 @@ Um usuário amplia a interface no notebook e usa o nível padrão em outro compu
 
 ## ARQ-11.119 — Qual tecnologia adotar para o aplicativo móvel futuro?
 
-**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) indicou Flutter e Dart como candidatos prioritários e reservou a escolha para a ARQ-11. O aplicativo móvel permanece fora da V1.0 em ambas as opções.
+A [ARQ-03](ARQ-03-grpc.md) indicou Flutter e Dart como candidatos prioritários e reservou a escolha para a ARQ-11. O aplicativo móvel permanece fora da V1.0 em ambas as opções.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Adiar a escolha | Manter Flutter e Dart como candidatos e decidir ao planejar a versão móvel. | Permite avaliar as necessidades da época, mas deixa em aberto a escolha prevista para a ARQ-11. |
 | B · Definir Flutter e Dart | Adotar Flutter e Dart como base do futuro cliente móvel. | Orienta o planejamento das versões para Android e iOS, mas exige manter uma tecnologia de interface adicional à usada no desktop e no portal. |
 
+### Decisão aprovada · [ADR-354](../adr/ADR-354.md)
+
+**Opção A.** Decidir a tecnologia ao planejar a versão móvel. Flutter e Dart continuam candidatos prioritários. Preservar os contratos do servidor, a autorização por recurso e os cálculos no motor financeiro. O aplicativo móvel continua fora da V1.0.
+
+## ARQ-11.120 — Como organizar o estado da interface e os dados do servidor?
+
+**Pendente de aprovação.** Durante uma [atualização de consulta](../adr/ADR-259.md), como manter os filtros e os campos em edição separados dos dados que chegam do servidor no desktop e no portal?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Gerenciamento por tela | Cada tela coordena os controles locais, a consulta e a atualização de resultados. | Exige menos estrutura inicial, mas repete regras para descartar respostas antigas e limpar dados. |
+| B · Separação por responsabilidade | Cada cliente mantém o estado da interface separado de uma camada comum às suas consultas, com cache temporário de apresentação. | Centraliza regras de atualização e descarte, mas exige identificar o contexto de cada consulta. |
+
 ### Recomendação para validação
 
-**Opção B.** Confirmar a proposta prioritária da ARQ-03 para orientar o planejamento móvel. Preservar os contratos do servidor, a autorização por recurso e os cálculos no motor financeiro. Antes da implementação móvel, validar a integração com gRPC, a acessibilidade e a apresentação de valores decimais. A decisão não acrescenta desenvolvimento móvel à V1.0.
+**Opção B.** Manter filtros, seleção e edições em andamento sob controle da interface. Identificar consultas por sessão, workspace quando aplicável, recurso e parâmetros. Descartar respostas de contextos anteriores e invalidar dados ao perder acesso. Preservar as regras dos [formulários em edição](../adr/ADR-260.md) e a autorização no servidor. A escolha de bibliotecas permanece aberta.
 
 ## Pauta proposta
 
@@ -1625,6 +1638,6 @@ Um usuário amplia a interface no notebook e usa o nível padrão em outro compu
 - Comunicação, estado, cache, troca de workspace, encerramento de sessão e falhas de conexão.
 - [Internacionalização e distribuição do Electron](GAPS.md), incluindo L08 e L10. Coordenar atualização e recuperação com a ARQ-12.
 - Apresentação de valores, documentos, fontes, respostas da IA e confirmações financeiras.
-- Fluxos administrativos, atendimento e diretriz tecnológica para o cliente móvel futuro.
+- Fluxos administrativos e atendimento.
 
 A implementação aguarda a conclusão da arquitetura e da especificação.
