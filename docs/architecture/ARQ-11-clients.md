@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.93 aprovadas · ARQ-11.94 pendente** · v1.93 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.94 aprovadas · ARQ-11.95 pendente** · v1.94 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1266,16 +1266,29 @@ Quanto tempo o autor terá para testar a solução antes do [encerramento por au
 
 ## ARQ-11.94 — Como retomar um chamado após o encerramento?
 
-**Pendente de aprovação.** O autor percebe que o mesmo problema voltou após o [encerramento por confirmação ou prazo](../adr/ADR-327.md). Como permitir que ele retome o atendimento?
+O autor percebe que o mesmo problema voltou após o [encerramento por confirmação ou prazo](../adr/ADR-327.md). Como permitir que ele retome o atendimento?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Novo chamado vinculado | Abrir outro protocolo com referência ao anterior em todos os casos. | Mantém cada atendimento encerrado, mas divide o histórico mesmo quando o problema volta logo depois. |
 | B · Reabertura por prazo limitado | Permitir reabrir o mesmo protocolo por sete dias corridos após o encerramento. Depois, oferecer novo chamado vinculado. | Preserva a conversa para recorrências recentes e exige distinguir cada ciclo no histórico. |
 
+### Decisão aprovada · [ADR-329](../adr/ADR-329.md)
+
+**Opção B.** Permitir ao autor reabrir o mesmo protocolo por sete dias corridos após o encerramento efetivo, automático ou confirmado, informando o motivo. Depois, oferecer novo chamado vinculado para o mesmo problema. Revalidar autoria, prazo e situação no servidor. Preservar o histórico completo, registrar data e motivo da reabertura e devolver o chamado à fila em “Aguardando suporte”. Para outro problema, orientar a abertura de um chamado separado.
+
+## ARQ-11.95 — Como consultar o histórico de chamados vinculados?
+
+**Pendente de aprovação.** Após o [prazo de reabertura](../adr/ADR-329.md), o autor abriu outro chamado sobre o mesmo problema. Como facilitar a consulta ao atendimento anterior sem expor dados a quem não tem acesso?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Referência por protocolo | Mostrar o número do chamado relacionado quando autorizado e exigir pesquisa manual para consultá-lo. | Simplifica a interface, mas exige localizar o atendimento anterior em outra consulta. |
+| B · Navegação entre protocolos | Oferecer acesso direto ao chamado anterior e ao posterior quando autorizados, com históricos separados. | Facilita retomar o contexto, mas exige verificar as permissões de cada destino. |
+
 ### Recomendação para validação
 
-**Opção B.** Permitir ao autor explicar por que o problema persiste e solicitar a reabertura. Revalidar autoria, prazo e situação no servidor. Preservar o motivo do encerramento anterior, registrar a reabertura e retornar a “Aguardando suporte”. Para outro problema, orientar a abertura de um chamado separado.
+**Opção B.** Mostrar os vínculos nos detalhes do aplicativo e do portal apenas a quem puder consultar os dois protocolos. Revalidar o acesso no servidor antes da abertura. Manter as mensagens no chamado de origem, sem cópia automática. Vincular protocolos não amplia as permissões do atendente.
 
 ## Pauta proposta
 
