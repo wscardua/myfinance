@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.114 deliberadas · ARQ-11.115 pendente** · v1.114 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.115 deliberadas · ARQ-11.116 pendente** · v1.115 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1556,16 +1556,29 @@ Durante a [atualização](../adr/ADR-348.md), as contagens de chamados e sugest�
 
 ## ARQ-11.115 — Como validar a acessibilidade no desktop e no portal?
 
-**Pendente de aprovação.** Um diálogo pode funcionar bem isoladamente e, ao fechar, deixar o foco em um ponto inesperado da tela. Como verificar a experiência de quem usa teclado ou leitor de tela?
+Um diálogo pode funcionar bem isoladamente e, ao fechar, deixar o foco em um ponto inesperado da tela. Como verificar a experiência de quem usa teclado ou leitor de tela?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Componentes | Concentrar a validação nos [componentes compartilhados](../adr/ADR-236.md) e nos controles específicos de cada cliente. | Reduz o esforço inicial, mas pode deixar passar problemas na transição entre telas. |
 | B · Componentes e fluxos essenciais | Também percorrer tarefas completas com teclado e leitor de tela nos dois clientes. | Exige mais verificações, mas permite identificar perda de foco e mensagens de erro que passam despercebidas. |
 
+### Decisão aprovada · [ADR-350](../adr/ADR-350.md)
+
+**Opção B.** Validar os componentes e os fluxos completos com teclado e leitor de tela. Começar com um fluxo por cliente. No desktop, cadastrar, conferir e confirmar um lançamento manual. No portal, abrir e responder a um chamado. Verificar ordem e visibilidade do foco, identificação dos controles, anúncio de erros e retorno do foco ao fechar diálogos.
+
+## ARQ-11.116 — Como adaptar as telas quando o usuário amplia a interface?
+
+**Pendente de aprovação.** Ao aumentar o zoom, o usuário pode perder de vista o botão de confirmação de um formulário. Como preservar o acesso aos controles nos [fluxos essenciais](../adr/ADR-350.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Manter a disposição | Preservar as colunas e permitir rolagem horizontal e vertical quando necessário. | Simplifica a disposição dos elementos, mas pode afastar os controles dos respectivos campos. |
+| B · Reorganizar pelo espaço disponível | Empilhar campos e ações quando faltar largura. Nas tabelas que precisem manter colunas lado a lado, limitar a rolagem horizontal à própria tabela. | Facilita acompanhar o formulário ampliado, mas exige conferir a ordem de leitura e do foco em cada disposição. |
+
 ### Recomendação para validação
 
-**Opção B.** Começar com um fluxo por cliente. No desktop, conferir um lançamento antes de confirmá-lo. No portal, abrir e responder a um chamado. Verificar ordem e visibilidade do foco, identificação dos controles, anúncio de erros e retorno do foco ao fechar diálogos.
+**Opção B.** Preservar dados digitados, foco e acesso às ações ao ampliar a interface ou redimensionar a janela. Conferir o comportamento no lançamento manual e na resposta ao chamado, inclusive com mensagens de erro visíveis.
 
 ## Pauta proposta
 

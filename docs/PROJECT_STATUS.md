@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.345 · 28/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.346 · 28/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.115 · Validação de acessibilidade no desktop e no portal](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.116 · Ampliação da interface no desktop e no portal](architecture/ARQ-11-clients.md).
 
-**Última aprovação** — A ARQ-11.114 aprovou o [tratamento de falhas parciais por indicador no painel administrativo](adr/ADR-349.md).
+**Última aprovação** — A ARQ-11.115 aprovou a [validação de acessibilidade por componente e fluxo essencial](adr/ADR-350.md).
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.114 deliberadas · ARQ-11.115 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.115 deliberadas · ARQ-11.116 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -413,3 +413,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 28/12/2026 — ARQ-11.112 aprovada com a opção B. Exibir contagens autorizadas sem dados privados e abrir as listas com os mesmos filtros. ARQ-11.113 em análise.
 - 28/12/2026 — ARQ-11.113 aprovada com a opção B. Atualizar na entrada, no retorno ao painel e por ação manual, sem consultas periódicas. Distinguir falha de contagem zero. ARQ-11.114 em análise.
 - 28/12/2026 — ARQ-11.114 aprovada com a opção B. Manter contagens e atalhos disponíveis, sinalizar falhas por indicador e omitir áreas sem autorização confirmada. ARQ-11.115 em análise.
+- 28/12/2026 — ARQ-11.115 aprovada com a opção B. Validar componentes e percursos completos com teclado e leitor de tela, começando pelo lançamento manual no desktop e pela resposta a um chamado no portal. ARQ-11.116 em análise.
