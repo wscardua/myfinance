@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.113 deliberadas · ARQ-11.114 pendente** · v1.113 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.114 deliberadas · ARQ-11.115 pendente** · v1.114 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1543,16 +1543,29 @@ O administrador respondeu a um chamado e voltou ao [painel de pendências](../ad
 
 ## ARQ-11.114 — Como apresentar uma falha parcial no painel administrativo?
 
-**Pendente de aprovação.** Durante a [atualização](../adr/ADR-348.md), as contagens de chamados e sugestões chegam normalmente, mas a consulta de falhas de rotinas fica indisponível. O que mostrar?
+Durante a [atualização](../adr/ADR-348.md), as contagens de chamados e sugestões chegam normalmente, mas a consulta de falhas de rotinas fica indisponível. O que mostrar?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Aviso único | Substituir todas as contagens por um aviso com a opção de tentar novamente. | Simplifica a apresentação, mas interrompe o acesso pelo painel às listas que continuam disponíveis. |
 | B · Aviso por indicador | Mostrar as contagens confirmadas e marcar apenas o indicador afetado como “Indisponível”. | Mantém os atalhos úteis, mas exige distinguir o resultado de cada indicador. |
 
+### Decisão aprovada · [ADR-349](../adr/ADR-349.md)
+
+**Opção B.** Preservar as contagens confirmadas e seus atalhos. Marcar apenas a contagem que falhou como “Indisponível”. Usar o botão “Atualizar” já previsto para tentar novamente. Mostrar o aviso individual apenas para áreas com acesso confirmado. Se a autorização não puder ser verificada, omitir os indicadores correspondentes.
+
+## ARQ-11.115 — Como validar a acessibilidade no desktop e no portal?
+
+**Pendente de aprovação.** Um diálogo pode funcionar bem isoladamente e, ao fechar, deixar o foco em um ponto inesperado da tela. Como verificar a experiência de quem usa teclado ou leitor de tela?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Componentes | Concentrar a validação nos [componentes compartilhados](../adr/ADR-236.md) e nos controles específicos de cada cliente. | Reduz o esforço inicial, mas pode deixar passar problemas na transição entre telas. |
+| B · Componentes e fluxos essenciais | Também percorrer tarefas completas com teclado e leitor de tela nos dois clientes. | Exige mais verificações, mas permite identificar perda de foco e mensagens de erro que passam despercebidas. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar o botão “Atualizar” já previsto para tentar novamente. Mostrar o aviso individual apenas para áreas com acesso confirmado. Se a autorização não puder ser verificada, omitir os indicadores correspondentes.
+**Opção B.** Começar com um fluxo por cliente. No desktop, conferir um lançamento antes de confirmá-lo. No portal, abrir e responder a um chamado. Verificar ordem e visibilidade do foco, identificação dos controles, anúncio de erros e retorno do foco ao fechar diálogos.
 
 ## Pauta proposta
 
