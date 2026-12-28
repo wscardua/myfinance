@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.66 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.67 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
@@ -16,6 +16,7 @@
 - Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), separar as filas e permissões. O administrador geral [avalia sugestões e atualiza sua situação](../adr/ADR-310.md). Pode enviar ao autor uma mensagem sobre a decisão. Manter as notas internas separadas e acessíveis apenas ao administrador geral. O suporte autorizado responde no aplicativo com acesso limitado ao chamado. Em [solicitações sobre versões retiradas](../adr/ADR-307.md), exibir somente os dados enviados pelo usuário, sem recompor campos removidos. Revalidar a permissão em cada consulta ou resposta. Não conceder acesso ao feedback ou ao workspace pelo atendimento.
 - Usar na fila e nos detalhes as [seis situações dos chamados](../adr/ADR-326.md) exibidas ao autor. Indicar quem deve responder, preservar o histórico por protocolo e distinguir solução apresentada de atendimento encerrado.
 - Distinguir no histórico o [encerramento por confirmação ou por prazo com aviso](../adr/ADR-327.md). Se o autor ainda precisar de ajuda, cancelar o encerramento previsto e devolver o chamado à fila em “Aguardando suporte”.
+- [Contar sete dias corridos](../adr/ADR-328.md) a cada nova resolução e programar o lembrete 48 horas antes do encerramento. Exibir o prazo atualizado e impedir encerramento automático sem aviso ou antes de transcorridas 48 horas do envio efetivo.
 - Somente o administrador geral pode [agrupar sugestões por tema](../adr/ADR-311.md), consultar os originais e os totais por grupo e vincular ou desvincular solicitações manualmente. Preservar a situação e o histórico de cada sugestão.
 - O administrador geral pode [pedir à IA recomendações de temas](../adr/ADR-312.md), revisar as justificativas e confirmar cada vínculo, escolher outro tema ou ignorar a proposta. Filtrar os dados e validar permissões, orçamento e propostas no servidor. Manter a triagem manual disponível.
 - Reservar ao administrador geral a [atualização em lote da situação](../adr/ADR-313.md) com seleção explícita e revisão antes da confirmação. Manter a edição individual. Validar cada item no servidor, preservar alterações concorrentes e informar resultados por protocolo, sem enviar mensagens automaticamente.

@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.92 aprovadas · ARQ-11.93 pendente** · v1.92 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.93 aprovadas · ARQ-11.94 pendente** · v1.93 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1253,16 +1253,29 @@ A equipe apresentou uma solução e o chamado está [Resolvido](../adr/ADR-326.m
 
 ## ARQ-11.93 — Qual prazo adotar para o encerramento automático?
 
-**Pendente de aprovação.** Quanto tempo o autor terá para testar a solução antes do [encerramento por ausência de resposta](../adr/ADR-327.md)?
+Quanto tempo o autor terá para testar a solução antes do [encerramento por ausência de resposta](../adr/ADR-327.md)?
 
 | Opção | Prazo a partir da entrada em “Resolvido” | Consequência |
 |---|---|---|
 | A · Três dias corridos | Enviar lembrete 24 horas antes do encerramento. | Reduz mais cedo a fila de resolvidos, mas um fim de semana pode consumir boa parte do prazo. |
 | B · Sete dias corridos | Enviar lembrete 48 horas antes do encerramento. | Dá ao autor uma semana para testar a solução, mas mantém o protocolo em acompanhamento por mais tempo. |
 
+### Decisão aprovada · [ADR-328](../adr/ADR-328.md)
+
+**Opção B.** Contar sete dias corridos a partir da entrada em “Resolvido” e enviar o lembrete 48 horas antes do vencimento. Informar a data e a hora previstas ao apresentar a solução. Cancelar o encerramento se o problema persistir. Se o lembrete atrasar, garantir pelo menos 48 horas após o envio efetivo do aviso. Contar um novo prazo quando a equipe apresentar uma nova solução após a retomada do atendimento.
+
+## ARQ-11.94 — Como retomar um chamado após o encerramento?
+
+**Pendente de aprovação.** O autor percebe que o mesmo problema voltou após o [encerramento por confirmação ou prazo](../adr/ADR-327.md). Como permitir que ele retome o atendimento?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Novo chamado vinculado | Abrir outro protocolo com referência ao anterior em todos os casos. | Mantém cada atendimento encerrado, mas divide o histórico mesmo quando o problema volta logo depois. |
+| B · Reabertura por prazo limitado | Permitir reabrir o mesmo protocolo por sete dias corridos após o encerramento. Depois, oferecer novo chamado vinculado. | Preserva a conversa para recorrências recentes e exige distinguir cada ciclo no histórico. |
+
 ### Recomendação para validação
 
-**Opção B.** Informar a data e a hora previstas ao apresentar a solução. Se o lembrete atrasar, garantir pelo menos 48 horas após o envio efetivo do aviso. Contar um novo prazo quando a equipe apresentar uma nova solução após a retomada do atendimento.
+**Opção B.** Permitir ao autor explicar por que o problema persiste e solicitar a reabertura. Revalidar autoria, prazo e situação no servidor. Preservar o motivo do encerramento anterior, registrar a reabertura e retornar a “Aguardando suporte”. Para outro problema, orientar a abertura de um chamado separado.
 
 ## Pauta proposta
 

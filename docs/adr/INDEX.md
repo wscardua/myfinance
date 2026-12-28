@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**327 ADRs consolidados** · v1.319 · 28/12/2026 · [Índice](../INDEX.md)
+**328 ADRs consolidados** · v1.320 · 28/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -331,3 +331,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-325 — Confirmação de envio de respostas após falha de conexão](ADR-325.md) · ARQ-11.90
 - [ADR-326 — Seis situações dos chamados de suporte](ADR-326.md) · ARQ-11.91
 - [ADR-327 — Encerramento de chamados resolvidos por confirmação ou prazo](ADR-327.md) · ARQ-11.92
+- [ADR-328 — Prazo e lembrete para encerramento de chamados resolvidos](ADR-328.md) · ARQ-11.93
