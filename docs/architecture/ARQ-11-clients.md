@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.136 deliberadas · ARQ-11.137 pendente** · v1.136 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.137 deliberadas · ARQ-11.138 pendente** · v1.137 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1842,16 +1842,29 @@ O usuário interrompeu a [configuração do espaço pessoal](../adr/ADR-088.md) 
 
 ## ARQ-11.137 — O lembrete dispensado deve voltar em uma nova sessão?
 
-**Pendente de aprovação.** O usuário dispensou o [lembrete de configuração](../adr/ADR-371.md) no notebook. Ao entrar novamente, inclusive em outro dispositivo, o que deve acontecer?
+O usuário dispensou o [lembrete de configuração](../adr/ADR-371.md) no notebook. Ao entrar novamente, inclusive em outro dispositivo, o que deve acontecer?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Apenas nesta sessão | Voltar a mostrar o lembrete na próxima sessão se a configuração continuar pendente. | Ajuda quem adiou a tarefa, mas pode repetir um aviso indesejado. |
 | B · Manter a dispensa | Registrar a dispensa no servidor por usuário e espaço pessoal e respeitá-la entre sessões e dispositivos. | Evita avisos repetidos, mas o usuário precisa acessar as configurações para retomar. |
 
+### Decisão aprovada · [ADR-372](../adr/ADR-372.md)
+
+**Opção B.** Registrar a dispensa no servidor por usuário e espaço pessoal, separadamente do progresso privado. Respeitar a escolha entre sessões e dispositivos para a configuração pendente e informar como continuar pelas configurações do espaço pessoal.
+
+## ARQ-11.138 — Como apresentar o progresso ao retomar a configuração inicial?
+
+**Pendente de aprovação.** Ao escolher [“Continuar configuração”](../adr/ADR-371.md) após alguns dias, como o usuário pode se orientar sem repetir etapas já concluídas?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Retomada direta | Abrir a próxima etapa sugerida pelo servidor com a opção de voltar. | Ocupa menos espaço, mas exige navegar para conferir o que já foi feito. |
+| B · Resumo na própria etapa | Abrir a próxima etapa com um resumo compacto das etapas concluídas e pendentes e uma ação para revisar escolhas. | Ajuda a recuperar o contexto, mas exige manter o resumo atualizado e conciso. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter a dispensa para a configuração pendente e informar que o usuário pode continuar pelas configurações do espaço pessoal. Registrar a preferência separadamente do progresso privado.
+**Opção B.** Exibir o resumo na mesma tela, sem exigir uma confirmação adicional para continuar. Distinguir rascunhos de configurações já aplicadas, preservar a privacidade dos dados e manter a [revisão final](../adr/ADR-088.md) antes de confirmar alterações.
 
 ## Pauta proposta
 
