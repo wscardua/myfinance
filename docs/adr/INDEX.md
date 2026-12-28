@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**314 ADRs consolidados** · v1.306 · 28/12/2026 · [Índice](../INDEX.md)
+**315 ADRs consolidados** · v1.307 · 28/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -318,3 +318,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-312 — Assistência da IA na triagem de sugestões](ADR-312.md) · ARQ-11.77
 - [ADR-313 — Atualização em lote da situação das sugestões](ADR-313.md) · ARQ-11.78
 - [ADR-314 — Mensagens em lote com entrega privada por sugestão](ADR-314.md) · ARQ-11.79
+- [ADR-315 — Indicadores de novidades nas sugestões](ADR-315.md) · ARQ-11.80

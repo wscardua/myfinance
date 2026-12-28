@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.79 aprovadas · ARQ-11.80 pendente** · v1.79 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.80 aprovadas · ARQ-11.81 pendente** · v1.80 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1084,16 +1084,29 @@ Após [atualizar a situação de várias sugestões](../adr/ADR-313.md), o admin
 
 ## ARQ-11.80 — Como avisar o autor sobre novidades em suas sugestões?
 
-**Pendente de aprovação.** Uma sugestão [mudou de situação](../adr/ADR-310.md) ou recebeu uma [mensagem do administrador geral](../adr/ADR-314.md). Como facilitar o acompanhamento no desktop?
+Uma sugestão [mudou de situação](../adr/ADR-310.md) ou recebeu uma [mensagem do administrador geral](../adr/ADR-314.md). Como facilitar o acompanhamento no desktop?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Consulta manual | Mostrar a situação e as mensagens ao consultar “Minhas solicitações”. | Simplifica a interface, mas o autor pode demorar a perceber uma atualização. |
 | B · Indicador na Central | Destacar sugestões com mudanças de situação ou mensagens ainda não vistas, separadamente das [respostas do suporte](../adr/ADR-308.md). | Facilita o acompanhamento e exige controlar quais novidades o autor visualizou. |
 
+### Decisão aprovada · [ADR-315](../adr/ADR-315.md)
+
+**Opção B.** Separar os indicadores de suporte e sugestões e mostrar o total na Central de Ajuda e Sugestões. Contar cada protocolo uma vez enquanto houver novidades não visualizadas. Registrar a leitura somente após a visualização. Preservar o conteúdo das mensagens dentro da solicitação. Revalidar a autoria no servidor e excluir notas internas e mudanças de agrupamento dos avisos.
+
+## ARQ-11.81 — Como avisar sobre novidades nas sugestões com o desktop minimizado?
+
+**Pendente de aprovação.** Além dos [indicadores na Central](../adr/ADR-315.md), devemos oferecer avisos pelo sistema operacional enquanto o aplicativo estiver em execução?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Apenas na Central | Manter os indicadores internos para mudanças de situação e mensagens. | Evita interrupções, mas o autor só percebe as novidades ao voltar ao aplicativo. |
+| B · Notificação nativa opcional | Oferecer uma preferência independente das [respostas do suporte](../adr/ADR-309.md) e dos [alertas financeiros](../adr/ADR-277.md). | Avisa o autor com o desktop minimizado, mas pode revelar uma interação em tela compartilhada. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar um indicador discreto na Central de Ajuda e Sugestões e destacar cada protocolo afetado uma única vez até a visualização. Preservar o conteúdo das mensagens dentro da solicitação. Revalidar a autoria no servidor e excluir notas internas e mudanças de agrupamento dos avisos.
+**Opção B.** Começar com a preferência desativada por usuário e dispositivo. Respeitar a permissão do sistema e exibir apenas “Há novidades na sua sugestão no MyFinance.” Revalidar sessão e autoria antes de enviar o aviso e ao abrir a sugestão. Registrar a leitura somente após a visualização.
 
 ## Pauta proposta
 
