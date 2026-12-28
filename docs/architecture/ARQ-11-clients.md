@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.87 aprovadas · ARQ-11.88 pendente** · v1.87 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.88 aprovadas · ARQ-11.89 pendente** · v1.88 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1188,16 +1188,29 @@ O usuário está lendo resultados antigos em uma [lista já ampliada](../adr/ADR
 
 ## ARQ-11.88 — Como abrir os detalhes de uma solicitação no desktop?
 
-**Pendente de aprovação.** O autor está consultando uma [lista filtrada](../adr/ADR-319.md) e quer ler o histórico de um chamado ou de uma sugestão. Como facilitar a consulta e o retorno à lista?
+O autor está consultando uma [lista filtrada](../adr/ADR-319.md) e quer ler o histórico de um chamado ou de uma sugestão. Como facilitar a consulta e o retorno à lista?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Tela dedicada | Abrir a solicitação em uma tela própria e restaurar a lista ao voltar. | Oferece mais espaço para o histórico, mas exige alternar entre telas. |
 | B · Painel lateral expansível | Abrir os detalhes ao lado da lista e permitir expandir para a tela inteira. | Facilita consultar vários protocolos, mas exige cuidar do foco e das janelas estreitas. |
 
+### Decisão aprovada · [ADR-323](../adr/ADR-323.md)
+
+**Opção B.** Abrir um painel lateral expansível com navegação entre solicitações, acessível por teclado e leitores de tela. Mostrar protocolo, tipo, situação, histórico e campo de resposta quando permitido. Usar a tela inteira quando faltar espaço. Ao fechar, preservar filtros e posição e devolver o foco ao protocolo de origem se ainda estiver disponível. Revalidar a autoria antes de exibir os detalhes e registrar apenas a [leitura das novidades visualizadas](../adr/ADR-315.md).
+
+## ARQ-11.89 — Como proteger uma resposta de suporte ainda não enviada?
+
+**Pendente de aprovação.** O autor começa a escrever em um chamado e tenta fechar o [painel](../adr/ADR-323.md) ou consultar outro protocolo. Como evitar a perda do texto ou seu envio ao chamado errado?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Confirmar a saída | Oferecer “Continuar editando” ou “Descartar e sair”. | Simplifica o tratamento do texto, mas exige concluir ou descartar a resposta antes de consultar outro chamado. |
+| B · Rascunho temporário por chamado | Manter o texto em memória durante a sessão e restaurá-lo ao voltar ao mesmo protocolo autorizado. Permitir descarte explícito. | Facilita consultar outras solicitações, mas exige isolar os textos e limpá-los ao encerrar a sessão. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar a tela inteira quando faltar espaço. Ao fechar, preservar filtros e posição e devolver o foco ao protocolo de origem se ainda estiver disponível. Revalidar a autoria antes de exibir os detalhes e registrar apenas a [leitura das novidades visualizadas](../adr/ADR-315.md).
+**Opção B.** Associar o rascunho à sessão, ao autor e ao protocolo. Revalidar o acesso antes de restaurar. Descartar o texto após envio confirmado, descarte explícito, revogação de acesso ou fim da sessão. Informar que o rascunho não sobrevive ao encerramento do aplicativo. Nunca enviar automaticamente.
 
 ## Pauta proposta
 
