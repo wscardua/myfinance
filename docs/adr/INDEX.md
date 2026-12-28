@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**374 ADRs consolidados** · v1.366 · 28/12/2026 · [Índice](../INDEX.md)
+**375 ADRs consolidados** · v1.367 · 28/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.139. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.140. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -378,3 +378,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-372 — Dispensa do lembrete de configuração entre sessões e dispositivos](ADR-372.md) · ARQ-11.137
 - [ADR-373 — Resumo do progresso ao retomar a configuração inicial](ADR-373.md) · ARQ-11.138
 - [ADR-374 — Etapas opcionais puladas na configuração inicial](ADR-374.md) · ARQ-11.139
+- [ADR-375 — Acesso às etapas opcionais após concluir a configuração](ADR-375.md) · ARQ-11.140

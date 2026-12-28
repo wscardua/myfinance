@@ -1,6 +1,6 @@
 # FEATURE 01 — DASHBOARD FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.26 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.27 · 28/12/2026 · [Índice](../INDEX.md)
 
 - [Ocultar valores pelo cabeçalho](../adr/ADR-265.md) em indicadores, gráficos, tabelas acessíveis e detalhes. Manter a ocultação ao navegar para outras consultas.
 - [Iniciar com os valores ocultos](../adr/ADR-266.md) antes de exibir ou anunciar o dashboard a cada abertura do desktop.
@@ -8,6 +8,7 @@
 - [Ocultar os valores ao restaurar a janela minimizada](../adr/ADR-280.md) antes de exibir ou anunciar os saldos. Alternar o foco sem minimizar preserva a visibilidade.
 - [Ocultar os valores do dashboard ao trocar de workspace](../adr/ADR-267.md), inclusive ao retornar a um espaço já visitado.
 - [Lembrete opcional de configuração inicial](../adr/ADR-371.md) apenas para o titular do progresso pendente no espaço pessoal. Oferecer “Continuar configuração” e “Dispensar” sem bloquear o painel. Remover automaticamente ao concluir. Excluir [etapas opcionais puladas](../adr/ADR-374.md) das pendências que geram o lembrete.
+- Manter o lembrete desativado ao [acessar etapas opcionais após a conclusão](../adr/ADR-375.md).
 - [Dispensar o lembrete de configuração](../adr/ADR-372.md). Informar onde continuar e respeitar a dispensa nas próximas sessões e nos demais dispositivos.
 - Saldos por conta e instituição.
 - Saldo consolidado multimoedas.

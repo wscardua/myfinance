@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.139 deliberadas · ARQ-11.140 pendente** · v1.139 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.140 deliberadas · ARQ-11.141 pendente** · v1.140 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1881,16 +1881,29 @@ O usuário pulou a configuração de metas. Ao retomar, como essa escolha deve a
 
 ## ARQ-11.140 — Onde retomar etapas opcionais após concluir a configuração?
 
-**Pendente de aprovação.** O usuário concluiu a configuração inicial e agora quer cadastrar metas, uma das [etapas que pulou](../adr/ADR-374.md). Como facilitar o acesso?
+O usuário concluiu a configuração inicial e agora quer cadastrar metas, uma das [etapas que pulou](../adr/ADR-374.md). Como facilitar o acesso?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Pela funcionalidade | Acessar a etapa diretamente na área correspondente, como “Metas”. | Mantém um único caminho, mas exige saber onde encontrar cada opção. |
 | B · Também pelas configurações | Além do acesso direto, listar as etapas puladas em “Configurações → Espaço financeiro”, com atalhos para as respectivas áreas. | Facilita localizar as opções, mas exige atualizar a lista quando o usuário configurar uma delas diretamente. |
 
+### Decisão aprovada · [ADR-375](../adr/ADR-375.md)
+
+**Opção B.** Manter o menu principal e listar as etapas puladas em “Configurações → Espaço financeiro → Configurações opcionais”. Reconhecer configurações feitas pelo menu e oferecer atalhos para as funcionalidades autorizadas, sem reiniciar a configuração inicial nem reativar o lembrete do dashboard. Conferir os cadastros existentes antes de sugerir uma nova inclusão.
+
+## ARQ-11.141 — Como retomar uma etapa opcional com rascunho disponível?
+
+**Pendente de aprovação.** O usuário começou a preencher uma meta e pulou a etapa. Ao [voltar à funcionalidade](../adr/ADR-375.md), como proceder se ainda houver um rascunho privado válido?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Retomar automaticamente | Abrir o formulário com os dados revalidados e permitir começar de novo. | Poupa uma ação, mas pode exibir informações antigas que o usuário não pretende reutilizar. |
+| B · Oferecer a escolha | Mostrar “Retomar rascunho” e “Começar do zero” antes de preencher o formulário. | Evita reutilização inesperada, mas exige uma escolha quando há rascunho. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer atalhos para as funcionalidades autorizadas, sem reiniciar a configuração inicial nem reativar o lembrete do dashboard. Conferir os cadastros existentes antes de sugerir uma nova inclusão.
+**Opção B.** Oferecer a escolha apenas ao titular, após validar o acesso e conferir os cadastros existentes. Abrir um formulário em branco não apaga automaticamente o rascunho anterior. Nenhuma das ações aplica alterações financeiras.
 
 ## Pauta proposta
 

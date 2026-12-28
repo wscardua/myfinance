@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.370 · 28/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.371 · 28/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.140 · Acesso às etapas puladas após a conclusão](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.141 · Rascunhos de etapas opcionais puladas](architecture/ARQ-11-clients.md).
 
-**Última aprovação** — A ARQ-11.139 aprovou a [identificação das etapas opcionais puladas](adr/ADR-374.md) no resumo, com retomada por escolha do usuário.
+**Última aprovação** — A ARQ-11.140 aprovou o [acesso às etapas opcionais pelo menu e pelas configurações do espaço](adr/ADR-375.md) após a conclusão.
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.139 deliberadas · ARQ-11.140 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.140 deliberadas · ARQ-11.141 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -438,3 +438,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 28/12/2026 — ARQ-11.137 aprovada com a opção B. Registrar a dispensa no servidor por usuário e espaço pessoal, separadamente do progresso. Manter a retomada pelas configurações. ARQ-11.138 em análise.
 - 28/12/2026 — ARQ-11.138 aprovada com a opção B. Mostrar o progresso na próxima etapa, permitir revisar escolhas e distinguir rascunhos de mudanças aplicadas. ARQ-11.139 em análise.
 - 28/12/2026 — ARQ-11.139 aprovada com a opção B. Manter etapas puladas visíveis e fora das pendências. Permitir concluir sem aplicar seus rascunhos e retomá-las posteriormente. ARQ-11.140 em análise.
+- 28/12/2026 — ARQ-11.140 aprovada com a opção B. Oferecer atalhos para etapas opcionais puladas, reconhecer cadastros existentes e preservar a conclusão sem reativar lembretes. ARQ-11.141 em análise.
