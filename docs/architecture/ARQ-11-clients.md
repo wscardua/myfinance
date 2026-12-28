@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.103 aprovadas · ARQ-11.104 pendente** · v1.103 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.104 aprovadas · ARQ-11.105 pendente** · v1.104 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1396,16 +1396,29 @@ Um atendente vai sair de férias e precisa [devolver à fila](../adr/ADR-336.md)
 
 ## ARQ-11.104 — Como registrar orientações para quem retomar um atendimento?
 
-**Pendente de aprovação.** Antes de [devolver um chamado à fila](../adr/ADR-338.md), o atendente quer registrar o que já verificou e quais etapas ainda faltam. Onde o próximo responsável poderá consultar essas informações?
+Antes de [devolver um chamado à fila](../adr/ADR-338.md), o atendente quer registrar o que já verificou e quais etapas ainda faltam. Onde o próximo responsável poderá consultar essas informações?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Histórico da conversa | Usar as mensagens trocadas com o autor para retomar o caso. | Simplifica a interface, mas pode levar à repetição de verificações internas. |
 | B · Notas internas por chamado | Permitir à equipe autorizada registrar verificações e próximos passos em uma área separada das respostas ao autor. | Facilita a continuidade, mas exige separar os dois tipos de comunicação e restringir o acesso. |
 
+### Decisão aprovada · [ADR-339](../adr/ADR-339.md)
+
+**Opção B.** Separar visualmente as notas internas das respostas ao usuário e preservá-las no chamado durante a troca de responsável. Identificar autor, data e hora de cada nota. Exigir permissão sobre o chamado em cada consulta e registro. Manter as notas fora das mensagens, pesquisas e notificações do usuário. Preservar o acesso exclusivo do administrador geral às [notas de sugestões](../adr/ADR-310.md) e ao [feedback administrativo](../adr/ADR-234.md).
+
+## ARQ-11.105 — Como corrigir uma nota interna de suporte?
+
+**Pendente de aprovação.** Um atendente percebe que registrou uma informação incorreta em uma [nota interna](../adr/ADR-339.md). Como indicar a correção sem perder o contexto das decisões anteriores?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Edição com histórico | O autor edita a nota e o portal mantém as versões anteriores para consulta autorizada. | Facilita ler o texto atualizado, mas exige comparar versões para entender uma mudança. |
+| B · Correção vinculada | O atendente autorizado registra uma correção vinculada à nota original. O portal destaca a correção e sinaliza a nota corrigida. | Preserva a sequência das decisões, mas pode alongar a leitura quando há várias correções. |
+
 ### Recomendação para validação
 
-**Opção B.** Identificar autor, data e hora de cada nota. Exigir permissão sobre o chamado em cada consulta e registro. Manter as notas fora das mensagens, pesquisas e notificações do usuário. Preservar o acesso exclusivo do administrador geral às [notas de sugestões](../adr/ADR-310.md) e ao [feedback administrativo](../adr/ADR-234.md).
+**Opção B.** Exibir a correção junto à nota original, com autor, data e hora. Permitir que o novo responsável autorizado corrija uma orientação anterior. Manter ambas restritas ao atendimento. Tratar a remoção de conteúdo sensível separadamente das correções comuns.
 
 ## Pauta proposta
 

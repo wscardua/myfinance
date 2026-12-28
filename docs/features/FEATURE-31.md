@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.77 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.78 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
@@ -13,7 +13,7 @@
 - [Reprocessamento seletivo](../adr/ADR-169.md) com prévia das unidades reutilizáveis, pendências e dependências. Vincular a nova execução à revisão e à falha original. Exigir nova autorização antes de ampliar o escopo.
 - [Reprocessamento em lote](../adr/ADR-170.md) restrito à seleção autorizada de tarefas da mesma rotina, causa confirmada e escopo de permissão. Revalidar cada item, registrar seu resultado e submeter novas falhas a outra revisão.
 - [Análise do feedback exclusiva do administrador geral](../adr/ADR-234.md), incluindo painel, indicadores, fila, avaliações e avisos sinalizados. Aplicar no servidor. Usar os resultados para orientar ajustes testados e versionados nas respostas. Preservar as restrições adicionais de acesso aos trechos.
-- Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), separar as filas e permissões. O administrador geral [avalia sugestões e atualiza sua situação](../adr/ADR-310.md). Pode enviar ao autor uma mensagem sobre a decisão. Manter as notas internas separadas e acessíveis apenas ao administrador geral. O suporte autorizado responde no aplicativo com acesso limitado ao chamado. Em [solicitações sobre versões retiradas](../adr/ADR-307.md), exibir somente os dados enviados pelo usuário, sem recompor campos removidos. Revalidar a permissão em cada consulta ou resposta. Não conceder acesso ao feedback ou ao workspace pelo atendimento.
+- Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), separar as filas e permissões. O administrador geral [avalia sugestões e atualiza sua situação](../adr/ADR-310.md). Pode enviar ao autor uma mensagem sobre a decisão. Manter as notas internas de sugestões separadas e acessíveis apenas ao administrador geral. O suporte autorizado responde no aplicativo com acesso limitado ao chamado. Em [solicitações sobre versões retiradas](../adr/ADR-307.md), exibir somente os dados enviados pelo usuário, sem recompor campos removidos. Revalidar a permissão em cada consulta ou resposta. Não conceder acesso ao feedback ou ao workspace pelo atendimento.
 - Usar na fila e nos detalhes as [seis situações dos chamados](../adr/ADR-326.md) exibidas ao autor. Indicar quem deve responder, preservar o histórico por protocolo e distinguir solução apresentada de atendimento encerrado.
 - Distinguir no histórico o [encerramento por confirmação ou por prazo com aviso](../adr/ADR-327.md). Se o autor ainda precisar de ajuda, cancelar o encerramento previsto e devolver o chamado à fila em “Aguardando suporte”.
 - [Contar sete dias corridos](../adr/ADR-328.md) a cada nova resolução e programar o lembrete 48 horas antes do encerramento. Exibir o prazo atualizado e impedir encerramento automático sem aviso ou antes de transcorridas 48 horas do envio efetivo.
@@ -26,6 +26,7 @@
 - [Exibir o tempo desde a abertura e a prioridade](../adr/ADR-335.md) dos chamados que aguardam a primeira resposta. A equipe avalia quando intervir, sem metas ou alertas de vencimento para essa etapa.
 - [Assumir chamados disponíveis e devolver os próprios à fila](../adr/ADR-336.md). Validar a autorização e a disponibilidade no servidor, mantendo um responsável por vez. O administrador geral não atribui nem transfere chamados a terceiros.
 - [Devolver os próprios chamados individualmente ou em lote](../adr/ADR-338.md) após seleção, revisão e confirmação. Validar cada atribuição no servidor e informar sucessos e falhas. Preservar histórico, situação, prioridade e atribuições posteriores, sem escolher substitutos.
+- [Registrar notas internas por chamado](../adr/ADR-339.md) com autor, data e hora em área separada das respostas ao usuário. Revalidar a permissão de atendimento em cada consulta e registro. Preservar as notas na troca de responsável e excluí-las das consultas e notificações do usuário.
 - [Devolver automaticamente à fila autorizada](../adr/ADR-337.md) os chamados em andamento afetados pela revogação confirmada da permissão do responsável. Bloquear o acesso imediatamente e preservar protocolo, histórico, situação e prioridade. Não atribuir substituto nem devolver chamados por desconexão ou saída normal.
 - Somente o administrador geral pode [agrupar sugestões por tema](../adr/ADR-311.md), consultar os originais e os totais por grupo e vincular ou desvincular solicitações manualmente. Preservar a situação e o histórico de cada sugestão.
 - O administrador geral pode [pedir à IA recomendações de temas](../adr/ADR-312.md), revisar as justificativas e confirmar cada vínculo, escolher outro tema ou ignorar a proposta. Filtrar os dados e validar permissões, orçamento e propostas no servidor. Manter a triagem manual disponível.
