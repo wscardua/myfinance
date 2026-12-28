@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.101 aprovadas · ARQ-11.102 pendente** · v1.101 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.102 aprovadas · ARQ-11.103 pendente** · v1.102 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1370,16 +1370,29 @@ A [fila de suporte](../adr/ADR-235.md) tem chamados sem responsável e um atende
 
 ## ARQ-11.102 — Como tratar a perda de acesso do responsável pelo chamado?
 
-**Pendente de aprovação.** Um atendente [assumiu um chamado](../adr/ADR-336.md) e depois perdeu a permissão para atendê-lo. O acesso deve cessar imediatamente. Como manter o atendimento disponível à equipe autorizada?
+Um atendente [assumiu um chamado](../adr/ADR-336.md) e depois perdeu a permissão para atendê-lo. O acesso deve cessar imediatamente. Como manter o atendimento disponível à equipe autorizada?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Retorno automático à fila | Remover a responsabilidade ativa e disponibilizar o chamado em andamento na mesma fila autorizada. | Permite a retomada imediata por outro atendente, mas exige distinguir revogação de uma desconexão temporária. |
 | B · Revisão antes do retorno | Remover a responsabilidade ativa e aguardar validação da fila por um responsável autorizado antes de disponibilizar o chamado. | Oferece uma conferência adicional, mas pode atrasar a retomada. |
 
+### Decisão aprovada · [ADR-337](../adr/ADR-337.md)
+
+**Opção A.** Após revogação confirmada, bloquear imediatamente o acesso do antigo responsável e devolver automaticamente os chamados em andamento afetados à mesma fila autorizada. Preservar o protocolo, a situação, a prioridade e o histórico. Liberar o chamado para outro atendente autorizado assumir voluntariamente, sem escolher um substituto. Uma queda de conexão ou saída da sessão não caracteriza perda de permissão.
+
+## ARQ-11.103 — Como devolver chamados antes de uma ausência planejada?
+
+**Pendente de aprovação.** Um atendente vai sair de férias e precisa [devolver à fila](../adr/ADR-336.md) vários chamados sob sua responsabilidade. Como facilitar essa operação sem transferir chamados diretamente a terceiros?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Devolução individual | Devolver cada chamado separadamente. | Facilita a revisão de cada caso, mas exige repetir a operação em todos os protocolos. |
+| B · Devolução individual ou em lote | Permitir ao atendente selecionar seus chamados, revisar a lista e confirmar a devolução em conjunto. | Reduz a repetição, mas exige validar cada protocolo e informar eventuais falhas. |
+
 ### Recomendação para validação
 
-**Opção A.** Após revogação confirmada, preservar o protocolo, a situação, a prioridade e o histórico. Liberar o chamado para outro atendente autorizado assumir voluntariamente, sem escolher um substituto. Uma queda de conexão ou saída da sessão não caracteriza perda de permissão.
+**Opção B.** Exigir seleção explícita e confirmação pelo próprio atendente. Revalidar no servidor a permissão e a responsabilidade atual por protocolo. Preservar situação, prioridade e histórico. Mostrar quais chamados retornaram à fila e quais exigem revisão. Manter a escolha voluntária de quem assumirá cada atendimento.
 
 ## Pauta proposta
 

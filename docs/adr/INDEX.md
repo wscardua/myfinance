@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**336 ADRs consolidados** · v1.328 · 28/12/2026 · [Índice](../INDEX.md)
+**337 ADRs consolidados** · v1.329 · 28/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -340,3 +340,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-334 — Escalonamento automático de chamados críticos](ADR-334.md) · ARQ-11.99
 - [ADR-335 — Tempo de espera e prioridade sem metas de primeira resposta](ADR-335.md) · ARQ-11.100
 - [ADR-336 — Atendimento assumido voluntariamente na fila de suporte](ADR-336.md) · ARQ-11.101
+- [ADR-337 — Retorno automático à fila após revogação de acesso do atendente](ADR-337.md) · ARQ-11.102
