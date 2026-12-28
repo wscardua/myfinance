@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.6 · 28/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.7 · 28/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -30,7 +30,7 @@ gRPC tradicional sobre HTTP/2, protegido por TLS em produção.
 - Vite.
 - Tailwind CSS e shadcn/ui, inicialmente candidatos e aprovados na [ARQ-11.02](../adr/ADR-237.md) para a biblioteca compartilhada com o portal administrativo.
 - TanStack Query, inicialmente candidato, aprovado na [ARQ-11.121](../adr/ADR-356.md) para consultas do desktop.
-- Zustand como candidato para o estado compartilhado da interface.
+- Zustand, inicialmente candidato, aprovado na [ARQ-11.122](../adr/ADR-357.md) para o estado visual compartilhado do desktop.
 - Recharts como candidato.
 
 O cliente gRPC deverá executar preferencialmente no processo
@@ -54,6 +54,7 @@ Evitar exposição direta de APIs privilegiadas do Electron.
 
 - React Web.
 - [TanStack Query](../adr/ADR-356.md) com instância própria do portal.
+- [Zustand](../adr/ADR-357.md) para o estado visual compartilhado do portal, separado do desktop.
 - gRPC-Web.
 - Camada de compatibilidade ou proxy.
 - Considerar limitações de client streaming e

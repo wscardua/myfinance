@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.121 deliberadas · ARQ-11.122 pendente** · v1.121 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.122 deliberadas · ARQ-11.123 pendente** · v1.122 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -14,7 +14,7 @@ A [ARQ-01](ARQ-01-solution.md) prevê clientes leves conectados ao servidor, com
 | Portal administrativo | V1.0 | React Web e gRPC-Web por camada de compatibilidade ou proxy. Considerar as limitações de streaming do navegador. |
 | Aplicativo móvel | Futuro | Flutter e Dart são candidatos prioritários. [Escolha adiada para o planejamento móvel](../adr/ADR-354.md). |
 
-A [ARQ-11.02](../adr/ADR-237.md) confirmou Tailwind CSS e shadcn/ui. A [ARQ-11.121](../adr/ADR-356.md) confirmou TanStack Query para consultas. Zustand e Recharts continuam como candidatos.
+A [ARQ-11.02](../adr/ADR-237.md) confirmou Tailwind CSS e shadcn/ui. A [ARQ-11.121](../adr/ADR-356.md) confirmou TanStack Query para consultas. A [ARQ-11.122](../adr/ADR-357.md) confirmou Zustand para estado visual compartilhado. Recharts continua como candidato.
 
 Aplicar as [REV-03 a REV-05](REVIEW.md). O servidor revalida permissões por workspace, recurso e ação. O motor financeiro preserva a precisão decimal e os valores liquidados. A interface distingue previsões e simulações de movimentações efetivas. Mudanças financeiras sugeridas pela IA exigem [prévia e confirmação](../adr/ADR-046.md). Preservar as funções determinísticas quando faltar IA externa.
 
@@ -1647,16 +1647,29 @@ Qual abordagem usar para coordenar o [cache temporário e a atualização de con
 
 ## ARQ-11.122 — Como gerenciar o estado da interface compartilhado entre componentes?
 
-**Pendente de aprovação.** Como manter, por exemplo, o cabeçalho e a barra lateral em sintonia quando o usuário recolhe o menu? A [camada de consultas](../adr/ADR-356.md) já está definida.
+Como manter, por exemplo, o cabeçalho e a barra lateral em sintonia quando o usuário recolhe o menu? A [camada de consultas](../adr/ADR-356.md) já está definida.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Recursos do React | Usar estado local e contexto do React quando vários componentes precisarem do mesmo estado. | Evita uma dependência adicional, mas exige organizar os contextos conforme a interface cresce. |
 | B · React e Zustand | Preservar o estado local para controles isolados e usar Zustand apenas para o estado de interface compartilhado entre componentes distantes. | Centraliza as mudanças compartilhadas, mas acrescenta uma dependência e exige delimitar o que pode ser compartilhado. |
 
+### Decisão aprovada · [ADR-357](../adr/ADR-357.md)
+
+**Opção B.** Usar React para controles locais e manter o estado de cada aplicativo separado. Usar Zustand para estados visuais compartilhados, como a expansão do menu. Manter os rascunhos no formulário e os resultados do servidor no TanStack Query. Excluir dados financeiros do Zustand. Respeitar as regras já aprovadas de preferência por conta, dispositivo e workspace.
+
+## ARQ-11.123 — Qual abordagem adotar para os gráficos na V1.0?
+
+**Pendente de aprovação.** Como apresentar o [fluxo de caixa realizado e projetado](../adr/ADR-241.md) e manter padrões visuais consistentes entre gráficos?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Gráficos próprios | Construir os gráficos em SVG com componentes React próprios. | Oferece controle direto sobre o desenho, mas exige manter e testar escalas, eixos e interações. |
+| B · Recharts | Adotar Recharts como base de componentes de apresentação reutilizáveis. | Permite concentrar o trabalho nas convenções financeiras, mas acrescenta uma dependência e exige validar a acessibilidade e o desempenho. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter o estado de cada aplicativo separado. Usar Zustand para estados visuais compartilhados, como a expansão do menu. Manter os rascunhos no formulário e os resultados do servidor no TanStack Query. Respeitar as regras já aprovadas de preferência por conta, dispositivo e workspace.
+**Opção B.** Começar pelo gráfico de fluxo de caixa. Distinguir o realizado do projetado pelo traçado e pela legenda, fornecer tabela acessível e respeitar a [ocultação de valores](../adr/ADR-265.md). Preservar os valores decimais originais nos detalhes e na tabela. Manter cálculos e projeções no servidor.
 
 ## Pauta proposta
 

@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.143 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.144 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -83,6 +83,7 @@
 - [Se perder acesso ao workspace ativo](../adr/ADR-257.md), exibir tela neutra e exigir escolha explícita de um espaço autorizado, mesmo se restar apenas um. Revalidar o destino. Oferecer suporte se a lista estiver vazia e distinguir falhas de rede.
 - [Se perder acesso apenas ao recurso aberto](../adr/ADR-258.md), manter o workspace e voltar à lista autorizada sem selecionar outro recurso. Atualizar filtros e totais. Se a seção ficar indisponível, abrir a visão inicial permitida.
 - [Separar o estado da interface das consultas do desktop](../adr/ADR-355.md). Usar uma instância própria do [TanStack Query](../adr/ADR-356.md) para as consultas. Preservar campos em edição durante atualizações autorizadas e descartar respostas de outra sessão, workspace ou consulta.
+- [Usar React para estado local e Zustand para estado visual compartilhado](../adr/ADR-357.md) entre componentes do mesmo aplicativo. Manter rascunhos, dados financeiros e resultados de consultas fora do Zustand.
 - [Atualizar a tela de consulta ativa ao reconectar](../adr/ADR-259.md). Revalidar sessão, workspace e permissões, preservar filtros autorizados e descartar respostas antigas. Limitar as tentativas e oferecer “Tentar novamente” se a falha persistir. Excluir formulários em edição e salvamentos pendentes.
 - [Se a conexão cair antes do envio](../adr/ADR-260.md), ocultar e bloquear o formulário, preservando os campos apenas na memória da sessão. Revalidar a mesma sessão, o espaço de origem, as permissões e os campos antes da revisão. Exigir “Salvar”. Descartar ao fechar o aplicativo, encerrar ou expirar a sessão ou perder a autorização.
 - [Se a versão mudou durante a queda](../adr/ADR-261.md), comparar as divergências autorizadas. Permitir aceitar a versão atual sem gravar ou reaplicar alterações escolhidas e salvar explicitamente. Renovar a comparação se a versão mudar outra vez.
