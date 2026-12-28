@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.123 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.124 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -25,7 +25,7 @@
   - **Sugerir melhoria** permite enviar título e descrição ao administrador geral e acompanhar a [avaliação em “Minhas solicitações”](../adr/ADR-310.md). Mostrar ao autor as mensagens destinadas a ele e a situação atual entre Recebida, Em análise, Planejada, Em desenvolvimento, Implementada e Não priorizada. Mesmo em [envios em lote](../adr/ADR-314.md), cada mensagem aparece no histórico privado da própria solicitação, sem lista de destinatários. O planejamento não garante prazo. O [agrupamento interno por tema](../adr/ADR-311.md) preserva o acompanhamento individual sem expor grupos, totais ou outros autores.
   - **Solicitar suporte** permite abrir um chamado e trocar mensagens com a equipe autorizada. A partir do aviso de versão retirada, abrir um [rascunho local](../adr/ADR-307.md) com versão, sistema e arquitetura editáveis e removíveis. Enviar somente após confirmação explícita.
   - **Minhas solicitações** reúne protocolo, histórico e andamento apenas dos próprios envios. Separar os indicadores de [respostas do suporte não lidas](../adr/ADR-308.md) e [novidades nas sugestões](../adr/ADR-315.md). Somar os protocolos destacados na Central, contando cada um apenas uma vez. Registrar a leitura ao visualizar a novidade. Manter as mensagens privadas e excluir notas internas e mudanças de grupo dos avisos. Validar a autoria no servidor a cada consulta, resposta ou registro de leitura.
-  - [Pesquisar por protocolo, título ou assunto](../adr/ADR-319.md) e combinar filtros por tipo, situação, período e novidades não lidas. Ordenar pela atualização mais recente e oferecer limpeza dos filtros. Restringir resultados e totais ao autor sem alterar a leitura.
+  - [Pesquisar por protocolo, título ou assunto](../adr/ADR-319.md) e combinar filtros por tipo, situação, período e novidades não lidas. Filtrar o período pela [última atualização visível ao autor ou pela data de abertura](../adr/ADR-320.md). Usar a última atualização visível como padrão do filtro e sempre para a ordenação decrescente. Ignorar notas internas e mudanças de grupo. Permitir limpar os filtros. Restringir resultados e totais ao autor sem alterar a leitura.
 - Criação de workspaces.
 - Na [navegação do desktop](../adr/ADR-245.md), manter o workspace ativo visível no cabeçalho e exibir na barra lateral esquerda recolhível os destinos permitidos [agrupados por tarefa](../adr/ADR-246.md). Revalidar a autorização no servidor.
 - [Ocultar ou mostrar valores](../adr/ADR-265.md) pelo cabeçalho do desktop, com acesso por teclado. Manter a ocultação nas consultas estruturadas durante a navegação, inclusive para leitores de tela.

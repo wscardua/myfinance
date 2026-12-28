@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.84 aprovadas · ARQ-11.85 pendente** · v1.84 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.85 aprovadas · ARQ-11.86 pendente** · v1.85 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1149,16 +1149,29 @@ O autor quer reencontrar uma solicitação antiga na [Central de Ajuda e Sugest�
 
 ## ARQ-11.85 — Qual data usar no filtro de período de “Minhas solicitações”?
 
-**Pendente de aprovação.** Um chamado foi aberto em novembro e recebeu uma resposta em dezembro. Ao [filtrar por dezembro](../adr/ADR-319.md), como distinguir pedidos abertos no mês de pedidos atualizados no mês?
+Um chamado foi aberto em novembro e recebeu uma resposta em dezembro. Ao [filtrar por dezembro](../adr/ADR-319.md), como distinguir pedidos abertos no mês de pedidos atualizados no mês?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Data de abertura | Aplicar o período sempre à criação da solicitação. | Simplifica o formulário, mas exclui chamados antigos que receberam respostas recentes. |
 | B · Data selecionável | Oferecer “Data de abertura” e “Última atualização”, com a segunda opção selecionada por padrão. | Permite as duas consultas e exige indicar claramente a data usada. |
 
+### Decisão aprovada · [ADR-320](../adr/ADR-320.md)
+
+**Opção B.** Permitir escolher “Data de abertura” ou “Última atualização”. Usar por padrão a última atualização visível ao autor, em sintonia com a ordenação da lista. Desconsiderar notas internas e mudanças de agrupamento. Manter a ordenação aprovada independentemente da data escolhida para filtrar.
+
+## ARQ-11.86 — Como navegar por uma lista longa em “Minhas solicitações”?
+
+**Pendente de aprovação.** Mesmo após aplicar os [filtros](../adr/ADR-319.md), o autor pode encontrar muitos protocolos. Como permitir que ele consulte resultados mais antigos?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Anterior e próxima | Substituir os resultados da página atual ao avançar ou voltar. | Limita a quantidade de itens na tela, mas exige voltar de página para comparar solicitações. |
+| B · Carregar mais | Acrescentar o próximo conjunto à lista quando o usuário acionar o botão. | Facilita comparar resultados, mas exige preservar a posição e o foco ao ampliar a lista. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar por padrão a última atualização visível ao autor, em sintonia com a ordenação da lista. Desconsiderar notas internas e mudanças de agrupamento. Manter a ordenação aprovada independentemente da data escolhida para filtrar.
+**Opção B.** Usar a [paginação por cursor](ARQ-03-grpc.md) com um botão “Carregar mais” acessível pelo teclado. Preservar filtros, ordenação e posição. Anunciar quantos itens foram adicionados, indicar o fim da lista e permitir tentar novamente após falha sem duplicar protocolos. Revalidar a autoria em cada consulta.
 
 ## Pauta proposta
 
