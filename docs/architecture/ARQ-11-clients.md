@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.82 aprovadas · ARQ-11.83 pendente** · v1.82 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.83 aprovadas · ARQ-11.84 pendente** · v1.83 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1123,16 +1123,29 @@ Uma [sugestão](../adr/ADR-316.md) muda de situação e recebe uma mensagem logo
 
 ## ARQ-11.83 — Como evitar interrupções de suporte e sugestões em horários escolhidos pelo usuário?
 
-**Pendente de aprovação.** Uma pessoa quer receber [avisos de suporte](../adr/ADR-309.md) e [novidades em sugestões](../adr/ADR-316.md) durante o dia, mantendo os alertas financeiros com suas preferências atuais.
+Uma pessoa quer receber [avisos de suporte](../adr/ADR-309.md) e [novidades em sugestões](../adr/ADR-316.md) durante o dia, mantendo os alertas financeiros com suas preferências atuais.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Controles do sistema operacional | Manter os controles por categoria já aprovados e deixar os horários a cargo do sistema. | Simplifica as configurações do aplicativo, mas o controle do sistema pode atingir outros avisos. |
 | B · Horário de silêncio opcional | Permitir definir por usuário e dispositivo um período diário sem avisos nativos de suporte e sugestões. | Permite preservar os alertas financeiros e exige tratar períodos que atravessam a meia-noite. |
 
+### Decisão aprovada · [ADR-318](../adr/ADR-318.md)
+
+**Opção A.** Deixar os horários de silêncio a cargo do sistema operacional. Manter as preferências por categoria e os indicadores internos. O silêncio do sistema pode abranger também os [alertas financeiros](../adr/ADR-277.md).
+
+## ARQ-11.84 — Como localizar um chamado ou uma sugestão em “Minhas solicitações”?
+
+**Pendente de aprovação.** O autor quer reencontrar uma solicitação antiga na [Central de Ajuda e Sugestões](../adr/ADR-235.md). Como facilitar a consulta quando ele já tem muitos protocolos?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Lista por atualização | Exibir os envios mais recentemente atualizados primeiro e permitir localizar pelo protocolo. | Simplifica a consulta, mas exige percorrer a lista quando o autor não lembra o protocolo. |
+| B · Busca e filtros | Manter a ordenação e a busca por protocolo, acrescentar busca por título ou assunto e filtros por tipo, situação, período e novidades não lidas. | Facilita localizar pedidos antigos, mas exige combinar filtros e tratar resultados vazios. |
+
 ### Recomendação para validação
 
-**Opção B.** Deixar o horário desativado por padrão. Usar a hora local do dispositivo, manter os indicadores internos atualizados e evitar reenviar os avisos silenciados ao fim do período. Preservar as permissões do sistema e as regras dos [alertas financeiros](../adr/ADR-277.md).
+**Opção B.** Consultar apenas solicitações do autor autenticado e validar no servidor a autoria dos resultados e dos totais. Permitir limpar filtros e manter a [leitura das novidades](../adr/ADR-315.md) independente da busca. Preservar o conteúdo das mensagens dentro da solicitação.
 
 ## Pauta proposta
 
