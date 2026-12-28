@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.81 aprovadas · ARQ-11.82 pendente** · v1.81 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.82 aprovadas · ARQ-11.83 pendente** · v1.82 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1110,16 +1110,29 @@ Além dos [indicadores na Central](../adr/ADR-315.md), devemos oferecer avisos p
 
 ## ARQ-11.82 — Como tratar avisos consecutivos da mesma solicitação?
 
-**Pendente de aprovação.** Uma [sugestão](../adr/ADR-316.md) muda de situação e recebe uma mensagem logo depois. Um [chamado de suporte](../adr/ADR-309.md) também pode receber várias respostas em sequência. Quantas notificações nativas exibir?
+Uma [sugestão](../adr/ADR-316.md) muda de situação e recebe uma mensagem logo depois. Um [chamado de suporte](../adr/ADR-309.md) também pode receber várias respostas em sequência. Quantas notificações nativas exibir?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Uma por novidade | Emitir um aviso para cada evento distinto. | Sinaliza cada mudança, mas pode interromper o usuário várias vezes em poucos segundos. |
 | B · Agrupar por protocolo | Exibir o primeiro aviso e reunir as novidades seguintes do mesmo protocolo por um intervalo curto. | Reduz interrupções, mas o usuário precisa abrir a solicitação para conferir todas as novidades. |
 
+### Decisão aprovada · [ADR-317](../adr/ADR-317.md)
+
+**Opção B.** Exibir o primeiro aviso nativo autorizado e agrupar, por um intervalo curto, as novidades seguintes da mesma conta, categoria e protocolo. Preservar as preferências do dispositivo, o histórico completo e a [leitura individual das novidades](../adr/ADR-315.md). Manter protocolos diferentes separados e os alertas financeiros fora desse agrupamento. Definir o intervalo na especificação.
+
+## ARQ-11.83 — Como evitar interrupções de suporte e sugestões em horários escolhidos pelo usuário?
+
+**Pendente de aprovação.** Uma pessoa quer receber [avisos de suporte](../adr/ADR-309.md) e [novidades em sugestões](../adr/ADR-316.md) durante o dia, mantendo os alertas financeiros com suas preferências atuais.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Controles do sistema operacional | Manter os controles por categoria já aprovados e deixar os horários a cargo do sistema. | Simplifica as configurações do aplicativo, mas o controle do sistema pode atingir outros avisos. |
+| B · Horário de silêncio opcional | Permitir definir por usuário e dispositivo um período diário sem avisos nativos de suporte e sugestões. | Permite preservar os alertas financeiros e exige tratar períodos que atravessam a meia-noite. |
+
 ### Recomendação para validação
 
-**Opção B.** Agrupar apenas os avisos nativos da mesma conta, categoria e protocolo. Preservar as preferências do dispositivo, o histórico completo e a [leitura individual das novidades](../adr/ADR-315.md). Manter protocolos diferentes separados e os alertas financeiros fora desse agrupamento. Definir o intervalo na especificação.
+**Opção B.** Deixar o horário desativado por padrão. Usar a hora local do dispositivo, manter os indicadores internos atualizados e evitar reenviar os avisos silenciados ao fim do período. Preservar as permissões do sistema e as regras dos [alertas financeiros](../adr/ADR-277.md).
 
 ## Pauta proposta
 

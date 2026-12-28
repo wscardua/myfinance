@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.120 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.121 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -34,6 +34,7 @@
 - [Ativar notificações financeiras nativas](../adr/ADR-277.md) por usuário e dispositivo, desativadas por padrão. Ao abrir o aplicativo pelo aviso genérico, revalidar a sessão e as permissões antes de consultar o alerta.
 - [Ativar notificações nativas de respostas do suporte](../adr/ADR-309.md) separadamente por usuário e dispositivo, desativadas por padrão. Respeitar a permissão do sistema. Com o aplicativo em execução, exibir aviso genérico e revalidar sessão e autoria no servidor antes do envio e da abertura direta do chamado.
 - [Ativar notificações nativas sobre sugestões](../adr/ADR-316.md) por usuário e dispositivo, desativadas por padrão e independentes dos demais canais. Com permissão do sistema e aplicativo em execução, avisar sobre mudanças de situação e mensagens sem revelar o conteúdo. Revalidar sessão e autoria antes de enviar e abrir a sugestão. Registrar a leitura somente após a visualização.
+- [Agrupar avisos nativos consecutivos](../adr/ADR-317.md) de suporte e sugestões por conta, categoria e protocolo em cada dispositivo. Exibir o primeiro aviso e preservar o histórico e a leitura individual. Excluir os alertas financeiros desse agrupamento.
 - [Continuar executando em segundo plano ao fechar a janela](../adr/ADR-278.md) somente por escolha local, independente das notificações. Encerrar por padrão e sempre que faltar controle acessível para abrir e encerrar o aplicativo.
 - [Verificar atualizações do desktop](../adr/ADR-294.md) ao iniciar, periodicamente e por ação manual nas configurações. Informar a versão disponível e suas notas ou uma falha de consulta sem interromper o trabalho.
 - [Baixar atualizações em segundo plano](../adr/ADR-295.md) por ação manual ou automação por dispositivo, desativada por padrão. Exibir progresso e tamanho quando conhecido, permitir cancelar e preservar o trabalho. Concluir o download não autoriza instalação ou reinício.
