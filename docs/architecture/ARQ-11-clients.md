@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.123 deliberadas · ARQ-11.124 pendente** · v1.123 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.124 deliberadas · ARQ-11.125 pendente** · v1.124 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1673,16 +1673,29 @@ Como apresentar o [fluxo de caixa realizado e projetado](../adr/ADR-241.md) e ma
 
 ## ARQ-11.124 — Como exibir séries extensas no gráfico de fluxo de caixa?
 
-**Pendente de aprovação.** Quando há mais pontos do que espaço no [gráfico](../adr/ADR-358.md), como preservar a leitura de um déficit breve em um período longo?
+Quando há mais pontos do que espaço no [gráfico](../adr/ADR-358.md), como preservar a leitura de um déficit breve em um período longo?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Série completa | Desenhar todos os pontos e espaçar apenas os rótulos do eixo. | Simplifica a correspondência com a tabela, mas pode sobrepor pontos e tornar a interação lenta. |
 | B · Visão resumida com detalhe | Ajustar a quantidade de pontos desenhados à largura disponível e permitir ampliar um trecho para consultar os pontos originais. | Facilita a leitura de períodos extensos, mas exige preservar os eventos relevantes e validar o desempenho. |
 
+### Decisão aprovada · [ADR-359](../adr/ADR-359.md)
+
+**Opção B.** Ajustar a quantidade de pontos desenhados à largura disponível e permitir ampliar um trecho para consultar os pontos originais. Limitar a redução ao desenho. Preservar extremos, entradas e saídas de déficit e a transição entre realizado e projetado. Manter a série completa na tabela acessível e os [indicadores de déficit](../adr/ADR-243.md) calculados por Planning sobre o período original. Identificar a visão resumida e permitir selecionar o intervalo pelo teclado.
+
+## ARQ-11.125 — Como selecionar um intervalo para ampliar o gráfico de fluxo de caixa?
+
+**Pendente de aprovação.** Na [visão resumida](../adr/ADR-359.md), como consultar um trecho sem alterar os filtros do dashboard?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Campos de data | Informar início e fim pelo teclado ou calendário e aplicar a ampliação. | Simplifica os controles, mas exige identificar as datas antes de ampliar um trecho. |
+| B · Campos e seleção no gráfico | Manter os campos e permitir também arrastar sobre o gráfico para marcar o intervalo. | Facilita investigar uma oscilação visível, mas exige sincronizar a seleção com as datas informadas. |
+
 ### Recomendação para validação
 
-**Opção B.** Limitar a redução ao desenho. Preservar extremos, entradas e saídas de déficit e a transição entre realizado e projetado. Manter a série completa na tabela acessível e os [indicadores de déficit](../adr/ADR-243.md) calculados por Planning sobre o período original. Identificar a visão resumida e permitir selecionar o intervalo pelo teclado.
+**Opção B.** Mostrar as datas selecionadas nos campos e permitir ajustá-las pelo teclado. Oferecer “Ver período completo” para desfazer a ampliação. Preservar filtros, cenários e indicadores do período original.
 
 ## Pauta proposta
 

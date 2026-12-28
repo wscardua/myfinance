@@ -1,10 +1,11 @@
 # FEATURE 13 — FLUXO DE CAIXA E PROJEÇÕES
 
-**V1.0 · escopo preliminar** · v1.6 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.7 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Fluxo realizado.
 - Fluxo previsto.
 - [Apresentação integrada no dashboard](../adr/ADR-241.md) com séries distintas na mesma moeda e escala. Exibir data, valor, moeda e natureza do saldo em cada ponto e na tabela acessível. Manter as previsões separadas dos fatos realizados. Usar [Recharts](../adr/ADR-358.md) para apresentação e manter os cálculos no servidor.
+- [Adaptar o desenho de séries extensas à largura disponível](../adr/ADR-359.md). Manter a série completa na tabela acessível e nos cálculos. A ampliação visual preserva o período usado por Planning para os indicadores de déficit.
 - Diferentes horizontes temporais.
 - Recorrências.
 - Compromissos futuros.
