@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.351 · 28/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.352 · 28/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.121 · Biblioteca de consultas no desktop e no portal](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.122 · Estado compartilhado da interface](architecture/ARQ-11-clients.md).
 
-**Última aprovação** — A ARQ-11.120 aprovou a [separação entre estado da interface e dados do servidor](adr/ADR-355.md) no desktop e no portal.
+**Última aprovação** — A ARQ-11.121 aprovou o [TanStack Query para consultas no desktop e no portal administrativo](adr/ADR-356.md), com instâncias independentes.
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.120 deliberadas · ARQ-11.121 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.121 deliberadas · ARQ-11.122 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -419,3 +419,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 28/12/2026 — ARQ-11.118 aprovada com a opção B. Restaurar o zoom após autenticação e preservar o nível entre workspaces. “Restaurar zoom” limpa apenas o ajuste da conta ativa no dispositivo atual. ARQ-11.119 em análise.
 - 28/12/2026 — ARQ-11.119 aprovada com a opção A. A escolha prevista pela ARQ-03 para a ARQ-11 passa ao planejamento da versão móvel. ARQ-11.120 em análise.
 - 28/12/2026 — ARQ-11.120 aprovada com a opção B. Separar os campos em edição das consultas de cada cliente, descartar respostas antigas e invalidar dados após perda de acesso. ARQ-11.121 em análise.
+- 28/12/2026 — ARQ-11.121 aprovada com a opção B. Adotar TanStack Query para consultas nos dois clientes, preservar os transportes e impedir que atualizações repitam gravações. ARQ-11.122 em análise.

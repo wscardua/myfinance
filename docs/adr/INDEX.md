@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**355 ADRs consolidados** · v1.347 · 28/12/2026 · [Índice](../INDEX.md)
+**356 ADRs consolidados** · v1.348 · 28/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.120. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.121. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -359,3 +359,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-353 — Preferência local de zoom por usuário e dispositivo](ADR-353.md) · ARQ-11.118
 - [ADR-354 — Escolha da tecnologia no planejamento da versão móvel](ADR-354.md) · ARQ-11.119
 - [ADR-355 — Separação entre estado da interface e dados do servidor](ADR-355.md) · ARQ-11.120
+- [ADR-356 — TanStack Query no desktop e no portal administrativo](ADR-356.md) · ARQ-11.121

@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.120 deliberadas · ARQ-11.121 pendente** · v1.120 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.121 deliberadas · ARQ-11.122 pendente** · v1.121 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -14,7 +14,7 @@ A [ARQ-01](ARQ-01-solution.md) prevê clientes leves conectados ao servidor, com
 | Portal administrativo | V1.0 | React Web e gRPC-Web por camada de compatibilidade ou proxy. Considerar as limitações de streaming do navegador. |
 | Aplicativo móvel | Futuro | Flutter e Dart são candidatos prioritários. [Escolha adiada para o planejamento móvel](../adr/ADR-354.md). |
 
-A [ARQ-11.02](../adr/ADR-237.md) confirmou Tailwind CSS e shadcn/ui. Zustand, TanStack Query e Recharts continuam como candidatos.
+A [ARQ-11.02](../adr/ADR-237.md) confirmou Tailwind CSS e shadcn/ui. A [ARQ-11.121](../adr/ADR-356.md) confirmou TanStack Query para consultas. Zustand e Recharts continuam como candidatos.
 
 Aplicar as [REV-03 a REV-05](REVIEW.md). O servidor revalida permissões por workspace, recurso e ação. O motor financeiro preserva a precisão decimal e os valores liquidados. A interface distingue previsões e simulações de movimentações efetivas. Mudanças financeiras sugeridas pela IA exigem [prévia e confirmação](../adr/ADR-046.md). Preservar as funções determinísticas quando faltar IA externa.
 
@@ -1630,20 +1630,33 @@ Durante uma [atualização de consulta](../adr/ADR-259.md), como manter os filtr
 
 ### Decisão aprovada · [ADR-355](../adr/ADR-355.md)
 
-**Opção B.** Centralizar as consultas de cada cliente em uma camada própria com cache temporário de apresentação. Manter filtros, seleção e edições em andamento sob controle da interface. Identificar consultas por sessão, workspace quando aplicável, recurso e parâmetros. Descartar respostas de contextos anteriores e invalidar dados ao perder acesso. Preservar as regras dos [formulários em edição](../adr/ADR-260.md) e a autorização no servidor. A escolha de bibliotecas permanece aberta.
+**Opção B.** Centralizar as consultas de cada cliente em uma camada própria com cache temporário de apresentação. Manter filtros, seleção e edições em andamento sob controle da interface. Identificar consultas por sessão, workspace quando aplicável, recurso e parâmetros. Descartar respostas de contextos anteriores e invalidar dados ao perder acesso. Preservar as regras dos [formulários em edição](../adr/ADR-260.md) e a autorização no servidor. A [ARQ-11.121](../adr/ADR-356.md) define a biblioteca de consultas.
 
 ## ARQ-11.121 — Como implementar a camada de consultas no desktop e no portal?
 
-**Pendente de aprovação.** Qual abordagem usar para coordenar o [cache temporário e a atualização de consultas](../adr/ADR-355.md) em cada cliente?
+Qual abordagem usar para coordenar o [cache temporário e a atualização de consultas](../adr/ADR-355.md) em cada cliente?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Implementação própria | Desenvolver a coordenação das consultas, do cache e da invalidação em código próprio. | Evita uma dependência adicional, mas amplia o código de infraestrutura a manter e testar. |
 | B · TanStack Query | Adotar a biblioteca nos dois clientes, com instâncias independentes e operações específicas de cada aplicativo. | Reduz a necessidade de desenvolver mecanismos comuns, mas exige configurar e validar as regras de atualização e descarte. |
 
+### Decisão aprovada · [ADR-356](../adr/ADR-356.md)
+
+**Opção B.** Usar TanStack Query para consultas com instâncias independentes no desktop e no portal, mantendo a [comunicação de cada cliente](ARQ-03-grpc.md) e a autorização no servidor. Configurar as atualizações e tentativas de acordo com cada fluxo, inclusive o [painel administrativo](../adr/ADR-348.md). Impedir que uma atualização de leitura repita gravações. A escolha para o estado da interface permanece separada.
+
+## ARQ-11.122 — Como gerenciar o estado da interface compartilhado entre componentes?
+
+**Pendente de aprovação.** Como manter, por exemplo, o cabeçalho e a barra lateral em sintonia quando o usuário recolhe o menu? A [camada de consultas](../adr/ADR-356.md) já está definida.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Recursos do React | Usar estado local e contexto do React quando vários componentes precisarem do mesmo estado. | Evita uma dependência adicional, mas exige organizar os contextos conforme a interface cresce. |
+| B · React e Zustand | Preservar o estado local para controles isolados e usar Zustand apenas para o estado de interface compartilhado entre componentes distantes. | Centraliza as mudanças compartilhadas, mas acrescenta uma dependência e exige delimitar o que pode ser compartilhado. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar TanStack Query para consultas, mantendo a [comunicação de cada cliente](ARQ-03-grpc.md) e a autorização no servidor. Configurar as atualizações e tentativas de acordo com cada fluxo, inclusive o [painel administrativo](../adr/ADR-348.md). Impedir que uma atualização de leitura repita gravações. A escolha para o estado da interface permanece separada.
+**Opção B.** Manter o estado de cada aplicativo separado. Usar Zustand para estados visuais compartilhados, como a expansão do menu. Manter os rascunhos no formulário e os resultados do servidor no TanStack Query. Respeitar as regras já aprovadas de preferência por conta, dispositivo e workspace.
 
 ## Pauta proposta
 
