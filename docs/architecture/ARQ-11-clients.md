@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.141 deliberadas · ARQ-11.142 pendente** · v1.141 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.142 deliberadas · ARQ-11.143 pendente** · v1.142 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1907,16 +1907,29 @@ O usuário começou a preencher uma meta e pulou a etapa. Ao [voltar à funciona
 
 ## ARQ-11.142 — O que fazer ao salvar outro rascunho da mesma etapa?
 
-**Pendente de aprovação.** Após escolher “Começar do zero”, o usuário preenche outros dados e decide salvar o novo rascunho. O anterior continua disponível até esse momento.
+Após escolher “Começar do zero”, o usuário preenche outros dados e decide salvar o novo rascunho. O anterior continua disponível até esse momento.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Manter ambos | Salvar os dois rascunhos e permitir selecionar um na retomada. | Preserva alternativas, mas exige identificar e gerenciar cada rascunho. |
 | B · Confirmar a substituição | Manter um rascunho por usuário, workspace e etapa. Pedir confirmação antes de substituir o anterior. | Simplifica a retomada, mas a versão substituída deixa de estar disponível. |
 
+### Decisão aprovada · [ADR-377](../adr/ADR-377.md)
+
+**Opção B.** Manter um único rascunho por usuário, workspace e etapa opcional. Pedir confirmação antes de substituí-lo. Cancelar preserva o anterior. Ao confirmar, revalidar no servidor o acesso e a versão do rascunho. Se outro dispositivo o alterou, bloquear a substituição e pedir nova escolha após a atualização. Salvar um rascunho não confirma mudanças financeiras.
+
+## ARQ-11.143 — Permitir descartar um rascunho sem salvar outro?
+
+**Pendente de aprovação.** O usuário desistiu de configurar uma meta e quer deixar de receber a oferta de retomada daquele rascunho.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Apenas substituir | Manter as ações de retomar e começar do zero, sem descarte manual independente. | Simplifica a interface, mas a oferta pode reaparecer enquanto o rascunho for válido. |
+| B · Permitir descarte manual | Oferecer “Descartar rascunho” como ação secundária e exigir confirmação. | Permite retirar um rascunho obsoleto, com risco de perda se o usuário confirmar por engano. |
+
 ### Recomendação para validação
 
-**Opção B.** Cancelar preserva o anterior. Ao confirmar, revalidar no servidor o acesso e a versão do rascunho. Se outro dispositivo o alterou, bloquear a substituição e pedir nova escolha após a atualização. Salvar um rascunho não confirma mudanças financeiras.
+**Opção B.** Explicar que o rascunho deixará de estar disponível para retomada. Revalidar titularidade, acesso e versão no servidor antes do descarte. Preservar a etapa opcional, os cadastros efetivos e os demais rascunhos.
 
 ## Pauta proposta
 
