@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.138 deliberadas · ARQ-11.139 pendente** · v1.138 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.139 deliberadas · ARQ-11.140 pendente** · v1.139 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1868,16 +1868,29 @@ Ao escolher [“Continuar configuração”](../adr/ADR-371.md) após alguns dia
 
 ## ARQ-11.139 — Como apresentar etapas opcionais puladas na configuração inicial?
 
-**Pendente de aprovação.** O usuário pulou a configuração de metas. Ao retomar, como essa escolha deve aparecer no [resumo do progresso](../adr/ADR-373.md)?
+O usuário pulou a configuração de metas. Ao retomar, como essa escolha deve aparecer no [resumo do progresso](../adr/ADR-373.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Ocultar do resumo | Manter a etapa acessível por “Revisar escolhas”, fora do resumo principal. | Encurta a lista, mas pode dificultar a redescoberta da etapa. |
 | B · Identificar como opcional | Mostrar a etapa como “Pulada · opcional”, com uma ação para retomá-la. | Facilita voltar à etapa, mas ocupa uma linha adicional no resumo. |
 
+### Decisão aprovada · [ADR-374](../adr/ADR-374.md)
+
+**Opção B.** Manter as etapas puladas no resumo com o rótulo “Pulada · opcional” e a ação “Retomar”. Excluí-las da contagem de pendências. Permitir concluir a configuração sem preenchê-las e retomá-las por escolha do usuário. Pular uma etapa não autoriza aplicar dados em rascunho.
+
+## ARQ-11.140 — Onde retomar etapas opcionais após concluir a configuração?
+
+**Pendente de aprovação.** O usuário concluiu a configuração inicial e agora quer cadastrar metas, uma das [etapas que pulou](../adr/ADR-374.md). Como facilitar o acesso?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Pela funcionalidade | Acessar a etapa diretamente na área correspondente, como “Metas”. | Mantém um único caminho, mas exige saber onde encontrar cada opção. |
+| B · Também pelas configurações | Além do acesso direto, listar as etapas puladas em “Configurações → Espaço financeiro”, com atalhos para as respectivas áreas. | Facilita localizar as opções, mas exige atualizar a lista quando o usuário configurar uma delas diretamente. |
+
 ### Recomendação para validação
 
-**Opção B.** Separar etapas opcionais puladas das pendências. Permitir concluir a configuração sem preenchê-las e retomá-las por escolha do usuário. Pular uma etapa não autoriza aplicar dados em rascunho.
+**Opção B.** Oferecer atalhos para as funcionalidades autorizadas, sem reiniciar a configuração inicial nem reativar o lembrete do dashboard. Conferir os cadastros existentes antes de sugerir uma nova inclusão.
 
 ## Pauta proposta
 
