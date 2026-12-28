@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.99 aprovadas · ARQ-11.100 pendente** · v1.99 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.100 aprovadas · ARQ-11.101 pendente** · v1.100 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1344,16 +1344,29 @@ A equipe autorizada confirmou a [prioridade Crítica](../adr/ADR-333.md). Como g
 
 ## ARQ-11.100 — Como acompanhar o tempo até a primeira resposta do suporte?
 
-**Pendente de aprovação.** A fila já distingue [quatro prioridades](../adr/ADR-333.md). Como ajudar a equipe a perceber quando um chamado aguarda a primeira resposta há tempo demais?
+A fila já distingue [quatro prioridades](../adr/ADR-333.md). Como ajudar a equipe a perceber quando um chamado aguarda a primeira resposta há tempo demais?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Tempo de espera | Exibir o tempo desde a abertura e a prioridade na fila. | Simplifica a operação, mas cada atendente precisa avaliar quando intervir. |
 | B · Metas internas por prioridade | Exibir o tempo de espera e destacar chamados próximos da meta ou acima dela. | Facilita identificar atrasos, mas exige definir metas adequadas à capacidade da equipe. |
 
+### Decisão aprovada · [ADR-335](../adr/ADR-335.md)
+
+**Opção A.** Exibir o tempo desde a abertura e a prioridade dos chamados que aguardam a primeira resposta. Deixar a avaliação com a equipe, sem metas internas ou indicadores de vencimento. Manter o [escalonamento de chamados críticos](../adr/ADR-334.md) imediato.
+
+## ARQ-11.101 — Como atribuir chamados aos atendentes?
+
+**Pendente de aprovação.** A [fila de suporte](../adr/ADR-235.md) tem chamados sem responsável e um atendente precisará se ausentar. Quem pode assumir ou redistribuir o atendimento?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · O próprio atendente assume | Cada atendente pode assumir um chamado disponível ou devolvê-lo à fila autorizada. | Simplifica a distribuição, mas dificulta a transferência se o responsável estiver ausente. |
+| B · Atribuição e transferência pelo administrador geral | Manter a opção de assumir e devolver. Permitir que o administrador geral também atribua ou transfira o chamado entre atendentes autorizados. | Facilita cobrir ausências, mas exige validar cada transferência e registrar as mudanças. |
+
 ### Recomendação para validação
 
-**Opção B.** Medir da abertura até a primeira resposta de um atendente ao autor. Excluir confirmações automáticas, atribuições e alertas internos. Manter o [escalonamento de chamados críticos](../adr/ADR-334.md) imediato. As metas orientam a equipe sem prometer prazos ao usuário. Definir valores e horários de contagem separadamente.
+**Opção B.** Manter um responsável por vez. Validar no servidor as permissões de quem realiza a operação e do destinatário. Registrar data, hora e responsáveis anterior e atual. Evitar atribuições simultâneas e preservar a situação e o histórico do chamado. A atribuição não concede acesso ao workspace do autor.
 
 ## Pauta proposta
 
