@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.83 aprovadas · ARQ-11.84 pendente** · v1.83 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.84 aprovadas · ARQ-11.85 pendente** · v1.84 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1136,16 +1136,29 @@ Uma pessoa quer receber [avisos de suporte](../adr/ADR-309.md) e [novidades em s
 
 ## ARQ-11.84 — Como localizar um chamado ou uma sugestão em “Minhas solicitações”?
 
-**Pendente de aprovação.** O autor quer reencontrar uma solicitação antiga na [Central de Ajuda e Sugestões](../adr/ADR-235.md). Como facilitar a consulta quando ele já tem muitos protocolos?
+O autor quer reencontrar uma solicitação antiga na [Central de Ajuda e Sugestões](../adr/ADR-235.md). Como facilitar a consulta quando ele já tem muitos protocolos?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Lista por atualização | Exibir os envios mais recentemente atualizados primeiro e permitir localizar pelo protocolo. | Simplifica a consulta, mas exige percorrer a lista quando o autor não lembra o protocolo. |
 | B · Busca e filtros | Manter a ordenação e a busca por protocolo, acrescentar busca por título ou assunto e filtros por tipo, situação, período e novidades não lidas. | Facilita localizar pedidos antigos, mas exige combinar filtros e tratar resultados vazios. |
 
+### Decisão aprovada · [ADR-319](../adr/ADR-319.md)
+
+**Opção B.** Ordenar pela atualização mais recente. Combinar pesquisa por protocolo, título ou assunto com filtros por tipo, situação, período e novidades não lidas. Consultar apenas solicitações do autor autenticado e validar no servidor a autoria dos resultados e dos totais. Permitir limpar filtros e manter a [leitura das novidades](../adr/ADR-315.md) independente da busca. Preservar o conteúdo das mensagens dentro da solicitação.
+
+## ARQ-11.85 — Qual data usar no filtro de período de “Minhas solicitações”?
+
+**Pendente de aprovação.** Um chamado foi aberto em novembro e recebeu uma resposta em dezembro. Ao [filtrar por dezembro](../adr/ADR-319.md), como distinguir pedidos abertos no mês de pedidos atualizados no mês?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Data de abertura | Aplicar o período sempre à criação da solicitação. | Simplifica o formulário, mas exclui chamados antigos que receberam respostas recentes. |
+| B · Data selecionável | Oferecer “Data de abertura” e “Última atualização”, com a segunda opção selecionada por padrão. | Permite as duas consultas e exige indicar claramente a data usada. |
+
 ### Recomendação para validação
 
-**Opção B.** Consultar apenas solicitações do autor autenticado e validar no servidor a autoria dos resultados e dos totais. Permitir limpar filtros e manter a [leitura das novidades](../adr/ADR-315.md) independente da busca. Preservar o conteúdo das mensagens dentro da solicitação.
+**Opção B.** Usar por padrão a última atualização visível ao autor, em sintonia com a ordenação da lista. Desconsiderar notas internas e mudanças de agrupamento. Manter a ordenação aprovada independentemente da data escolhida para filtrar.
 
 ## Pauta proposta
 
