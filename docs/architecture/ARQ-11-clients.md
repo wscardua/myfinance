@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.86 aprovadas · ARQ-11.87 pendente** · v1.86 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.87 aprovadas · ARQ-11.88 pendente** · v1.87 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1175,16 +1175,29 @@ Mesmo após aplicar os [filtros](../adr/ADR-319.md), o autor pode encontrar muit
 
 ## ARQ-11.87 — Como apresentar novidades durante a consulta de solicitações?
 
-**Pendente de aprovação.** O usuário está lendo resultados antigos em uma [lista já ampliada](../adr/ADR-321.md). Uma resposta do suporte levaria um chamado para o topo. Quando reorganizar a lista?
+O usuário está lendo resultados antigos em uma [lista já ampliada](../adr/ADR-321.md). Uma resposta do suporte levaria um chamado para o topo. Quando reorganizar a lista?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Reordenar imediatamente | Atualizar a posição dos protocolos assim que chegar uma novidade. | Mantém a lista sempre atualizada, mas pode deslocar o item que o usuário está lendo. |
 | B · Avisar e deixar o usuário atualizar | Atualizar os indicadores e oferecer “Ver atualizações” sem deslocar os resultados durante a leitura. | Preserva a posição, mas a ordem exibida pode ficar temporariamente desatualizada. |
 
+### Decisão aprovada · [ADR-322](../adr/ADR-322.md)
+
+**Opção B.** Atualizar imediatamente os [indicadores de novidades](../adr/ADR-315.md) e anunciar “Ver atualizações” sem deslocar os resultados ou retirar o foco do usuário. Ao acioná-la, reaplicar os filtros e a ordenação, sem marcar mensagens como lidas. Aplicar imediatamente eventuais restrições de acesso.
+
+## ARQ-11.88 — Como abrir os detalhes de uma solicitação no desktop?
+
+**Pendente de aprovação.** O autor está consultando uma [lista filtrada](../adr/ADR-319.md) e quer ler o histórico de um chamado ou de uma sugestão. Como facilitar a consulta e o retorno à lista?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Tela dedicada | Abrir a solicitação em uma tela própria e restaurar a lista ao voltar. | Oferece mais espaço para o histórico, mas exige alternar entre telas. |
+| B · Painel lateral expansível | Abrir os detalhes ao lado da lista e permitir expandir para a tela inteira. | Facilita consultar vários protocolos, mas exige cuidar do foco e das janelas estreitas. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter os [indicadores de novidades](../adr/ADR-315.md) atualizados e anunciar a ação sem retirar o foco do usuário. Ao acioná-la, reaplicar os filtros e a ordenação, sem marcar mensagens como lidas. Aplicar imediatamente eventuais restrições de acesso.
+**Opção B.** Usar a tela inteira quando faltar espaço. Ao fechar, preservar filtros e posição e devolver o foco ao protocolo de origem se ainda estiver disponível. Revalidar a autoria antes de exibir os detalhes e registrar apenas a [leitura das novidades visualizadas](../adr/ADR-315.md).
 
 ## Pauta proposta
 
