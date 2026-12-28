@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.82 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.83 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
@@ -31,6 +31,7 @@
 - [Permitir a sinalização de conteúdo sensível](../adr/ADR-343.md) por qualquer atendente com acesso à nota ou correção. Validar o acesso no servidor e registrar o sinalizador e o motivo predefinido sem copiar o texto nem conceder permissão de revisão.
 - [Ocultar imediatamente a nota ou correção sinalizada](../adr/ADR-341.md). Exigir permissão específica sobre o chamado para revisar o original e as correções. Remover os trechos sensíveis ou todo o texto e auditar responsável, data, hora e motivo sem reproduzir o conteúdo.
 - [Permitir ao administrador geral delegar a revisão por chamado](../adr/ADR-342.md) a revisores com acesso ao protocolo. Auditar concessões e revogações. Revalidar as permissões em cada leitura e remoção. A delegação não inclui feedback da IA.
+- [Permitir que o próprio revisor libere um registro sinalizado por engano](../adr/ADR-344.md) mediante justificativa obrigatória. Preservar o histórico e registrar responsável, data, hora e justificativa sem copiar o conteúdo. Respeitar as permissões vigentes e manter as demais ocorrências pendentes ocultas.
 - [Devolver automaticamente à fila autorizada](../adr/ADR-337.md) os chamados em andamento afetados pela revogação confirmada da permissão do responsável. Bloquear o acesso imediatamente e preservar protocolo, histórico, situação e prioridade. Não atribuir substituto nem devolver chamados por desconexão ou saída normal.
 - Somente o administrador geral pode [agrupar sugestões por tema](../adr/ADR-311.md), consultar os originais e os totais por grupo e vincular ou desvincular solicitações manualmente. Preservar a situação e o histórico de cada sugestão.
 - O administrador geral pode [pedir à IA recomendações de temas](../adr/ADR-312.md), revisar as justificativas e confirmar cada vínculo, escolher outro tema ou ignorar a proposta. Filtrar os dados e validar permissões, orçamento e propostas no servidor. Manter a triagem manual disponível.

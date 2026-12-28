@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.108 aprovadas · ARQ-11.109 pendente** · v1.108 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.109 aprovadas · ARQ-11.110 pendente** · v1.109 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1461,16 +1461,29 @@ Um atendente encontra uma credencial em uma nota de outro colega. Quem pode inic
 
 ## ARQ-11.109 — Como tratar uma sinalização improcedente?
 
-**Pendente de aprovação.** Um [revisor autorizado](../adr/ADR-342.md) confirma que o código sinalizado é apenas um identificador de exemplo. Quando a equipe poderá consultar a nota novamente?
+Um [revisor autorizado](../adr/ADR-342.md) confirma que o código sinalizado é apenas um identificador de exemplo. Quando a equipe poderá consultar a nota novamente?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Segunda revisão | Exigir a confirmação de outro revisor autorizado antes de liberar o registro. | Reduz o risco de reexposição por engano, mas pode bloquear a liberação se houver apenas um revisor disponível. |
 | B · Liberação pelo revisor | Permitir que o próprio revisor justifique a decisão e restabeleça a visibilidade do registro. | Recupera a orientação mais cedo, mas uma avaliação incorreta pode expor o dado novamente. |
 
+### Decisão aprovada · [ADR-344](../adr/ADR-344.md)
+
+**Opção B.** Permitir que o próprio revisor libere o registro mediante justificativa obrigatória, sem segunda aprovação. Preservar o histórico da sinalização. Revalidar a permissão no servidor e liberar apenas o registro conferido, respeitando os acessos atuais. Manter outras ocorrências pendentes ocultas. Registrar responsável, data, hora e justificativa sem copiar o texto da nota ou correção.
+
+## ARQ-11.110 — Como acompanhar as sinalizações pendentes de revisão?
+
+**Pendente de aprovação.** Um [revisor autorizado](../adr/ADR-342.md) acompanha vários chamados. Onde ele deve consultar as pendências de notas e correções?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Por chamado | Mostrar as pendências apenas dentro de cada protocolo autorizado. | Simplifica a interface, mas obriga o revisor a abrir vários chamados para localizar pendências. |
+| B · Fila restrita | Além da indicação no chamado, reunir as pendências autorizadas em uma fila de revisão, sem prévia do texto. | Facilita localizar os casos mais antigos, mas exige filtrar a lista e os totais por permissão. |
+
 ### Recomendação para validação
 
-**Opção B.** Revalidar a permissão no servidor e liberar apenas o registro conferido, respeitando os acessos atuais. Manter outras ocorrências pendentes ocultas. Registrar responsável, data, hora e justificativa sem copiar o texto da nota ou correção.
+**Opção B.** Mostrar apenas protocolo, tipo de registro, data e hora da sinalização, começando pela mais antiga. Aplicar as permissões no servidor antes de listar ou contar pendências e revalidar o acesso ao abrir cada registro.
 
 ## Pauta proposta
 
