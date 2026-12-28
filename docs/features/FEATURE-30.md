@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.128 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.129 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
@@ -30,6 +30,7 @@
   - [Avisar sobre novidades durante a consulta](../adr/ADR-322.md) e atualizar os indicadores imediatamente. Reordenar a lista ao acionar “Ver atualizações”, preservando filtros e estado de leitura. Aplicar revogações de acesso imediatamente.
   - [Abrir detalhes em painel lateral expansível](../adr/ADR-323.md) ou automaticamente em tela inteira em janelas estreitas. Permitir navegar entre protocolos com teclado e leitor de tela. Revalidar a autoria antes de exibir os detalhes e oferecer resposta somente quando autorizada. Preservar filtros, posição e retorno do foco ao fechar.
   - [Preservar rascunhos de respostas do autor](../adr/ADR-324.md) apenas em memória por usuário, sessão e protocolo. Restaurar após revalidar o acesso, sem envio automático. Limpar após envio confirmado, descarte manual, revogação, fim da sessão ou encerramento do aplicativo. Avisar sobre a perda ao encerrar.
+  - [Verificar o envio de respostas do autor](../adr/ADR-325.md) automaticamente ao reconectar e por consulta manual. Limitar tentativas automáticas, revalidar o acesso e manter a pendência até obter resultado conclusivo. Exigir ação explícita para reenviar após falha confirmada.
 - Criação de workspaces.
 - Na [navegação do desktop](../adr/ADR-245.md), manter o workspace ativo visível no cabeçalho e exibir na barra lateral esquerda recolhível os destinos permitidos [agrupados por tarefa](../adr/ADR-246.md). Revalidar a autorização no servidor.
 - [Ocultar ou mostrar valores](../adr/ADR-265.md) pelo cabeçalho do desktop, com acesso por teclado. Manter a ocultação nas consultas estruturadas durante a navegação, inclusive para leitores de tela.

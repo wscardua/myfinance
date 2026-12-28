@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.89 aprovadas · ARQ-11.90 pendente** · v1.89 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.90 aprovadas · ARQ-11.91 pendente** · v1.90 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1214,16 +1214,29 @@ O autor começa a escrever em um chamado e tenta fechar o [painel](../adr/ADR-32
 
 ## ARQ-11.90 — Como confirmar o envio de uma resposta após falha de conexão?
 
-**Pendente de aprovação.** O autor clicou em “Enviar” e a conexão caiu antes da confirmação. Como distinguir uma mensagem já registrada de um [rascunho](../adr/ADR-324.md) que ainda precisa ser enviado?
+O autor clicou em “Enviar” e a conexão caiu antes da confirmação. Como distinguir uma mensagem já registrada de um [rascunho](../adr/ADR-324.md) que ainda precisa ser enviado?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Verificação manual | Indicar “Envio não confirmado” e oferecer “Verificar envio” ao reconectar. | Evita consultas automáticas, mas depende da iniciativa do autor. |
 | B · Verificação automática | Consultar o resultado do envio original ao reconectar e manter a opção de verificação manual. | Reduz a incerteza e exige limitar as consultas e tratar respostas tardias. |
 
+### Decisão aprovada · [ADR-325](../adr/ADR-325.md)
+
+**Opção B.** Verificar o envio automaticamente ao reconectar, limitar as tentativas e manter a consulta manual disponível. Revalidar sessão e autoria no servidor e consultar a operação original sem reenviar a mensagem. Se o envio for confirmado, atualizar o histórico uma única vez e limpar o rascunho correspondente. Se houver falha confirmada, permitir revisar e reenviar por ação explícita. Enquanto o resultado permanecer incerto, manter a indicação de pendência e evitar duplicidades, conforme as [REV-04 e REV-08](REVIEW.md).
+
+## ARQ-11.91 — Quais situações apresentar nos chamados de suporte?
+
+**Pendente de aprovação.** Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), como indicar ao autor e à equipe de suporte quem precisa agir e se a solução já foi confirmada?
+
+| Opção | Situações | Consequência |
+|---|---|---|
+| A · Fluxo simples | Aberto, Em atendimento e Encerrado. | Exige menos atualizações, mas o autor precisa consultar o histórico para saber se há algo a fazer. |
+| B · Fluxo detalhado | Aberto, Em atendimento, Aguardando usuário, Aguardando suporte, Resolvido e Encerrado. | Explicita quem deve responder e separa a solução proposta do encerramento. Exige manter os estados coerentes nos dois clientes. |
+
 ### Recomendação para validação
 
-**Opção B.** Revalidar sessão e autoria no servidor e consultar a operação original sem reenviar a mensagem. Se o envio for confirmado, atualizar o histórico uma única vez e limpar o rascunho correspondente. Se houver falha confirmada, permitir revisar e reenviar por ação explícita. Enquanto o resultado permanecer incerto, manter a indicação de pendência e evitar duplicidades, conforme as [REV-04 e REV-08](REVIEW.md).
+**Opção B.** Usar “Aguardando usuário” quando a equipe pedir informações e “Aguardando suporte” quando a resposta do autor estiver registrada e depender de retorno da equipe. Usar “Resolvido” para uma solução apresentada e “Encerrado” para o fim do atendimento. Manter os [estados das sugestões](../adr/ADR-310.md) independentes. Definir as regras de encerramento e reabertura separadamente.
 
 ## Pauta proposta
 
