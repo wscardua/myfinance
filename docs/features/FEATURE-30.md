@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.151 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.152 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -99,6 +99,7 @@
 - [Ao renovar a comparação](../adr/ADR-264.md), destacar escolhas ainda válidas, reabrir conflitos novos ou afetados sem seleção, atualizar o progresso e exigir nova ação para salvar.
 - [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
+- [Retomar a configuração inicial](../adr/ADR-371.md). Manter “Continuar configuração” nas configurações do espaço pessoal após a dispensa do lembrete. Preservar o progresso privado e revalidar o acesso ao retomar.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
 - Espaços individuais e compartilhados.
 - Convite de membros. O [retorno por novo convite após a saída](../adr/ADR-182.md) cria outro vínculo. Preservar o histórico e exigir nova inclusão em cada recurso restrito de terceiros, mesmo que o papel seja o mesmo.

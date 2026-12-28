@@ -1,10 +1,11 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.42 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.43 · 28/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
 - [Configuração inicial adaptativa](../adr/ADR-088.md) opcional, com revisão das sugestões, retomada entre dispositivos e formulários equivalentes sem IA generativa.
+- [Retomar a configuração inicial](../adr/ADR-371.md). Permitir alternar entre o assistente opcional e o formulário manual, inclusive sem IA externa. Exigir prévia e confirmação explícita antes de aplicar mudanças financeiras.
 - Para [explicar a próxima etapa](../adr/ADR-228.md), enviar ao provedor autorizado somente o objetivo estruturado, as etapas concluídas pertinentes e a sugestão do servidor. Usar orientação interna se a política impedir o envio ou o provedor estiver indisponível.
 - Consultas financeiras.
 - [Revelar mensagens individualmente](../adr/ADR-274.md) com a privacidade ativa. Ocultar perguntas, respostas, títulos sensíveis e prévias, inclusive para leitores de tela. Sair da conversa encerra as exibições locais. Mostrar uma resposta não abre documentos nem confirma propostas.

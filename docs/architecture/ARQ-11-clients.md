@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.135 deliberadas · ARQ-11.136 pendente** · v1.135 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.136 deliberadas · ARQ-11.137 pendente** · v1.136 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1829,16 +1829,29 @@ O usuário [marcou um indicador como visto](../adr/ADR-369.md) no notebook sem a
 
 ## ARQ-11.136 — Como oferecer a retomada da configuração inicial no dashboard?
 
-**Pendente de aprovação.** O usuário interrompeu a [configuração do espaço pessoal](../adr/ADR-088.md) e voltou ao dashboard. Como facilitar a retomada sem bloquear o uso do aplicativo?
+O usuário interrompeu a [configuração do espaço pessoal](../adr/ADR-088.md) e voltou ao dashboard. Como facilitar a retomada sem bloquear o uso do aplicativo?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Atalho nas configurações | Disponibilizar “Continuar configuração” nas configurações do espaço pessoal. | Mantém o painel livre, mas o usuário precisa localizar o atalho. |
 | B · Lembrete opcional no dashboard | Além do atalho, mostrar um lembrete discreto com “Continuar configuração” e “Dispensar”. | Facilita retomar o percurso, mas ocupa espaço até ser dispensado ou concluído. |
 
+### Decisão aprovada · [ADR-371](../adr/ADR-371.md)
+
+**Opção B.** Oferecer “Continuar configuração” e “Dispensar” no dashboard sem bloquear o aplicativo. Remover o lembrete ao concluir. Mostrar o lembrete apenas ao titular do progresso pendente no espaço pessoal correspondente. Dispensar o lembrete preserva o progresso e o acesso pelas configurações. Permitir continuar pelo formulário manual ou com o assistente opcional, respeitando o [contexto mínimo](../adr/ADR-228.md). Retomar não aplica alterações financeiras.
+
+## ARQ-11.137 — O lembrete dispensado deve voltar em uma nova sessão?
+
+**Pendente de aprovação.** O usuário dispensou o [lembrete de configuração](../adr/ADR-371.md) no notebook. Ao entrar novamente, inclusive em outro dispositivo, o que deve acontecer?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Apenas nesta sessão | Voltar a mostrar o lembrete na próxima sessão se a configuração continuar pendente. | Ajuda quem adiou a tarefa, mas pode repetir um aviso indesejado. |
+| B · Manter a dispensa | Registrar a dispensa no servidor por usuário e espaço pessoal e respeitá-la entre sessões e dispositivos. | Evita avisos repetidos, mas o usuário precisa acessar as configurações para retomar. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar o lembrete apenas ao titular do progresso pendente no espaço pessoal correspondente. Dispensar o lembrete preserva o progresso e o acesso pelas configurações. Permitir continuar pelo formulário manual ou com o assistente opcional, respeitando o [contexto mínimo](../adr/ADR-228.md). Retomar não aplica alterações financeiras.
+**Opção B.** Manter a dispensa para a configuração pendente e informar que o usuário pode continuar pelas configurações do espaço pessoal. Registrar a preferência separadamente do progresso privado.
 
 ## Pauta proposta
 
