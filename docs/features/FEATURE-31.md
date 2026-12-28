@@ -1,8 +1,9 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.90 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.91 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
+- [Separar o estado da interface das consultas do portal](../adr/ADR-355.md). Preservar edições durante atualizações autorizadas e invalidar dados e indicadores restritos ao perder acesso.
 - [Validar com teclado e leitor de tela](../adr/ADR-350.md) a abertura de um chamado pelo administrador geral, a leitura e o envio da resposta. Distinguir a resposta pública da nota privada e anunciar o resultado do envio.
 - [Reorganizar campos e ações conforme a largura disponível](../adr/ADR-351.md) ao alterar o zoom ou redimensionar a janela. Preservar o texto e o foco durante a resposta ao chamado, com acesso aos erros e ao envio.
 - [Painel inicial de pendências](../adr/ADR-347.md) com contagens que abrem diretamente as listas filtradas pelos mesmos critérios. Aplicar permissões antes da contagem e revalidar o acesso na abertura. Omitir áreas sem autorização, prévias de mensagens e dados privados.

@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.119 deliberadas · ARQ-11.120 pendente** · v1.119 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.120 deliberadas · ARQ-11.121 pendente** · v1.120 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1621,16 +1621,29 @@ A [ARQ-03](ARQ-03-grpc.md) indicou Flutter e Dart como candidatos prioritários 
 
 ## ARQ-11.120 — Como organizar o estado da interface e os dados do servidor?
 
-**Pendente de aprovação.** Durante uma [atualização de consulta](../adr/ADR-259.md), como manter os filtros e os campos em edição separados dos dados que chegam do servidor no desktop e no portal?
+Durante uma [atualização de consulta](../adr/ADR-259.md), como manter os filtros e os campos em edição separados dos dados que chegam do servidor no desktop e no portal?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Gerenciamento por tela | Cada tela coordena os controles locais, a consulta e a atualização de resultados. | Exige menos estrutura inicial, mas repete regras para descartar respostas antigas e limpar dados. |
 | B · Separação por responsabilidade | Cada cliente mantém o estado da interface separado de uma camada comum às suas consultas, com cache temporário de apresentação. | Centraliza regras de atualização e descarte, mas exige identificar o contexto de cada consulta. |
 
+### Decisão aprovada · [ADR-355](../adr/ADR-355.md)
+
+**Opção B.** Centralizar as consultas de cada cliente em uma camada própria com cache temporário de apresentação. Manter filtros, seleção e edições em andamento sob controle da interface. Identificar consultas por sessão, workspace quando aplicável, recurso e parâmetros. Descartar respostas de contextos anteriores e invalidar dados ao perder acesso. Preservar as regras dos [formulários em edição](../adr/ADR-260.md) e a autorização no servidor. A escolha de bibliotecas permanece aberta.
+
+## ARQ-11.121 — Como implementar a camada de consultas no desktop e no portal?
+
+**Pendente de aprovação.** Qual abordagem usar para coordenar o [cache temporário e a atualização de consultas](../adr/ADR-355.md) em cada cliente?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Implementação própria | Desenvolver a coordenação das consultas, do cache e da invalidação em código próprio. | Evita uma dependência adicional, mas amplia o código de infraestrutura a manter e testar. |
+| B · TanStack Query | Adotar a biblioteca nos dois clientes, com instâncias independentes e operações específicas de cada aplicativo. | Reduz a necessidade de desenvolver mecanismos comuns, mas exige configurar e validar as regras de atualização e descarte. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter filtros, seleção e edições em andamento sob controle da interface. Identificar consultas por sessão, workspace quando aplicável, recurso e parâmetros. Descartar respostas de contextos anteriores e invalidar dados ao perder acesso. Preservar as regras dos [formulários em edição](../adr/ADR-260.md) e a autorização no servidor. A escolha de bibliotecas permanece aberta.
+**Opção B.** Usar TanStack Query para consultas, mantendo a [comunicação de cada cliente](ARQ-03-grpc.md) e a autorização no servidor. Configurar as atualizações e tentativas de acordo com cada fluxo, inclusive o [painel administrativo](../adr/ADR-348.md). Impedir que uma atualização de leitura repita gravações. A escolha para o estado da interface permanece separada.
 
 ## Pauta proposta
 
