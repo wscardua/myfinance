@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.111 deliberadas · ARQ-11.112 pendente** · v1.111 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.112 deliberadas · ARQ-11.113 pendente** · v1.112 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1517,16 +1517,29 @@ Como acessar as áreas da [administração da plataforma](../features/FEATURE-31
 
 ## ARQ-11.112 — O que mostrar no painel inicial do portal administrativo?
 
-**Pendente de aprovação.** Com o [menu lateral](../adr/ADR-346.md) disponível, como ajudar o administrador a identificar o que exige atenção ao entrar no portal?
+Com o [menu lateral](../adr/ADR-346.md) disponível, como ajudar o administrador a identificar o que exige atenção ao entrar no portal?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Indicadores gerais | Mostrar totais de atividade por área autorizada. | Oferece uma visão geral, mas exige abrir cada área para localizar pendências. |
 | B · Pendências com acesso direto | Mostrar contagens de pendências que abrem as listas correspondentes já filtradas. | Reduz os passos até a ação, mas exige manter os critérios de contagem e os filtros alinhados. |
 
+### Decisão aprovada · [ADR-347](../adr/ADR-347.md)
+
+**Opção B.** Abrir diretamente a lista correspondente a cada indicador com o mesmo filtro da contagem. Começar com poucos indicadores, como chamados aguardando resposta do administrador, sugestões recebidas e falhas de rotinas que exigem intervenção. Contar somente itens autorizados no servidor, sem prévias de mensagens ou dados privados. Revalidar o acesso ao abrir a lista.
+
+## ARQ-11.113 — Quando atualizar as contagens do painel administrativo?
+
+**Pendente de aprovação.** O administrador respondeu a um chamado e voltou ao [painel de pendências](../adr/ADR-347.md). Quando deve ver a nova contagem?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Atualização manual após a entrada | Carregar ao entrar no portal e oferecer “Atualizar” para novas consultas. | Reduz consultas, mas pode manter contagens antigas após uma ação. |
+| B · Atualização ao voltar ao painel | Carregar ao entrar, consultar novamente ao voltar de outra área e manter “Atualizar” disponível. | Reflete as ações recentes ao retornar, com uma consulta adicional por retorno. |
+
 ### Recomendação para validação
 
-**Opção B.** Começar com poucos indicadores, como chamados aguardando resposta do administrador, sugestões recebidas e falhas de rotinas que exigem intervenção. Contar somente itens autorizados no servidor, sem prévias de mensagens ou dados privados. Revalidar o acesso ao abrir a lista.
+**Opção B.** Revalidar as permissões em cada consulta, sem consultas periódicas em segundo plano. Indicar quando a atualização falhar e permitir nova tentativa, sem apresentar uma falha como zero pendências.
 
 ## Pauta proposta
 
