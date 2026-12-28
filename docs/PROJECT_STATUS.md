@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.356 · 28/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.357 · 28/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.126 · Aplicação do intervalo ampliado ao dashboard](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.127 · Retorno ao período anterior do dashboard](architecture/ARQ-11-clients.md).
 
-**Última aprovação** — A ARQ-11.125 aprovou a [seleção por datas ou arraste no gráfico de fluxo de caixa](adr/ADR-360.md).
+**Última aprovação** — A ARQ-11.126 aprovou a [aplicação explícita do intervalo ampliado ao dashboard](adr/ADR-361.md).
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.125 deliberadas · ARQ-11.126 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.126 deliberadas · ARQ-11.127 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -424,3 +424,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 28/12/2026 — ARQ-11.123 aprovada com a opção B. Adotar Recharts para apresentação, preservar precisão decimal, privacidade e tabela acessível e validar o desempenho na implementação. ARQ-11.124 em análise.
 - 28/12/2026 — ARQ-11.124 aprovada com a opção B. Ajustar o desenho à largura disponível, preservar extremos, déficits e transições e manter os dados completos na tabela e nos cálculos. ARQ-11.125 em análise.
 - 28/12/2026 — ARQ-11.125 aprovada com a opção B. Sincronizar o arraste com os campos de data e permitir retornar ao período completo sem alterar filtros, cenários ou indicadores. ARQ-11.126 em análise.
+- 28/12/2026 — ARQ-11.126 aprovada com a opção B. Separar a ampliação visual da aplicação do período ao dashboard. Atualizar os dados pelo servidor e preservar os demais filtros e cenários autorizados. ARQ-11.127 em análise.

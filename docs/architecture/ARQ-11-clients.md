@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.125 deliberadas · ARQ-11.126 pendente** · v1.125 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.126 deliberadas · ARQ-11.127 pendente** · v1.126 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1699,16 +1699,29 @@ Na [visão resumida](../adr/ADR-359.md), como consultar um trecho sem alterar os
 
 ## ARQ-11.126 — Como usar o intervalo ampliado como filtro do dashboard?
 
-**Pendente de aprovação.** Após [ampliar um trecho](../adr/ADR-360.md) de um gráfico anual, o usuário quer consultar os indicadores daquele intervalo. Em ambas as opções a ampliação isolada preserva o período original.
+Após [ampliar um trecho](../adr/ADR-360.md) de um gráfico anual, o usuário quer consultar os indicadores daquele intervalo. Em ambas as opções a ampliação isolada preserva o período original.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Filtro de período existente | Selecionar as datas novamente no filtro do dashboard. | Mantém um único controle de período, mas exige repetir a seleção. |
 | B · Aplicação explícita | Oferecer “Aplicar período ao dashboard” junto às datas do trecho ampliado. | Reaproveita a seleção, mas exige distinguir claramente a mudança de filtro da ampliação visual. |
 
+### Decisão aprovada · [ADR-361](../adr/ADR-361.md)
+
+**Opção B.** Oferecer “Aplicar período ao dashboard” junto às datas selecionadas. “Ver período completo” desfaz apenas a ampliação visual. Somente ao acionar o comando, alterar o período do dashboard e atualizar as consultas e os [indicadores de déficit](../adr/ADR-243.md) pelo servidor. Preservar os demais filtros e cenários autorizados.
+
+## ARQ-11.127 — Como retornar ao período anterior após aplicar um intervalo ao dashboard?
+
+**Pendente de aprovação.** O usuário [aplicou março e abril](../adr/ADR-361.md) ao dashboard e quer voltar ao ano inteiro. Como recuperar o filtro anterior?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Filtro geral | Selecionar novamente o período anterior no filtro de datas. | Mantém a interface simples, mas exige lembrar as datas anteriores. |
+| B · Desfazer a última aplicação | Oferecer “Desfazer alteração de período” com as datas anteriores. | Permite voltar em uma ação, mas exige guardar o intervalo anterior e distingui-lo da ampliação visual. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar as datas que serão aplicadas. Somente ao acionar o comando, alterar o período do dashboard e atualizar as consultas e os [indicadores de déficit](../adr/ADR-243.md) pelo servidor. Preservar os demais filtros e cenários autorizados.
+**Opção B.** Guardar somente o último par de datas em memória enquanto o dashboard estiver aberto no mesmo workspace e sessão. Descartá-lo ao mudar manualmente o período. Ao desfazer, consultar novamente o servidor com as datas anteriores e manter os demais filtros e cenários autorizados.
 
 ## Pauta proposta
 
