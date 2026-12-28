@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.80 aprovadas · ARQ-11.81 pendente** · v1.80 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.81 aprovadas · ARQ-11.82 pendente** · v1.81 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1097,16 +1097,29 @@ Uma sugestão [mudou de situação](../adr/ADR-310.md) ou recebeu uma [mensagem 
 
 ## ARQ-11.81 — Como avisar sobre novidades nas sugestões com o desktop minimizado?
 
-**Pendente de aprovação.** Além dos [indicadores na Central](../adr/ADR-315.md), devemos oferecer avisos pelo sistema operacional enquanto o aplicativo estiver em execução?
+Além dos [indicadores na Central](../adr/ADR-315.md), devemos oferecer avisos pelo sistema operacional enquanto o aplicativo estiver em execução?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Apenas na Central | Manter os indicadores internos para mudanças de situação e mensagens. | Evita interrupções, mas o autor só percebe as novidades ao voltar ao aplicativo. |
 | B · Notificação nativa opcional | Oferecer uma preferência independente das [respostas do suporte](../adr/ADR-309.md) e dos [alertas financeiros](../adr/ADR-277.md). | Avisa o autor com o desktop minimizado, mas pode revelar uma interação em tela compartilhada. |
 
+### Decisão aprovada · [ADR-316](../adr/ADR-316.md)
+
+**Opção B.** Oferecer uma preferência independente, desativada por padrão por usuário e dispositivo. Avisar sobre mudanças de situação e mensagens do administrador geral enquanto o aplicativo estiver em execução, inclusive minimizado ou em segundo plano. Respeitar a permissão do sistema e exibir apenas “Há novidades na sua sugestão no MyFinance.” Revalidar sessão e autoria antes de enviar o aviso e ao abrir a sugestão. Registrar a leitura somente após a visualização.
+
+## ARQ-11.82 — Como tratar avisos consecutivos da mesma solicitação?
+
+**Pendente de aprovação.** Uma [sugestão](../adr/ADR-316.md) muda de situação e recebe uma mensagem logo depois. Um [chamado de suporte](../adr/ADR-309.md) também pode receber várias respostas em sequência. Quantas notificações nativas exibir?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Uma por novidade | Emitir um aviso para cada evento distinto. | Sinaliza cada mudança, mas pode interromper o usuário várias vezes em poucos segundos. |
+| B · Agrupar por protocolo | Exibir o primeiro aviso e reunir as novidades seguintes do mesmo protocolo por um intervalo curto. | Reduz interrupções, mas o usuário precisa abrir a solicitação para conferir todas as novidades. |
+
 ### Recomendação para validação
 
-**Opção B.** Começar com a preferência desativada por usuário e dispositivo. Respeitar a permissão do sistema e exibir apenas “Há novidades na sua sugestão no MyFinance.” Revalidar sessão e autoria antes de enviar o aviso e ao abrir a sugestão. Registrar a leitura somente após a visualização.
+**Opção B.** Agrupar apenas os avisos nativos da mesma conta, categoria e protocolo. Preservar as preferências do dispositivo, o histórico completo e a [leitura individual das novidades](../adr/ADR-315.md). Manter protocolos diferentes separados e os alertas financeiros fora desse agrupamento. Definir o intervalo na especificação.
 
 ## Pauta proposta
 
