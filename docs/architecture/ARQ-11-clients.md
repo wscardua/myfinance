@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.85 aprovadas · ARQ-11.86 pendente** · v1.85 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.86 aprovadas · ARQ-11.87 pendente** · v1.86 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1162,16 +1162,29 @@ Um chamado foi aberto em novembro e recebeu uma resposta em dezembro. Ao [filtra
 
 ## ARQ-11.86 — Como navegar por uma lista longa em “Minhas solicitações”?
 
-**Pendente de aprovação.** Mesmo após aplicar os [filtros](../adr/ADR-319.md), o autor pode encontrar muitos protocolos. Como permitir que ele consulte resultados mais antigos?
+Mesmo após aplicar os [filtros](../adr/ADR-319.md), o autor pode encontrar muitos protocolos. Como permitir que ele consulte resultados mais antigos?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Anterior e próxima | Substituir os resultados da página atual ao avançar ou voltar. | Limita a quantidade de itens na tela, mas exige voltar de página para comparar solicitações. |
 | B · Carregar mais | Acrescentar o próximo conjunto à lista quando o usuário acionar o botão. | Facilita comparar resultados, mas exige preservar a posição e o foco ao ampliar a lista. |
 
+### Decisão aprovada · [ADR-321](../adr/ADR-321.md)
+
+**Opção B.** Usar a [paginação por cursor](ARQ-03-grpc.md) com um botão “Carregar mais” acessível pelo teclado. Preservar filtros, ordenação, posição e foco. Anunciar aos leitores de tela quantos itens foram adicionados, indicar o fim da lista e permitir tentar novamente após falha sem duplicar protocolos. Revalidar a autoria em cada consulta.
+
+## ARQ-11.87 — Como apresentar novidades durante a consulta de solicitações?
+
+**Pendente de aprovação.** O usuário está lendo resultados antigos em uma [lista já ampliada](../adr/ADR-321.md). Uma resposta do suporte levaria um chamado para o topo. Quando reorganizar a lista?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Reordenar imediatamente | Atualizar a posição dos protocolos assim que chegar uma novidade. | Mantém a lista sempre atualizada, mas pode deslocar o item que o usuário está lendo. |
+| B · Avisar e deixar o usuário atualizar | Atualizar os indicadores e oferecer “Ver atualizações” sem deslocar os resultados durante a leitura. | Preserva a posição, mas a ordem exibida pode ficar temporariamente desatualizada. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar a [paginação por cursor](ARQ-03-grpc.md) com um botão “Carregar mais” acessível pelo teclado. Preservar filtros, ordenação e posição. Anunciar quantos itens foram adicionados, indicar o fim da lista e permitir tentar novamente após falha sem duplicar protocolos. Revalidar a autoria em cada consulta.
+**Opção B.** Manter os [indicadores de novidades](../adr/ADR-315.md) atualizados e anunciar a ação sem retirar o foco do usuário. Ao acioná-la, reaplicar os filtros e a ordenação, sem marcar mensagens como lidas. Aplicar imediatamente eventuais restrições de acesso.
 
 ## Pauta proposta
 

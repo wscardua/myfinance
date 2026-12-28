@@ -1,6 +1,6 @@
 # Registro de decisões arquiteturais
 
-**320 ADRs consolidados** · v1.312 · 28/12/2026 · [Índice](../INDEX.md)
+**321 ADRs consolidados** · v1.313 · 28/12/2026 · [Índice](../INDEX.md)
 
 Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.16. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
@@ -324,3 +324,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-318 — Horários de silêncio a cargo do sistema operacional](ADR-318.md) · ARQ-11.83
 - [ADR-319 — Busca e filtros em Minhas solicitações](ADR-319.md) · ARQ-11.84
 - [ADR-320 — Data de referência do filtro de período em Minhas solicitações](ADR-320.md) · ARQ-11.85
+- [ADR-321 — Carregamento progressivo em Minhas solicitações](ADR-321.md) · ARQ-11.86
