@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.131 deliberadas · ARQ-11.132 pendente** · v1.131 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.132 deliberadas · ARQ-11.133 pendente** · v1.132 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1777,16 +1777,29 @@ A [FEATURE 01](../features/FEATURE-01.md) prevê a personalização dos indicado
 
 ## ARQ-11.132 — Como recuperar a disposição dos indicadores em outro dispositivo?
 
-**Pendente de aprovação.** O usuário [reorganizou os indicadores](../adr/ADR-366.md) no notebook. Ao abrir o mesmo workspace em outro computador, qual disposição deve encontrar?
+O usuário [reorganizou os indicadores](../adr/ADR-366.md) no notebook. Ao abrir o mesmo workspace em outro computador, qual disposição deve encontrar?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Configuração local | Guardar as escolhas por usuário e workspace em cada dispositivo. | Permite uma organização diferente por tela, mas exige repetir a configuração em outra instalação. |
 | B · Configuração sincronizada | Guardar no servidor os identificadores, a visibilidade e a ordem por usuário e workspace. | Preserva as escolhas entre dispositivos, mas exige adaptar a disposição à largura da tela e revalidar permissões. |
 
+### Decisão aprovada · [ADR-367](../adr/ADR-367.md)
+
+**Opção B.** Seguir o modelo do [período inicial](../adr/ADR-365.md). Guardar no servidor somente identificadores, visibilidade e ordem dos indicadores por usuário e workspace, sem valores financeiros. Recuperar as escolhas após autenticação, respeitar o acesso vigente e adaptar as colunas à largura disponível sem alterar a ordem escolhida.
+
+## ARQ-11.133 — Como apresentar novos indicadores opcionais em um dashboard personalizado?
+
+**Pendente de aprovação.** Uma atualização disponibiliza um novo indicador autorizado para um usuário que já [personalizou o dashboard](../adr/ADR-366.md). Onde ele deve aparecer?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Exibir ao final | Acrescentar o indicador ao fim do dashboard e permitir ocultá-lo. | Facilita a descoberta, mas altera a disposição escolhida sem solicitação. |
+| B · Oferecer na personalização | Identificar o indicador como “Novo” em “Personalizar dashboard” e aguardar a escolha do usuário para exibi-lo. | Preserva a disposição atual, mas a novidade pode passar despercebida. |
+
 ### Recomendação para validação
 
-**Opção B.** Seguir o modelo do [período inicial](../adr/ADR-365.md). Sincronizar apenas as preferências de apresentação, sem valores financeiros. Recuperar as escolhas após autenticação, respeitar o acesso vigente e adaptar as colunas à largura disponível sem alterar a ordem escolhida.
+**Opção B.** Sinalizar a novidade no acesso à personalização apenas quando houver novos indicadores autorizados. Manter a ordem e a visibilidade dos itens existentes. Aplicar a regra somente a indicadores opcionais em dashboards já personalizados.
 
 ## Pauta proposta
 
