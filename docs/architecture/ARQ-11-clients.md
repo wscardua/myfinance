@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.129 deliberadas · ARQ-11.130 pendente** · v1.129 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.130 deliberadas · ARQ-11.131 pendente** · v1.130 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1751,16 +1751,29 @@ Com os [atalhos de período](../adr/ADR-363.md) disponíveis, como definir a pri
 
 ## ARQ-11.130 — Como recuperar o período inicial do dashboard em outro dispositivo?
 
-**Pendente de aprovação.** O usuário definiu [“Ano atual” como período inicial](../adr/ADR-364.md) no notebook. O que deve acontecer ao abrir o mesmo workspace em outro computador?
+O usuário definiu [“Ano atual” como período inicial](../adr/ADR-364.md) no notebook. O que deve acontecer ao abrir o mesmo workspace em outro computador?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Preferência local | Guardar o atalho por usuário e workspace em cada dispositivo. | Permite padrões distintos por computador, mas exige repetir a configuração em cada instalação. |
 | B · Preferência sincronizada | Guardar o atalho no servidor por usuário e workspace e recuperá-lo após autenticar e validar o acesso. | Mantém a escolha entre computadores, mas exige controlar a leitura e a alteração da preferência no servidor. |
 
+### Decisão aprovada · [ADR-365](../adr/ADR-365.md)
+
+**Opção B.** Guardar no servidor somente o atalho escolhido por usuário e workspace. Recuperá-lo automaticamente em cada nova sessão após autenticação e validação do acesso. Preservar os filtros temporários de sessões já abertas. Restringir a leitura e a alteração ao próprio usuário com acesso ao workspace e descartar respostas de uma sessão ou espaço anterior.
+
+## ARQ-11.131 — Como personalizar os indicadores do dashboard?
+
+**Pendente de aprovação.** A [FEATURE 01](../features/FEATURE-01.md) prevê a personalização dos indicadores. Como permitir que o usuário priorize as informações mais úteis em cada workspace?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Escolher indicadores | Permitir exibir ou ocultar indicadores opcionais em uma ordem predefinida. | Simplifica a configuração, mas limita o que pode aparecer primeiro. |
+| B · Escolher e ordenar | Permitir também reorganizar os indicadores opcionais e restaurar a disposição padrão. | Permite destacar prioridades pessoais, mas exige oferecer controles de ordenação acessíveis. |
+
 ### Recomendação para validação
 
-**Opção B.** Sincronizar apenas o atalho escolhido. Preservar os filtros temporários de sessões já abertas. Restringir a leitura e a alteração ao próprio usuário com acesso ao workspace e descartar respostas de uma sessão ou espaço anterior.
+**Opção B.** Usar uma lista simples com ações de mostrar, ocultar, mover para cima e mover para baixo, acessíveis pelo teclado. Restringir as escolhas aos indicadores autorizados para o usuário e o workspace. Preservar a [ocultação de valores](../adr/ADR-265.md) em qualquer disposição.
 
 ## Pauta proposta
 
