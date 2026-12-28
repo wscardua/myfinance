@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.134 deliberadas · ARQ-11.135 pendente** · v1.134 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.135 deliberadas · ARQ-11.136 pendente** · v1.135 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1816,16 +1816,29 @@ O usuário abre a [lista de personalização](../adr/ADR-368.md) e consulta apen
 
 ## ARQ-11.135 — Como tratar as marcações de novidades entre dispositivos?
 
-**Pendente de aprovação.** O usuário [marcou um indicador como visto](../adr/ADR-369.md) no notebook sem adicioná-lo. Ao abrir o mesmo workspace em outro computador, o selo deve reaparecer?
+O usuário [marcou um indicador como visto](../adr/ADR-369.md) no notebook sem adicioná-lo. Ao abrir o mesmo workspace em outro computador, o selo deve reaparecer?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Marcação local | Registrar a marcação por usuário e workspace em cada dispositivo. | Simplifica o armazenamento no servidor, mas o aviso pode reaparecer em outra instalação. |
 | B · Marcação sincronizada | Registrar no servidor quais novidades o usuário já marcou como vistas em cada workspace. | Evita avisos repetidos entre dispositivos, mas exige validar o acesso na leitura e na atualização das marcações. |
 
+### Decisão aprovada · [ADR-370](../adr/ADR-370.md)
+
+**Opção B.** Registrar as marcações no servidor por usuário e workspace. Recuperar as marcações após autenticação e validação do acesso ao workspace. Manter a marcação separada da [disposição dos indicadores](../adr/ADR-367.md) para que dispensar um aviso não inclua o indicador no dashboard. Sincronizar somente as referências necessárias, sem valores financeiros.
+
+## ARQ-11.136 — Como oferecer a retomada da configuração inicial no dashboard?
+
+**Pendente de aprovação.** O usuário interrompeu a [configuração do espaço pessoal](../adr/ADR-088.md) e voltou ao dashboard. Como facilitar a retomada sem bloquear o uso do aplicativo?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Atalho nas configurações | Disponibilizar “Continuar configuração” nas configurações do espaço pessoal. | Mantém o painel livre, mas o usuário precisa localizar o atalho. |
+| B · Lembrete opcional no dashboard | Além do atalho, mostrar um lembrete discreto com “Continuar configuração” e “Dispensar”. | Facilita retomar o percurso, mas ocupa espaço até ser dispensado ou concluído. |
+
 ### Recomendação para validação
 
-**Opção B.** Recuperar as marcações após autenticação e validação do acesso ao workspace. Manter a marcação separada da [disposição dos indicadores](../adr/ADR-367.md) para que dispensar um aviso não inclua o indicador no dashboard. Sincronizar somente as referências necessárias, sem valores financeiros.
+**Opção B.** Mostrar o lembrete apenas ao titular do progresso pendente no espaço pessoal correspondente. Dispensar o lembrete preserva o progresso e o acesso pelas configurações. Permitir continuar pelo formulário manual ou com o assistente opcional, respeitando o [contexto mínimo](../adr/ADR-228.md). Retomar não aplica alterações financeiras.
 
 ## Pauta proposta
 
