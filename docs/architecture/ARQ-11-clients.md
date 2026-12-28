@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.126 deliberadas · ARQ-11.127 pendente** · v1.126 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.127 deliberadas · ARQ-11.128 pendente** · v1.127 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1712,16 +1712,29 @@ Após [ampliar um trecho](../adr/ADR-360.md) de um gráfico anual, o usuário qu
 
 ## ARQ-11.127 — Como retornar ao período anterior após aplicar um intervalo ao dashboard?
 
-**Pendente de aprovação.** O usuário [aplicou março e abril](../adr/ADR-361.md) ao dashboard e quer voltar ao ano inteiro. Como recuperar o filtro anterior?
+O usuário [aplicou março e abril](../adr/ADR-361.md) ao dashboard e quer voltar ao ano inteiro. Como recuperar o filtro anterior?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Filtro geral | Selecionar novamente o período anterior no filtro de datas. | Mantém a interface simples, mas exige lembrar as datas anteriores. |
 | B · Desfazer a última aplicação | Oferecer “Desfazer alteração de período” com as datas anteriores. | Permite voltar em uma ação, mas exige guardar o intervalo anterior e distingui-lo da ampliação visual. |
 
+### Decisão aprovada · [ADR-362](../adr/ADR-362.md)
+
+**Opção B.** Oferecer “Desfazer alteração de período” com as datas anteriores. Guardar apenas esse par de datas em memória. Descartá-lo após a restauração, ao mudar manualmente o período geral, sair do dashboard, trocar de workspace ou encerrar a sessão. Ao desfazer, consultar novamente o servidor com as datas anteriores e manter os demais filtros e cenários autorizados.
+
+## ARQ-11.128 — Quais atalhos de período oferecer no dashboard?
+
+**Pendente de aprovação.** Como facilitar a consulta de períodos recorrentes pelo filtro geral do [dashboard](../features/FEATURE-01.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Datas personalizadas | Escolher início e fim pelos campos de data ou pelo calendário. | Mantém poucos controles, mas exige repetir a seleção de períodos comuns. |
+| B · Atalhos e datas personalizadas | Incluir “Mês atual”, “Mês anterior” e “Ano atual” no seletor, mantendo o intervalo personalizado. | Reduz o trabalho em consultas frequentes, mas exige deixar claros os limites de cada período. |
+
 ### Recomendação para validação
 
-**Opção B.** Guardar somente o último par de datas em memória enquanto o dashboard estiver aberto no mesmo workspace e sessão. Descartá-lo ao mudar manualmente o período. Ao desfazer, consultar novamente o servidor com as datas anteriores e manter os demais filtros e cenários autorizados.
+**Opção B.** Mostrar as datas de início e fim antes da aplicação, considerando o fuso financeiro do workspace. Usar meses e anos completos, distinguindo realizado e projetado. Tratar a aplicação de um atalho como alteração manual do filtro geral, descartando a [referência de desfazer do gráfico](../adr/ADR-362.md).
 
 ## Pauta proposta
 

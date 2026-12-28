@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**361 ADRs consolidados** · v1.353 · 28/12/2026 · [Índice](../INDEX.md)
+**362 ADRs consolidados** · v1.354 · 28/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.126. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.127. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -365,3 +365,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-359 — Visão resumida de séries extensas no fluxo de caixa](ADR-359.md) · ARQ-11.124
 - [ADR-360 — Seleção de intervalo por datas ou arraste no gráfico de fluxo de caixa](ADR-360.md) · ARQ-11.125
 - [ADR-361 — Aplicação explícita do intervalo ampliado ao dashboard](ADR-361.md) · ARQ-11.126
+- [ADR-362 — Desfazer a última alteração de período pelo gráfico](ADR-362.md) · ARQ-11.127
