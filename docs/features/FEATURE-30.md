@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.153 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.154 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -100,6 +100,7 @@
 - [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - [Retomar a configuração inicial](../adr/ADR-371.md). Manter “Continuar configuração” nas configurações do espaço pessoal após a dispensa do lembrete. Preservar o progresso privado e revalidar o acesso ao retomar.
+- [Exibir o progresso ao retomar a configuração](../adr/ADR-373.md) na própria etapa. Mostrar etapas concluídas, em andamento e pendentes. Permitir continuar ou revisar escolhas sem confirmação intermediária. Preservar a revisão final.
 - [Dispensar o lembrete de configuração](../adr/ADR-372.md). Guardar a preferência no servidor por usuário e espaço pessoal, separada do progresso privado. Restringir a leitura e a alteração ao titular autorizado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
 - Espaços individuais e compartilhados.

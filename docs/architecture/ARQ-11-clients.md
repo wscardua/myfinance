@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.137 deliberadas · ARQ-11.138 pendente** · v1.137 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.138 deliberadas · ARQ-11.139 pendente** · v1.138 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1855,16 +1855,29 @@ O usuário dispensou o [lembrete de configuração](../adr/ADR-371.md) no notebo
 
 ## ARQ-11.138 — Como apresentar o progresso ao retomar a configuração inicial?
 
-**Pendente de aprovação.** Ao escolher [“Continuar configuração”](../adr/ADR-371.md) após alguns dias, como o usuário pode se orientar sem repetir etapas já concluídas?
+Ao escolher [“Continuar configuração”](../adr/ADR-371.md) após alguns dias, como o usuário pode se orientar sem repetir etapas já concluídas?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Retomada direta | Abrir a próxima etapa sugerida pelo servidor com a opção de voltar. | Ocupa menos espaço, mas exige navegar para conferir o que já foi feito. |
 | B · Resumo na própria etapa | Abrir a próxima etapa com um resumo compacto das etapas concluídas e pendentes e uma ação para revisar escolhas. | Ajuda a recuperar o contexto, mas exige manter o resumo atualizado e conciso. |
 
+### Decisão aprovada · [ADR-373](../adr/ADR-373.md)
+
+**Opção B.** Abrir a próxima etapa com o resumo do progresso adaptado aos objetivos do usuário. Oferecer “Revisar escolhas” e permitir continuar sem confirmação intermediária. Distinguir rascunhos de configurações já aplicadas, preservar a privacidade dos dados e manter a [revisão final](../adr/ADR-088.md) antes de confirmar alterações.
+
+## ARQ-11.139 — Como apresentar etapas opcionais puladas na configuração inicial?
+
+**Pendente de aprovação.** O usuário pulou a configuração de metas. Ao retomar, como essa escolha deve aparecer no [resumo do progresso](../adr/ADR-373.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Ocultar do resumo | Manter a etapa acessível por “Revisar escolhas”, fora do resumo principal. | Encurta a lista, mas pode dificultar a redescoberta da etapa. |
+| B · Identificar como opcional | Mostrar a etapa como “Pulada · opcional”, com uma ação para retomá-la. | Facilita voltar à etapa, mas ocupa uma linha adicional no resumo. |
+
 ### Recomendação para validação
 
-**Opção B.** Exibir o resumo na mesma tela, sem exigir uma confirmação adicional para continuar. Distinguir rascunhos de configurações já aplicadas, preservar a privacidade dos dados e manter a [revisão final](../adr/ADR-088.md) antes de confirmar alterações.
+**Opção B.** Separar etapas opcionais puladas das pendências. Permitir concluir a configuração sem preenchê-las e retomá-las por escolha do usuário. Pular uma etapa não autoriza aplicar dados em rascunho.
 
 ## Pauta proposta
 
