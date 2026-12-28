@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.63 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.64 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -895,7 +895,7 @@ O usuário quer sugerir um novo filtro e pedir ajuda com uma importação que fa
 
 ### Decisão aprovada · [ADR-235](../adr/ADR-235.md)
 
-**Opção B.** Incluir a Central de Ajuda e Sugestões integrada ao aplicativo na V1.0. Em “Minhas solicitações”, mostrar protocolo, histórico e andamento dos próprios envios. Encaminhar sugestões com título e descrição ao administrador geral para avaliação no planejamento do produto e chamados ao suporte autorizado, em filas separadas. Mostrar ao autor o andamento de cada sugestão e permitir trocar mensagens no chamado. Validar autoria ou permissão de atendimento no servidor a cada consulta ou resposta. Não anexar automaticamente documentos, conversas, avaliações ou dados do workspace. Um protocolo por si só não autoriza leitura.
+**Opção B.** Incluir a Central de Ajuda e Sugestões integrada ao aplicativo na V1.0. Em “Minhas solicitações”, mostrar protocolo, histórico e andamento dos próprios envios. Encaminhar sugestões com título e descrição ao administrador geral para avaliação no planejamento do produto e chamados ao [mesmo administrador geral para atendimento direto](../adr/ADR-345.md), em filas separadas. Mostrar ao autor o andamento de cada sugestão e permitir trocar mensagens no chamado. Validar autoria ou permissão de atendimento no servidor a cada consulta ou resposta. Não anexar automaticamente documentos, conversas, avaliações ou dados do workspace. Um protocolo por si só não autoriza leitura.
 
 ## Revisão de encerramento
 

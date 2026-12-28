@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**344 ADRs consolidados** · v1.336 · 28/12/2026 · [Índice](../INDEX.md)
+**345 ADRs consolidados** · v1.337 · 28/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.109. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.110. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -339,12 +339,13 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-333 — Quatro níveis de prioridade dos chamados de suporte](ADR-333.md) · ARQ-11.98
 - [ADR-334 — Escalonamento automático de chamados críticos](ADR-334.md) · ARQ-11.99
 - [ADR-335 — Tempo de espera e prioridade sem metas de primeira resposta](ADR-335.md) · ARQ-11.100
-- [ADR-336 — Atendimento assumido voluntariamente na fila de suporte](ADR-336.md) · ARQ-11.101
-- [ADR-337 — Retorno automático à fila após revogação de acesso do atendente](ADR-337.md) · ARQ-11.102
-- [ADR-338 — Devolução individual ou em lote dos próprios chamados](ADR-338.md) · ARQ-11.103
-- [ADR-339 — Notas internas nos chamados de suporte](ADR-339.md) · ARQ-11.104
-- [ADR-340 — Correções vinculadas a notas internas de suporte](ADR-340.md) · ARQ-11.105
-- [ADR-341 — Remoção de conteúdo sensível em notas internas de suporte](ADR-341.md) · ARQ-11.106
-- [ADR-342 — Delegação por chamado da revisão de notas sensíveis](ADR-342.md) · ARQ-11.107
-- [ADR-343 — Sinalização de conteúdo sensível por atendentes](ADR-343.md) · ARQ-11.108
-- [ADR-344 — Liberação de notas após sinalização improcedente](ADR-344.md) · ARQ-11.109
+- [ADR-336 — Atendimento assumido voluntariamente na fila de suporte](ADR-336.md) · ARQ-11.101 · Substituída na V1.0 pelo ADR-345
+- [ADR-337 — Retorno automático à fila após revogação de acesso do atendente](ADR-337.md) · ARQ-11.102 · Substituída na V1.0 pelo ADR-345
+- [ADR-338 — Devolução individual ou em lote dos próprios chamados](ADR-338.md) · ARQ-11.103 · Substituída na V1.0 pelo ADR-345
+- [ADR-339 — Notas internas nos chamados de suporte](ADR-339.md) · ARQ-11.104 · Ajustada na V1.0 pelo ADR-345
+- [ADR-340 — Correções vinculadas a notas internas de suporte](ADR-340.md) · ARQ-11.105 · Ajustada na V1.0 pelo ADR-345
+- [ADR-341 — Remoção de conteúdo sensível em notas internas de suporte](ADR-341.md) · ARQ-11.106 · Ajustada na V1.0 pelo ADR-345
+- [ADR-342 — Delegação por chamado da revisão de notas sensíveis](ADR-342.md) · ARQ-11.107 · Substituída na V1.0 pelo ADR-345
+- [ADR-343 — Sinalização de conteúdo sensível por atendentes](ADR-343.md) · ARQ-11.108 · Ajustada na V1.0 pelo ADR-345
+- [ADR-344 — Liberação de notas após sinalização improcedente](ADR-344.md) · ARQ-11.109 · Ajustada na V1.0 pelo ADR-345
+- [ADR-345 — Atendimento direto pelo administrador geral na V1.0](ADR-345.md) · ARQ-11.110

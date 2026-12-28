@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.109 aprovadas · ARQ-11.110 pendente** · v1.109 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.110 deliberadas · ARQ-11.111 pendente** · v1.110 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -31,7 +31,7 @@ Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), o usuário acompanha seus
 
 **Opção B.** Compartilhar padrões visuais e uma biblioteca interna de componentes React no monorepo. Começar pelos componentes usados nos dois clientes, como botões, campos, diálogos e indicadores de andamento. Manter navegação, sessão, consultas, permissões, integrações IPC e gRPC-Web em cada aplicativo. A biblioteca recebe apenas os dados de apresentação necessários. O compartilhamento não exige serviço adicional.
 
-No exemplo, o mesmo indicador exibe “Em atendimento” nos dois clientes. O desktop consulta apenas os chamados do autor. O portal usa a fila autorizada do atendente. O [painel de feedback](../adr/ADR-234.md) permanece exclusivo do administrador geral.
+No exemplo, o mesmo indicador exibe “Em atendimento” nos dois clientes. O desktop consulta apenas os chamados do autor. O portal usa a fila autorizada do administrador geral. O [painel de feedback](../adr/ADR-234.md) permanece exclusivo do administrador geral.
 
 **Verificação proposta.** Conferir o indicador em ambos os clientes com teclado e leitor de tela. Verificar que o portal não depende de APIs do Electron e que o desktop não importa operações administrativas. Confirmar a recusa de acesso a chamados de terceiros pelo servidor.
 
@@ -984,7 +984,7 @@ O usuário viu o [aviso](../adr/ADR-306.md) e precisa de ajuda. Como facilitar a
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
-| A · Formulário em branco | Abrir o formulário de suporte para o usuário descrever o problema e informar sua configuração. | Simplifica o fluxo, mas pode exigir que o atendente peça a versão e o sistema depois. |
+| A · Formulário em branco | Abrir o formulário de suporte para o usuário descrever o problema e informar sua configuração. | Simplifica o fluxo, mas pode exigir que o administrador geral peça a versão e o sistema depois. |
 | B · Rascunho revisável | Oferecer um rascunho com versão do aplicativo, sistema operacional e arquitetura. Permitir editar ou remover esses dados antes do envio. | Reduz a digitação e exige mostrar claramente quais dados serão enviados. |
 
 ### Decisão aprovada · [ADR-307](../adr/ADR-307.md)
@@ -1227,7 +1227,7 @@ O autor clicou em “Enviar” e a conexão caiu antes da confirmação. Como di
 
 ## ARQ-11.91 — Quais situações apresentar nos chamados de suporte?
 
-Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), como indicar ao autor e à equipe de suporte quem precisa agir e se o atendimento já terminou?
+Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), como indicar ao autor e ao administrador geral quem precisa agir e se o atendimento já terminou?
 
 | Opção | Situações | Consequência |
 |---|---|---|
@@ -1236,11 +1236,11 @@ Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), como indicar ao autor e �
 
 ### Decisão aprovada · [ADR-326](../adr/ADR-326.md)
 
-**Opção B.** Registrar o histórico por protocolo nos dois clientes. Distinguir “Aberto” de “Em atendimento” pelo início da análise. Usar “Aguardando usuário” quando a equipe pedir informações e “Aguardando suporte” quando a resposta do autor estiver registrada e depender de retorno da equipe. Usar “Resolvido” para uma solução apresentada e “Encerrado” para o fim do atendimento. Manter os [estados das sugestões](../adr/ADR-310.md) independentes. Definir as regras de encerramento e reabertura separadamente.
+**Opção B.** Registrar o histórico por protocolo nos dois clientes. Distinguir “Aberto” de “Em atendimento” pelo início da análise. Usar “Aguardando usuário” quando o administrador geral pedir informações e “Aguardando suporte” quando a resposta do autor estiver registrada e depender de retorno do administrador geral. Usar “Resolvido” para uma solução apresentada e “Encerrado” para o fim do atendimento. Manter os [estados das sugestões](../adr/ADR-310.md) independentes. Definir as regras de encerramento e reabertura separadamente.
 
 ## ARQ-11.92 — Quando encerrar um chamado resolvido?
 
-A equipe apresentou uma solução e o chamado está [Resolvido](../adr/ADR-326.md). Como proceder se o autor não responder?
+O administrador geral apresentou uma solução e o chamado está [Resolvido](../adr/ADR-326.md). Como proceder se o autor não responder?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
@@ -1262,7 +1262,7 @@ Quanto tempo o autor terá para testar a solução antes do [encerramento por au
 
 ### Decisão aprovada · [ADR-328](../adr/ADR-328.md)
 
-**Opção B.** Contar sete dias corridos a partir da entrada em “Resolvido” e enviar o lembrete 48 horas antes do vencimento. Informar a data e a hora previstas ao apresentar a solução. Cancelar o encerramento se o problema persistir. Se o lembrete atrasar, garantir pelo menos 48 horas após o envio efetivo do aviso. Contar um novo prazo quando a equipe apresentar uma nova solução após a retomada do atendimento.
+**Opção B.** Contar sete dias corridos a partir da entrada em “Resolvido” e enviar o lembrete 48 horas antes do vencimento. Informar a data e a hora previstas ao apresentar a solução. Cancelar o encerramento se o problema persistir. Se o lembrete atrasar, garantir pelo menos 48 horas após o envio efetivo do aviso. Contar um novo prazo quando o administrador geral apresentar uma nova solução após a retomada do atendimento.
 
 ## ARQ-11.94 — Como retomar um chamado após o encerramento?
 
@@ -1288,37 +1288,37 @@ Após o [prazo de reabertura](../adr/ADR-329.md), o autor abriu outro chamado so
 
 ### Decisão aprovada · [ADR-330](../adr/ADR-330.md)
 
-**Opção B.** Permitir navegação nos dois sentidos nos detalhes do aplicativo e do portal apenas a quem puder consultar os dois protocolos. Preservar os históricos individuais. Revalidar o acesso no servidor antes da abertura. Manter as mensagens no chamado de origem, sem cópia automática. Vincular protocolos não amplia as permissões do atendente.
+**Opção B.** Permitir navegação nos dois sentidos nos detalhes do aplicativo e do portal apenas a quem puder consultar os dois protocolos. Preservar os históricos individuais. Revalidar o acesso no servidor antes da abertura. Manter as mensagens no chamado de origem, sem cópia automática. Vincular protocolos não amplia as permissões do administrador geral.
 
 ## ARQ-11.96 — Como classificar os chamados de suporte na abertura?
 
-Ao [solicitar suporte](../adr/ADR-235.md), como o autor pode ajudar a equipe a identificar a área do problema sem precisar conhecer a organização interna do atendimento?
+Ao [solicitar suporte](../adr/ADR-235.md), como o autor pode ajudar o administrador geral a identificar a área do problema sem precisar conhecer a organização interna do atendimento?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
-| A · Triagem pela equipe | O autor descreve o problema e a equipe define a categoria ao iniciar o atendimento. | Simplifica a abertura, mas exige ler cada descrição para organizar a fila por assunto. |
-| B · Categoria opcional | Oferecer categorias em linguagem simples, com “Não sei” e “Outro”. Permitir que a equipe autorizada ajuste a classificação. | Ajuda a organizar a fila desde a abertura, mas exige tratar escolhas imprecisas. |
+| A · Triagem pelo administrador geral | O autor descreve o problema e o administrador geral define a categoria ao iniciar o atendimento. | Simplifica a abertura, mas exige ler cada descrição para organizar a fila por assunto. |
+| B · Categoria opcional | Oferecer categorias em linguagem simples, com “Não sei” e “Outro”. Permitir que o administrador geral ajuste a classificação. | Ajuda a organizar a fila desde a abertura, mas exige tratar escolhas imprecisas. |
 
 ### Decisão aprovada · [ADR-331](../adr/ADR-331.md)
 
-**Opção B.** Oferecer uma categoria opcional com “Outro” e “Não sei identificar”. Permitir o envio sem escolher uma categoria e a reclassificação pela equipe autorizada. Usar a classificação para filtrar a fila, sem alterar as permissões de atendimento nem o histórico de mensagens. Definir a lista de categorias na especificação.
+**Opção B.** Oferecer uma categoria opcional com “Outro” e “Não sei identificar”. Permitir o envio sem escolher uma categoria e a reclassificação pelo administrador geral. Usar a classificação para filtrar a fila, sem alterar as permissões de atendimento nem o histórico de mensagens. Definir a lista de categorias na especificação.
 
 ## ARQ-11.97 — Como identificar o impacto do problema na triagem de chamados?
 
-Dois chamados da mesma [categoria](../adr/ADR-331.md) podem ter impactos diferentes. Um autor tem uma dúvida sobre importação e outro está impedido de concluir a tarefa. Como ajudar a equipe a distinguir esses casos?
+Dois chamados da mesma [categoria](../adr/ADR-331.md) podem ter impactos diferentes. Um autor tem uma dúvida sobre importação e outro está impedido de concluir a tarefa. Como ajudar o administrador geral a distinguir esses casos?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
-| A · Avaliação pela equipe | A equipe avalia o impacto e define a prioridade pela descrição do chamado. | Simplifica a abertura, mas pode exigir nova mensagem para entender o impedimento. |
-| B · Impacto informado pelo autor | Oferecer uma pergunta opcional sobre o que o autor ainda consegue fazer. A equipe avalia a resposta e define a prioridade. | Ajuda na triagem inicial, mas a percepção do autor pode exigir revisão. |
+| A · Avaliação pelo administrador geral | O administrador geral avalia o impacto e define a prioridade pela descrição do chamado. | Simplifica a abertura, mas pode exigir nova mensagem para entender o impedimento. |
+| B · Impacto informado pelo autor | Oferecer uma pergunta opcional sobre o que o autor ainda consegue fazer. O administrador geral avalia a resposta e define a prioridade. | Ajuda na triagem inicial, mas a percepção do autor pode exigir revisão. |
 
 ### Decisão aprovada · [ADR-332](../adr/ADR-332.md)
 
-**Opção B.** Permitir abrir o chamado sem responder. Distinguir dúvida, dificuldade de uso, impedimento de concluir uma tarefa, impossibilidade de usar o aplicativo e “Não sei identificar”. Destacar o relato na fila e permitir à equipe revisar o impacto. Reservar à equipe autorizada a definição da prioridade, sem prometer prazo ou alterar a fila automaticamente pela resposta do autor.
+**Opção B.** Permitir abrir o chamado sem responder. Distinguir dúvida, dificuldade de uso, impedimento de concluir uma tarefa, impossibilidade de usar o aplicativo e “Não sei identificar”. Destacar o relato na fila e permitir ao administrador geral revisar o impacto. Reservar ao administrador geral a definição da prioridade, sem prometer prazo ou alterar a fila automaticamente pela resposta do autor.
 
 ## ARQ-11.98 — Quais níveis de prioridade usar na fila de suporte?
 
-Depois de avaliar o [impacto informado pelo autor](../adr/ADR-332.md), como a equipe autorizada deve diferenciar um bloqueio individual de uma indisponibilidade generalizada?
+Depois de avaliar o [impacto informado pelo autor](../adr/ADR-332.md), como o administrador geral deve diferenciar um bloqueio individual de uma indisponibilidade generalizada?
 
 | Opção | Níveis | Consequência |
 |---|---|---|
@@ -1327,33 +1327,33 @@ Depois de avaliar o [impacto informado pelo autor](../adr/ADR-332.md), como a eq
 
 ### Decisão aprovada · [ADR-333](../adr/ADR-333.md)
 
-**Opção B.** Usar Baixa, Normal, Alta e Crítica. Considerar impacto real, quantidade de usuários afetados, existência de alternativa, gravidade e urgência. Reservar “Crítica” para incidentes graves, como indisponibilidade generalizada ou risco de perda de dados. Manter a decisão com a equipe autorizada. A prioridade não representa compromisso de prazo.
+**Opção B.** Usar Baixa, Normal, Alta e Crítica. Considerar impacto real, quantidade de usuários afetados, existência de alternativa, gravidade e urgência. Reservar “Crítica” para incidentes graves, como indisponibilidade generalizada ou risco de perda de dados. Manter a decisão com o administrador geral. A prioridade não representa compromisso de prazo.
 
 ## ARQ-11.99 — Como escalonar um chamado classificado como crítico?
 
-A equipe autorizada confirmou a [prioridade Crítica](../adr/ADR-333.md). Como garantir que os responsáveis pelo atendimento percebam a ocorrência?
+O administrador geral confirmou a [prioridade Crítica](../adr/ADR-333.md). Como manter esse chamado em destaque?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
-| A · Escalonamento manual | O atendente sinaliza o caso aos responsáveis pelo portal. | Permite avaliar cada encaminhamento, mas depende de uma ação adicional. |
-| B · Alerta interno automático | Ao confirmar a prioridade Crítica, destacar o chamado na fila e avisar os responsáveis autorizados no portal. | Reduz o risco de esquecimento, mas exige evitar alertas duplicados e verificar os destinatários. |
+| A · Escalonamento manual | O administrador geral destaca o caso manualmente no portal. | Permite escolher quais casos destacar, mas exige uma ação adicional. |
+| B · Alerta interno automático | Ao confirmar a prioridade Crítica, destacar o chamado na fila e avisar o administrador geral no portal. | Reduz o risco de esquecimento, mas exige evitar alertas duplicados e verificar a autorização. |
 
 ### Decisão aprovada · [ADR-334](../adr/ADR-334.md)
 
-**Opção B.** Após a confirmação da prioridade Crítica pela equipe autorizada, destacar imediatamente o chamado na fila e alertar os responsáveis autorizados no portal. Registrar a data e a hora do escalonamento. Revalidar a permissão sobre o chamado antes de notificar e ao abrir o protocolo. Registrar quem assumiu o atendimento e evitar novos avisos pela repetição da mesma operação, conforme as [REV-04 e REV-08](REVIEW.md). Definir prazos de atendimento separadamente.
+**Opção B.** Após a confirmação da prioridade Crítica pelo administrador geral, destacar imediatamente o chamado na fila e alertar o administrador geral no portal. Registrar a data e a hora do escalonamento. Revalidar a permissão sobre o chamado antes de notificar e ao abrir o protocolo. Evitar novos avisos pela repetição da mesma operação, conforme as [REV-04 e REV-08](REVIEW.md). Definir prazos de atendimento separadamente.
 
 ## ARQ-11.100 — Como acompanhar o tempo até a primeira resposta do suporte?
 
-A fila já distingue [quatro prioridades](../adr/ADR-333.md). Como ajudar a equipe a perceber quando um chamado aguarda a primeira resposta há tempo demais?
+A fila já distingue [quatro prioridades](../adr/ADR-333.md). Como ajudar o administrador geral a perceber quando um chamado aguarda a primeira resposta há tempo demais?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
-| A · Tempo de espera | Exibir o tempo desde a abertura e a prioridade na fila. | Simplifica a operação, mas cada atendente precisa avaliar quando intervir. |
-| B · Metas internas por prioridade | Exibir o tempo de espera e destacar chamados próximos da meta ou acima dela. | Facilita identificar atrasos, mas exige definir metas adequadas à capacidade da equipe. |
+| A · Tempo de espera | Exibir o tempo desde a abertura e a prioridade na fila. | Simplifica a operação, mas o administrador geral precisa avaliar quando intervir. |
+| B · Metas internas por prioridade | Exibir o tempo de espera e destacar chamados próximos da meta ou acima dela. | Facilita identificar atrasos, mas exige definir metas adequadas à capacidade do administrador geral. |
 
 ### Decisão aprovada · [ADR-335](../adr/ADR-335.md)
 
-**Opção A.** Exibir o tempo desde a abertura e a prioridade dos chamados que aguardam a primeira resposta. Deixar a avaliação com a equipe, sem metas internas ou indicadores de vencimento. Manter o [escalonamento de chamados críticos](../adr/ADR-334.md) imediato.
+**Opção A.** Exibir o tempo desde a abertura e a prioridade dos chamados que aguardam a primeira resposta. Deixar a avaliação com o administrador geral, sem metas internas ou indicadores de vencimento. Manter o [escalonamento de chamados críticos](../adr/ADR-334.md) imediato.
 
 ## ARQ-11.101 — Como atribuir chamados aos atendentes?
 
@@ -1364,7 +1364,9 @@ A [fila de suporte](../adr/ADR-235.md) tem chamados sem responsável e um atende
 | A · O próprio atendente assume | Cada atendente pode assumir um chamado disponível ou devolvê-lo à fila autorizada. | Simplifica a distribuição, mas dificulta a transferência se o responsável estiver ausente. |
 | B · Atribuição e transferência pelo administrador geral | Manter a opção de assumir e devolver. Permitir que o administrador geral também atribua ou transfira o chamado entre atendentes autorizados. | Facilita cobrir ausências, mas exige validar cada transferência e registrar as mudanças. |
 
-### Decisão aprovada · [ADR-336](../adr/ADR-336.md)
+### Decisão original · [ADR-336](../adr/ADR-336.md)
+
+> Substituída na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção A.** Cada atendente autorizado pode assumir um chamado disponível e devolver um chamado próprio à fila. Validar a disponibilidade e a permissão no servidor. Manter um responsável por vez. O administrador geral não atribui nem transfere chamados a terceiros.
 
@@ -1377,7 +1379,9 @@ Um atendente [assumiu um chamado](../adr/ADR-336.md) e depois perdeu a permissã
 | A · Retorno automático à fila | Remover a responsabilidade ativa e disponibilizar o chamado em andamento na mesma fila autorizada. | Permite a retomada imediata por outro atendente, mas exige distinguir revogação de uma desconexão temporária. |
 | B · Revisão antes do retorno | Remover a responsabilidade ativa e aguardar validação da fila por um responsável autorizado antes de disponibilizar o chamado. | Oferece uma conferência adicional, mas pode atrasar a retomada. |
 
-### Decisão aprovada · [ADR-337](../adr/ADR-337.md)
+### Decisão original · [ADR-337](../adr/ADR-337.md)
+
+> Substituída na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção A.** Após revogação confirmada, bloquear imediatamente o acesso do antigo responsável e devolver automaticamente os chamados em andamento afetados à mesma fila autorizada. Preservar o protocolo, a situação, a prioridade e o histórico. Liberar o chamado para outro atendente autorizado assumir voluntariamente, sem escolher um substituto. Uma queda de conexão ou saída da sessão não caracteriza perda de permissão.
 
@@ -1390,7 +1394,9 @@ Um atendente vai sair de férias e precisa [devolver à fila](../adr/ADR-336.md)
 | A · Devolução individual | Devolver cada chamado separadamente. | Facilita a revisão de cada caso, mas exige repetir a operação em todos os protocolos. |
 | B · Devolução individual ou em lote | Permitir ao atendente selecionar seus chamados, revisar a lista e confirmar a devolução em conjunto. | Reduz a repetição, mas exige validar cada protocolo e informar eventuais falhas. |
 
-### Decisão aprovada · [ADR-338](../adr/ADR-338.md)
+### Decisão original · [ADR-338](../adr/ADR-338.md)
+
+> Substituída na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção B.** Permitir a devolução individual ou em lote dos próprios chamados. Exigir seleção explícita, revisão e confirmação pelo atendente. Revalidar no servidor a permissão e a responsabilidade atual por protocolo. Preservar situação, prioridade e histórico. Mostrar quais chamados retornaram à fila e quais exigem revisão. Manter a escolha voluntária de quem assumirá cada atendimento.
 
@@ -1403,7 +1409,9 @@ Antes de [devolver um chamado à fila](../adr/ADR-338.md), o atendente quer regi
 | A · Histórico da conversa | Usar as mensagens trocadas com o autor para retomar o caso. | Simplifica a interface, mas pode levar à repetição de verificações internas. |
 | B · Notas internas por chamado | Permitir à equipe autorizada registrar verificações e próximos passos em uma área separada das respostas ao autor. | Facilita a continuidade, mas exige separar os dois tipos de comunicação e restringir o acesso. |
 
-### Decisão aprovada · [ADR-339](../adr/ADR-339.md)
+### Decisão original · [ADR-339](../adr/ADR-339.md)
+
+> Ajustada na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção B.** Separar visualmente as notas internas das respostas ao usuário e preservá-las no chamado durante a troca de responsável. Identificar autor, data e hora de cada nota. Exigir permissão sobre o chamado em cada consulta e registro. Manter as notas fora das mensagens, pesquisas e notificações do usuário. Preservar o acesso exclusivo do administrador geral às [notas de sugestões](../adr/ADR-310.md) e ao [feedback administrativo](../adr/ADR-234.md).
 
@@ -1416,7 +1424,9 @@ Um atendente percebe que registrou uma informação incorreta em uma [nota inter
 | A · Edição com histórico | O autor edita a nota e o portal mantém as versões anteriores para consulta autorizada. | Facilita ler o texto atualizado, mas exige comparar versões para entender uma mudança. |
 | B · Correção vinculada | O atendente autorizado registra uma correção vinculada à nota original. O portal destaca a correção e sinaliza a nota corrigida. | Preserva a sequência das decisões, mas pode alongar a leitura quando há várias correções. |
 
-### Decisão aprovada · [ADR-340](../adr/ADR-340.md)
+### Decisão original · [ADR-340](../adr/ADR-340.md)
+
+> Ajustada na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção B.** Preservar a nota original, sinalizá-la como corrigida e destacar a correção vinculada com autor, data e hora. Permitir que outro atendente autorizado corrija uma orientação anterior. Manter ambas restritas ao atendimento. Tratar a remoção de conteúdo sensível separadamente das correções comuns.
 
@@ -1429,7 +1439,9 @@ Uma [nota ou correção](../adr/ADR-340.md) contém uma credencial ou informaç�
 | A · Remoção integral | Ocultar imediatamente o registro sinalizado e, após revisão autorizada, remover todo o texto se a exposição for confirmada. | Simplifica a remoção, mas pode eliminar orientações úteis. |
 | B · Remoção seletiva ou integral | Ocultar imediatamente o registro sinalizado. Após revisão autorizada, remover os trechos sensíveis ou o texto inteiro quando não for possível separá-los com segurança. | Pode preservar orientações úteis, mas exige conferir o texto restante antes de liberá-lo. |
 
-### Decisão aprovada · [ADR-341](../adr/ADR-341.md)
+### Decisão original · [ADR-341](../adr/ADR-341.md)
+
+> Ajustada na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção B.** Ocultar imediatamente o registro sinalizado. Restringir a revisão a quem tiver permissão específica sobre o chamado. Remover os trechos sensíveis ou todo o texto se não for possível separá-los com segurança. Conferir também as correções vinculadas. Registrar responsável, data, hora e motivo da ação sem copiar o conteúdo sensível. Aplicar a restrição no servidor e manter as demais notas autorizadas disponíveis.
 
@@ -1442,7 +1454,9 @@ A [ocultação imediata](../adr/ADR-341.md) já está aprovada. Quem pode recebe
 | A · Revisão exclusiva | Reservar a revisão ao administrador geral autorizado sobre o chamado. | Limita a exposição, mas a fila depende da disponibilidade do administrador. |
 | B · Delegação por chamado | Permitir também revisores com acesso ao chamado e permissão específica concedida pelo administrador geral para aquele protocolo. | Distribui a revisão, mas exige controlar e auditar concessões e revogações. |
 
-### Decisão aprovada · [ADR-342](../adr/ADR-342.md)
+### Decisão original · [ADR-342](../adr/ADR-342.md)
+
+> Substituída na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção B.** Permitir que o administrador geral autorizado revise o registro e delegue a revisão a quem já tenha acesso ao chamado. Auditar concessões e revogações por protocolo. Revalidar no servidor o acesso ao chamado e a permissão específica em cada leitura e remoção. Atribuir o chamado a um atendente não concede essa permissão. Manter a [revisão de feedback da IA](../adr/ADR-224.md) exclusiva do administrador geral.
 
@@ -1455,7 +1469,9 @@ Um atendente encontra uma credencial em uma nota de outro colega. Quem pode inic
 | A · Apenas revisores | Reservar a sinalização a quem já pode revisar o registro. | Reduz ocultações indevidas, mas o texto fica exposto até a intervenção de um revisor. |
 | B · Qualquer atendente com acesso à nota | Permitir que o atendente sinalize a nota ou correção e indique o motivo sem repetir o dado. | Interrompe a exposição mais cedo, mas um engano pode ocultar temporariamente uma orientação útil. |
 
-### Decisão aprovada · [ADR-343](../adr/ADR-343.md)
+### Decisão original · [ADR-343](../adr/ADR-343.md)
+
+> Ajustada na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção B.** Qualquer atendente com acesso à nota ou correção pode sinalizá-la. Validar o acesso ao registro no servidor, ocultá-lo imediatamente e registrar quem sinalizou e o motivo predefinido sem copiar o texto. A sinalização por si só não concede [permissão para revisar ou remover o conteúdo](../adr/ADR-342.md).
 
@@ -1468,22 +1484,36 @@ Um [revisor autorizado](../adr/ADR-342.md) confirma que o código sinalizado é 
 | A · Segunda revisão | Exigir a confirmação de outro revisor autorizado antes de liberar o registro. | Reduz o risco de reexposição por engano, mas pode bloquear a liberação se houver apenas um revisor disponível. |
 | B · Liberação pelo revisor | Permitir que o próprio revisor justifique a decisão e restabeleça a visibilidade do registro. | Recupera a orientação mais cedo, mas uma avaliação incorreta pode expor o dado novamente. |
 
-### Decisão aprovada · [ADR-344](../adr/ADR-344.md)
+### Decisão original · [ADR-344](../adr/ADR-344.md)
+
+> Ajustada na V1.0 pelo [ADR-345](../adr/ADR-345.md). O texto abaixo é histórico.
 
 **Opção B.** Permitir que o próprio revisor libere o registro mediante justificativa obrigatória, sem segunda aprovação. Preservar o histórico da sinalização. Revalidar a permissão no servidor e liberar apenas o registro conferido, respeitando os acessos atuais. Manter outras ocorrências pendentes ocultas. Registrar responsável, data, hora e justificativa sem copiar o texto da nota ou correção.
 
-## ARQ-11.110 — Como acompanhar as sinalizações pendentes de revisão?
+## ARQ-11.110 — Como simplificar o atendimento na V1.0?
 
-**Pendente de aprovação.** Um [revisor autorizado](../adr/ADR-342.md) acompanha vários chamados. Onde ele deve consultar as pendências de notas e correções?
+A proposta inicial comparava acompanhar sinalizações por chamado ou em uma fila restrita de revisão. O proprietário dispensou a função de revisor e definiu o atendimento direto pelo administrador geral.
+
+### Decisão aprovada · [ADR-345](../adr/ADR-345.md)
+
+**Diretriz do proprietário.** O usuário abre o chamado e acompanha a conversa em “Minhas solicitações”. O administrador geral é o único responsável pelo suporte. Abre o protocolo na lista de chamados e responde, pede informações ou apresenta a solução. Não há etapa de assumir, distribuir, transferir ou devolver chamados. Os alertas críticos destinam-se ao administrador geral.
+
+Notas internas são opcionais. O administrador geral trata correções, remoções e liberações justificadas no próprio chamado, sem revisor ou fila separada. Preservar a autorização por protocolo, a privacidade das notas e a auditoria. Na ausência do administrador geral, o atendimento aguarda seu retorno.
+
+Esta decisão substitui as ARQ-11.101 a ARQ-11.103 e a ARQ-11.107 na V1.0. As ARQ-11.104 a ARQ-11.106 e as ARQ-11.108 e ARQ-11.109 aplicam-se apenas ao administrador geral.
+
+## ARQ-11.111 — Como organizar a navegação do portal administrativo?
+
+**Pendente de aprovação.** Como acessar as áreas da [administração da plataforma](../features/FEATURE-31.md) sem expor funções restritas?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
-| A · Por chamado | Mostrar as pendências apenas dentro de cada protocolo autorizado. | Simplifica a interface, mas obriga o revisor a abrir vários chamados para localizar pendências. |
-| B · Fila restrita | Além da indicação no chamado, reunir as pendências autorizadas em uma fila de revisão, sem prévia do texto. | Facilita localizar os casos mais antigos, mas exige filtrar a lista e os totais por permissão. |
+| A · Página inicial com atalhos | Abrir cada área a partir do painel inicial. | Poupa espaço, mas exige voltar ao painel para mudar de área. |
+| B · Menu lateral compacto | Manter as áreas autorizadas acessíveis em um menu lateral recolhível. | Permite trocar de área diretamente, mas ocupa espaço quando aberto. |
 
 ### Recomendação para validação
 
-**Opção B.** Mostrar apenas protocolo, tipo de registro, data e hora da sinalização, começando pela mais antiga. Aplicar as permissões no servidor antes de listar ou contar pendências e revalidar o acesso ao abrir cada registro.
+**Opção B.** Dar acesso direto a “Suporte” no menu do administrador geral. Manter “Sugestões” e “Feedback da IA” separados. Mostrar somente destinos autorizados e revalidar cada acesso no servidor.
 
 ## Pauta proposta
 

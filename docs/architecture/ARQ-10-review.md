@@ -1,6 +1,6 @@
 # ARQ-10 — Revisão de encerramento
 
-**Conjunto aprovado conceitualmente · 62 decisões** · v1.3 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 62 decisões** · v1.4 · 28/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [ARQ-10](ARQ-10-security.md) define permissões por workspace, recurso e ação. O servidor revalida o acesso também em workers, consultas de IA, memórias, exportações e notificações. Somente o administrador geral acessa a análise de feedback. Ele só pode ler o trecho explicitamente compartilhado no caso que lhe foi atribuído. O MFA permanece integralmente fora da V1.0, inclusive para administração e ações sensíveis, conforme o [ADR-192](../adr/ADR-192.md).
 
@@ -83,7 +83,7 @@ A [ARQ-10](ARQ-10-security.md) define permissões por workspace, recurso e açã
 | 55 a 57 | Envio excessivo de dados a provedores | Conferir as categorias permitidas por tarefa, inclusive nas rotas alternativas, e a continuidade sem IA externa. |
 | 58 a 60 | Instruções de documentos provocarem ações ou alertas incorretos | Comparar resumos sintéticos com e sem instruções indevidas e verificar que sinalizar um aviso preserva o voto e as proteções. |
 | 61 | Expor avaliações à equipe de atendimento ou misturar indicadores | Verificar que somente o administrador geral consulta o feedback e que sugestões e chamados não geram votos. |
-| 62 | Expor o histórico de outro solicitante | Conferir filas separadas, recusar acesso por protocolo de terceiros e revalidar a permissão do atendente ao responder. |
+| 62 | Expor o histórico de outro solicitante | Conferir filas separadas, recusar acesso por protocolo de terceiros e revalidar a permissão do [administrador geral](../adr/ADR-345.md) ao responder. |
 
 ## Pendências
 
