@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.105 aprovadas · ARQ-11.106 pendente** · v1.105 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.106 aprovadas · ARQ-11.107 pendente** · v1.106 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1422,16 +1422,29 @@ Um atendente percebe que registrou uma informação incorreta em uma [nota inter
 
 ## ARQ-11.106 — Como tratar conteúdo sensível registrado por engano em uma nota interna?
 
-**Pendente de aprovação.** Uma [nota ou correção](../adr/ADR-340.md) contém uma credencial ou informação financeira desnecessária. Como interromper a exposição sem reproduzir o dado no histórico?
+Uma [nota ou correção](../adr/ADR-340.md) contém uma credencial ou informação financeira desnecessária. Como interromper a exposição sem reproduzir o dado no histórico?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Remoção integral | Ocultar imediatamente o registro sinalizado e, após revisão autorizada, remover todo o texto se a exposição for confirmada. | Simplifica a remoção, mas pode eliminar orientações úteis. |
 | B · Remoção seletiva ou integral | Ocultar imediatamente o registro sinalizado. Após revisão autorizada, remover os trechos sensíveis ou o texto inteiro quando não for possível separá-los com segurança. | Pode preservar orientações úteis, mas exige conferir o texto restante antes de liberá-lo. |
 
+### Decisão aprovada · [ADR-341](../adr/ADR-341.md)
+
+**Opção B.** Ocultar imediatamente o registro sinalizado. Restringir a revisão a quem tiver permissão específica sobre o chamado. Remover os trechos sensíveis ou todo o texto se não for possível separá-los com segurança. Conferir também as correções vinculadas. Registrar responsável, data, hora e motivo da ação sem copiar o conteúdo sensível. Aplicar a restrição no servidor e manter as demais notas autorizadas disponíveis.
+
+## ARQ-11.107 — Quem pode revisar e remover conteúdo sensível sinalizado?
+
+**Pendente de aprovação.** A [ocultação imediata](../adr/ADR-341.md) já está aprovada. Quem pode receber a permissão específica para consultar e tratar o registro oculto?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Revisão exclusiva | Reservar a revisão ao administrador geral autorizado sobre o chamado. | Limita a exposição, mas a fila depende da disponibilidade do administrador. |
+| B · Delegação por chamado | Permitir também revisores com acesso ao chamado e permissão específica concedida pelo administrador geral para aquele protocolo. | Distribui a revisão, mas exige controlar e auditar concessões e revogações. |
+
 ### Recomendação para validação
 
-**Opção B.** Restringir a revisão a quem tiver permissão específica sobre o chamado. Conferir também as correções vinculadas. Registrar responsável, data, hora e motivo da ação sem copiar o conteúdo sensível. Aplicar a restrição no servidor e manter as demais notas autorizadas disponíveis.
+**Opção B.** Revalidar no servidor o acesso ao chamado e a permissão específica em cada leitura e remoção. Atribuir o chamado a um atendente não concede essa permissão. Manter a [revisão de feedback da IA](../adr/ADR-224.md) exclusiva do administrador geral.
 
 ## Pauta proposta
 

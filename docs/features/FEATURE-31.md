@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo preliminar** · v1.79 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.80 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - Dashboard administrativo.
@@ -28,6 +28,7 @@
 - [Devolver os próprios chamados individualmente ou em lote](../adr/ADR-338.md) após seleção, revisão e confirmação. Validar cada atribuição no servidor e informar sucessos e falhas. Preservar histórico, situação, prioridade e atribuições posteriores, sem escolher substitutos.
 - [Registrar notas internas por chamado](../adr/ADR-339.md) com autor, data e hora em área separada das respostas ao usuário. Revalidar a permissão de atendimento em cada consulta e registro. Preservar as notas na troca de responsável e excluí-las das consultas e notificações do usuário.
 - [Vincular correções às notas internas](../adr/ADR-340.md) do mesmo chamado. Permitir a correção por outro atendente autorizado. Sinalizar a nota corrigida, preservar o original e destacar a correção com autor, data e hora.
+- [Ocultar imediatamente a nota ou correção sinalizada](../adr/ADR-341.md). Exigir permissão específica sobre o chamado para revisar o original e as correções. Remover os trechos sensíveis ou todo o texto e auditar responsável, data, hora e motivo sem reproduzir o conteúdo.
 - [Devolver automaticamente à fila autorizada](../adr/ADR-337.md) os chamados em andamento afetados pela revogação confirmada da permissão do responsável. Bloquear o acesso imediatamente e preservar protocolo, histórico, situação e prioridade. Não atribuir substituto nem devolver chamados por desconexão ou saída normal.
 - Somente o administrador geral pode [agrupar sugestões por tema](../adr/ADR-311.md), consultar os originais e os totais por grupo e vincular ou desvincular solicitações manualmente. Preservar a situação e o histórico de cada sugestão.
 - O administrador geral pode [pedir à IA recomendações de temas](../adr/ADR-312.md), revisar as justificativas e confirmar cada vínculo, escolher outro tema ou ignorar a proposta. Filtrar os dados e validar permissões, orçamento e propostas no servidor. Manter a triagem manual disponível.
