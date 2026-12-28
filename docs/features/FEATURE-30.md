@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.156 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.157 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -102,6 +102,7 @@
 - [Retomar a configuração inicial](../adr/ADR-371.md). Manter “Continuar configuração” nas configurações do espaço pessoal após a dispensa do lembrete. Preservar o progresso privado e revalidar o acesso ao retomar.
 - [Exibir o progresso ao retomar a configuração](../adr/ADR-373.md) na própria etapa. Mostrar etapas concluídas, em andamento e pendentes. Permitir continuar ou revisar escolhas sem confirmação intermediária. Preservar a revisão final.
 - [Etapas opcionais puladas](../adr/ADR-374.md). Permitir concluir o percurso sem preenchê-las e retomá-las por escolha do usuário. Excluí-las da contagem de pendências.
+- [Escolher entre retomar o rascunho e começar do zero](../adr/ADR-376.md). Restringir a oferta ao titular autorizado e preservar o rascunho anterior ao abrir um formulário em branco.
 - [Acessar etapas opcionais após a conclusão](../adr/ADR-375.md) pelo menu principal ou em “Configurações → Espaço financeiro → Configurações opcionais”. Oferecer atalhos autorizados, reconhecer cadastros feitos diretamente nas funcionalidades e evitar duplicações sem reabrir a configuração inicial.
 - [Dispensar o lembrete de configuração](../adr/ADR-372.md). Guardar a preferência no servidor por usuário e espaço pessoal, separada do progresso privado. Restringir a leitura e a alteração ao titular autorizado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.

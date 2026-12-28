@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.140 deliberadas · ARQ-11.141 pendente** · v1.140 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.141 deliberadas · ARQ-11.142 pendente** · v1.141 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1894,16 +1894,29 @@ O usuário concluiu a configuração inicial e agora quer cadastrar metas, uma d
 
 ## ARQ-11.141 — Como retomar uma etapa opcional com rascunho disponível?
 
-**Pendente de aprovação.** O usuário começou a preencher uma meta e pulou a etapa. Ao [voltar à funcionalidade](../adr/ADR-375.md), como proceder se ainda houver um rascunho privado válido?
+O usuário começou a preencher uma meta e pulou a etapa. Ao [voltar à funcionalidade](../adr/ADR-375.md), como proceder se ainda houver um rascunho privado válido?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Retomar automaticamente | Abrir o formulário com os dados revalidados e permitir começar de novo. | Poupa uma ação, mas pode exibir informações antigas que o usuário não pretende reutilizar. |
 | B · Oferecer a escolha | Mostrar “Retomar rascunho” e “Começar do zero” antes de preencher o formulário. | Evita reutilização inesperada, mas exige uma escolha quando há rascunho. |
 
+### Decisão aprovada · [ADR-376](../adr/ADR-376.md)
+
+**Opção B.** Mostrar “Retomar rascunho” e “Começar do zero” antes de preencher o formulário. Oferecer a escolha apenas ao titular, após validar o acesso e conferir os cadastros existentes. Abrir um formulário em branco não apaga automaticamente o rascunho anterior. Nenhuma das ações aplica alterações financeiras.
+
+## ARQ-11.142 — O que fazer ao salvar outro rascunho da mesma etapa?
+
+**Pendente de aprovação.** Após escolher “Começar do zero”, o usuário preenche outros dados e decide salvar o novo rascunho. O anterior continua disponível até esse momento.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Manter ambos | Salvar os dois rascunhos e permitir selecionar um na retomada. | Preserva alternativas, mas exige identificar e gerenciar cada rascunho. |
+| B · Confirmar a substituição | Manter um rascunho por usuário, workspace e etapa. Pedir confirmação antes de substituir o anterior. | Simplifica a retomada, mas a versão substituída deixa de estar disponível. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer a escolha apenas ao titular, após validar o acesso e conferir os cadastros existentes. Abrir um formulário em branco não apaga automaticamente o rascunho anterior. Nenhuma das ações aplica alterações financeiras.
+**Opção B.** Cancelar preserva o anterior. Ao confirmar, revalidar no servidor o acesso e a versão do rascunho. Se outro dispositivo o alterou, bloquear a substituição e pedir nova escolha após a atualização. Salvar um rascunho não confirma mudanças financeiras.
 
 ## Pauta proposta
 
