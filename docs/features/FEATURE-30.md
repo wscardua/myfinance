@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.148 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.149 · 28/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -67,6 +67,7 @@
 - [Sincronizar o período inicial entre dispositivos](../adr/ADR-365.md). Guardar somente o atalho no servidor. Restringir leitura e alteração ao próprio usuário autorizado no workspace. Descartar respostas de contas ou espaços anteriores.
 - [Personalizar a ordem e a visibilidade dos indicadores](../adr/ADR-366.md) separadamente por usuário e workspace. Respeitar as permissões atuais e preservar as preferências dos demais membros.
 - [Sincronizar a disposição dos indicadores entre dispositivos](../adr/ADR-367.md). Guardar no servidor apenas identificadores, visibilidade e ordem por usuário e workspace. Recuperar após autenticação e revalidar o acesso aos indicadores.
+- [Novos indicadores opcionais em dashboards personalizados](../adr/ADR-368.md). Verificar as permissões do usuário no workspace antes de sinalizar novidades e ao adicionar cada indicador. Omitir itens sem autorização inclusive do aviso.
 - [A cada abertura do desktop](../adr/ADR-266.md), iniciar com valores ocultos até a escolha de “Mostrar valores”. Preservar a escolha ao reconectar na mesma sessão.
 - [Reabrir a janela com a privacidade ativa](../adr/ADR-279.md) após fechá-la e manter o aplicativo em segundo plano. Se a sessão expirou, exigir nova autenticação antes de consultar dados.
 - [Restabelecer a privacidade ao restaurar a janela minimizada](../adr/ADR-280.md). Preservar a escolha ao alternar o foco sem minimizar e exigir nova autenticação se a sessão expirou.

@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**367 ADRs consolidados** · v1.359 · 28/12/2026 · [Índice](../INDEX.md)
+**368 ADRs consolidados** · v1.360 · 28/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.132. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.133. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -371,3 +371,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-365 — Sincronização do período inicial do dashboard entre dispositivos](ADR-365.md) · ARQ-11.130
 - [ADR-366 — Visibilidade e ordem dos indicadores do dashboard](ADR-366.md) · ARQ-11.131
 - [ADR-367 — Sincronização da disposição dos indicadores entre dispositivos](ADR-367.md) · ARQ-11.132
+- [ADR-368 — Novos indicadores opcionais em dashboards personalizados](ADR-368.md) · ARQ-11.133

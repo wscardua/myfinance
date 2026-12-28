@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.132 deliberadas · ARQ-11.133 pendente** · v1.132 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.133 deliberadas · ARQ-11.134 pendente** · v1.133 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1790,16 +1790,29 @@ O usuário [reorganizou os indicadores](../adr/ADR-366.md) no notebook. Ao abrir
 
 ## ARQ-11.133 — Como apresentar novos indicadores opcionais em um dashboard personalizado?
 
-**Pendente de aprovação.** Uma atualização disponibiliza um novo indicador autorizado para um usuário que já [personalizou o dashboard](../adr/ADR-366.md). Onde ele deve aparecer?
+Uma atualização disponibiliza um novo indicador autorizado para um usuário que já [personalizou o dashboard](../adr/ADR-366.md). Onde ele deve aparecer?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Exibir ao final | Acrescentar o indicador ao fim do dashboard e permitir ocultá-lo. | Facilita a descoberta, mas altera a disposição escolhida sem solicitação. |
 | B · Oferecer na personalização | Identificar o indicador como “Novo” em “Personalizar dashboard” e aguardar a escolha do usuário para exibi-lo. | Preserva a disposição atual, mas a novidade pode passar despercebida. |
 
+### Decisão aprovada · [ADR-368](../adr/ADR-368.md)
+
+**Opção B.** Sinalizar o botão “Personalizar dashboard” apenas quando houver novos indicadores autorizados. Identificá-los na lista com o selo “Novo” e aguardar a escolha do usuário para adicioná-los ao painel. Manter a ordem e a visibilidade dos itens existentes. Aplicar a regra somente a indicadores opcionais em dashboards já personalizados.
+
+## ARQ-11.134 — Quando retirar o selo “Novo” dos indicadores?
+
+**Pendente de aprovação.** O usuário abre a [lista de personalização](../adr/ADR-368.md) e consulta apenas a primeira de três novidades. Quais avisos devem permanecer?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Ao abrir a lista | Retirar todos os selos e o aviso do botão ao abrir a personalização. | Simplifica o fluxo, mas itens fora da área visível podem passar despercebidos. |
+| B · Por indicador | Retirar o selo ao adicionar o indicador ou marcá-lo como visto. Oferecer “Marcar todos como vistos”. | Preserva o destaque dos itens pendentes, mas exige acompanhar quais novidades cada usuário já viu. |
+
 ### Recomendação para validação
 
-**Opção B.** Sinalizar a novidade no acesso à personalização apenas quando houver novos indicadores autorizados. Manter a ordem e a visibilidade dos itens existentes. Aplicar a regra somente a indicadores opcionais em dashboards já personalizados.
+**Opção B.** Manter o aviso do botão enquanto houver novidades autorizadas pendentes naquele workspace. Marcar como visto apenas remove o selo. O indicador continua disponível para inclusão posterior.
 
 ## Pauta proposta
 
