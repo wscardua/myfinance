@@ -1,6 +1,6 @@
 # FEATURE 01 — DASHBOARD FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.15 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.16 · 28/12/2026 · [Índice](../INDEX.md)
 
 - [Ocultar valores pelo cabeçalho](../adr/ADR-265.md) em indicadores, gráficos, tabelas acessíveis e detalhes. Manter a ocultação ao navegar para outras consultas.
 - [Iniciar com os valores ocultos](../adr/ADR-266.md) antes de exibir ou anunciar o dashboard a cada abertura do desktop.
@@ -22,6 +22,7 @@
 - [Selecionar um intervalo por datas ou arraste no gráfico](../adr/ADR-360.md). Ampliar ao concluir o arraste, sincronizar as datas e permitir ajustes pelo teclado ou calendário. Oferecer “Ver período completo”.
 - [Aplicar período ao dashboard](../adr/ADR-361.md). Mostrar as datas junto ao comando e atualizar gráficos, consultas e indicadores somente após a ação explícita. Preservar os demais filtros e cenários autorizados.
 - [Desfazer a última alteração de período pelo gráfico](../adr/ADR-362.md). Guardar em memória apenas as datas anteriores. Descartá-las após o uso, ao mudar manualmente o período geral, sair do dashboard, trocar de workspace ou encerrar a sessão.
+- [Atalhos de período no dashboard](../adr/ADR-363.md). Oferecer “Mês atual”, “Mês anterior”, “Ano atual” e “Período personalizado”. Mostrar as datas antes de aplicar. Aplicar um atalho descarta a referência de desfazer do gráfico.
 - [Comparação opcional de cenários](../adr/ADR-242.md). Exibir o provável por padrão e permitir sobrepor o otimista, o pessimista ou ambos. Distinguir as projeções por traços e rótulos, preservando uma única série realizada.
 - [Déficits projetados](../adr/ADR-243.md). Destacar saldos negativos no gráfico e na tabela. Para cada cenário visível afetado, mostrar a primeira data negativa e o menor saldo com sua data no período selecionado.
 - [Painel lateral de composição do saldo projetado](../adr/ADR-244.md) em modo de leitura, acessível pelo resumo de déficits, gráfico e tabela. Preservar os filtros ao fechar ou abrir o fluxo de caixa completo.
