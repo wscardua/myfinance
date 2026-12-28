@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.348 · 28/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.349 · 28/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.118 · Preferência de zoom entre sessões no desktop](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.119 · Tecnologia do aplicativo móvel futuro](architecture/ARQ-11-clients.md).
 
-**Última aprovação** — A ARQ-11.117 aprovou os [controles de zoom pelo menu “Exibir” e pelo teclado](adr/ADR-352.md) no desktop.
+**Última aprovação** — A ARQ-11.118 aprovou a [preferência local de zoom por usuário e dispositivo](adr/ADR-353.md) no desktop.
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.117 deliberadas · ARQ-11.118 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.118 deliberadas · ARQ-11.119 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -416,3 +416,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 28/12/2026 — ARQ-11.115 aprovada com a opção B. Validar componentes e percursos completos com teclado e leitor de tela, começando pelo lançamento manual no desktop e pela resposta a um chamado no portal. ARQ-11.116 em análise.
 - 28/12/2026 — ARQ-11.116 aprovada com a opção B. Reorganizar campos e ações no desktop e no portal, preservar dados e foco e limitar a rolagem horizontal às tabelas que precisem dela. ARQ-11.117 em análise.
 - 28/12/2026 — ARQ-11.117 aprovada com a opção B. Permitir ampliar, reduzir e restaurar o zoom por menu e atalhos, com percentual atualizado no desktop. ARQ-11.118 em análise.
+- 28/12/2026 — ARQ-11.118 aprovada com a opção B. Restaurar o zoom após autenticação e preservar o nível entre workspaces. “Restaurar zoom” limpa apenas o ajuste da conta ativa no dispositivo atual. ARQ-11.119 em análise.

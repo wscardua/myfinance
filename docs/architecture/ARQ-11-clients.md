@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.117 deliberadas · ARQ-11.118 pendente** · v1.117 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.118 deliberadas · ARQ-11.119 pendente** · v1.118 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1595,16 +1595,29 @@ Com a [reorganização das telas](../adr/ADR-351.md) definida, como o usuário p
 
 ## ARQ-11.118 — Como tratar a preferência de zoom entre sessões no desktop?
 
-**Pendente de aprovação.** Um usuário amplia a interface no notebook e usa o nível padrão em outro computador. Ao voltar ao notebook, como o aplicativo deve recuperar o [zoom](../adr/ADR-352.md)?
+Um usuário amplia a interface no notebook e usa o nível padrão em outro computador. Ao voltar ao notebook, como o aplicativo deve recuperar o [zoom](../adr/ADR-352.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Voltar ao padrão | Iniciar cada sessão no nível padrão. | Dispensa armazenamento, mas exige repetir o ajuste a cada entrada. |
 | B · Lembrar por usuário e dispositivo | Guardar localmente o último nível escolhido e restaurá-lo após a autenticação da mesma conta no dispositivo. | Evita ajustes repetidos e exige separar preferências entre contas no mesmo computador. |
 
+### Decisão aprovada · [ADR-353](../adr/ADR-353.md)
+
+**Opção B.** Restaurar o último zoom local após autenticar o usuário. Usar o mesmo zoom nos workspaces da conta naquele dispositivo. Guardar apenas o percentual, sem sincronização entre computadores. Ao trocar de conta, aplicar a preferência do novo usuário ou o padrão se não houver ajuste salvo. “Restaurar zoom” também apaga a preferência local dessa conta.
+
+## ARQ-11.119 — Qual tecnologia adotar para o aplicativo móvel futuro?
+
+**Pendente de aprovação.** A [ARQ-03](ARQ-03-grpc.md) indicou Flutter e Dart como candidatos prioritários e reservou a escolha para a ARQ-11. O aplicativo móvel permanece fora da V1.0 em ambas as opções.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Adiar a escolha | Manter Flutter e Dart como candidatos e decidir ao planejar a versão móvel. | Permite avaliar as necessidades da época, mas deixa em aberto a escolha prevista para a ARQ-11. |
+| B · Definir Flutter e Dart | Adotar Flutter e Dart como base do futuro cliente móvel. | Orienta o planejamento das versões para Android e iOS, mas exige manter uma tecnologia de interface adicional à usada no desktop e no portal. |
+
 ### Recomendação para validação
 
-**Opção B.** Usar o mesmo zoom nos workspaces da conta naquele dispositivo. Guardar apenas o percentual, sem sincronização entre computadores. Ao trocar de conta, aplicar a preferência do novo usuário ou o padrão se não houver ajuste salvo. “Restaurar zoom” também apaga a preferência local dessa conta.
+**Opção B.** Confirmar a proposta prioritária da ARQ-03 para orientar o planejamento móvel. Preservar os contratos do servidor, a autorização por recurso e os cálculos no motor financeiro. Antes da implementação móvel, validar a integração com gRPC, a acessibilidade e a apresentação de valores decimais. A decisão não acrescenta desenvolvimento móvel à V1.0.
 
 ## Pauta proposta
 
