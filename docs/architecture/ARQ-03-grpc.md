@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.7 · 28/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.8 · 28/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -31,7 +31,7 @@ gRPC tradicional sobre HTTP/2, protegido por TLS em produção.
 - Tailwind CSS e shadcn/ui, inicialmente candidatos e aprovados na [ARQ-11.02](../adr/ADR-237.md) para a biblioteca compartilhada com o portal administrativo.
 - TanStack Query, inicialmente candidato, aprovado na [ARQ-11.121](../adr/ADR-356.md) para consultas do desktop.
 - Zustand, inicialmente candidato, aprovado na [ARQ-11.122](../adr/ADR-357.md) para o estado visual compartilhado do desktop.
-- Recharts como candidato.
+- Recharts, inicialmente candidato, aprovado na [ARQ-11.123](../adr/ADR-358.md) para gráficos financeiros.
 
 O cliente gRPC deverá executar preferencialmente no processo
 principal do Electron utilizando @grpc/grpc-js.

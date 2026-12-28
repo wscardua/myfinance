@@ -1,6 +1,6 @@
 # FEATURE 01 — DASHBOARD FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.10 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.11 · 28/12/2026 · [Índice](../INDEX.md)
 
 - [Ocultar valores pelo cabeçalho](../adr/ADR-265.md) em indicadores, gráficos, tabelas acessíveis e detalhes. Manter a ocultação ao navegar para outras consultas.
 - [Iniciar com os valores ocultos](../adr/ADR-266.md) antes de exibir ou anunciar o dashboard a cada abertura do desktop.
@@ -16,6 +16,7 @@
 - Distribuição das despesas por categoria.
 - Acompanhamento dos orçamentos.
 - Acompanhamento das metas.
+- [Usar Recharts nos gráficos financeiros](../adr/ADR-358.md). Adaptar os componentes à largura disponível e aos temas claro e escuro. Preservar os valores decimais originais nos detalhes e nas tabelas acessíveis.
 - [Gráfico integrado de fluxo de caixa](../adr/ADR-241.md) com linha contínua para o realizado, tracejada para o projetado e marcador vertical de referência. Identificar as séries na legenda, nos detalhes de cada ponto e na tabela acessível. Preservar o histórico se a projeção estiver indisponível.
 - [Comparação opcional de cenários](../adr/ADR-242.md). Exibir o provável por padrão e permitir sobrepor o otimista, o pessimista ou ambos. Distinguir as projeções por traços e rótulos, preservando uma única série realizada.
 - [Déficits projetados](../adr/ADR-243.md). Destacar saldos negativos no gráfico e na tabela. Para cada cenário visível afetado, mostrar a primeira data negativa e o menor saldo com sua data no período selecionado.

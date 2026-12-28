@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.122 deliberadas · ARQ-11.123 pendente** · v1.122 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.123 deliberadas · ARQ-11.124 pendente** · v1.123 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -14,7 +14,7 @@ A [ARQ-01](ARQ-01-solution.md) prevê clientes leves conectados ao servidor, com
 | Portal administrativo | V1.0 | React Web e gRPC-Web por camada de compatibilidade ou proxy. Considerar as limitações de streaming do navegador. |
 | Aplicativo móvel | Futuro | Flutter e Dart são candidatos prioritários. [Escolha adiada para o planejamento móvel](../adr/ADR-354.md). |
 
-A [ARQ-11.02](../adr/ADR-237.md) confirmou Tailwind CSS e shadcn/ui. A [ARQ-11.121](../adr/ADR-356.md) confirmou TanStack Query para consultas. A [ARQ-11.122](../adr/ADR-357.md) confirmou Zustand para estado visual compartilhado. Recharts continua como candidato.
+A [ARQ-11.02](../adr/ADR-237.md) confirmou Tailwind CSS e shadcn/ui. A [ARQ-11.121](../adr/ADR-356.md) confirmou TanStack Query para consultas. A [ARQ-11.122](../adr/ADR-357.md) confirmou Zustand para estado visual compartilhado. A [ARQ-11.123](../adr/ADR-358.md) confirmou Recharts para gráficos financeiros.
 
 Aplicar as [REV-03 a REV-05](REVIEW.md). O servidor revalida permissões por workspace, recurso e ação. O motor financeiro preserva a precisão decimal e os valores liquidados. A interface distingue previsões e simulações de movimentações efetivas. Mudanças financeiras sugeridas pela IA exigem [prévia e confirmação](../adr/ADR-046.md). Preservar as funções determinísticas quando faltar IA externa.
 
@@ -1660,16 +1660,29 @@ Como manter, por exemplo, o cabeçalho e a barra lateral em sintonia quando o us
 
 ## ARQ-11.123 — Qual abordagem adotar para os gráficos na V1.0?
 
-**Pendente de aprovação.** Como apresentar o [fluxo de caixa realizado e projetado](../adr/ADR-241.md) e manter padrões visuais consistentes entre gráficos?
+Como apresentar o [fluxo de caixa realizado e projetado](../adr/ADR-241.md) e manter padrões visuais consistentes entre gráficos?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Gráficos próprios | Construir os gráficos em SVG com componentes React próprios. | Oferece controle direto sobre o desenho, mas exige manter e testar escalas, eixos e interações. |
 | B · Recharts | Adotar Recharts como base de componentes de apresentação reutilizáveis. | Permite concentrar o trabalho nas convenções financeiras, mas acrescenta uma dependência e exige validar a acessibilidade e o desempenho. |
 
+### Decisão aprovada · [ADR-358](../adr/ADR-358.md)
+
+**Opção B.** Adotar Recharts em componentes reutilizáveis, responsivos e compatíveis com os temas claro e escuro. Começar pelo gráfico de fluxo de caixa. Distinguir o realizado do projetado pelo traçado e pela legenda, fornecer tabela acessível e respeitar a [ocultação de valores](../adr/ADR-265.md). Preservar os valores decimais originais nos detalhes e na tabela. Manter cálculos e projeções no servidor.
+
+## ARQ-11.124 — Como exibir séries extensas no gráfico de fluxo de caixa?
+
+**Pendente de aprovação.** Quando há mais pontos do que espaço no [gráfico](../adr/ADR-358.md), como preservar a leitura de um déficit breve em um período longo?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Série completa | Desenhar todos os pontos e espaçar apenas os rótulos do eixo. | Simplifica a correspondência com a tabela, mas pode sobrepor pontos e tornar a interação lenta. |
+| B · Visão resumida com detalhe | Ajustar a quantidade de pontos desenhados à largura disponível e permitir ampliar um trecho para consultar os pontos originais. | Facilita a leitura de períodos extensos, mas exige preservar os eventos relevantes e validar o desempenho. |
+
 ### Recomendação para validação
 
-**Opção B.** Começar pelo gráfico de fluxo de caixa. Distinguir o realizado do projetado pelo traçado e pela legenda, fornecer tabela acessível e respeitar a [ocultação de valores](../adr/ADR-265.md). Preservar os valores decimais originais nos detalhes e na tabela. Manter cálculos e projeções no servidor.
+**Opção B.** Limitar a redução ao desenho. Preservar extremos, entradas e saídas de déficit e a transição entre realizado e projetado. Manter a série completa na tabela acessível e os [indicadores de déficit](../adr/ADR-243.md) calculados por Planning sobre o período original. Identificar a visão resumida e permitir selecionar o intervalo pelo teclado.
 
 ## Pauta proposta
 
