@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**341 ADRs consolidados** · v1.333 · 28/12/2026 · [Índice](../INDEX.md)
+**342 ADRs consolidados** · v1.334 · 28/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.106. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.107. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -345,3 +345,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-339 — Notas internas nos chamados de suporte](ADR-339.md) · ARQ-11.104
 - [ADR-340 — Correções vinculadas a notas internas de suporte](ADR-340.md) · ARQ-11.105
 - [ADR-341 — Remoção de conteúdo sensível em notas internas de suporte](ADR-341.md) · ARQ-11.106
+- [ADR-342 — Delegação por chamado da revisão de notas sensíveis](ADR-342.md) · ARQ-11.107

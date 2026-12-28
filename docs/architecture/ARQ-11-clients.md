@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.106 aprovadas · ARQ-11.107 pendente** · v1.106 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.107 aprovadas · ARQ-11.108 pendente** · v1.107 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1435,16 +1435,29 @@ Uma [nota ou correção](../adr/ADR-340.md) contém uma credencial ou informaç�
 
 ## ARQ-11.107 — Quem pode revisar e remover conteúdo sensível sinalizado?
 
-**Pendente de aprovação.** A [ocultação imediata](../adr/ADR-341.md) já está aprovada. Quem pode receber a permissão específica para consultar e tratar o registro oculto?
+A [ocultação imediata](../adr/ADR-341.md) já está aprovada. Quem pode receber a permissão específica para consultar e tratar o registro oculto?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Revisão exclusiva | Reservar a revisão ao administrador geral autorizado sobre o chamado. | Limita a exposição, mas a fila depende da disponibilidade do administrador. |
 | B · Delegação por chamado | Permitir também revisores com acesso ao chamado e permissão específica concedida pelo administrador geral para aquele protocolo. | Distribui a revisão, mas exige controlar e auditar concessões e revogações. |
 
+### Decisão aprovada · [ADR-342](../adr/ADR-342.md)
+
+**Opção B.** Permitir que o administrador geral autorizado revise o registro e delegue a revisão a quem já tenha acesso ao chamado. Auditar concessões e revogações por protocolo. Revalidar no servidor o acesso ao chamado e a permissão específica em cada leitura e remoção. Atribuir o chamado a um atendente não concede essa permissão. Manter a [revisão de feedback da IA](../adr/ADR-224.md) exclusiva do administrador geral.
+
+## ARQ-11.108 — Quem pode sinalizar conteúdo sensível em notas internas?
+
+**Pendente de aprovação.** Um atendente encontra uma credencial em uma nota de outro colega. Quem pode iniciar a [ocultação imediata](../adr/ADR-341.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Apenas revisores | Reservar a sinalização a quem já pode revisar o registro. | Reduz ocultações indevidas, mas o texto fica exposto até a intervenção de um revisor. |
+| B · Qualquer atendente com acesso à nota | Permitir que o atendente sinalize a nota ou correção e indique o motivo sem repetir o dado. | Interrompe a exposição mais cedo, mas um engano pode ocultar temporariamente uma orientação útil. |
+
 ### Recomendação para validação
 
-**Opção B.** Revalidar no servidor o acesso ao chamado e a permissão específica em cada leitura e remoção. Atribuir o chamado a um atendente não concede essa permissão. Manter a [revisão de feedback da IA](../adr/ADR-224.md) exclusiva do administrador geral.
+**Opção B.** Validar no servidor o acesso à nota, registrar quem sinalizou e usar motivos predefinidos. A sinalização por si só não concede [permissão para revisar ou remover o conteúdo](../adr/ADR-342.md).
 
 ## Pauta proposta
 
