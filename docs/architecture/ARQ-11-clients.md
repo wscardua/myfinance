@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.97 aprovadas · ARQ-11.98 pendente** · v1.97 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.98 aprovadas · ARQ-11.99 pendente** · v1.98 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1318,16 +1318,29 @@ Dois chamados da mesma [categoria](../adr/ADR-331.md) podem ter impactos diferen
 
 ## ARQ-11.98 — Quais níveis de prioridade usar na fila de suporte?
 
-**Pendente de aprovação.** Depois de avaliar o [impacto informado pelo autor](../adr/ADR-332.md), como a equipe autorizada deve diferenciar um bloqueio individual de uma indisponibilidade generalizada?
+Depois de avaliar o [impacto informado pelo autor](../adr/ADR-332.md), como a equipe autorizada deve diferenciar um bloqueio individual de uma indisponibilidade generalizada?
 
 | Opção | Níveis | Consequência |
 |---|---|---|
 | A · Três níveis | Baixa, Normal e Alta. | Simplifica a classificação, mas reúne bloqueios individuais e incidentes de grande alcance no mesmo nível. |
 | B · Quatro níveis | Baixa, Normal, Alta e Crítica. | Permite distinguir incidentes graves, mas exige critérios claros para evitar o uso excessivo de “Crítica”. |
 
+### Decisão aprovada · [ADR-333](../adr/ADR-333.md)
+
+**Opção B.** Usar Baixa, Normal, Alta e Crítica. Considerar impacto real, quantidade de usuários afetados, existência de alternativa, gravidade e urgência. Reservar “Crítica” para incidentes graves, como indisponibilidade generalizada ou risco de perda de dados. Manter a decisão com a equipe autorizada. A prioridade não representa compromisso de prazo.
+
+## ARQ-11.99 — Como escalonar um chamado classificado como crítico?
+
+**Pendente de aprovação.** A equipe autorizada confirmou a [prioridade Crítica](../adr/ADR-333.md). Como garantir que os responsáveis pelo atendimento percebam a ocorrência?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Escalonamento manual | O atendente sinaliza o caso aos responsáveis pelo portal. | Permite avaliar cada encaminhamento, mas depende de uma ação adicional. |
+| B · Alerta interno automático | Ao confirmar a prioridade Crítica, destacar o chamado na fila e avisar os responsáveis autorizados no portal. | Reduz o risco de esquecimento, mas exige evitar alertas duplicados e verificar os destinatários. |
+
 ### Recomendação para validação
 
-**Opção B.** Considerar impacto, alcance e existência de alternativa. Reservar “Crítica” para incidentes graves, como indisponibilidade generalizada ou risco de perda de dados. Manter a decisão com a equipe autorizada. A prioridade não representa compromisso de prazo.
+**Opção B.** Disparar o aviso somente após a classificação pela equipe. Revalidar a permissão sobre o chamado antes de notificar e ao abrir o protocolo. Registrar quem assumiu o atendimento e evitar novos avisos pela repetição da mesma operação, conforme as [REV-04 e REV-08](REVIEW.md). Definir prazos de atendimento separadamente.
 
 ## Pauta proposta
 
