@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.100 aprovadas · ARQ-11.101 pendente** · v1.100 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.101 aprovadas · ARQ-11.102 pendente** · v1.101 · 28/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1357,16 +1357,29 @@ A fila já distingue [quatro prioridades](../adr/ADR-333.md). Como ajudar a equi
 
 ## ARQ-11.101 — Como atribuir chamados aos atendentes?
 
-**Pendente de aprovação.** A [fila de suporte](../adr/ADR-235.md) tem chamados sem responsável e um atendente precisará se ausentar. Quem pode assumir ou redistribuir o atendimento?
+A [fila de suporte](../adr/ADR-235.md) tem chamados sem responsável e um atendente precisará se ausentar. Quem pode assumir ou redistribuir o atendimento?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · O próprio atendente assume | Cada atendente pode assumir um chamado disponível ou devolvê-lo à fila autorizada. | Simplifica a distribuição, mas dificulta a transferência se o responsável estiver ausente. |
 | B · Atribuição e transferência pelo administrador geral | Manter a opção de assumir e devolver. Permitir que o administrador geral também atribua ou transfira o chamado entre atendentes autorizados. | Facilita cobrir ausências, mas exige validar cada transferência e registrar as mudanças. |
 
+### Decisão aprovada · [ADR-336](../adr/ADR-336.md)
+
+**Opção A.** Cada atendente autorizado pode assumir um chamado disponível e devolver um chamado próprio à fila. Validar a disponibilidade e a permissão no servidor. Manter um responsável por vez. O administrador geral não atribui nem transfere chamados a terceiros.
+
+## ARQ-11.102 — Como tratar a perda de acesso do responsável pelo chamado?
+
+**Pendente de aprovação.** Um atendente [assumiu um chamado](../adr/ADR-336.md) e depois perdeu a permissão para atendê-lo. O acesso deve cessar imediatamente. Como manter o atendimento disponível à equipe autorizada?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Retorno automático à fila | Remover a responsabilidade ativa e disponibilizar o chamado em andamento na mesma fila autorizada. | Permite a retomada imediata por outro atendente, mas exige distinguir revogação de uma desconexão temporária. |
+| B · Revisão antes do retorno | Remover a responsabilidade ativa e aguardar validação da fila por um responsável autorizado antes de disponibilizar o chamado. | Oferece uma conferência adicional, mas pode atrasar a retomada. |
+
 ### Recomendação para validação
 
-**Opção B.** Manter um responsável por vez. Validar no servidor as permissões de quem realiza a operação e do destinatário. Registrar data, hora e responsáveis anterior e atual. Evitar atribuições simultâneas e preservar a situação e o histórico do chamado. A atribuição não concede acesso ao workspace do autor.
+**Opção A.** Após revogação confirmada, preservar o protocolo, a situação, a prioridade e o histórico. Liberar o chamado para outro atendente autorizado assumir voluntariamente, sem escolher um substituto. Uma queda de conexão ou saída da sessão não caracteriza perda de permissão.
 
 ## Pauta proposta
 
