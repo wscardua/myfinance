@@ -1,6 +1,6 @@
 # ARQ-12 — Infraestrutura e operações
 
-**Em análise · ARQ-12.01 aprovada · ARQ-12.02 pendente** · v1.1 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Em análise · ARQ-12.01 e ARQ-12.02 aprovadas · ARQ-12.03 pendente** · v1.2 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 O proprietário aprovou o [encerramento da ARQ-11](ARQ-11-review.md) e a abertura desta arquitetura em 29/12/2026. A validação prioriza decisões que alterem custos, disponibilidade, proteção de dados ou contratos. Detalhes reversíveis de operação seguem para a especificação.
 
@@ -31,25 +31,34 @@ As duas opções mantêm o banco e os documentos fora das máquinas da aplicaç�
 
 ## ARQ-12.02 — Como publicar versões e acompanhar a operação?
 
-**Pendente de aprovação.** Escolher o fluxo de atualização do servidor e do portal na infraestrutura inicial. Manter as regras próprias de [distribuição do desktop](ARQ-11-clients.md).
+Escolher o fluxo de atualização do servidor e do portal na infraestrutura inicial. Manter as regras próprias de [distribuição do desktop](ARQ-11-clients.md).
 
 | Opção | Fluxo | Consequência |
 |---|---|---|
 | A · Publicação manual | Após os testes automatizados, o responsável executa um roteiro de publicação, verificação e recuperação. | Menor esforço inicial de automação, maior dependência da execução manual durante falhas. |
 | B · Publicação automatizada com aprovação | Automatizar testes, empacotamento, implantação e verificações. O responsável autoriza a entrada em produção. | Exige preparar e manter a automação, mas torna as publicações repetíveis e reduz o trabalho manual. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-387](../adr/ADR-387.md)
 
-**Opção B.** Adotar o fluxo abaixo sem exigir uma segunda máquina permanente ou uma equipe de revisão.
+**Opção B.** Usar GitHub Actions no repositório do projeto com aprovação manual de produção. Manter a [estrutura de CI/CD](../../ci/README.md) local até autorização para publicar. Adotar o fluxo abaixo sem exigir uma segunda máquina permanente ou uma equipe de revisão.
 
 - **Publicação.** Testar a versão e as [migrações](ARQ-04-data.md) em ambiente isolado. Promover o mesmo artefato versionado após autorização. Avisar sobre a janela de manutenção quando houver interrupção prevista na EC2 única.
 - **Falhas.** Verificar o serviço, as filas e as operações essenciais após publicar. Suspender a implantação em caso de falha. Voltar à versão anterior da aplicação apenas se compatível com os dados e contratos atuais. Caso contrário, manter a operação afetada suspensa e aplicar uma correção validada. Evitar restaurar o banco automaticamente a cada falha de versão.
 - **Monitoramento.** Alertar o administrador geral sobre indisponibilidade, erros, saturação, filas paradas e falhas de backup. Detectar a queda da EC2 por uma verificação externa à máquina. Usar registros operacionais sem conteúdo financeiro privado ou credenciais. Incluir custos de automação, monitoramento e retenção na estimativa operacional.
 - **Manutenção.** Planejar atualizações de sistema e dependências, ensaiar reversão e recuperação, e conferir resultados incertos antes de reativar tarefas. Detalhar periodicidade, ferramentas e procedimentos na especificação.
 
-## Próximo bloco previsto
+## ARQ-12.03 — Custos, escalabilidade e governança operacional
 
-ARQ-12.03 — Custos, escalabilidade e governança operacional. Definir limites e critérios para ampliar recursos com base nas medições.
+**Pendente de aprovação.** Como controlar despesas e decidir quando ampliar a infraestrutura?
+
+| Opção | Critério | Risco |
+|---|---|---|
+| A · Revisão periódica | Revisar mensalmente consumo e capacidade e ajustar manualmente. | Picos podem passar despercebidos até a revisão. |
+| B · Alertas e expansão autorizada | Acompanhar consumo e projeção por serviço, alertar o administrador e exigir aprovação para ampliar a capacidade contratada. | Exige configurar limites e acompanhar alertas. |
+
+### Recomendação para validação
+
+**Opção B.** Incluir infraestrutura, IA, CI/CD, tráfego e armazenamento no orçamento. Aplicar as cotas de IA e reduzir tarefas opcionais sob pressão, preservando operações financeiras essenciais e backups. Rever capacidade com base em latência, memória e filas persistentes após otimização. Fixar valores após estimativas de volume e testes, antes da contratação.
 
 ## Evidências pendentes
 
@@ -60,4 +69,4 @@ ARQ-12.03 — Custos, escalabilidade e governança operacional. Definir limites 
 | [L12](GAPS.md) · falhas externas | Exercitar [pausa e retomada gradual](../adr/ADR-150.md), acesso sem IA externa e prevenção de duplicidades. |
 | [L15](GAPS.md) · orçamento | Estimar custo por cenário de volume e definir limites de consumo e alertas com orçamento validado. |
 
-Os ensaios, preços e resultados de dimensionamento permanecem pendentes. A implementação aguarda a conclusão da arquitetura e da especificação.
+Os ensaios, preços e resultados de dimensionamento permanecem pendentes. A implementação da aplicação aguarda a conclusão da arquitetura e da especificação.

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.383 · 29/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.384 · 29/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-12.02 · Implantação, monitoramento e manutenção](architecture/ARQ-12-operations.md).
+**Próxima validação** — [ARQ-12.03 · Custos, escalabilidade e governança operacional](architecture/ARQ-12-operations.md).
 
-**Última aprovação** — A ARQ-12.01 aprovou [uma EC2 com Docker Compose, RPO de 15 minutos e RTO de 4 horas](adr/ADR-386.md). A comprovação das metas depende dos ensaios de recuperação.
+**Última aprovação** — A ARQ-12.02 aprovou [CI/CD com GitHub Actions e aprovação manual de produção](adr/ADR-387.md). Estrutura mantida apenas localmente por orientação do proprietário.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -49,7 +49,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
 | [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Aprovada conceitualmente · 150 de 150 |
-| [ARQ-12 — Infraestrutura e operações](architecture/ARQ-12-operations.md) | Em análise · ARQ-12.01 aprovada · ARQ-12.02 pendente |
+| [ARQ-12 — Infraestrutura e operações](architecture/ARQ-12-operations.md) | Em análise · ARQ-12.01 e ARQ-12.02 aprovadas · ARQ-12.03 pendente |
 
 ## Dependências
 
@@ -453,3 +453,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 29/12/2026 — ARQ-11.150 aprovada com a opção B. Mostrar uma única vez os resultados confirmados e oferecer acesso ao dashboard e aos opcionais. Revisão de encerramento da ARQ-11 preparada para validação. ARQ-12 pendente.
 - 29/12/2026 — Encerramento conceitual da ARQ-11 aprovado. O proprietário autorizou a abertura da ARQ-12 e priorizou decisões fundamentais em blocos. ARQ-12.01 em análise.
 - 29/12/2026 — ARQ-12.01 aprovada com a opção B. Uma EC2, limites de recursos, backups automatizados, recuperação pontual e testes de carga e restauração antes da produção. ARQ-12.02 em análise.
+- 29/12/2026 — ARQ-12.02 aprovada com a opção B. Criada a estrutura local das esteiras de CI/CD por pedido explícito. Publicação, ativação e testes integrados pendentes. ARQ-12.03 em análise.

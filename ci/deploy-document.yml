@@ -1,0 +1,23 @@
+schemaVersion: '2.2'
+description: Instalar pacote verificado do MyFinance
+parameters:
+  Digest:
+    type: String
+    allowedPattern: '^[a-f0-9]{64}$'
+mainSteps:
+  - action: aws:runShellScript
+    name: release
+    inputs:
+      timeoutSeconds: '1050'
+      runCommand:
+        - |
+          set -eu
+          umask 077
+          digest='{{ Digest }}'
+          bucket=$(cat /etc/myfinance/release-bucket)
+          exec 9>/run/lock/myfinance-release.lock
+          flock -n 9 || exit 1
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          aws s3 cp "s3://$bucket/releases/$digest.tar" "$tmp/release.tar" --only-show-errors
+          bash /opt/myfinance/bin/release.sh "$tmp/release.tar" "$digest"
