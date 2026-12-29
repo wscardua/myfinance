@@ -1,6 +1,6 @@
 # ARQ-01 — Arquitetura da solução
 
-**Aprovada conceitualmente** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.1 · 29/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -118,12 +118,11 @@ simples e econômica inicialmente.
 - pgvector no PostgreSQL.
 - Amazon S3 privado.
 - AWS Bedrock.
-- Uma EC2 com Docker Compose como proposta de hospedagem.
+- Uma EC2 com Docker Compose para hospedagem inicial.
 - IAM e VPC para segurança e conectividade.
 - BGE-M3 executado na infraestrutura da aplicação.
 
-EC2 ainda é uma recomendação de hospedagem a confirmar
-definitivamente na ARQ-12.
+A proposta original de uma EC2 foi aprovada na [ARQ-12.01](../adr/ADR-386.md). O dimensionamento depende dos testes de carga e do benchmark da REV-09.
 
 **Não utilizar inicialmente**
 

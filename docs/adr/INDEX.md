@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**385 ADRs consolidados** · v1.378 · 29/12/2026 · [Índice](../INDEX.md)
+**386 ADRs consolidados** · v1.379 · 29/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-11. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-11 e na questão ARQ-12.01. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -389,3 +389,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-11. As alternativ
 - [ADR-383 — Comparação das propostas após uma correção](ADR-383.md) · ARQ-11.148
 - [ADR-384 — Comparação com a versão imediatamente anterior](ADR-384.md) · ARQ-11.149
 - [ADR-385 — Resumo de conclusão da configuração inicial](ADR-385.md) · ARQ-11.150
+- [ADR-386 — Uma EC2 com Docker Compose e metas de recuperação](ADR-386.md) · ARQ-12.01

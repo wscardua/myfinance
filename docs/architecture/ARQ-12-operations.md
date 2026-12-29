@@ -1,6 +1,6 @@
 # ARQ-12 — Infraestrutura e operações
 
-**Em análise · ARQ-12.01 pendente** · v1.0 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Em análise · ARQ-12.01 aprovada · ARQ-12.02 pendente** · v1.1 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 O proprietário aprovou o [encerramento da ARQ-11](ARQ-11-review.md) e a abertura desta arquitetura em 29/12/2026. A validação prioriza decisões que alterem custos, disponibilidade, proteção de dados ou contratos. Detalhes reversíveis de operação seguem para a especificação.
 
@@ -12,22 +12,44 @@ O proprietário aprovou o [encerramento da ARQ-11](ARQ-11-review.md) e a abertur
 
 ## ARQ-12.01 — Qual estrutura sustenta a operação inicial da V1.0?
 
-**Pendente de aprovação.** Escolher a distribuição dos processos e validar as metas operacionais propostas abaixo. As duas opções mantêm o banco e os documentos fora das máquinas da aplicação.
+As duas opções mantêm o banco e os documentos fora das máquinas da aplicação.
 
 | Opção | Distribuição com Docker Compose | Custo e risco |
 |---|---|---|
 | A · Duas EC2 desde o início | Uma para o servidor e o agendador, outra para o worker e os embeddings. | Reduz a disputa por CPU e memória com o servidor. Exige operar duas máquinas e pagar pela capacidade adicional. O servidor continua sem réplica. |
 | B · Uma EC2 inicialmente | Quatro processos separados na mesma máquina, com limites para tarefas em segundo plano e capacidade reservada para o atendimento interativo. | Simplifica a operação, mas uma falha da máquina interrompe os quatro processos. Importações e embeddings podem prejudicar consultas. |
 
-### Metas propostas para as duas opções
+### Metas aprovadas e validação
 
-- **Recuperação.** Em falha de infraestrutura, propor perda máxima de 15 minutos de dados financeiros confirmados (RPO) e até 4 horas desde a interrupção para restabelecer o serviço financeiro essencial (RTO). São metas a medir em ensaio, sem garantia de cumprimento. Se forem inviáveis, rever o custo e o desenho antes da produção.
+- **Recuperação.** Adotar backups automatizados e recuperação pontual. Em falha de infraestrutura, admitir perda máxima de 15 minutos de dados financeiros confirmados (RPO) e até 4 horas desde a interrupção para restabelecer o serviço financeiro essencial (RTO). São metas a medir em ensaio, sem garantia de cumprimento. Se forem inviáveis, rever o custo e o desenho antes da produção.
 - **Retomada.** Restaurar em ambiente isolado, conferir registros financeiros e referências aos objetos, reaplicar exclusões e validar permissões. Medir o tempo até liberar o serviço essencial. Manter recursos inconsistentes indisponíveis. Reconstruir índices e indicadores a partir de fontes autorizadas e conferir operações de [resultado incerto](../adr/ADR-149.md) antes de retomar automações.
 - **Capacidade e custo.** Medir consultas financeiras durante importações, processamento de documentos e geração de embeddings. Observar latência, espera nas filas, CPU, memória e custo por volume. Comparar o custo mensal total das opções, incluindo banco, armazenamento, backups, tráfego, monitoramento e IA. Região, volume, orçamento e tamanho das máquinas permanecem em aberto. A aprovação conceitual não autoriza contratação nem provisionamento.
 
+### Decisão aprovada · [ADR-386](../adr/ADR-386.md)
+
+**Opção B.** Iniciar com uma EC2, Docker Compose e limites de recursos para os quatro processos. Testar a carga mista antes da produção. Separar o processamento pesado se, mesmo com limites por fila, a carga comprometer as metas de atendimento ou provocar falta de memória. Se o problema for disponibilidade do servidor, reavaliar redundância separadamente. Mover o worker para outra máquina não recupera um servidor indisponível.
+
+## ARQ-12.02 — Como publicar versões e acompanhar a operação?
+
+**Pendente de aprovação.** Escolher o fluxo de atualização do servidor e do portal na infraestrutura inicial. Manter as regras próprias de [distribuição do desktop](ARQ-11-clients.md).
+
+| Opção | Fluxo | Consequência |
+|---|---|---|
+| A · Publicação manual | Após os testes automatizados, o responsável executa um roteiro de publicação, verificação e recuperação. | Menor esforço inicial de automação, maior dependência da execução manual durante falhas. |
+| B · Publicação automatizada com aprovação | Automatizar testes, empacotamento, implantação e verificações. O responsável autoriza a entrada em produção. | Exige preparar e manter a automação, mas torna as publicações repetíveis e reduz o trabalho manual. |
+
 ### Recomendação para validação
 
-**Opção B com as metas propostas.** Testar a carga mista antes da produção. Separar o processamento pesado se, mesmo com limites por fila, a carga comprometer as metas de atendimento ou provocar falta de memória. Se o problema for disponibilidade do servidor, reavaliar redundância separadamente. Mover o worker para outra máquina não recupera um servidor indisponível.
+**Opção B.** Adotar o fluxo abaixo sem exigir uma segunda máquina permanente ou uma equipe de revisão.
+
+- **Publicação.** Testar a versão e as [migrações](ARQ-04-data.md) em ambiente isolado. Promover o mesmo artefato versionado após autorização. Avisar sobre a janela de manutenção quando houver interrupção prevista na EC2 única.
+- **Falhas.** Verificar o serviço, as filas e as operações essenciais após publicar. Suspender a implantação em caso de falha. Voltar à versão anterior da aplicação apenas se compatível com os dados e contratos atuais. Caso contrário, manter a operação afetada suspensa e aplicar uma correção validada. Evitar restaurar o banco automaticamente a cada falha de versão.
+- **Monitoramento.** Alertar o administrador geral sobre indisponibilidade, erros, saturação, filas paradas e falhas de backup. Detectar a queda da EC2 por uma verificação externa à máquina. Usar registros operacionais sem conteúdo financeiro privado ou credenciais. Incluir custos de automação, monitoramento e retenção na estimativa operacional.
+- **Manutenção.** Planejar atualizações de sistema e dependências, ensaiar reversão e recuperação, e conferir resultados incertos antes de reativar tarefas. Detalhar periodicidade, ferramentas e procedimentos na especificação.
+
+## Próximo bloco previsto
+
+ARQ-12.03 — Custos, escalabilidade e governança operacional. Definir limites e critérios para ampliar recursos com base nas medições.
 
 ## Evidências pendentes
 

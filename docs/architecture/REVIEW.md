@@ -1,14 +1,14 @@
 # Revisão intermediária
 
-**REV-01 a REV-12 aprovadas** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**REV-01 a REV-12 aprovadas** · v1.1 · 29/12/2026 · [Índice](../INDEX.md)
 
 O proprietário aprovou os 12 ajustes com as ressalvas abaixo em 26/12/2026. O registro complementa as ARQ-01 a ARQ-04. A aprovação define diretrizes e conserva as [lacunas](GAPS.md) para detalhamento.
 
 ## REV-01 — Consolidar os workers inicialmente
 
-Manter processos separados para servidor, agendador e embeddings. Limitar a concorrência por fila e reservar capacidade para tarefas prioritárias. A EC2 depende da ARQ-12.
+Manter processos separados para servidor, agendador e embeddings. Limitar a concorrência por fila e reservar capacidade para tarefas prioritárias. A [ARQ-12.01](../adr/ADR-386.md) confirmou a proposta de uma EC2 com Docker Compose em 29/12/2026.
 
-Distribuição proposta para a hipótese de EC2
+Distribuição inicial aprovada
 
 ```text
 EC2

@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.1 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.2 · 29/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -431,7 +431,7 @@ Não utilizar particionamento generalizado inicialmente.
 - Separar histórico financeiro, auditoria e logs operacionais.
 - Retenção específica por tipo de dado.
 - Exclusão coordenada de dados derivados.
-- Backup do RDS.
+- Backup automatizado do RDS.
 - Recuperação pontual conforme política definida.
 - Versionamento dos objetos S3.
 - Procedimentos de restauração testados.
@@ -439,4 +439,4 @@ Não utilizar particionamento generalizado inicialmente.
 - Capacidade de reconstruir embeddings.
 - Capacidade de reconstruir indicadores.
 
-RPO e RTO serão definidos na ARQ-12.
+A [ARQ-12.01](../adr/ADR-386.md) definiu RPO de 15 minutos para dados financeiros confirmados e RTO de 4 horas para o serviço financeiro essencial. Validar ambas as metas em ensaio de recuperação antes da produção.
