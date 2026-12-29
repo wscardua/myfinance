@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.373 · 28/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.374 · 29/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.143 · Descarte manual de rascunho de etapa opcional](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.144 · Data e hora do último salvamento do rascunho](architecture/ARQ-11-clients.md).
 
-**Última aprovação** — A ARQ-11.142 aprovou a [substituição confirmada do rascunho de etapa opcional](adr/ADR-377.md).
+**Última aprovação** — A ARQ-11.143 aprovou o [descarte manual de rascunho de etapa opcional com confirmação](adr/ADR-378.md).
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.142 deliberadas · ARQ-11.143 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.143 deliberadas · ARQ-11.144 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -441,3 +441,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 28/12/2026 — ARQ-11.140 aprovada com a opção B. Oferecer atalhos para etapas opcionais puladas, reconhecer cadastros existentes e preservar a conclusão sem reativar lembretes. ARQ-11.141 em análise.
 - 28/12/2026 — ARQ-11.141 aprovada com a opção B. Preservar o rascunho ao abrir um formulário em branco e revalidar o acesso e os dados na retomada. ARQ-11.142 em análise.
 - 28/12/2026 — ARQ-11.142 aprovada com a opção B. Manter um rascunho por usuário, workspace e etapa opcional. Confirmar a substituição e bloquear gravações com versão desatualizada. ARQ-11.143 em análise.
+- 29/12/2026 — ARQ-11.143 aprovada com a opção B. Permitir descartar apenas o rascunho confirmado, após revalidar acesso e versão. Preservar a etapa opcional e os registros financeiros. ARQ-11.144 em análise.

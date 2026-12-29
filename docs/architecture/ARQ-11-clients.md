@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.142 deliberadas · ARQ-11.143 pendente** · v1.142 · 28/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.143 deliberadas · ARQ-11.144 pendente** · v1.143 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1920,16 +1920,29 @@ Após escolher “Começar do zero”, o usuário preenche outros dados e decide
 
 ## ARQ-11.143 — Permitir descartar um rascunho sem salvar outro?
 
-**Pendente de aprovação.** O usuário desistiu de configurar uma meta e quer deixar de receber a oferta de retomada daquele rascunho.
+O usuário desistiu de configurar uma meta e quer deixar de receber a oferta de retomada daquele rascunho.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Apenas substituir | Manter as ações de retomar e começar do zero, sem descarte manual independente. | Simplifica a interface, mas a oferta pode reaparecer enquanto o rascunho for válido. |
 | B · Permitir descarte manual | Oferecer “Descartar rascunho” como ação secundária e exigir confirmação. | Permite retirar um rascunho obsoleto, com risco de perda se o usuário confirmar por engano. |
 
+### Decisão aprovada · [ADR-378](../adr/ADR-378.md)
+
+**Opção B.** Oferecer “Descartar rascunho” como ação secundária e exigir confirmação. Explicar que o rascunho deixará de estar disponível para retomada. Revalidar titularidade, acesso e versão no servidor antes do descarte. Preservar a etapa opcional, os cadastros efetivos e os demais rascunhos.
+
+## ARQ-11.144 — Mostrar quando o rascunho foi salvo pela última vez?
+
+**Pendente de aprovação.** Ao voltar à etapa, o titular pode querer distinguir um rascunho antigo de outro atualizado recentemente em um segundo dispositivo.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Aviso simples | Informar apenas que há um rascunho da etapa. | Mantém o aviso curto, mas o usuário pode precisar abrir o rascunho para reconhecê-lo. |
+| B · Exibir o último salvamento | Incluir a data e a hora do último salvamento confirmado pelo servidor. | Ajuda a avaliar se os dados ainda são úteis, mas exige uma linha adicional. |
+
 ### Recomendação para validação
 
-**Opção B.** Explicar que o rascunho deixará de estar disponível para retomada. Revalidar titularidade, acesso e versão no servidor antes do descarte. Preservar a etapa opcional, os cadastros efetivos e os demais rascunhos.
+**Opção B.** Mostrar a data e a hora ao titular autorizado, sem antecipar valores financeiros. Atualizar a informação se houver conflito de versão. Manter a verificação de versão no servidor independente do horário exibido.
 
 ## Pauta proposta
 

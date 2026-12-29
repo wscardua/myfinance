@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.47 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.48 · 29/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -10,6 +10,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Etapas opcionais puladas](../adr/ADR-374.md). Apresentar “Pulada · opcional” e “Retomar” no resumo. Excluir os rascunhos dessas etapas das alterações a aplicar.
 - [Escolher entre retomar o rascunho e começar do zero](../adr/ADR-376.md). Oferecer a escolha também no formulário manual. Recuperar apenas os dados revalidados após a escolha de retomar.
 - [Confirmar a substituição do rascunho](../adr/ADR-377.md). Pedir confirmação no assistente e no formulário manual, sem aplicar alterações financeiras.
+- [Descartar um rascunho de etapa opcional](../adr/ADR-378.md). Apresentar como ação secundária no assistente e no formulário manual. Explicar a perda da possibilidade de retomada e pedir confirmação.
 - Para [explicar a próxima etapa](../adr/ADR-228.md), enviar ao provedor autorizado somente o objetivo estruturado, as etapas concluídas pertinentes e a sugestão do servidor. Usar orientação interna se a política impedir o envio ou o provedor estiver indisponível.
 - Consultas financeiras.
 - [Revelar mensagens individualmente](../adr/ADR-274.md) com a privacidade ativa. Ocultar perguntas, respostas, títulos sensíveis e prévias, inclusive para leitores de tela. Sair da conversa encerra as exibições locais. Mostrar uma resposta não abre documentos nem confirma propostas.
