@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.146 deliberadas · ARQ-11.147 pendente** · v1.146 · 29/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.147 deliberadas · ARQ-11.148 pendente** · v1.147 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1972,16 +1972,29 @@ O [resumo editável](../adr/ADR-088.md) deve permitir conferir o que será aplic
 
 ## ARQ-11.147 — Como editar uma proposta durante a revisão final?
 
-**Pendente de aprovação.** Ao conferir o resumo, o usuário percebe que informou o saldo inicial errado. Como permitir a correção sem perder as demais escolhas?
+Ao conferir o resumo, o usuário percebe que informou o saldo inicial errado. Como permitir a correção sem perder as demais escolhas?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Editar no resumo | Abrir os campos editáveis no próprio item. | Agiliza correções simples, mas pode sobrecarregar o resumo quando há campos dependentes. |
 | B · Abrir a etapa de origem | Ir diretamente ao formulário preenchido da etapa e voltar ao item revisado após a edição. | Reutiliza o formulário e suas validações, mas exige uma mudança de tela. |
 
+### Decisão aprovada · [ADR-382](../adr/ADR-382.md)
+
+**Opção B.** Oferecer “Editar” em cada proposta. Abrir o formulário preenchido da etapa de origem e retornar automaticamente ao item revisado. Ao voltar, preservar as demais escolhas válidas e destacar os efeitos da correção. Cancelar a edição mantém a proposta anterior se ainda for válida. Alterar uma proposta financeira exige [nova prévia e confirmação explícita](../adr/ADR-046.md).
+
+## ARQ-11.148 — Como destacar as correções ao voltar à revisão final?
+
+**Pendente de aprovação.** Uma proposta de saldo inicial passou de R$ 5.000,00 para R$ 4.500,00 durante a edição. Como mostrar a correção no resumo sem confundir valores propostos com o saldo efetivo?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Mostrar a proposta atual | Marcar o item como “Editado” e mostrar a proposta atual e seus efeitos. | Ocupa menos espaço, mas exige lembrar o valor proposto anteriormente. |
+| B · Comparar as propostas | Mostrar “Proposta anterior” e “Proposta atual” para os campos alterados, junto aos efeitos da correção. | Facilita conferir a edição, mas exige distinguir a comparação da prévia financeira. |
+
 ### Recomendação para validação
 
-**Opção B.** Oferecer “Editar” em cada proposta. Ao voltar, preservar as demais escolhas válidas e destacar os efeitos da correção. Cancelar a edição mantém a proposta anterior se ainda for válida. Alterar uma proposta financeira exige [nova prévia e confirmação explícita](../adr/ADR-046.md).
+**Opção B.** Comparar apenas os campos corrigidos no retorno à revisão. Manter a [prévia dos efeitos financeiros](../adr/ADR-046.md) separada e respeitar a [privacidade ativa](../adr/ADR-275.md) para ambos os valores.
 
 ## Pauta proposta
 

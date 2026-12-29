@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.162 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.163 · 29/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -103,6 +103,7 @@
 - [Exibir o progresso ao retomar a configuração](../adr/ADR-373.md) na própria etapa. Mostrar etapas concluídas, em andamento e pendentes. Permitir continuar ou revisar escolhas sem confirmação intermediária. Preservar a revisão final.
 - [Etapas opcionais puladas](../adr/ADR-374.md). Permitir concluir o percurso sem preenchê-las e retomá-las por escolha do usuário. Excluí-las da contagem de pendências.
 - [Organizar a revisão final por situação](../adr/ADR-381.md). Excluir itens já aplicados e etapas puladas da confirmação. Revalidar permissões e exigir ação separada para convites.
+- [Editar propostas na etapa de origem](../adr/ADR-382.md). Revalidar acesso e versão no servidor. Preservar as demais escolhas válidas. Cancelar a edição mantém a proposta anterior se ainda estiver válida e autorizada.
 - [Escolher entre retomar o rascunho e começar do zero](../adr/ADR-376.md). Restringir a oferta ao titular autorizado e preservar o rascunho anterior ao abrir um formulário em branco.
 - [Confirmar a substituição do rascunho](../adr/ADR-377.md). Manter um rascunho por usuário, workspace e etapa opcional. Se a versão mudou, bloquear a troca e pedir nova escolha após atualizar os dados autorizados.
 - [Descartar um rascunho de etapa opcional](../adr/ADR-378.md). Revalidar titularidade, acesso e versão no servidor. Preservar os outros rascunhos, a etapa opcional e os cadastros existentes.
