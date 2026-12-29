@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.143 deliberadas · ARQ-11.144 pendente** · v1.143 · 29/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.144 deliberadas · ARQ-11.145 pendente** · v1.144 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1933,16 +1933,29 @@ O usuário desistiu de configurar uma meta e quer deixar de receber a oferta de 
 
 ## ARQ-11.144 — Mostrar quando o rascunho foi salvo pela última vez?
 
-**Pendente de aprovação.** Ao voltar à etapa, o titular pode querer distinguir um rascunho antigo de outro atualizado recentemente em um segundo dispositivo.
+Ao voltar à etapa, o titular pode querer distinguir um rascunho antigo de outro atualizado recentemente em um segundo dispositivo.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Aviso simples | Informar apenas que há um rascunho da etapa. | Mantém o aviso curto, mas o usuário pode precisar abrir o rascunho para reconhecê-lo. |
 | B · Exibir o último salvamento | Incluir a data e a hora do último salvamento confirmado pelo servidor. | Ajuda a avaliar se os dados ainda são úteis, mas exige uma linha adicional. |
 
+### Decisão aprovada · [ADR-379](../adr/ADR-379.md)
+
+**Opção B.** Mostrar a data e a hora do último salvamento confirmado pelo servidor ao titular autorizado, sem antecipar valores financeiros. Atualizar a informação se houver conflito de versão. Manter a verificação de versão no servidor independente do horário exibido.
+
+## ARQ-11.145 — Qual fuso usar para mostrar o último salvamento?
+
+**Pendente de aprovação.** Durante uma viagem, o fuso do dispositivo pode ser diferente do fuso do espaço financeiro. O mesmo salvamento pode até cair em dias diferentes.
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Fuso do dispositivo | Mostrar o horário local de quem consulta. | Facilita reconhecer uma ação recente na viagem, mas o horário pode variar entre dispositivos. |
+| B · Fuso do espaço financeiro | Mostrar o horário no fuso configurado no espaço e identificá-lo no aviso. | Mantém a mesma referência entre dispositivos, mas pode divergir do relógio local. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar a data e a hora ao titular autorizado, sem antecipar valores financeiros. Atualizar a informação se houver conflito de versão. Manter a verificação de versão no servidor independente do horário exibido.
+**Opção B.** Identificar o fuso ao lado do horário. Se o espaço ainda estiver sem fuso definido, usar o do dispositivo e indicar “horário local”. A escolha afeta apenas a apresentação do salvamento, preservando o instante registrado e as datas financeiras.
 
 ## Pauta proposta
 

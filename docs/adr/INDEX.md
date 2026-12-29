@@ -1,8 +1,8 @@
 # Registro de decisões arquiteturais
 
-**378 ADRs consolidados** · v1.370 · 29/12/2026 · [Índice](../INDEX.md)
+**379 ADRs consolidados** · v1.371 · 29/12/2026 · [Índice](../INDEX.md)
 
-Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.143. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questões ARQ-10.01 a ARQ-10.62 e ARQ-11.01 a ARQ-11.144. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
 
 - [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
 - [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
@@ -382,3 +382,4 @@ Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-09 e nas questõe
 - [ADR-376 — Escolha entre retomar o rascunho e começar do zero](ADR-376.md) · ARQ-11.141
 - [ADR-377 — Substituição confirmada do rascunho de etapa opcional](ADR-377.md) · ARQ-11.142
 - [ADR-378 — Descarte manual de rascunho de etapa opcional](ADR-378.md) · ARQ-11.143
+- [ADR-379 — Data e hora do último salvamento do rascunho](ADR-379.md) · ARQ-11.144

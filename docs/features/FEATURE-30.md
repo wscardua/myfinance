@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo preliminar** · v1.159 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.160 · 29/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -105,6 +105,7 @@
 - [Escolher entre retomar o rascunho e começar do zero](../adr/ADR-376.md). Restringir a oferta ao titular autorizado e preservar o rascunho anterior ao abrir um formulário em branco.
 - [Confirmar a substituição do rascunho](../adr/ADR-377.md). Manter um rascunho por usuário, workspace e etapa opcional. Se a versão mudou, bloquear a troca e pedir nova escolha após atualizar os dados autorizados.
 - [Descartar um rascunho de etapa opcional](../adr/ADR-378.md). Revalidar titularidade, acesso e versão no servidor. Preservar os outros rascunhos, a etapa opcional e os cadastros existentes.
+- [Mostrar o último salvamento confirmado pelo servidor](../adr/ADR-379.md). Restringir a informação ao titular autorizado. Atualizar o aviso após conflito e manter a verificação de versão independente do horário exibido.
 - [Acessar etapas opcionais após a conclusão](../adr/ADR-375.md) pelo menu principal ou em “Configurações → Espaço financeiro → Configurações opcionais”. Oferecer atalhos autorizados, reconhecer cadastros feitos diretamente nas funcionalidades e evitar duplicações sem reabrir a configuração inicial.
 - [Dispensar o lembrete de configuração](../adr/ADR-372.md). Guardar a preferência no servidor por usuário e espaço pessoal, separada do progresso privado. Restringir a leitura e a alteração ao titular autorizado.
 - Resumo editável antes da confirmação. Reenvios não duplicam cadastros ou saldos iniciais. Convites exigem ação explícita.
