@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.149 deliberadas · ARQ-11.150 pendente** · v1.149 · 29/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.150 deliberadas · encerramento pendente** · v1.150 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -2011,18 +2011,22 @@ Na mesma revisão, o usuário corrige o saldo inicial proposto de R$ 5.000,00 pa
 
 ## ARQ-11.150 — Para onde levar o usuário após concluir a configuração inicial?
 
-**Pendente de aprovação.** O servidor confirmou a conclusão da [configuração inicial](../adr/ADR-088.md). Como apresentar o resultado e dar acesso ao espaço financeiro?
+O servidor confirmou a conclusão da [configuração inicial](../adr/ADR-088.md). Como apresentar o resultado e dar acesso ao espaço financeiro?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Ir direto ao dashboard | Abrir o dashboard com um aviso breve de conclusão. | Reduz uma ação, mas o usuário pode perder o aviso e precisar conferir os resultados em várias telas. |
 | B · Mostrar um resumo de conclusão | Listar brevemente o que foi aplicado e oferecer “Ir para o dashboard”. | Facilita conferir o resultado, mas acrescenta uma tela ao percurso. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-385](../adr/ADR-385.md)
 
-**Opção B.** Exibir uma única vez os resultados confirmados pelo servidor e autorizados para o usuário. Oferecer acesso às [configurações opcionais](../adr/ADR-375.md) quando houver etapas puladas, sem tratá-las como pendências. Abrir o dashboard sem repetir operações ou reativar o lembrete de configuração.
+**Opção B.** Exibir uma única vez o resumo dos resultados confirmados pelo servidor e autorizados para o usuário, com a ação “Ir para o dashboard”. Oferecer acesso às [configurações opcionais](../adr/ADR-375.md) quando houver etapas puladas, sem tratá-las como pendências. Abrir o dashboard sem repetir operações ou reativar o lembrete de configuração.
 
-## Pauta proposta
+## Revisão de encerramento
+
+A [revisão das 150 decisões](ARQ-11-review.md) aguarda validação do proprietário. A ARQ-12 permanece pendente.
+
+### Pauta original
 
 - Organização dos clientes, navegação, acessibilidade, componentes e identidade visual.
 - Comunicação, estado, cache, troca de workspace, encerramento de sessão e falhas de conexão.

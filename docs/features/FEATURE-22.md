@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.54 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.55 · 29/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -12,6 +12,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Editar propostas na etapa de origem](../adr/ADR-382.md). Abrir o formulário preenchido e retornar automaticamente ao item revisado. Destacar os efeitos da correção e exigir nova prévia e confirmação para mudanças financeiras.
 - [Comparar as propostas apenas nos campos corrigidos](../adr/ADR-383.md). Usar “Proposta anterior” e “Proposta atual” e apresentar separadamente a prévia calculada pelo motor financeiro.
 - [Comparar com a versão imediatamente anterior](../adr/ADR-384.md). Preservar a comparação se o usuário cancelar a edição ou sair sem alterações.
+- [Mostrar uma única vez o resumo de conclusão](../adr/ADR-385.md). Apresentar apenas resultados confirmados pelo servidor, tanto no assistente quanto no formulário manual.
 - [Escolher entre retomar o rascunho e começar do zero](../adr/ADR-376.md). Oferecer a escolha também no formulário manual. Recuperar apenas os dados revalidados após a escolha de retomar.
 - [Confirmar a substituição do rascunho](../adr/ADR-377.md). Pedir confirmação no assistente e no formulário manual, sem aplicar alterações financeiras.
 - [Descartar um rascunho de etapa opcional](../adr/ADR-378.md). Apresentar como ação secundária no assistente e no formulário manual. Explicar a perda da possibilidade de retomada e pedir confirmação.
