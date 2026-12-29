@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.148 deliberadas · ARQ-11.149 pendente** · v1.148 · 29/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.149 deliberadas · ARQ-11.150 pendente** · v1.149 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1998,16 +1998,29 @@ Uma proposta de saldo inicial passou de R$ 5.000,00 para R$ 4.500,00 durante a e
 
 ## ARQ-11.149 — Qual referência usar após edições sucessivas?
 
-**Pendente de aprovação.** Na mesma revisão, o usuário corrige o saldo inicial proposto de R$ 5.000,00 para R$ 4.500,00 e depois para R$ 4.800,00. Quais valores comparar após a segunda edição?
+Na mesma revisão, o usuário corrige o saldo inicial proposto de R$ 5.000,00 para R$ 4.500,00 e depois para R$ 4.800,00. Quais valores comparar após a segunda edição?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Início da revisão | Comparar R$ 5.000,00 com R$ 4.800,00. | Mostra a mudança acumulada, mas pode ocultar a última correção. |
 | B · Última proposta anterior | Comparar R$ 4.500,00 com R$ 4.800,00. | Facilita conferir a última edição, mas a comparação deixa de mostrar o valor inicial. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-384](../adr/ADR-384.md)
 
 **Opção B.** Comparar a versão imediatamente anterior à edição concluída com a proposta atual. Cancelar uma edição ou sair sem alterações preserva a comparação existente. Manter a [prévia dos efeitos financeiros](../adr/ADR-046.md) baseada nos dados efetivos.
+
+## ARQ-11.150 — Para onde levar o usuário após concluir a configuração inicial?
+
+**Pendente de aprovação.** O servidor confirmou a conclusão da [configuração inicial](../adr/ADR-088.md). Como apresentar o resultado e dar acesso ao espaço financeiro?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Ir direto ao dashboard | Abrir o dashboard com um aviso breve de conclusão. | Reduz uma ação, mas o usuário pode perder o aviso e precisar conferir os resultados em várias telas. |
+| B · Mostrar um resumo de conclusão | Listar brevemente o que foi aplicado e oferecer “Ir para o dashboard”. | Facilita conferir o resultado, mas acrescenta uma tela ao percurso. |
+
+### Recomendação para validação
+
+**Opção B.** Exibir uma única vez os resultados confirmados pelo servidor e autorizados para o usuário. Oferecer acesso às [configurações opcionais](../adr/ADR-375.md) quando houver etapas puladas, sem tratá-las como pendências. Abrir o dashboard sem repetir operações ou reativar o lembrete de configuração.
 
 ## Pauta proposta
 

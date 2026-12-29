@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.379 · 29/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.380 · 29/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11.149 · Referência para comparar edições sucessivas](architecture/ARQ-11-clients.md).
+**Próxima validação** — [ARQ-11.150 · Destino após concluir a configuração inicial](architecture/ARQ-11-clients.md).
 
-**Última aprovação** — A ARQ-11.148 aprovou a [comparação das propostas nos campos corrigidos](adr/ADR-383.md).
+**Última aprovação** — A ARQ-11.149 aprovou a [comparação com a versão imediatamente anterior da proposta](adr/ADR-384.md).
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,7 +46,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.148 deliberadas · ARQ-11.149 pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.149 deliberadas · ARQ-11.150 pendente |
 | ARQ-12 — Infraestrutura e operações | Pendente |
 
 ## Dependências
@@ -447,3 +447,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 29/12/2026 — ARQ-11.146 aprovada com a opção B. Agrupar a revisão final em “A confirmar”, “Já aplicado” e “Etapas puladas”. Identificar a etapa de origem e manter os convites separados. ARQ-11.147 em análise.
 - 29/12/2026 — ARQ-11.147 aprovada com a opção B. Abrir a etapa preenchida, preservar as demais escolhas válidas e destacar os efeitos da edição ao voltar ao resumo. ARQ-11.148 em análise.
 - 29/12/2026 — ARQ-11.148 aprovada com a opção B. Comparar “Proposta anterior” e “Proposta atual” apenas nos campos alterados. Proteger ambos os valores e manter a prévia financeira separada. ARQ-11.149 em análise.
+- 29/12/2026 — ARQ-11.149 aprovada com a opção B. Comparar versões consecutivas da mesma proposta. Cancelar a edição ou sair sem alterações preserva a comparação. ARQ-11.150 em análise.
