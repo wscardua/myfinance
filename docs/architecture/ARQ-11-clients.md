@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.144 deliberadas · ARQ-11.145 pendente** · v1.144 · 29/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.145 deliberadas · ARQ-11.146 pendente** · v1.145 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1946,16 +1946,29 @@ Ao voltar à etapa, o titular pode querer distinguir um rascunho antigo de outro
 
 ## ARQ-11.145 — Qual fuso usar para mostrar o último salvamento?
 
-**Pendente de aprovação.** Durante uma viagem, o fuso do dispositivo pode ser diferente do fuso do espaço financeiro. O mesmo salvamento pode até cair em dias diferentes.
+Durante uma viagem, o fuso do dispositivo pode ser diferente do fuso do espaço financeiro. O mesmo salvamento pode até cair em dias diferentes.
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Fuso do dispositivo | Mostrar o horário local de quem consulta. | Facilita reconhecer uma ação recente na viagem, mas o horário pode variar entre dispositivos. |
 | B · Fuso do espaço financeiro | Mostrar o horário no fuso configurado no espaço e identificá-lo no aviso. | Mantém a mesma referência entre dispositivos, mas pode divergir do relógio local. |
 
+### Decisão aprovada · [ADR-380](../adr/ADR-380.md)
+
+**Opção B.** Exibir a data e a hora no fuso do espaço financeiro e identificá-lo ao lado do horário. Se o espaço ainda estiver sem fuso definido, usar o do dispositivo e indicar “horário local”. A escolha afeta apenas a apresentação do salvamento, preservando o instante registrado e as datas financeiras.
+
+## ARQ-11.146 — Como organizar a revisão final da configuração inicial?
+
+**Pendente de aprovação.** O [resumo editável](../adr/ADR-088.md) deve permitir conferir o que será aplicado antes de confirmar. Como organizar as informações quando o usuário percorreu várias etapas?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Por etapa | Seguir a ordem do percurso e indicar a situação de cada item. | Facilita localizar uma resposta, mas exige percorrer as etapas para identificar todas as mudanças. |
+| B · Por situação | Apresentar “A confirmar”, “Já aplicado” e “Etapas puladas”, identificando a etapa de cada item. | Destaca as mudanças propostas, mas altera a ordem do percurso. |
+
 ### Recomendação para validação
 
-**Opção B.** Identificar o fuso ao lado do horário. Se o espaço ainda estiver sem fuso definido, usar o do dispositivo e indicar “horário local”. A escolha afeta apenas a apresentação do salvamento, preservando o instante registrado e as datas financeiras.
+**Opção B.** Mostrar primeiro as propostas a confirmar, com acesso à edição. Manter os itens já aplicados e as [etapas puladas](../adr/ADR-374.md) fora da confirmação. Preservar a [prévia versionada e a confirmação explícita](../adr/ADR-046.md) das mudanças financeiras e a ação separada para convites.
 
 ## Pauta proposta
 
