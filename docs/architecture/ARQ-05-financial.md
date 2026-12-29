@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.46 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.47 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -658,7 +658,7 @@ Até o crédito, o disponível nas contas diminui R$ 1.010 e há R$ 1.000 em tr�
 
 ## ARQ-05.21 — Como separar recursos para finalidades específicas?
 
-A [questão funcional 2](../features/PENDING.md) foi resolvida com a aprovação de reservas virtuais vinculadas às contas da [FEATURE 02](../features/FEATURE-02.md). Uma reserva indica a destinação de recursos existentes. Uma meta define o objetivo e um compromisso registra uma obrigação. A decisão sobre subcontas continua independente.
+A [questão funcional 2](../features/PENDING.md) foi resolvida com a aprovação de reservas virtuais vinculadas às contas da [FEATURE 02](../features/FEATURE-02.md). Uma reserva indica a destinação de recursos existentes. Uma meta define o objetivo e um compromisso registra uma obrigação. O [refinamento de 29/12/2026](../features/PENDING.md) aprovou separadamente subcontas com saldos próprios. A conta principal apenas consolida as subcontas autorizadas e incluídas, sem saldo próprio ou lançamentos diretos.
 
 | Opção | Representação | Consequência |
 |---|---|---|

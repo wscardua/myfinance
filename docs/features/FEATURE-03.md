@@ -1,6 +1,6 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo preliminar** · v1.13 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.14 · 29/12/2026 · [Índice](../INDEX.md)
 
 - Lançamentos manuais.
 - [Validar com teclado e leitor de tela](../adr/ADR-350.md) o cadastro, a correção de erros, a conferência e a confirmação de um lançamento manual. Respeitar a ocultação de dados também nos anúncios acessíveis.
@@ -29,5 +29,7 @@
 - Histórico de alterações.
 - [Excluir uma compra do aprendizado pessoal e desfazer a escolha](../adr/ADR-108.md) sem alterar o lançamento financeiro. A mesma escolha pode ser revista em [Minhas Memórias](../adr/ADR-109.md).
 - [Participação de compras compartilhadas no aprendizado pessoal](../adr/ADR-110.md) desativada por padrão, com escolha privada por membro e por compra, independente do rateio.
+
+**Em análise · Questão 5.** [Obrigatoriedade da categoria em receitas e despesas manuais](PENDING.md).
 
 [Catálogo](INDEX.md)

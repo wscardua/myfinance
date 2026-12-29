@@ -1,8 +1,8 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.6 · 29/12/2026 · [Índice](../INDEX.md)
 
-- Cadastro de instituições financeiras.
+- [Instituições globais e privadas do workspace](PENDING.md). Permitir cadastrar uma instituição ausente do catálogo global e distinguir sua origem. Manter o cadastro privado restrito ao espaço e aos usuários autorizados, sem publicação automática.
 - Cadastro e alteração de contas.
 - [Visibilidade por conta](../adr/ADR-174.md) independente da visibilidade dos documentos vinculados. Novas contas com titular identificado ficam [privadas por padrão](../adr/ADR-175.md).
 - No desktop, se o usuário perder acesso à conta aberta, [voltar à lista autorizada](../adr/ADR-258.md) sem abrir outro item automaticamente.
@@ -17,7 +17,8 @@
 - Múltiplas contas por instituição.
 - Múltiplas contas na mesma moeda.
 - Contas em moedas diferentes.
-- Possibilidade de subcontas, pendente de refinamento.
+- [Subcontas aprovadas](PENDING.md) com moeda, saldo e extrato próprios. A conta principal funciona como agrupador, sem saldo próprio nem lançamentos diretos. Registrar saldos iniciais e movimentações nas contas independentes ou nas subcontas.
+- O motor financeiro consolida uma única vez cada conta autorizada e incluída. Agrupar contas não concede acesso às subcontas. Respeitar a [gestão multimoedas](FEATURE-29.md) e separar reservas virtuais dos saldos patrimoniais.
 - Registro de saldo inicial.
 - Saldo atualizado.
 - Saldo histórico.
