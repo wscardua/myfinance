@@ -1,12 +1,12 @@
 # ARQ-11 — Revisão de encerramento
 
-**Aguardando validação do proprietário · 150 questões deliberadas** · v1.0 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 150 decisões** · v1.1 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
-## O que está em validação
+## Encerramento aprovado
 
-A proposta é encerrar conceitualmente a [arquitetura dos clientes](ARQ-11-clients.md) e autorizar a abertura da ARQ-12, de infraestrutura e operações. Os detalhes de telas e critérios de aceite seguem para a especificação. A aprovação do conjunto ainda está pendente.
+Em 29/12/2026, o proprietário aprovou o encerramento da [arquitetura dos clientes](ARQ-11-clients.md) e autorizou a abertura da [ARQ-12](ARQ-12-operations.md). Os detalhes de telas e critérios de aceite seguem para a especificação.
 
-## Síntese para decisão
+## Síntese aprovada
 
 | Questões | Resultado para a V1.0 |
 |---|---|
@@ -29,8 +29,6 @@ A proposta é encerrar conceitualmente a [arquitetura dos clientes](ARQ-11-clien
 ## Pendências e riscos
 
 A aprovação conceitual não comprova o funcionamento dos clientes. As [lacunas L08 e L10](GAPS.md) seguem abertas. Verificar formatos, precisão e datas nas importações e validar instalação, atualização e recuperação por plataforma. Coordenar a distribuição do Electron com a ARQ-12. O dimensionamento de produção e o benchmark de embeddings continuam pendentes.
-
-Adiar o encerramento faz sentido se houver decisão estrutural pendente que altere os clientes ou seus contratos. Para os demais detalhes, a recomendação é usar as etapas de refinamento funcional e design previstas no roteiro.
 
 ## Rastreabilidade
 

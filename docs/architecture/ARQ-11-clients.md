@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.150 deliberadas · encerramento pendente** · v1.150 · 29/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.151 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -2024,7 +2024,7 @@ O servidor confirmou a conclusão da [configuração inicial](../adr/ADR-088.md)
 
 ## Revisão de encerramento
 
-A [revisão das 150 decisões](ARQ-11-review.md) aguarda validação do proprietário. A ARQ-12 permanece pendente.
+Em 29/12/2026, o proprietário aprovou a [revisão das 150 decisões](ARQ-11-review.md) e autorizou a abertura da [ARQ-12](ARQ-12-operations.md).
 
 ### Pauta original
 

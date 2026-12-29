@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Arquitetura em andamento** · v1.22 · 29/12/2026 · [Índice](INDEX.md)
+**Arquitetura em andamento** · v1.23 · 29/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -29,7 +29,8 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md)
   - [Revisão aprovada das 62 decisões](architecture/ARQ-10-review.md)
 - [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md)
-  - [Revisão das 150 decisões para validação](architecture/ARQ-11-review.md)
+  - [Revisão aprovada das 150 decisões](architecture/ARQ-11-review.md)
+- [ARQ-12 — Infraestrutura e operações](architecture/ARQ-12-operations.md)
 
 ## Decisões e acompanhamento
 

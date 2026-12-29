@@ -1,10 +1,12 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.381 · 29/12/2026 · [Índice](INDEX.md)
+**Etapa 4 de 11 · definição arquitetural** · v1.382 · 29/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-11 · Revisão de encerramento das 150 decisões](architecture/ARQ-11-review.md).
+**Próxima validação** — [ARQ-12.01 · Estrutura inicial e metas de recuperação](architecture/ARQ-12-operations.md).
 
-**Última aprovação** — A ARQ-11.150 aprovou o [resumo de conclusão da configuração inicial](adr/ADR-385.md).
+**Última aprovação** — O proprietário aprovou a [revisão das 150 decisões da ARQ-11](architecture/ARQ-11-review.md) e autorizou a abertura da ARQ-12.
+
+**Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
 **Diretriz vigente · ARQ-11.110** — [Atendimento direto e exclusivo pelo administrador geral](adr/ADR-345.md) na V1.0. Uma lista de chamados, sem atribuição, transferência, revisores ou fila de revisão. Esta decisão prevalece sobre as regras anteriores de atendimento em equipe.
 
@@ -46,8 +48,8 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-08 — Arquitetura documental e RAG](architecture/ARQ-08-documents.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
-| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Em análise · ARQ-11.01 a ARQ-11.150 deliberadas · encerramento pendente |
-| ARQ-12 — Infraestrutura e operações | Pendente |
+| [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Aprovada conceitualmente · 150 de 150 |
+| [ARQ-12 — Infraestrutura e operações](architecture/ARQ-12-operations.md) | Em análise · ARQ-12.01 pendente |
 
 ## Dependências
 
@@ -449,3 +451,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 29/12/2026 — ARQ-11.148 aprovada com a opção B. Comparar “Proposta anterior” e “Proposta atual” apenas nos campos alterados. Proteger ambos os valores e manter a prévia financeira separada. ARQ-11.149 em análise.
 - 29/12/2026 — ARQ-11.149 aprovada com a opção B. Comparar versões consecutivas da mesma proposta. Cancelar a edição ou sair sem alterações preserva a comparação. ARQ-11.150 em análise.
 - 29/12/2026 — ARQ-11.150 aprovada com a opção B. Mostrar uma única vez os resultados confirmados e oferecer acesso ao dashboard e aos opcionais. Revisão de encerramento da ARQ-11 preparada para validação. ARQ-12 pendente.
+- 29/12/2026 — Encerramento conceitual da ARQ-11 aprovado. O proprietário autorizou a abertura da ARQ-12 e priorizou decisões fundamentais em blocos. ARQ-12.01 em análise.
