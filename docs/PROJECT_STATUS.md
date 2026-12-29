@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 5 de 11 · refinamento funcional individual** · v1.386 · 29/12/2026 · [Índice](INDEX.md)
+**Etapa 5 de 11 · refinamento funcional individual** · v1.387 · 29/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [FEATURE 03 e FEATURE 05 · Categoria no lançamento manual](features/PENDING.md).
+**Próxima validação** — [FEATURE 03 e FEATURE 06 · Fornecedores no lançamento manual](features/PENDING.md).
 
-**Última aprovação** — As [questões 1 e 4 de FEATURE 02 e FEATURE 29](features/PENDING.md) foram aprovadas com a opção B, incluindo subcontas e instituições privadas por workspace. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [questão 5 de FEATURE 03 e FEATURE 05](features/PENDING.md) aprovou o lançamento manual sem categoria, com filtro “A classificar” e classificação posterior individual ou em lote. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -456,3 +456,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 29/12/2026 — ARQ-12.02 aprovada com a opção B. Criada a estrutura local das esteiras de CI/CD por pedido explícito. Publicação, ativação e testes integrados pendentes. ARQ-12.03 em análise.
 - 29/12/2026 — ARQ-12.03 aprovada com a opção B. Encerramento conceitual da ARQ-12 e da etapa 4. Início do refinamento funcional com as questões 1 e 4 de FEATURE 02 e FEATURE 29.
 - 29/12/2026 — FEATURE 02 e FEATURE 29, questões 1 e 4 aprovadas com a opção B. A conta principal apenas consolida as subcontas autorizadas. Instituições privadas coexistem com o catálogo global. Aberta a questão 5 de FEATURE 03 e FEATURE 05.
+- 29/12/2026 — FEATURE 03 e FEATURE 05, questão 5 aprovada com a opção B. Registrar receitas e despesas sem categoria, preservar os totais e permitir sugestões de IA mediante confirmação. Aberta a questão 6 sobre fornecedores.

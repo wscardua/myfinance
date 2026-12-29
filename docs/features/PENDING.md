@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 4 aprovadas** · v1.4 · 29/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 5 aprovadas** · v1.5 · 29/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -45,11 +45,30 @@ A [FEATURE 02](FEATURE-02.md) admite várias contas por instituição. A [FEATUR
 
 ## FEATURE 03 e FEATURE 05 — Lançamentos e categorias
 
-5. **Pendente de aprovação.** Exigir [categoria](FEATURE-05.md) para registrar uma [receita ou despesa manual](FEATURE-03.md) quando os demais dados obrigatórios já estiverem válidos?
+5. **Opção B aprovada em 29/12/2026.** Exigir [categoria](FEATURE-05.md) para registrar uma [receita ou despesa manual](FEATURE-03.md) quando os demais dados obrigatórios já estiverem válidos?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Exigir categoria | Solicitar a classificação antes de salvar. | Evita itens sem categoria, mas pode atrasar o registro ou induzir uma escolha imprecisa. |
 | B · Permitir classificar depois | Sinalizar como “A classificar” e oferecer filtro e reclassificação individual ou em lote. | Agiliza o registro, mas exige destacar valores ainda sem classificação nos relatórios. |
 
-**Recomendação em análise · B.** Preservar a natureza de receita ou despesa e a situação de previsto ou realizado. Incluir o valor uma única vez nos totais correspondentes. Classificar depois não cria outra movimentação nem altera o valor liquidado. Preservar as regras de autorização, histórico e confirmação de propostas da IA.
+**Decisão.** Permitir salvar sem categoria e identificar o lançamento como “A classificar”. Oferecer filtro e classificação posterior individual ou em lote. Preservar a natureza de receita ou despesa e a situação de previsto ou realizado. Incluir o valor uma única vez nos totais correspondentes. Classificar depois não cria outra movimentação nem altera o valor liquidado. Preservar as regras de autorização, histórico e confirmação de propostas da IA.
+
+A [classificação inteligente](FEATURE-21.md) pode sugerir uma categoria com base em evidências autorizadas. O servidor revalida as permissões de cada item. O usuário confirma a aplicação ao conjunto selecionado. Aceitar uma sugestão individual não autoriza alterar outros lançamentos. Manter o fluxo manual disponível sem IA externa.
+
+### Exemplos de verificação propostos
+
+- Registrar uma despesa realizada de R$ 80 sem categoria. Conferir o valor em “A classificar” e no total realizado. Ao classificá-la como Transporte, retirar R$ 80 do grupo anterior e atribuir R$ 80 a Transporte, mantendo o total e o saldo.
+- Registrar uma receita prevista sem categoria. Classificá-la depois e verificar que continua prevista, sem entrada efetiva em caixa.
+- Sugerir uma categoria para dois itens. Aceitar apenas um e conferir que o outro continua em “A classificar”. Revogar o acesso ao segundo e verificar que o servidor impede sua alteração no lote.
+
+## FEATURE 03 e FEATURE 06 — Fornecedores
+
+6. **Pendente de aprovação.** Como identificar o [fornecedor](FEATURE-06.md) em uma [despesa manual](FEATURE-03.md) quando ele ainda não está cadastrado?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Cadastro obrigatório | Exigir a seleção ou criação de um fornecedor antes de salvar. | Favorece históricos completos, mas pode gerar cadastros genéricos para pequenas despesas. |
+| B · Vínculo opcional | Permitir salvar sem fornecedor, informar um nome livre ou vincular um cadastro existente. | Facilita o registro, mas nomes diferentes podem representar o mesmo fornecedor. |
+
+**Recomendação em análise · B.** Sugerir correspondências por nome e apelidos entre fornecedores autorizados do workspace. Oferecer criação ou vínculo posterior mediante confirmação, preservando a descrição original. Evitar cadastro automático a partir de texto livre e compartilhamento entre espaços, conforme a [REV-10](../architecture/REVIEW.md).

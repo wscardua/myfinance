@@ -1,6 +1,6 @@
 # FEATURE 05 — CATEGORIAS E SUBCATEGORIAS
 
-**V1.0 · escopo preliminar** · v1.1 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 29/12/2026 · [Índice](../INDEX.md)
 
 - Estrutura inicial sugerida.
 - Categorias personalizadas.
@@ -12,6 +12,6 @@
 - Arquivamento.
 - Sugestão de novas categorias pela IA.
 
-**Em análise · Questão 5.** [Obrigatoriedade da categoria em receitas e despesas manuais](PENDING.md).
+**[Questão 5 aprovada · 29/12/2026](PENDING.md).** Oferecer filtro “A classificar” para receitas e despesas manuais sem categoria. Permitir classificação individual ou em lote com revalidação de acesso por recurso, histórico e [reprocessamento dos indicadores afetados](../adr/ADR-023.md). As [sugestões da IA](FEATURE-21.md) dependem de confirmação.
 
 [Catálogo](INDEX.md)

@@ -1,6 +1,6 @@
 # FEATURE 21 — CLASSIFICAÇÃO INTELIGENTE
 
-**V1.0 · escopo preliminar** · v1.5 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.6 · 29/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -9,6 +9,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Classificação baseada em regras aprendidas.
 - [Regras individuais privadas e compartilhamento explícito](../adr/ADR-096.md) de condição e categoria sugerida no workspace. Pedir esclarecimento se houver conflito sem escolha clara. Oferecer [preferência pessoal para o mesmo conflito](../adr/ADR-097.md) com aceite separado e revalidação antes de sugerir.
 - Classificação em lote.
+- Oferecer sugestões para [lançamentos manuais sem categoria](PENDING.md) quando houver evidência autorizada. Exigir [validação no servidor e confirmação](../adr/ADR-046.md) para os itens selecionados. Preservar a classificação manual quando a IA estiver indisponível.
 - Identificação de categorias inexistentes.
 - [Confiança por tipo de sugestão](../adr/ADR-092.md) com evidências distintas e atenção às correções e ao contexto. Oferecer [sugestões de categoria](../adr/ADR-091.md) com evidência suficiente e autorizada, permitindo consultar o motivo, corrigir ou descartar o padrão. A escolha para um item não autoriza aplicação em lote.
 - Revisão de incertezas.

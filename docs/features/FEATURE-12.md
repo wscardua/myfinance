@@ -1,9 +1,10 @@
 # FEATURE 12 — ORÇAMENTO FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.1 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 29/12/2026 · [Índice](../INDEX.md)
 
 - Orçamento mensal, anual e personalizado.
 - Limites por categoria e subcategoria.
+- Destacar as despesas reconhecidas [“A classificar”](PENDING.md) sem atribuí-las arbitrariamente a uma categoria. Preservar o total por competência e reavaliar os vínculos afetados após a classificação conforme o [ADR-045](../adr/ADR-045.md).
 - Planejado versus realizado.
 - Orçamentos recorrentes.
 - Distribuição de recursos.
