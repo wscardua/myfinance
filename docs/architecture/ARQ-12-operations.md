@@ -1,6 +1,6 @@
 # ARQ-12 — Infraestrutura e operações
 
-**Em análise · ARQ-12.01 e ARQ-12.02 aprovadas · ARQ-12.03 pendente** · v1.2 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Aprovada conceitualmente · 3 de 3** · v1.3 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 O proprietário aprovou o [encerramento da ARQ-11](ARQ-11-review.md) e a abertura desta arquitetura em 29/12/2026. A validação prioriza decisões que alterem custos, disponibilidade, proteção de dados ou contratos. Detalhes reversíveis de operação seguem para a especificação.
 
@@ -49,16 +49,16 @@ Escolher o fluxo de atualização do servidor e do portal na infraestrutura inic
 
 ## ARQ-12.03 — Custos, escalabilidade e governança operacional
 
-**Pendente de aprovação.** Como controlar despesas e decidir quando ampliar a infraestrutura?
+Como controlar despesas e decidir quando ampliar a infraestrutura?
 
 | Opção | Critério | Risco |
 |---|---|---|
 | A · Revisão periódica | Revisar mensalmente consumo e capacidade e ajustar manualmente. | Picos podem passar despercebidos até a revisão. |
 | B · Alertas e expansão autorizada | Acompanhar consumo e projeção por serviço, alertar o administrador e exigir aprovação para ampliar a capacidade contratada. | Exige configurar limites e acompanhar alertas. |
 
-### Recomendação para validação
+### Decisão aprovada · [ADR-388](../adr/ADR-388.md)
 
-**Opção B.** Incluir infraestrutura, IA, CI/CD, tráfego e armazenamento no orçamento. Aplicar as cotas de IA e reduzir tarefas opcionais sob pressão, preservando operações financeiras essenciais e backups. Rever capacidade com base em latência, memória e filas persistentes após otimização. Fixar valores após estimativas de volume e testes, antes da contratação.
+**Opção B.** Monitorar continuamente consumo e projeções por serviço, com alertas progressivos ao administrador geral. Exigir evidência de gargalo e aprovação explícita para ampliar a capacidade contratada. Incluir infraestrutura, IA, CI/CD, tráfego e armazenamento no orçamento. Aplicar automaticamente as cotas de IA por usuário e finalidade e reduzir tarefas opcionais sob pressão, preservando operações financeiras essenciais e backups. Rever capacidade com base em latência, memória e filas persistentes após otimização. Fixar valores após estimativas de volume e testes, antes da contratação.
 
 ## Evidências pendentes
 
@@ -69,4 +69,4 @@ Escolher o fluxo de atualização do servidor e do portal na infraestrutura inic
 | [L12](GAPS.md) · falhas externas | Exercitar [pausa e retomada gradual](../adr/ADR-150.md), acesso sem IA externa e prevenção de duplicidades. |
 | [L15](GAPS.md) · orçamento | Estimar custo por cenário de volume e definir limites de consumo e alertas com orçamento validado. |
 
-Os ensaios, preços e resultados de dimensionamento permanecem pendentes. A implementação da aplicação aguarda a conclusão da arquitetura e da especificação.
+Os ensaios, preços e resultados de dimensionamento permanecem pendentes. A [revisão de encerramento](ARQ-12-review.md) conclui a etapa arquitetural. A implementação da aplicação aguarda a conclusão da especificação.

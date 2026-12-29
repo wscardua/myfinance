@@ -1,6 +1,6 @@
 # Lacunas transversais
 
-**15 abertas** · v1.103 · 29/12/2026 · [Índice](../INDEX.md)
+**15 abertas** · v1.104 · 29/12/2026 · [Índice](../INDEX.md)
 
 Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretriz não encerra a lacuna.
 
@@ -20,4 +20,4 @@ Cada linha indica onde detalhar e verificar o requisito. A aprovação da diretr
 | L12 | Indisponibilidade de dependências externas | [ARQ-09](ARQ-09-events.md) e [ARQ-12](ARQ-12-operations.md) | Cenários de falha e recuperação por integração, incluindo [resultados incertos e prevenção de reenvios indevidos](../adr/ADR-149.md) e [pausa seletiva e retomada gradual](../adr/ADR-150.md), com [reinícios e respostas tardias](../adr/ADR-151.md) |
 | L13 | Testes de carga | [ARQ-12](ARQ-12-operations.md) | Medir latência das consultas, espera nas filas, CPU e memória durante importações, processamento de documentos e embeddings na [EC2 inicial](../adr/ADR-386.md). Comparar com e sem carga de fundo e registrar se os limites preservam o serviço interativo. |
 | L14 | Exclusão e desativação coordenada de workspaces | [ARQ-10](ARQ-10-security.md) | [Ações separadas](../adr/ADR-211.md). [Delegação de desativação e reativação](../adr/ADR-212.md). [Retomada após revisão](../adr/ADR-213.md). [Exclusão exclusiva do proprietário](../adr/ADR-214.md). [Verificação por domínio e etapa](../adr/ADR-215.md). [Retenção por categoria e finalidade](../adr/ADR-216.md). [Verificação automática na restauração](../adr/ADR-217.md). [Retenção vinculada às cópias recuperáveis](../adr/ADR-218.md). [Exclusão guiada da conta](../adr/ADR-219.md). Validar titularidades pendentes e [concorrência entre aceite e cancelamento](../adr/ADR-220.md). Verificar [confirmação final e novas titularidades](../adr/ADR-221.md). Validar o [vencimento do pedido sem exclusão da conta](../adr/ADR-222.md) após [168 horas corridas](../adr/ADR-223.md). Detalhar armazenamento e comprovação das dependências do registro, justificativas e prazos das demais categorias. Validar a remoção de arquivos, índices e memórias |
-| L15 | Orçamento operacional de infraestrutura e IA | [ARQ-12](ARQ-12-operations.md) | Estimativa por volume e limites de consumo |
+| L15 | Orçamento operacional de infraestrutura e IA | [ARQ-12](ARQ-12-operations.md) | Conferir [projeções por serviço, cotas de IA e alertas progressivos](../adr/ADR-388.md) em diferentes volumes. Validar orçamento, proteção de serviços essenciais e aprovação antes de ampliar capacidade. |

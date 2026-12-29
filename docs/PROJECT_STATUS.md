@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 4 de 11 · definição arquitetural** · v1.384 · 29/12/2026 · [Índice](INDEX.md)
+**Etapa 5 de 11 · refinamento funcional individual** · v1.385 · 29/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [ARQ-12.03 · Custos, escalabilidade e governança operacional](architecture/ARQ-12-operations.md).
+**Próxima validação** — [FEATURE 02 e FEATURE 29 · Subcontas e instituições financeiras](features/PENDING.md).
 
-**Última aprovação** — A ARQ-12.02 aprovou [CI/CD com GitHub Actions e aprovação manual de produção](adr/ADR-387.md). Estrutura mantida apenas localmente por orientação do proprietário.
+**Última aprovação** — A [ARQ-12.03](adr/ADR-388.md) aprovou alertas progressivos, limites de IA e expansão autorizada. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -49,13 +49,13 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 | [ARQ-09 — Eventos e processamento assíncrono](architecture/ARQ-09-events.md) | Aprovada conceitualmente · 30 de 30 |
 | [ARQ-10 — Segurança e privacidade](architecture/ARQ-10-security.md) | Aprovada conceitualmente · 62 de 62 |
 | [ARQ-11 — Arquitetura dos clientes](architecture/ARQ-11-clients.md) | Aprovada conceitualmente · 150 de 150 |
-| [ARQ-12 — Infraestrutura e operações](architecture/ARQ-12-operations.md) | Em análise · ARQ-12.01 e ARQ-12.02 aprovadas · ARQ-12.03 pendente |
+| [ARQ-12 — Infraestrutura e operações](architecture/ARQ-12-operations.md) | Aprovada conceitualmente · 3 de 3 |
 
 ## Dependências
 
 As [15 lacunas](architecture/GAPS.md) continuam abertas. A [REV-11](architecture/REVIEW.md) orienta entregas incrementais. A ordem proposta ainda pode mudar. O benchmark do BGE-M3 e o dimensionamento de produção aguardam validação.
 
-Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
+Etapa atual e próximas etapas, em ordem de trabalho.
 
 5. Refinamento funcional individual.
 6. Regras de negócio.
@@ -454,3 +454,4 @@ Depois da arquitetura vêm as etapas 5 a 11, em ordem de trabalho.
 - 29/12/2026 — Encerramento conceitual da ARQ-11 aprovado. O proprietário autorizou a abertura da ARQ-12 e priorizou decisões fundamentais em blocos. ARQ-12.01 em análise.
 - 29/12/2026 — ARQ-12.01 aprovada com a opção B. Uma EC2, limites de recursos, backups automatizados, recuperação pontual e testes de carga e restauração antes da produção. ARQ-12.02 em análise.
 - 29/12/2026 — ARQ-12.02 aprovada com a opção B. Criada a estrutura local das esteiras de CI/CD por pedido explícito. Publicação, ativação e testes integrados pendentes. ARQ-12.03 em análise.
+- 29/12/2026 — ARQ-12.03 aprovada com a opção B. Encerramento conceitual da ARQ-12 e da etapa 4. Início do refinamento funcional com as questões 1 e 4 de FEATURE 02 e FEATURE 29.
