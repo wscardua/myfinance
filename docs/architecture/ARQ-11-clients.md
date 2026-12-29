@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.147 deliberadas · ARQ-11.148 pendente** · v1.147 · 29/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.148 deliberadas · ARQ-11.149 pendente** · v1.148 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1985,16 +1985,29 @@ Ao conferir o resumo, o usuário percebe que informou o saldo inicial errado. Co
 
 ## ARQ-11.148 — Como destacar as correções ao voltar à revisão final?
 
-**Pendente de aprovação.** Uma proposta de saldo inicial passou de R$ 5.000,00 para R$ 4.500,00 durante a edição. Como mostrar a correção no resumo sem confundir valores propostos com o saldo efetivo?
+Uma proposta de saldo inicial passou de R$ 5.000,00 para R$ 4.500,00 durante a edição. Como mostrar a correção no resumo sem confundir valores propostos com o saldo efetivo?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Mostrar a proposta atual | Marcar o item como “Editado” e mostrar a proposta atual e seus efeitos. | Ocupa menos espaço, mas exige lembrar o valor proposto anteriormente. |
 | B · Comparar as propostas | Mostrar “Proposta anterior” e “Proposta atual” para os campos alterados, junto aos efeitos da correção. | Facilita conferir a edição, mas exige distinguir a comparação da prévia financeira. |
 
+### Decisão aprovada · [ADR-383](../adr/ADR-383.md)
+
+**Opção B.** Mostrar “Proposta anterior” e “Proposta atual” apenas nos campos corrigidos no retorno à revisão. Manter a [prévia dos efeitos financeiros](../adr/ADR-046.md) separada e respeitar a [privacidade ativa](../adr/ADR-275.md) para ambos os valores.
+
+## ARQ-11.149 — Qual referência usar após edições sucessivas?
+
+**Pendente de aprovação.** Na mesma revisão, o usuário corrige o saldo inicial proposto de R$ 5.000,00 para R$ 4.500,00 e depois para R$ 4.800,00. Quais valores comparar após a segunda edição?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Início da revisão | Comparar R$ 5.000,00 com R$ 4.800,00. | Mostra a mudança acumulada, mas pode ocultar a última correção. |
+| B · Última proposta anterior | Comparar R$ 4.500,00 com R$ 4.800,00. | Facilita conferir a última edição, mas a comparação deixa de mostrar o valor inicial. |
+
 ### Recomendação para validação
 
-**Opção B.** Comparar apenas os campos corrigidos no retorno à revisão. Manter a [prévia dos efeitos financeiros](../adr/ADR-046.md) separada e respeitar a [privacidade ativa](../adr/ADR-275.md) para ambos os valores.
+**Opção B.** Comparar a versão imediatamente anterior à edição concluída com a proposta atual. Cancelar uma edição ou sair sem alterações preserva a comparação existente. Manter a [prévia dos efeitos financeiros](../adr/ADR-046.md) baseada nos dados efetivos.
 
 ## Pauta proposta
 
