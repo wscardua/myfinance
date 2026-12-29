@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Em análise · ARQ-11.01 a ARQ-11.145 deliberadas · ARQ-11.146 pendente** · v1.145 · 29/12/2026 · [Índice](../INDEX.md)
+**Em análise · ARQ-11.01 a ARQ-11.146 deliberadas · ARQ-11.147 pendente** · v1.146 · 29/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1959,16 +1959,29 @@ Durante uma viagem, o fuso do dispositivo pode ser diferente do fuso do espaço 
 
 ## ARQ-11.146 — Como organizar a revisão final da configuração inicial?
 
-**Pendente de aprovação.** O [resumo editável](../adr/ADR-088.md) deve permitir conferir o que será aplicado antes de confirmar. Como organizar as informações quando o usuário percorreu várias etapas?
+O [resumo editável](../adr/ADR-088.md) deve permitir conferir o que será aplicado antes de confirmar. Como organizar as informações quando o usuário percorreu várias etapas?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Por etapa | Seguir a ordem do percurso e indicar a situação de cada item. | Facilita localizar uma resposta, mas exige percorrer as etapas para identificar todas as mudanças. |
 | B · Por situação | Apresentar “A confirmar”, “Já aplicado” e “Etapas puladas”, identificando a etapa de cada item. | Destaca as mudanças propostas, mas altera a ordem do percurso. |
 
+### Decisão aprovada · [ADR-381](../adr/ADR-381.md)
+
+**Opção B.** Organizar a revisão em “A confirmar”, “Já aplicado” e “Etapas puladas”. Identificar a etapa de origem de cada item e permitir editar as propostas. Manter os itens já aplicados e as [etapas puladas](../adr/ADR-374.md) fora da confirmação. Preservar a [prévia versionada e a confirmação explícita](../adr/ADR-046.md) das mudanças financeiras e a ação separada para convites.
+
+## ARQ-11.147 — Como editar uma proposta durante a revisão final?
+
+**Pendente de aprovação.** Ao conferir o resumo, o usuário percebe que informou o saldo inicial errado. Como permitir a correção sem perder as demais escolhas?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Editar no resumo | Abrir os campos editáveis no próprio item. | Agiliza correções simples, mas pode sobrecarregar o resumo quando há campos dependentes. |
+| B · Abrir a etapa de origem | Ir diretamente ao formulário preenchido da etapa e voltar ao item revisado após a edição. | Reutiliza o formulário e suas validações, mas exige uma mudança de tela. |
+
 ### Recomendação para validação
 
-**Opção B.** Mostrar primeiro as propostas a confirmar, com acesso à edição. Manter os itens já aplicados e as [etapas puladas](../adr/ADR-374.md) fora da confirmação. Preservar a [prévia versionada e a confirmação explícita](../adr/ADR-046.md) das mudanças financeiras e a ação separada para convites.
+**Opção B.** Oferecer “Editar” em cada proposta. Ao voltar, preservar as demais escolhas válidas e destacar os efeitos da correção. Cancelar a edição mantém a proposta anterior se ainda for válida. Alterar uma proposta financeira exige [nova prévia e confirmação explícita](../adr/ADR-046.md).
 
 ## Pauta proposta
 

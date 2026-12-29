@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.50 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.51 · 29/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -8,6 +8,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Retomar a configuração inicial](../adr/ADR-371.md). Permitir alternar entre o assistente opcional e o formulário manual, inclusive sem IA externa. Exigir prévia e confirmação explícita antes de aplicar mudanças financeiras.
 - [Exibir o progresso ao retomar a configuração](../adr/ADR-373.md) na própria etapa. Apresentar as etapas pertinentes aos objetivos do usuário, com distinção entre rascunhos e mudanças aplicadas. Manter o resumo disponível no formulário manual sem IA externa.
 - [Etapas opcionais puladas](../adr/ADR-374.md). Apresentar “Pulada · opcional” e “Retomar” no resumo. Excluir os rascunhos dessas etapas das alterações a aplicar.
+- [Organizar a revisão final por situação](../adr/ADR-381.md). Mostrar “A confirmar”, “Já aplicado” e “Etapas puladas” no assistente e no formulário manual. Identificar a etapa de origem e permitir editar as propostas.
 - [Escolher entre retomar o rascunho e começar do zero](../adr/ADR-376.md). Oferecer a escolha também no formulário manual. Recuperar apenas os dados revalidados após a escolha de retomar.
 - [Confirmar a substituição do rascunho](../adr/ADR-377.md). Pedir confirmação no assistente e no formulário manual, sem aplicar alterações financeiras.
 - [Descartar um rascunho de etapa opcional](../adr/ADR-378.md). Apresentar como ação secundária no assistente e no formulário manual. Explicar a perda da possibilidade de retomada e pedir confirmação.
