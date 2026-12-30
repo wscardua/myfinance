@@ -1,6 +1,6 @@
 # Bloco 1 — Núcleo financeiro
 
-**Em análise · RN-01.01 e RN-01.02 aprovadas · RN-01.03 pendente** · v1.2 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Núcleo financeiro · RN-01.01 a RN-01.03 aprovadas** · v1.3 · 30/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -63,17 +63,19 @@ A conta A tem US$ 1.000 adquiridos por R$ 5.000. A conta B tem US$ 1.000 adquiri
 
 ## RN-01.03 — Defasagem de cotações na avaliação patrimonial
 
-**Pendente de aprovação.** O [ADR-036](../adr/ADR-036.md) admite a última taxa direta anterior como último recurso dentro de tolerância explícita. O [ADR-054](../adr/ADR-054.md) separa o preço do criptoativo da taxa cambial. A decisão trata da cobertura da avaliação diária quando falta uma atualização.
+O [ADR-036](../adr/ADR-036.md) admite a última taxa direta anterior como último recurso dentro de tolerância explícita. O [ADR-054](../adr/ADR-054.md) separa o preço do criptoativo da taxa cambial. A decisão trata da cobertura da avaliação diária quando falta uma atualização.
 
 | Opção | Regra | Consequência |
 |---|---|---|
 | A · Sem tolerância | Aceitar apenas referências vigentes. | Evita incorporar preços antigos, mas uma coleta perdida pode deixar o patrimônio parcial. |
 | B · Tolerância limitada | Permitir a última referência elegível por até uma atualização diária perdida, conforme o calendário do par cambial, e limitar a idade do preço de cripto a 24 horas. | Mantém cobertura durante falhas breves, com risco de diferença em relação ao mercado. |
 
-### Recomendação para validação
+### Decisão aprovada · 30/12/2026
 
-**Opção B.** Exibir fonte, data e defasagem. Para câmbio, aplicar a tolerância apenas à taxa direta anterior após esgotar as alternativas vigentes. Sem calendário definido, não estender a validade. Se houver preço e câmbio, validar cada um separadamente. Respeitar o instante de conhecimento e o corte da avaliação.
+**Opção B.** Admitir até uma publicação cambial diária perdida conforme o calendário do par. Para criptoativos, aceitar preço com até 24 horas entre a referência e o corte da avaliação. Exibir fonte, data e defasagem. Para câmbio, aplicar a tolerância apenas à taxa direta anterior após esgotar as alternativas vigentes. Sem calendário definido, não estender a validade. Se houver preço e câmbio, validar cada um separadamente. Respeitar o instante de conhecimento e o corte da avaliação.
 
 Fora dos limites, manter quantidades e valores nativos disponíveis, destacar os itens sem avaliação e apresentar subtotal parcial ou total indisponível se nada puder ser avaliado. Nunca substituir dados ausentes por zero. A tolerância não se aplica a alertas, confirmações de liquidação ou alterações de valores históricos liquidados.
 
-**Exemplo proposto.** Se o calendário cambial prevê publicações de segunda a sexta, a taxa de sexta continua vigente até o horário previsto de segunda. Se a publicação de segunda falhar, a taxa de sexta pode ser usada com aviso até o vencimento da publicação de terça. Se esta também faltar, a taxa de sexta perde a elegibilidade.
+**Exemplo de verificação.** Se o calendário cambial prevê publicações de segunda a sexta, a taxa de sexta continua vigente até o horário previsto de segunda. Se a publicação de segunda falhar, a taxa de sexta pode ser usada com aviso até o vencimento da publicação de terça. Se esta também faltar, a taxa de sexta perde a elegibilidade.
+
+Um preço de criptoativo de exatamente 24 horas ainda atende ao limite. Com 24 horas e um segundo, manter apenas a quantidade se não houver outro preço elegível. Se o preço for válido e faltar câmbio, preservar o valor na moeda da cotação.

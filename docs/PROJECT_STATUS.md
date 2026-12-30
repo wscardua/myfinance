@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 6 de 11 · regras de negócio** · v1.402 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 6 de 11 · regras de negócio** · v1.403 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [RN-01.03 · Defasagem de cotações na avaliação patrimonial](business-rules/01-nucleo-financeiro.md).
+**Próxima validação** — [RN-02.01 · Compromissos vencidos no fluxo projetado](business-rules/02-planejamento.md).
 
-**Última aprovação** — A [RN-01.02](business-rules/01-nucleo-financeiro.md) definiu o custo médio por conta e moeda e o transporte do custo nas transferências próprias. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [RN-01.03](business-rules/01-nucleo-financeiro.md) definiu a tolerância para câmbio e criptoativos na avaliação patrimonial. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -471,3 +471,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — O proprietário aprovou o encerramento da etapa 5 com 29 funcionalidades na V1.0 e a abertura da etapa 6 em cinco blocos. RN-01.01 em análise.
 - 30/12/2026 — RN-01.01 aprovada com a opção B. Preservar o dia original da série, as exceções e os vencimentos confirmados. Feriados fora do ajuste automático inicial. RN-01.02 em análise.
 - 30/12/2026 — RN-01.02 aprovada com a opção B. Consolidar as posições autorizadas pela média ponderada e sinalizar bases incompletas. RN-01.03 em análise.
+- 30/12/2026 — RN-01.03 aprovada com a opção B. Até uma publicação cambial diária perdida e preços de criptoativos de até 24 horas, sem disparar alertas com dados defasados. RN-02.01 em análise.

@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.55 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.56 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -585,7 +585,7 @@ O [ADR-031](../adr/ADR-031.md) prioriza a referência manual autorizada e vigent
 4. Sem caminho atual, admitir a última referência direta anterior apenas se a política de finalidade, par e calendário permitir. Exibir a data e a defasagem. Fora da tolerância, mostrar o subtotal e as posições sem conversão. Sem nenhuma posição avaliável, indicar total indisponível.
 5. Manter consultas nativas e registros com valores comprovados disponíveis. Não usar uma estimativa para confirmar liquidações. Atualizar derivados afetados quando surgir a cotação, preservando análises anteriores.
 
-Indicar separadamente método de obtenção, atualidade e cobertura. Os limites de defasagem e a compatibilidade entre fontes exigem refinamento com os calendários dos provedores. Não há tolerância numérica aprovada.
+Indicar separadamente método de obtenção, atualidade e cobertura. A [RN-01.03](../business-rules/01-nucleo-financeiro.md) admite na avaliação patrimonial até uma publicação diária perdida, conforme o calendário do par, apenas para a última taxa direta anterior após esgotar as alternativas vigentes. Especificar os calendários e a compatibilidade entre fontes.
 
 ## ARQ-05.18 — Precisão monetária, escala e arredondamento
 
@@ -932,7 +932,7 @@ A [FEATURE 32](../features/FEATURE-32.md) prevê entrada manual do preço de cad
 
 **Opção B.** Financial prioriza o preço manual direto válido do ativo confirmado. Na ausência dele, utiliza a referência manual em moeda estrangeira indicada para a avaliação e o [câmbio aplicável](../adr/ADR-036.md). Preservar versões, autoria, origem, instante de referência e de conhecimento. Não usar observações posteriores ao corte nem presumir paridade entre stablecoins e moedas fiduciárias.
 
-Somar as quantidades autorizadas do mesmo ativo, incluindo o [trânsito](../adr/ADR-053.md) uma só vez. Multiplicar pelo preço unitário e converter quando necessário com [precisão decimal](../adr/ADR-051.md). Identificar referências defasadas. Se faltar preço ou câmbio elegível, mostrar a quantidade e indicar o [subtotal parcial](../adr/ADR-035.md), sem atribuir zero à posição. A avaliação não altera caixa, saldo livre ou liquidações históricas. A tolerância de defasagem fica para especificação. Em 27/12/2026, o [ADR-087](../adr/ADR-087.md) substituiu a exclusão inicial da coleta automática na V1.0. Usar preços automáticos elegíveis na ausência de preço manual aplicável.
+Somar as quantidades autorizadas do mesmo ativo, incluindo o [trânsito](../adr/ADR-053.md) uma só vez. Multiplicar pelo preço unitário e converter quando necessário com [precisão decimal](../adr/ADR-051.md). Identificar referências defasadas. Se faltar preço ou câmbio elegível, mostrar a quantidade e indicar o [subtotal parcial](../adr/ADR-035.md), sem atribuir zero à posição. A avaliação não altera caixa, saldo livre ou liquidações históricas. A [RN-01.03](../business-rules/01-nucleo-financeiro.md) limita a idade do preço de criptoativo a 24 horas na avaliação patrimonial. Validar o câmbio separadamente. Em 27/12/2026, o [ADR-087](../adr/ADR-087.md) substituiu a exclusão inicial da coleta automática na V1.0. Usar preços automáticos elegíveis na ausência de preço manual aplicável.
 
 ### Exemplo hipotético
 

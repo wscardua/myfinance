@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.18 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.19 · 30/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
@@ -76,3 +76,7 @@ Sincronização de corretoras ou endereços públicos, rentabilidade, staking e 
 [ADR-087](../adr/ADR-087.md) · ARQ-06.32 — incluir coleta diária configurável de preços de referência na V1.0. Priorizar preços manuais válidos do workspace. Usar preços automáticos elegíveis para ativos identificados quando faltar referência manual aplicável. Preservar histórico, autoria e liquidações anteriores.
 
 **[Questão 16 aprovada · 30/12/2026](PENDING.md).** Permitir [alertas de preço](FEATURE-24.md) por ativo, moeda e limite. Exibir fonte e horário da referência no aplicativo. A coleta inicialmente diária pode deixar de captar oscilações entre consultas. Os alertas são informativos e não executam negociações.
+
+## Avaliação patrimonial · 30/12/2026
+
+A [RN-01.03](../business-rules/01-nucleo-financeiro.md) limita a idade do preço de criptoativo a 24 horas na avaliação patrimonial. Validar o câmbio separadamente. Informar fonte, data e defasagem. Não usar referências defasadas para disparar alertas ou confirmar liquidações.

@@ -1,6 +1,6 @@
 # FEATURE 29 — GESTÃO MULTIMOEDAS
 
-**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 Capacidade estrutural obrigatória desde a primeira versão.
 
@@ -44,3 +44,7 @@ o valor efetivamente liquidado em uma operação histórica.
 ## Decisão aprovada · 30/12/2026
 
 [RN-01.02](../business-rules/01-nucleo-financeiro.md) — Manter custo médio móvel por conta e moeda, preservar cada aquisição e consolidar apenas posições autorizadas pela média ponderada. Indicar quando o histórico for insuficiente.
+
+## Avaliação patrimonial · 30/12/2026
+
+A [RN-01.03](../business-rules/01-nucleo-financeiro.md) admite na avaliação patrimonial até uma publicação diária perdida, conforme o calendário do par, apenas para a última taxa direta anterior após esgotar as alternativas vigentes. Informar fonte, data e defasagem. Não usar referências defasadas para disparar alertas ou confirmar liquidações.
