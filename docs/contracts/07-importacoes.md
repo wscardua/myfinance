@@ -1,0 +1,51 @@
+# PB-07 — Confirmação de importações por lote
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+
+## Base aprovada
+
+A [FEATURE 17](../features/FEATURE-17.md) permite importar CSV e XLSX manualmente. O [ADR-289](../adr/ADR-289.md) exige confirmação explícita do escopo e da quantidade, inclusive na importação parcial. A decisão trata de como identificar exatamente os registros revisados quando a prévia ocupa várias páginas.
+
+| Opção | Pedido de confirmação | Consequência |
+|---|---|---|
+| A · Lista de linhas | O cliente envia identificadores e versões de todas as linhas aptas da seleção revisada. | Explicita cada item no pedido. Exige percorrer a seleção inteira e aumenta o tamanho da mensagem em lotes extensos. |
+| B · Prévia versionada | O cliente envia a referência da prévia, o escopo e a quantidade confirmada. O servidor mantém a composição exata. | Mantém o pedido pequeno. Exige preservar a composição e invalidar a prévia quando os dados relevantes mudarem. |
+
+## Recomendação para validação
+
+**Opção B.** Vincular a confirmação ao conjunto exato de linhas, suas revisões, dependências e configuração de interpretação. Uma substituição de linha exige nova revisão mesmo quando a quantidade permanece igual. A prévia não produz lançamentos.
+
+### Contrato proposto
+
+Chamadas unárias de ImportsService. O servidor deriva o usuário da sessão e revalida workspace, lote, contas e demais recursos. Campos obrigatórios salvo indicação contrária.
+
+| Mensagem ou RPC | Campos numerados | Resultado |
+|---|---|---|
+| GetImportPreview | 1 · workspace_id e 2 · batch_id strings UUID, 3 · page PageRequest opcional, 4 · preview_version int64 obrigatório após a primeira página | Devolver ImportPreview. Usar a [PB-03](03-paginacao.md) sem misturar versões entre páginas. |
+| ImportPreview | 1 · version int64 positivo, 2 · eligible, 3 · inconsistent e 4 · blocked int64 não negativos, 5 · rows repeated ImportRow, 6 · page PageInfo | Contagens exclusivas do escopo pendente. Mostrar separadamente os registros já efetivados no histórico do lote. |
+| ImportRow | 1 · row_id string UUID, 2 · source_line int64 positivo, 3 · status string, 4 · reasons repeated string | Identificar a linha e os motivos seguros. A posição serve à conferência visual. |
+| ConfirmImport | 1 · context WriteContext da [PB-06](06-operacoes.md), 2 · batch_id string UUID, 3 · preview_version int64 positivo, 4 · scope enum, 5 · confirmed_count int64 positivo | Retornar ImportAcceptance. Escopos UNSPECIFIED = 0 inválido, ALL = 1 para todos os pendentes aptos sem bloqueios, ELIGIBLE_ONLY = 2 para apenas os aptos independentes. |
+| ImportAcceptance | 1 · batch_id e 2 · job_id strings UUID, 3 · preview_version int64 positivo | Confirmar aceitação para processamento. Acompanhar a [tarefa](../data-model/18-filas.md) e consultar o lote para verificar efeitos. |
+
+- Verificar a intenção original antes de validar uma nova confirmação. Uma repetição autorizada do mesmo pedido retorna a aceitação original. Se a resposta se perder, consultar o resultado no domínio conforme a [PB-01](01-gravacoes.md). Aceitação não equivale à liquidação das linhas.
+- Recusar prévia alterada com ABORTED e PREVIEW_CHANGED. Bloquear quantidade divergente, nenhum apto ou dependência incerta no escopo selecionado. Oferecer correção ou cancelamento antes de efetivar. Não acrescentar linhas que se tornem aptas depois da confirmação.
+- Revalidar o escopo no worker. Suspender o grupo afetado por mudanças e preservar efeitos já confirmados. Respeitar a [atomicidade de cada grupo indivisível](../adr/ADR-160.md). Retomar apenas pendências e exigir nova confirmação das [correções](../adr/ADR-290.md).
+- No reenvio, separar [linhas novas](../adr/ADR-291.md) em outra prévia. Revisar correspondências incertas. Tratar [divergências em registros efetivados](../adr/ADR-292.md) sem sobrescrever o histórico.
+
+### Complemento físico proposto
+
+Em Financial, aplicar as [chaves compostas por workspace](../data-model/01-chaves.md). UUIDs, versões BIGINT positivas e estados TEXT controlados são obrigatórios salvo indicação contrária.
+
+| Tabela | Integridade e acesso |
+|---|---|
+| import_batches | id, workspace_id, versão atual e estado. Preservar total original e vínculo com a configuração aplicada. |
+| import_row_versions | Chave por workspace, lote, row_id e versão. Preservar referência à evidência, linha de origem, autoria e correções. Indexar por lote e estado. |
+| import_preview_items | Chave por workspace, lote, versão da prévia e row_id. Referenciar a revisão exata da linha, sua classificação e o grupo dependente quando houver. |
+| import_confirmations | Unicidade por workspace, usuário, método e chave da intenção. Registrar a prévia, o escopo, a quantidade, a identidade do pedido e o job_id atomicamente. Impedir duas aceitações simultâneas da mesma seleção. |
+| import_row_effects | Identificar a linha original e a operação resultante no mesmo workspace. Impedir nova efetivação da mesma origem em retomadas e conferir correspondências entre lotes antes da gravação. |
+
+Restringir leitura aos recursos autorizados e preservar a evidência conforme as políticas de retenção. Não copiar linhas privadas para o histórico da fila.
+
+### Verificação prevista
+
+Em 100 linhas, apresentar 90 aptas, 6 inconsistentes e 4 bloqueadas. Trocar uma apta por outra antes da confirmação e rejeitar a prévia anterior apesar do total idêntico. Após nova revisão, confirmar as 90. Simular perda de resposta e recuperar a mesma tarefa. Conferir que o lote permanece parcial com dez pendências e que corrigir uma delas não repete as demais.

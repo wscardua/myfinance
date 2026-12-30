@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.436 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.437 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-06 · Operações financeiras de escrita](contracts/06-operacoes.md).
+**Próxima validação** — [PB-07 · Confirmação de importações por lote](contracts/07-importacoes.md).
 
-**Última aprovação** — A [PB-05](contracts/05-sessoes.md) definiu a abertura do workspace em uma consulta conjunta e os contratos de gestão de sessões. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-06](contracts/06-operacoes.md) definiu métodos por ação financeira com identificação e recibo comuns. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -505,3 +505,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-03 aprovada com a opção B. Preservar a ordem em Minhas solicitações e usar a última chave em históricos de ordenação imutável. PB-04 em análise.
 - 30/12/2026 — PB-04 aprovada com a opção B. Preservar o fluxo básico compatível e revalidar funções opcionais no servidor. PB-05 em análise.
 - 30/12/2026 — PB-05 aprovada com a opção B. Consolidar o contexto de abertura e preservar a autorização por recurso e a independência das sessões. PB-06 em análise.
+- 30/12/2026 — PB-06 aprovada com a opção B. Preservar a versão do recibo original e a atomicidade dos efeitos de cada operação. PB-07 em análise.

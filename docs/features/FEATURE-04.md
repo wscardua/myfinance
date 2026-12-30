@@ -1,8 +1,8 @@
 # FEATURE 04 — TRANSFERÊNCIAS
 
-**V1.0 · escopo funcional aprovado** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
 
-- Transferências entre contas próprias.
+- Transferências entre contas próprias. A [PB-06](../contracts/06-operacoes.md) reúne as duas pontas e a tarifa adicional da transferência imediata na mesma moeda em uma operação atômica.
 - Transferências na mesma moeda.
 - Transferências com conversão cambial.
 - Registro de tarifas e impostos.

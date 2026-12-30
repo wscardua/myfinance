@@ -1,8 +1,8 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo funcional aprovado** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.19 · 30/12/2026 · [Índice](../INDEX.md)
 
-- Lançamentos manuais.
+- Lançamentos manuais. A [PB-06](../contracts/06-operacoes.md) separa os métodos de receita, despesa, correção, reversão e estorno.
 - [Validar com teclado e leitor de tela](../adr/ADR-350.md) o cadastro, a correção de erros, a conferência e a confirmação de um lançamento manual. Respeitar a ocultação de dados também nos anúncios acessíveis.
 - [Reorganizar campos e ações conforme a largura disponível](../adr/ADR-351.md) ao alterar o zoom ou redimensionar a janela. Preservar o preenchimento e o foco no lançamento manual, com acesso aos erros e à confirmação.
 - [Revelar valores apenas no formulário](../adr/ADR-268.md) quando a ocultação global estiver ativa. Permitir corrigir a categoria sem revelar o montante e exigir revisão antes de confirmar qualquer alteração monetária.

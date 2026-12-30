@@ -1,6 +1,6 @@
 # PB-01 — Consulta de gravações após perda de conexão
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -43,6 +43,7 @@ Detalhar o registro de idempotência previsto no ADR-044 em `financial.write_out
 | operation, idempotency_key | TEXT obrigatórios. Índice único em (workspace_id, user_id, operation, idempotency_key) para a consulta e a disputa entre envios simultâneos. |
 | request_fingerprint | Referência de comparação do conteúdo original em BYTEA obrigatório, calculada pelo servidor. Definir os campos relevantes por operação. Não usar o identificador de rastreamento na comparação. |
 | outcome, operation_id, reason_code | Estado TEXT obrigatório. Sucesso exige operation_id UUID vinculado a financial.operations no mesmo workspace e motivo nulo. Rejeição definitiva exige motivo TEXT e vínculo nulo. UNKNOWN é calculado na leitura. |
+| operation_version | BIGINT positivo obrigatório no sucesso e nulo na rejeição. Preservar a versão do recibo original definido na [PB-06](06-operacoes.md). |
 | recorded_at | TIMESTAMPTZ obrigatório. Aplicar a política de retenção validada para a operação. Não confundir expiração da referência local com descarte no servidor. |
 
 Resolver o lançamento por meio da operação confirmada. Manter o vínculo mínimo necessário para revalidar os recursos de origem. Se a autorização não puder ser comprovada, omitir o resultado. Registrar uma rejeição definitiva somente quando a intenção não puder ser efetivada por outra tentativa concorrente. Um erro transitório não encerra a intenção.

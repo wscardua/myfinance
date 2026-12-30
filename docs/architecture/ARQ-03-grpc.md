@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.14 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.15 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -99,7 +99,7 @@ contracts/
 
 **Unary**
 
-- Cadastros, consultas e operações financeiras.
+- Cadastros, consultas e operações financeiras. A [PB-06](../contracts/06-operacoes.md) separa os métodos de escrita por ação financeira e compartilha WriteContext e OperationReceipt.
 
 **Server Streaming**
 

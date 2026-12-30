@@ -1,6 +1,6 @@
 # PB-06 — Operações financeiras de escrita
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [ARQ-03](../architecture/ARQ-03-grpc.md) prevê chamadas unárias para operaç
 | A · Método único | ExecuteOperation recebe uma entre várias mensagens tipadas em um campo oneof. | Simplifica o ponto de entrada. Cada nova ação altera o contrato central e exige distinguir a variante nas políticas de acesso. |
 | B · Método por ação | Separar receitas, despesas, transferências e correções, com mensagens comuns para identificação e resultado. | Permite evoluir cada ação e testar suas permissões separadamente. Exige manter as regras comuns consistentes entre métodos. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Expor métodos próprios nos serviços existentes de Financial. Compartilhar o tratamento de permissões, idempotência, erros e concorrência. Cada ação pode gerar vários efeitos na mesma transação, inclusive as duas pontas e a tarifa de uma transferência.
 
-### Primeiro recorte proposto
+### Primeiro recorte aprovado
 
 O recorte cobre [receitas e despesas](../features/FEATURE-03.md) manuais simples realizadas e [transferências próprias](../features/FEATURE-04.md) imediatas na mesma moeda. Preservar as regras de trânsito, câmbio, cartões, rateios e compromissos nos respectivos contratos especializados. Os números de campo são locais a cada mensagem. Campos obrigatórios salvo indicação contrária.
 
@@ -30,8 +30,22 @@ O recorte cobre [receitas e despesas](../features/FEATURE-03.md) manuais simples
 - Gravar a operação, os lançamentos, as partidas, os [saldos](../data-model/05-contas.md), a intenção e o evento na mesma transação. Usar a chave da [PB-01](01-gravacoes.md) com o método como identificador estável da ação. Mesma intenção e conteúdo devolvem o recibo original após revalidação. Rejeitar divergência de conteúdo sob a mesma chave.
 - Para correções, exigir a [versão esperada](02-conflitos.md) e vincular a [reversão e eventual substituição](../adr/ADR-024.md) ao original. Alterações propostas pela IA seguem a [prévia versionada e confirmação explícita](../adr/ADR-046.md). Não expor os métodos de escrita diretamente ao modelo.
 
+### Detalhamento dos métodos de correção e estorno
+
+Para o recorte manual simples, usar em cada pedido 1 · context WriteContext, 2 · operation_id string UUID da origem e 3 · precondition EditPrecondition da [PB-02](02-conflitos.md), obrigatórios. Retornar OperationReceipt. Nomes de métodos abaixo são referências de especificação.
+
+| Método | Campos adicionais obrigatórios | Efeito |
+|---|---|---|
+| CorrectExpense e CorrectIncome | 4 · replacement com os dados tipados da respectiva ação original, sem outro contexto | Revalidar a operação completa. Para mudança financeira, vincular reversão e substituição na mesma transação. Preservar o histórico se apenas a descrição mudar. |
+| ReverseOperation | 4 · reason_code string com motivo permitido | Reverter o efeito elegível da operação identificada. Impedir uma segunda reversão do mesmo efeito. |
+| RecordRefund | 4 · amount Money positivo, 5 · effective_date CivilDate, 6 · account_id string UUID | Registrar devolução real vinculada, com data própria. Verificar o residual para estornos parciais ou múltiplos. |
+
+Conferir permissões, conciliações, baixas e [fechamento por conta](../adr/ADR-042.md) antes da confirmação. Rejeitar a ação inteira se uma dependência impedir sua efetivação.
+
 ### Correspondência física e verificações previstas
 
-Reutilizar a [MD-04](../data-model/04-lancamentos.md). Mapear o método ao tipo de operação, a data a journal_entries.effective_date e o recibo a operations.id e version. A versão do recibo original deve permanecer recuperável após correções. Propor em financial.write_outcomes o campo operation_version BIGINT positivo obrigatório no sucesso e nulo na rejeição, gravado junto ao identificador da operação. Preservar o valor histórico no registro de resultado.
+Reutilizar a [MD-04](../data-model/04-lancamentos.md). Mapear o método ao tipo de operação, a data a journal_entries.effective_date e o recibo a operations.id e version. A versão do recibo original deve permanecer recuperável após correções. Registrar em financial.write_outcomes o campo operation_version BIGINT positivo obrigatório no sucesso e nulo na rejeição, gravado junto ao identificador da operação. Preservar o valor histórico no registro de resultado.
 
 Exemplo de transferência de R$ 500 com tarifa adicional de R$ 5. Conferir saída de R$ 505 na origem, entrada de R$ 500 no destino e despesa de R$ 5. Após perda da resposta, consultar a intenção sem novo débito. Revogar o acesso ao destino antes de outra transferência e verificar que nenhum efeito foi confirmado na origem.
+
+Em uma despesa de R$ 100 com devolução de R$ 60, repetir a mesma intenção e conferir que o residual continua em R$ 40. Recusar nova devolução de R$ 50. Após uma correção, consultar o recibo da intenção anterior e conferir que sua versão permanece inalterada.
