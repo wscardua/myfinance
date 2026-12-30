@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.410 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.411 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-01 · Chaves e integridade por workspace](data-model/01-chaves.md).
+**Próxima validação** — [MD-02 · Vínculos e acesso a recursos restritos](data-model/02-acesso.md).
 
-**Última aprovação** — O proprietário aprovou o [encerramento da etapa 6](business-rules/REVIEW.md) com nove decisões em cinco blocos e a [abertura da etapa 7](data-model/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-01](data-model/01-chaves.md) definiu UUID individual e referências compostas por workspace. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -479,3 +479,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — RN-04.01 aprovada com a opção B. Avisar uma vez por nível enquanto persistir o risco, com prioridade para o cenário provável. RN-05.01 em análise.
 - 30/12/2026 — RN-05.01 aprovada com a opção B. Renovar as cotas em UTC, sem acumular sobras. Valores e faixas dependem de L15. Revisão da etapa 6 pronta para validação do proprietário.
 - 30/12/2026 — Encerramento da etapa 6 e abertura da etapa 7 aprovados pelo proprietário. MD-01 em análise.
+- 30/12/2026 — MD-01 aprovada com a opção B. Aplicar unicidade do par apenas onde exigida pela referência composta. MD-02 em análise.

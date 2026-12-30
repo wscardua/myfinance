@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -137,6 +137,8 @@ workspace_id obrigatório.
 
 Reforçar integridade referencial entre entidades do mesmo
 workspace, inclusive por chaves compostas quando necessário.
+
+A [MD-01](../data-model/01-chaves.md) definiu chave primária UUID individual para entidades com identidade própria no workspace. Incluir workspace_id nas chaves estrangeiras entre entidades do mesmo espaço e garantir UNIQUE (workspace_id, id) nas tabelas referenciadas pelo par.
 
 Não criar um banco ou schema por cliente.
 

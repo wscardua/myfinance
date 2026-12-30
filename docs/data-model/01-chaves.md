@@ -1,6 +1,6 @@
 # MD-01 — Chaves e integridade por workspace
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -15,9 +15,9 @@ Uma versão de documento do espaço A não pode apontar para um documento do esp
 | A · Chave primária composta | PRIMARY KEY (workspace_id, id) | Evita um segundo índice único para o par. A identidade depende do par e o banco permite repetir o mesmo id em espaços distintos. |
 | B · UUID individual e vínculo composto | PRIMARY KEY (id) e UNIQUE (workspace_id, id) nas tabelas referenciadas por esse par | Garante unicidade do UUID na tabela e mantém o vínculo no espaço correto. O índice adicional consome armazenamento e aumenta o trabalho de escrita. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Manter o identificador individual estável e incluir o workspace nas referências entre entidades do mesmo espaço. Usar referências obrigatórias não nulas. Não criar o índice único adicional em tabelas sem referência que o exija. O UUID isolado nunca concede acesso.
+**Opção B.** Usar UUID como chave primária individual estável. Incluir workspace_id nas chaves estrangeiras entre entidades do mesmo espaço e garantir UNIQUE (workspace_id, id) no destino dessas referências. Usar referências obrigatórias não nulas. Não criar o índice único adicional em tabelas sem referência que o exija. O UUID isolado nunca concede acesso.
 
 ### Exemplo físico parcial proposto
 
