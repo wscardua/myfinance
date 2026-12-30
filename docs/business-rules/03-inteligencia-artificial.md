@@ -1,6 +1,6 @@
 # Bloco 3 — Inteligência artificial
 
-**Em análise · RN-03.01 aprovada · RN-03.02 pendente** · v1.1 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Inteligência artificial · RN-03.01 e RN-03.02 aprovadas** · v1.2 · 30/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -32,26 +32,26 @@ A regra define quando exibir a nota geral e como combinar as dimensões disponí
 
 Somar os produtos de cada nota válida de 0 a 100 pelo respectivo peso e dividir pela soma dos pesos válidos. Calcular com precisão decimal e arredondar apenas a apresentação conforme o [ADR-037](../adr/ADR-037.md). Mostrar cobertura, período, versão, contribuições e limitações. Com cobertura insuficiente ou dimensão obrigatória ausente, mostrar apenas os indicadores válidos. Distinguir ausência de dados de valor zero comprovado.
 
-Revalidar as permissões das fontes e dos derivados conforme [REV-03, REV-04 e REV-07](../architecture/REVIEW.md). Comparar períodos equivalentes apenas com a mesma versão, composição e escopo autorizado. Os critérios de conversão dos indicadores em notas individuais ainda exigem definição. Os pesos aprovados são parâmetros do produto sem validação empírica. O assistente pode explicar a nota e sugerir melhorias, sem alterar a pontuação.
+Revalidar as permissões das fontes e dos derivados conforme [REV-03, REV-04 e REV-07](../architecture/REVIEW.md). Comparar períodos equivalentes apenas com a mesma versão, composição e escopo autorizado. A RN-03.02 define a conversão dos indicadores em notas individuais. Os pesos aprovados são parâmetros do produto sem validação empírica. O assistente pode explicar a nota e sugerir melhorias, sem alterar a pontuação.
 
-**Exemplo de verificação.** Sem endividamento informado, a cobertura é de 90% se as outras cinco dimensões forem válidas. Com notas de 80, 70, 100, 60 e 80 na ordem da tabela, a média é 7.000 ÷ 90, aproximadamente 77,78. Se faltar apenas regularidade, a cobertura de 85% não basta porque essa dimensão é obrigatória.
+**Exemplo de verificação.** Sem endividamento informado, a cobertura é de 90% se as outras cinco dimensões forem válidas. Com notas de 100, 70, 100, 60 e 80 na ordem da tabela, a média é 7.500 ÷ 90, aproximadamente 83,33. Se faltar apenas regularidade, a cobertura de 85% não basta porque essa dimensão é obrigatória.
 
 Se faltarem apenas reservas e endividamento, as três dimensões obrigatórias estarão presentes, mas a cobertura de 75% impede a nota geral. Se a nota de uma dimensão válida for zero, manter seu peso no denominador.
 
 ## RN-03.02 — Cálculo das seis notas individuais
 
-**Pendente de aprovação.** Escolher a janela e as escalas da primeira versão. Os valores abaixo são hipóteses para o produto, sem validação empírica ou finalidade de aconselhamento financeiro.
+Os parâmetros da primeira versão são critérios informativos do produto, sem validação empírica ou finalidade de aconselhamento financeiro.
 
 | Opção | Método | Consequência |
 |---|---|---|
 | A · Último mês completo | Usar os dados de um mês, com equilíbrio binário e demais escalas abaixo. | Antecipa a primeira nota, mas amplia o efeito de eventos pontuais. |
 | B · Três meses completos | Atualizar mensalmente com os três últimos meses completos do workspace. | Reduz o efeito de um mês atípico, mas exige mais histórico. |
 
-### Recomendação para validação
+### Decisão aprovada · 30/12/2026
 
-**Opção B.** Usar dados observados e autorizados. Para equilíbrio e poupança, usar receitas e despesas por [competência](../adr/ADR-020.md). Para as demais razões de renda, usar as receitas reconhecidas na janela. Excluir transferências próprias, entradas de empréstimos, previsões e simulações. Contar cada obrigação uma vez, inclusive quando agrupada em fatura.
+**Opção B.** Atualizar mensalmente com os três últimos meses completos no fuso financeiro do workspace. Usar dados observados e autorizados. O corte corresponde ao fim do último mês completo. Para equilíbrio e poupança, usar receitas e despesas por [competência](../adr/ADR-020.md). Para as demais razões de renda, usar as receitas reconhecidas na janela. Excluir transferências próprias, entradas de empréstimos, previsões e simulações. Contar cada obrigação uma vez, inclusive quando agrupada em fatura.
 
-| Dimensão | Cálculo proposto de 0 a 100 |
+| Dimensão | Cálculo aprovado de 0 a 100 |
 |---|---|
 | Equilíbrio | Percentual dos meses em que as receitas cobriram as despesas. |
 | Comprometimento | 100 × (1 − valor dos compromissos a pagar com vencimento na janela ÷ receita da janela). Incluir os já pagos. |
@@ -62,4 +62,6 @@ Se faltarem apenas reservas e endividamento, as três dimensões obrigatórias e
 
 Limitar cada resultado ao intervalo de 0 a 100 antes da ponderação. Usar a mesma moeda de avaliação e os [critérios de consolidação](../adr/ADR-035.md). Se a base necessária estiver incompleta, faltar conversão ou o denominador não for positivo, indicar a dimensão como indisponível. Sem obrigações vencendo na janela, a regularidade fica indisponível e a RN-03.01 impede o índice geral. Distinguir dívida comprovadamente inexistente de saldo desconhecido.
 
-**Exemplo proposto.** Com dois meses sem déficit em três e nove obrigações pagas em dia entre dez, equilíbrio e regularidade recebem respectivamente 66,67 e 90 na apresentação. Se as receitas somarem R$ 15.000 e as despesas R$ 13.500, a margem de 10% gera 50 pontos em poupança.
+**Exemplo de verificação.** Com dois meses sem déficit em três e nove obrigações pagas em dia entre dez, equilíbrio e regularidade recebem respectivamente 66,67 e 90 na apresentação. Se as receitas somarem R$ 15.000 e as despesas R$ 13.500, a margem de 10% gera 50 pontos em poupança.
+
+No mesmo exemplo, R$ 6.000 em compromissos com vencimento na janela geram 60 pontos. Reservas de R$ 6.750 cobrem metade dos R$ 13.500 e geram 50 pontos. Com R$ 12.000 de principal em aberto e receita média mensal de R$ 5.000, a nota de endividamento é 80. A cobertura é de 100% e a nota geral é 65,17 na apresentação, sem arredondar o equilíbrio antes da ponderação.

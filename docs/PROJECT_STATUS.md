@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 6 de 11 · regras de negócio** · v1.406 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 6 de 11 · regras de negócio** · v1.407 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [RN-03.02 · Cálculo das seis notas individuais](business-rules/03-inteligencia-artificial.md).
+**Próxima validação** — [RN-04.01 · Alertas de saldo projetado negativo](business-rules/04-documentos-automacoes.md).
 
-**Última aprovação** — A [RN-03.01](business-rules/03-inteligencia-artificial.md) definiu a média ponderada do índice de saúde financeira, a cobertura mínima de 80% e as três dimensões obrigatórias. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [RN-03.02](business-rules/03-inteligencia-artificial.md) definiu as seis notas do índice de saúde financeira com atualização mensal pelos três últimos meses completos. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -475,3 +475,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — RN-02.01 aprovada com a opção B. Sem nova previsão, projetar pagamentos vencidos imediatamente e listar recebimentos vencidos à parte. RN-02.02 em análise.
 - 30/12/2026 — RN-02.02 aprovada com a opção B. Usar mínimo, média e máximo das três últimas ocorrências comparáveis, preservando ajustes manuais. RN-03.01 em análise.
 - 30/12/2026 — RN-03.01 aprovada com a opção B. Versionar pesos e método, preservar indicadores válidos e explicar lacunas. RN-03.02 em análise.
+- 30/12/2026 — RN-03.02 aprovada com a opção B. Aplicar as seis escalas de 0 a 100 antes da ponderação e preservar as regras de cobertura da RN-03.01. RN-04.01 em análise.

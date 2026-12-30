@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**17 aprovadas · etapa 5 encerrada** · v1.19 · 30/12/2026 · [Índice](../INDEX.md)
+**17 aprovadas · etapa 5 encerrada** · v1.20 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -231,7 +231,7 @@ O servidor revalida as permissões e os efeitos da seleção antes de executar. 
 | A · Indicadores separados | Mostrar evolução, critérios e recomendações por dimensão. | Facilita interpretar cada dimensão, mas exige avaliar vários indicadores para acompanhar a evolução geral. |
 | B · Indicadores e índice geral | Acrescentar uma nota de 0 a 100, com evolução e explicação da contribuição de cada dimensão. | Facilita acompanhar tendências, mas uma nota pode ocultar dados ausentes ou fragilidades específicas. |
 
-**Decisão.** Incluir na V1.0 os indicadores individuais e um índice geral de 0 a 100. Mostrar o índice somente quando os dados autorizados forem suficientes. Manter os indicadores disponíveis separadamente e explicar as limitações. O índice é informativo, sem finalidade de avaliação de crédito. A questão 14 remeteu a fórmula, os pesos e a cobertura à etapa 6. A [RN-03.01](../business-rules/03-inteligencia-artificial.md) aprovou a agregação ponderada, os pesos e a cobertura mínima em 30/12/2026. Manter o [versionamento do método](../architecture/REVIEW.md).
+**Decisão.** Incluir na V1.0 os indicadores individuais e um índice geral de 0 a 100. Mostrar o índice somente quando os dados autorizados forem suficientes. Manter os indicadores disponíveis separadamente e explicar as limitações. O índice é informativo, sem finalidade de avaliação de crédito. A questão 14 remeteu a fórmula, os pesos e a cobertura à etapa 6. A [RN-03.01](../business-rules/03-inteligencia-artificial.md) aprovou a agregação ponderada, os pesos e a cobertura mínima em 30/12/2026. Na mesma data, a RN-03.02 definiu as seis escalas e a janela móvel de três meses completos. Manter o [versionamento do método](../architecture/REVIEW.md).
 
 O motor financeiro calcula a pontuação. Analytics apresenta o histórico, os critérios e os fatores que reduziram a nota. A IA pode explicar os resultados e sugerir melhorias personalizadas. O [simulador](FEATURE-16.md) permite avaliar cenários sem alterar o histórico observado. Os valores numéricos apresentados durante a discussão foram ilustrativos.
 
