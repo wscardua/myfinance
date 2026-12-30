@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · ARQ-08 aprovada conceitualmente** · v1.33 · 30/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · ARQ-08 aprovada conceitualmente** · v1.34 · 30/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -101,6 +101,8 @@ Para contratos, o [ADR-127](../adr/ADR-127.md) exige mapear referências explíc
 - Dimensionalidade compatível com o modelo.
 
 **Metadados**
+
+A [MD-13](../data-model/13-metadados.md) mantém identidade, permissões, versões e origem em colunas relacionais. Os campos variáveis em JSONB seguem o esquema versionado do perfil documental. Preservar as leituras automáticas e as revisões humanas separadamente.
 
 - Campos obrigatórios.
 - Campos opcionais.

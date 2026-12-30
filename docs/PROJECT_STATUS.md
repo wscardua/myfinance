@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.422 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.423 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-13 · Metadados por tipo de documento](data-model/13-metadados.md).
+**Próxima validação** — [MD-14 · Trechos e vetores entre gerações de busca](data-model/14-geracoes.md).
 
-**Última aprovação** — A [MD-12](data-model/12-planejamento.md) definiu uma estrutura comum de itens e atribuições para orçamentos e projetos, com metas independentes. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-13](data-model/13-metadados.md) definiu metadados variáveis em JSONB validados pelo perfil de cada tipo documental, com controle relacional de acesso e versões. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -491,3 +491,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-10 aprovada com a opção B. Manter uma versão vigente por fatura e impedir duplicação de parcelas entre ciclos. MD-11 em análise.
 - 30/12/2026 — MD-11 aprovada com a opção B. Preservar versões anteriores ao salvar um recálculo. MD-12 em análise.
 - 30/12/2026 — MD-12 aprovada com a opção B. Preservar permissões por recurso e contar cada fato uma vez no consolidado. MD-13 em análise.
+- 30/12/2026 — MD-13 aprovada com a opção B. Separar extrações automáticas e revisões humanas, preservando a origem por campo. MD-14 em análise.

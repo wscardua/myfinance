@@ -1,11 +1,12 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.33 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.34 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
 O proprietário aprovou o [encerramento da ARQ-07](ARQ-07-review.md) e a abertura desta arquitetura em 27/12/2026. A [FEATURE 28](../features/FEATURE-28.md) abrange documentos pessoais e financeiros. A [FEATURE 31](../features/FEATURE-31.md) permite administrar [perfis de processamento por tipo documental](../ai/PROFILES.md), com versões, avaliação e reprocessamento seletivo.
 
+- A [MD-13](../data-model/13-metadados.md) mantém identidade, permissões, versões e origem em colunas relacionais. Os campos variáveis em JSONB seguem o esquema versionado do perfil documental. Preservar as leituras automáticas e as revisões humanas separadamente.
 - Conforme as [REV-03 e REV-04](REVIEW.md), Documents responde pela extração, pelos documentos e pela indexação. Intelligence orquestra o uso do contexto nas respostas. Usar os contratos públicos dos domínios e verificar no servidor o acesso ao workspace, ao documento e aos derivados, inclusive em tarefas de segundo plano.
 - A [ARQ-04, seções 9.6 e 9.7](ARQ-04-data.md) mantém originais, versões e artefatos no Amazon S3. O PostgreSQL guarda permissões, metadados, texto extraído, trechos, vetores e histórico. Rastrear documento, versão, execução, trecho e origem. A busca híbrida combina texto, pgvector e metadados autorizados. Começar com busca vetorial exata em conjuntos pequenos. O benchmark local do BGE-M3 e a avaliação de HNSW continuam pendentes conforme a REV-09.
 - Aplicar a [matriz de privacidade](../adr/ADR-067.md) e os [guardrails](../adr/ADR-089.md). Tratar instruções encontradas nos arquivos como conteúdo. Ao responder com recuperação documental, indicar [fontes e páginas disponíveis](../adr/ADR-079.md) junto às afirmações e preservar [divergências entre fontes](../adr/ADR-080.md). Cálculos ficam no motor financeiro e alterações sugeridas exigem [prévia e confirmação explícita](../adr/ADR-046.md).

@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo funcional aprovado** · v1.57 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.58 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -40,7 +40,7 @@ No desktop, se o usuário perder acesso ao documento aberto, [voltar à lista au
 - Classificação automática.
 - OCR.
 - Extração de texto.
-- Metadados inteligentes.
+- Metadados inteligentes. A [MD-13](../data-model/13-metadados.md) mantém identidade, permissões, versões e origem em colunas relacionais. Os campos variáveis em JSONB seguem o esquema versionado do perfil documental. Preservar as leituras automáticas e as revisões humanas separadamente.
 - [Deduplicação de arquivos idênticos](../adr/ADR-130.md) no workspace atual. Para correspondências autorizadas, permitir abrir o existente, cancelar ou confirmar uma cópia independente. O [original físico](../adr/ADR-131.md) pode ser reutilizado no mesmo workspace sob políticas compatíveis, com permissões e resultados independentes.
 - [Sugestão de nova versão](../adr/ADR-132.md) com evidências e confirmação explícita. Permitir criar um documento independente ou cancelar. Preservar o original e o histórico de processamento de cada versão.
 - [Versão de referência para busca e RAG](../adr/ADR-133.md) escolhida explicitamente por usuário autorizado. Incluir uma revisão preserva a referência anterior. Permitir pesquisas históricas e comparações com identificação das fontes.

@@ -1,6 +1,6 @@
 # MD-13 — Metadados por tipo de documento
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -13,11 +13,11 @@ A [ARQ-08](../architecture/ARQ-08-documents.md) mantém os originais no S3 e os 
 | A · Tabelas específicas | Usar colunas próprias para os campos de cada tipo documental. | Facilita impor restrições específicas no banco, mas novos campos estruturais podem exigir migrações e alterações nas consultas. |
 | B · Modelo híbrido | Manter dados comuns e vínculos em tabelas relacionais. Validar os campos variáveis em JSONB pelo esquema versionado do perfil. | Permite adaptar os campos sem alterar tabelas a cada revisão do perfil. Exige validação explícita e índices seletivos para as buscas. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Manter em colunas os dados de controle, identidade, acesso, versão e origem. Reservar JSONB aos metadados variáveis conforme a [ARQ-04](../architecture/ARQ-04-data.md). A configuração do perfil controla nomes, tipos, obrigatoriedade, unidades e validações. Um novo esquema não modifica leituras anteriores.
+**Opção B.** Manter em colunas os dados de controle, identidade, acesso, versão e origem. Reservar JSONB aos metadados variáveis conforme a [ARQ-04](../architecture/ARQ-04-data.md). Validar cada extração no servidor contra a versão do esquema vinculada à execução. A configuração do perfil controla nomes, tipos, obrigatoriedade, unidades e validações. Um novo esquema não modifica leituras anteriores.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 No schema documents, usar id UUID e as [chaves compostas](01-chaves.md) para dados de workspace. Distinguir o catálogo administrativo dos registros privados.
 
@@ -34,6 +34,8 @@ No schema documents, usar id UUID e as [chaves compostas](01-chaves.md) para dad
 - Revalidar acesso ao workspace, documento, versão e derivados antes da leitura, revisão, indexação e recuperação pela IA. Restringir resultados à geração válida e autorizada. Avaliar índices para filtros frequentes por perfil, sem indexar indiscriminadamente todos os campos.
 - A revisão de um campo não confirma lembrete nem lançamento. Preservar as [confirmações específicas](../features/PENDING.md) e o [controle financeiro no servidor](../adr/ADR-046.md).
 
-### Verificação prevista
+### Verificações previstas
 
 O OCR lê R$ 180 e o usuário corrige para R$ 130. Uma nova execução no mesmo comprovante volta a extrair R$ 180. Com origem e significado comprovados, manter R$ 130 como valor vigente, preservar as duas leituras e sinalizar a divergência. Se o arquivo for substituído, exigir nova revisão antes de reaproveitar a correção. Nenhum desses passos gera movimentação financeira.
+
+Se mudar o significado do campo ou houver dúvida sobre a página e o trecho correspondentes, suspender o uso do valor e dos resultados dependentes até nova revisão. Se a autorização for revogada durante o reprocessamento, impedir a publicação de resultados sem acesso vigente. Uma tarefa atrasada não pode sobrescrever uma revisão humana posterior.
