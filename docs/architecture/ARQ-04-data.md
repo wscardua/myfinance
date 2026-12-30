@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.48 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.49 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -221,6 +221,9 @@ A [MD-14](../data-model/14-geracoes.md) permite que gerações da mesma versão 
 ### analytics
 
 - dashboard_contexts
+- dashboard_preferences
+- dashboard_layout_items
+- dashboard_seen_indicators
 - metrics
 - behavioral_patterns
 - financial_health

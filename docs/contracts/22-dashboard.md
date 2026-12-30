@@ -1,6 +1,6 @@
 # PB-22 — Disponibilidade dos indicadores do dashboard
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -21,7 +21,7 @@ GetDashboard é uma chamada unária de Analytics. Reutilizar os contratos públi
 
 | Mensagem | Campos numerados | Regra |
 |---|---|---|
-| DashboardRequest | 1 · workspace_id string UUID, 2 · start e 3 · end CivilDate, 4 · currency string, 5 · account_ids repeated string UUID, 6 · sections repeated enum, 7 · context_id string UUID opcional | Validar escopo e filtros. Para repetir uma seção, indicar a referência original. |
+| DashboardRequest | 1 · workspace_id string UUID, 2 · start e 3 · end CivilDate, 4 · currency string, 5 · account_ids repeated string UUID, 6 · sections repeated enum, 7 · context_id string UUID opcional, 8 · free_balance_cutoff CivilDate opcional | Validar escopo e filtros. Para repetir uma seção, indicar a referência original. |
 | DashboardResponse | 1 · context_id string UUID, 2 · known_at Timestamp, 3 · sections repeated DashboardSection | Vincular a referência ao usuário, workspace, período, moeda, filtros e corte das fontes. |
 | DashboardSection | 1 · kind enum, 2 · status enum, 3 · data mensagem tipada opcional, 4 · reason_code string opcional, 5 · as_of Timestamp | Distinguir disponível, parcial e indisponível. Omitir o conteúdo indisponível. Indicar limitações sem revelar recursos privados. |
 | HealthSummary | 1 · score string decimal opcional, 2 · coverage string decimal, 3 · method_version string, 4 · period_start e 5 · period_end CivilDate, 6 · limitations repeated string | Exibir somente a nota observada elegível, sem substituir dados ausentes por zero. |
@@ -31,11 +31,32 @@ GetDashboard é uma chamada unária de Analytics. Reutilizar os contratos públi
 - Revalidar o acesso ao repetir uma seção. Se não for possível reproduzir o corte, devolver FAILED_PRECONDITION com DASHBOARD_CONTEXT_EXPIRED e renovar o conjunto. Não combinar respostas de espaços, filtros ou referências diferentes. Manter valores ocultos nas [situações previstas](../adr/ADR-266.md).
 - Reutilizar métricas e dependências da MD-17. A referência temporária do painel registra filtros e versões consultadas durante a validade da consulta. Não criar outra fonte de saldos nem manter transação aberta entre chamadas. Medir custo, latência e retenção conforme [L13](../architecture/GAPS.md).
 
+### Complemento de especificação · UX-03 · 30/12/2026
+
+Aplicar a [ordem padrão da UX-03](../ux/03-dashboard.md) somente sem personalização ou após restauração. Para saldo livre, exigir free_balance_cutoff e exibir o corte inclusivo do [ADR-041](../adr/ADR-041.md), independente do filtro de resultado. Reutilizar FreeBalanceSummary e PeriodCashSummary descritos na UX-03. Financial calcula os valores e Analytics compõe a resposta. Uma mudança de corte exige novo contexto.
+
+Chamadas unárias de Analytics para o desktop. Derivar o usuário da sessão. Exigir workspace_id string UUID como campo 1 em cada pedido abaixo. Revalidar recursos e acesso em cada página ou gravação. Campos obrigatórios salvo indicação contrária.
+
+| Método | Demais campos do pedido | Resposta e regras |
+|---|---|---|
+| ListDashboardDueItems | 2 · context_id string UUID, 3 · page [PageRequest](03-paginacao.md) opcional | 1 · items lista de DueItem, 2 · page PageInfo. Padrão de 5 linhas, máximo de 50 por página como parâmetros iniciais. Ordenar por vencimento e UUID. Vincular cursor à seção, destinatário, filtros e corte. Em contexto expirado, renovar o conjunto. |
+| GetDashboardPreferences | Nenhum | 1 · revision int64 positiva, 2 · initial_period enum, 3 · customized bool, 4 · indicators lista de IndicatorChoice autorizados, 5 · unseen lista de identificadores de novidades autorizadas. Sem atalho salvo, usar mês atual. |
+| SaveDashboardPreferences | 2 · expected_revision int64 positiva, 3 · intent_key string, escolha exclusiva entre 4 · initial_period enum, 5 · layout lista encapsulada de IndicatorChoice ou 6 · restore_layout bool verdadeiro | Retornar as preferências atualizadas. Validar o atalho, a ordem e os indicadores permitidos. Restaurar somente a disposição. Preservar opções ocultas por falta de acesso sem expor seus identificadores. |
+| MarkDashboardIndicatorsSeen | 2 · indicator_ids lista explícita de identificadores distintos e 3 · intent_key string | Retornar as preferências atuais. Marcar apenas as novidades autorizadas vistas na seleção original. Uma repetição não abrange novidades posteriores. |
+
+DueItem contém 1 · commitment_id string UUID, 2 · due_date CivilDate, 3 · direction enum, 4 · outstanding Money na moeda de origem e 5 · overdue bool. Consultar pelo contrato da [MD-09](../data-model/09-compromissos.md) os compromissos autorizados em aberto com vencimento conhecido até o corte, inclusive vencidos. Usar o corte do saldo livre também ao solicitar vencimentos isoladamente. Informar obrigações sem vencimento à parte, sem inventar datas. Exibir residuais e evitar repetir parcelas incorporadas à fatura. Não somar a página ao saldo livre. Não usar previsões como liquidações.
+
+IndicatorChoice contém 1 · indicator_id string e 2 · visible bool. A ordem da lista define a posição. No pedido de disposição, usar 5 · layout com 1 · indicators repeated IndicatorChoice. O atalho admite mês atual, mês anterior ou ano atual. Rejeitar duplicatas e campos inválidos. Aplicar [PB-01](01-gravacoes.md) e [PB-02](02-conflitos.md) nas escritas. Não registrar valores ou intervalos de consulta nas preferências. Recuperar o estado vigente antes de mostrar novidades em outro dispositivo.
+
 ### Correspondência física
 
-Em analytics.dashboard_contexts, manter id UUID primário, workspace_id e user_id UUID, início e fim DATE, moeda TEXT, known_at e expires_at TIMESTAMPTZ obrigatórios. Garantir unicidade de (workspace_id, id) e indexar o vencimento para descarte. Vincular filtros e referências às versões consultadas, sem copiar saldos. A referência não concede acesso. Revalidar todas as dependências da seção antes de combinar o retorno com os blocos já exibidos.
+Acrescentar free_balance_cutoff DATE anulável quando a seção não for solicitada. Em analytics.dashboard_contexts, manter id UUID primário, workspace_id e user_id UUID, início e fim DATE, moeda TEXT, known_at e expires_at TIMESTAMPTZ obrigatórios. Garantir unicidade de (workspace_id, id) e indexar o vencimento para descarte. Vincular filtros e referências às versões consultadas, sem copiar saldos. A referência não concede acesso. Revalidar todas as dependências da seção antes de combinar o retorno com os blocos já exibidos.
+
+Em analytics.dashboard_preferences, usar chave composta (workspace_id, user_id) UUID, revision BIGINT positiva, initial_period TEXT opcional e customized BOOLEAN obrigatório. Em dashboard_layout_items, referenciar essa chave e exigir indicator_id TEXT único no escopo, visible BOOLEAN e posição INT positiva única no escopo. Em dashboard_seen_indicators, usar chave por espaço, usuário e indicador com seen_at TIMESTAMPTZ. Preservar as marcações ao restaurar. Atualizar disposição e revisão na mesma transação.
 
 ### Verificações previstas
+
+Alterar a ordem em um dispositivo, ler no segundo e rejeitar uma edição com versão superada. Repetir “Marcar todos como vistos” após surgir uma novidade. Conferir que a novidade posterior continua visível. Revogar o acesso entre páginas e retirar os totais afetados.
 
 Indisponibilizar a consulta de metas e verificar que o saldo autorizado continua visível quando o usuário optar por revelar valores. Recuperar somente as metas na mesma referência. Alterar o período durante a recuperação e descartar a resposta antiga. Revogar a permissão sobre uma conta e conferir a retirada de todos os totais dependentes. Com 85% de cobertura e sem regularidade dos pagamentos, manter a nota geral indisponível.
 

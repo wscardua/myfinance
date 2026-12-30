@@ -1,6 +1,6 @@
 # UX-03 — Prioridade dos indicadores no dashboard
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,7 +13,7 @@ Que informação deve aparecer primeiro no [dashboard](../features/FEATURE-01.md
 
 ![Comparação com os mesmos valores fictícios. A começa pelo resultado mensal de R$ 1.800 e B pelo saldo livre de R$ 2.350 até 31 de dezembro.](03-dashboard.png)
 
-**Recomendação para validação · opção B.** Dar prioridade ao saldo livre e aos próximos vencimentos. Preservar o resultado do período, o gráfico integrado e os demais indicadores autorizados. A comparação mostra apenas o início do painel após o usuário revelar os valores. O [desenho vetorial](03-dashboard.svg) usa dados fictícios.
+**Opção B aprovada em 30/12/2026.** Dar prioridade ao saldo livre e aos próximos vencimentos. Preservar o resultado do período, o gráfico integrado e os demais indicadores autorizados. A comparação mostra apenas o início do painel após o usuário revelar os valores. O [desenho vetorial](03-dashboard.svg) usa dados fictícios.
 
 ## Regras já aprovadas e estados da tela
 
@@ -23,9 +23,9 @@ Que informação deve aparecer primeiro no [dashboard](../features/FEATURE-01.md
 - **Personalização.** Conservar a [ordem e visibilidade escolhidas](../adr/ADR-366.md). Redimensionar segue a ordem de leitura salva. Indicadores sem acesso ficam fora do painel e da personalização. Aplicar a [UX-02](02-densidade.md) às listas.
 - **Falha parcial.** Manter seções independentes. Oferecer “Tentar novamente” no bloco indisponível. Se o servidor não conseguir reproduzir o corte, atualizar a visão inteira. Diferenciar zero confirmado, falta de dados e falha de consulta. Bloquear dados protegidos se a sessão ou o espaço não puderem ser validados.
 
-## Complemento técnico proposto para a PB-22
+## Complemento técnico da PB-22
 
-Usar GetDashboard da [PB-22](../contracts/22-dashboard.md). O pedido conserva start e end para o resultado do período. Propor 8 · free_balance_cutoff CivilDate opcional, exigido ao solicitar o saldo livre. Vincular o corte a analytics.dashboard_contexts em free_balance_cutoff DATE anulável para consultas sem esse bloco. Qualquer mudança de corte inicia nova consulta. Não persistir valores financeiros nas preferências de apresentação.
+Usar GetDashboard da [PB-22](../contracts/22-dashboard.md). O pedido conserva start e end para o resultado do período. Usar 8 · free_balance_cutoff CivilDate opcional, exigido ao solicitar o saldo livre. Vincular o corte a analytics.dashboard_contexts em free_balance_cutoff DATE anulável para consultas sem esse bloco. Qualquer mudança de corte inicia nova consulta. Não persistir valores financeiros nas preferências de apresentação.
 
 Para o conteúdo tipado de DashboardSection, especificar FreeBalanceSummary com 1 · through_date CivilDate, 2 · available, 3 · reserved, 4 · committed, 5 · overlap e 6 · free, todos [Money](../contracts/04-compatibilidade.md) obrigatórios na mesma moeda quando o resultado for completo. Para o realizado, PeriodCashSummary contém 1 · received, 2 · paid e 3 · net Money, na mesma moeda e regime de caixa. Usar a referência temporal da seção. Em cobertura insuficiente, omitir o total não demonstrável e explicar a limitação. Os cálculos permanecem no servidor.
 
@@ -33,4 +33,6 @@ Para o conteúdo tipado de DashboardSection, especificar FreeBalanceSummary com 
 
 Abrir sem preferências, testar “Restaurar padrão” com período personalizado e conferir que a ordem de outro usuário permanece intacta. Repetir uma seção após expiração da referência. Conferir saldo negativo, zero e uma reserva que cobre parte de um compromisso. Revalidar a ordem com zoom e leitor de tela.
 
-**Pendências.** Detalhar a paginação dos vencimentos e os contratos de personalização. Esta proposta não encerra a cobertura da FEATURE 01.
+**Vencimentos e preferências.** Seguir o [complemento da PB-22](../contracts/22-dashboard.md). Exibir “Ver mais vencimentos” quando houver próxima página. Preservar as linhas anteriores e oferecer nova tentativa em falha isolada. Quando a consulta completa não retornar itens, informar “Nenhum vencimento neste intervalo”. Exibir vencidos separadamente. Ao restaurar a ordem padrão, preservar período, privacidade e marcações de novidades.
+
+**Histórico · 30/12/2026.** Opção B aprovada para a primeira abertura sem personalização e para “Restaurar padrão”. A figura mostra os valores após revelação. A abertura continua protegida.

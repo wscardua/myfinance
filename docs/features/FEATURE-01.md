@@ -1,6 +1,6 @@
 # FEATURE 01 — DASHBOARD FINANCEIRO
 
-**V1.0 · escopo funcional aprovado** · v1.31 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.32 · 30/12/2026 · [Índice](../INDEX.md)
 
 - [Ocultar valores pelo cabeçalho](../adr/ADR-265.md) em indicadores, gráficos, tabelas acessíveis e detalhes. Manter a ocultação ao navegar para outras consultas.
 - [Iniciar com os valores ocultos](../adr/ADR-266.md) antes de exibir ou anunciar o dashboard a cada abertura do desktop.
@@ -14,7 +14,7 @@
 - Saldos por conta e instituição.
 - Saldo consolidado multimoedas.
 - Receitas e despesas por período. A [MD-17](../data-model/17-indicadores.md) prevê resumos diários reconstruíveis de receitas e despesas por recurso, moeda, categoria e regime. Revalidar o acesso antes de exibir cada resultado. Se o resumo incluir dados sem autorização, consultar apenas os fatos autorizados na origem.
-- Saldo disponível e comprometido.
+- Saldo disponível e comprometido. Conforme a [UX-03](../ux/03-dashboard.md), a ordem padrão começa pelo saldo livre com data de corte e próximos vencimentos. Exibir o resultado realizado do período em seguida. Manter as preferências pessoais e iniciar com valores ocultos.
 - Próximos vencimentos.
 - Evolução financeira.
 - Distribuição das despesas por categoria.

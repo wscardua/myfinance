@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.155 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.156 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1780,6 +1780,8 @@ A [FEATURE 01](../features/FEATURE-01.md) prevê a personalização dos indicado
 ### Decisão aprovada · [ADR-366](../adr/ADR-366.md)
 
 **Opção B.** Em “Personalizar dashboard”, permitir escolher e ordenar indicadores opcionais e restaurar a disposição padrão por usuário e workspace. Usar uma lista simples com ações de mostrar, ocultar, mover para cima e mover para baixo, acessíveis pelo teclado. Restringir as escolhas aos indicadores autorizados para o usuário e o workspace. Preservar a [ocultação de valores](../adr/ADR-265.md) em qualquer disposição.
+
+A [UX-03](../ux/03-dashboard.md) prioriza saldo livre e próximos vencimentos antes do resultado realizado ao iniciar sem personalização ou restaurar o padrão. Preservar a ordem salva nas demais situações.
 
 ## ARQ-11.132 — Como recuperar a disposição dos indicadores em outro dispositivo?
 

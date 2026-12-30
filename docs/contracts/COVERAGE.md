@@ -1,17 +1,17 @@
 # Etapa 8 — Cobertura dos contratos por fluxo
 
-**Acompanhamento na etapa 9** · v1.21 · 30/12/2026 · [Índice da etapa](INDEX.md)
+**Acompanhamento na etapa 9** · v1.22 · 30/12/2026 · [Índice da etapa](INDEX.md)
 
 A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-39 estão aprovadas. A [revisão transversal](REVIEW.md) registra a aprovação da opção B. Completar as operações pendentes nos [fluxos da etapa 9](../ux/INDEX.md).
 
 | Funcionalidades | Base existente | Detalhamento restante |
 |---|---|---|
-| 01 e 27 · Dashboard e saúde financeira | PB-10, PB-13, PB-22 e MD-17 | [UX-03 em análise](../ux/03-dashboard.md) para a ordem inicial e o saldo livre. Detalhar vencimentos, personalização, histórico e dimensões da nota. |
+| 01 e 27 · Dashboard e saúde financeira | PB-10, PB-13, PB-22 e MD-17 | [UX-03 aprovada](../ux/03-dashboard.md) e [PB-22](22-dashboard.md) detalham ordem, saldo livre, vencimentos e preferências. Completar histórico e dimensões da nota. |
 | 02, 05 e 06 · Contas, categorias e fornecedores | PB-02, PB-03, PB-06, PB-23, PB-24, PB-25, PB-26, PB-29 e PB-33 | Conferir os contratos de criação e consulta dos cadastros. |
 | 03, 04, 07, 08, 09 e 29 · Movimentos, recorrências, compromissos, cartões e moedas | PB-06, PB-08, PB-09, PB-12, PB-25, PB-27, PB-28, PB-29, PB-30, PB-31, PB-35 e PB-36 | Criação, suspensão e encerramento de séries, recebimentos parciais e devoluções em trânsito, registro de compras parceladas completas e manutenção de cotações manuais. |
 | 12, 13, 14, 15 e 16 · Planejamento | PB-12, PB-13, PB-23, PB-30, PB-32, PB-33, MD-11 e MD-12 | Orçamentos, metas, projetos, permissões e versões de simulações salvas. |
 | 17, 18, 19 e 28 · Importação, conciliação, comprovantes e documentos | PB-07, PB-08, PB-14, PB-15, PB-28, PB-29, PB-30 e PB-34 | Origem das evidências, reprocessamento e histórico documental. |
-| 20, 21, 22, 23 e 26 · Assistente e personalização | PB-16, PB-17, PB-18, PB-21, PB-26, PB-35 e PB-36 | Consulta e revisão de memórias e padrões. |
+| 20, 21, 22, 23 e 26 · Assistente e personalização | PB-16, PB-17, PB-18, PB-21, PB-26, PB-35 e PB-36 | [UX-04 em análise](../ux/04-objetivos.md) para a escolha de objetivos. Consulta e revisão de memórias e padrões. |
 | 24 · Alertas | PB-19, PB-31 e PB-37 | Preferências e condições de disparo. |
 | 30 e 31 · Identidade e administração | PB-04, PB-05, PB-17 a PB-21, PB-31 e PB-39 | Ciclo da conta, acesso aos recursos, consulta de versões e auditoria. |
 | 32 · Criptoativos | PB-10, PB-11, PB-23, PB-25, PB-31 e PB-38 | Cadastro de carteiras e ativos e mapeamento de cotações. |

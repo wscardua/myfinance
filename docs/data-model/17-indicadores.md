@@ -1,6 +1,6 @@
 # MD-17 — Indicadores e agregações do dashboard
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -33,6 +33,8 @@ Analytics mantém as tabelas no schema analytics. Aplicar as [chaves por workspa
 - Preservar a [metodologia da saúde financeira](../business-rules/03-inteligencia-artificial.md) e os [cenários de planejamento](../business-rules/02-planejamento.md). Não somar saldos diários, percentuais, cenários ou moedas diferentes. Medir custo de escrita, tempo de consulta e atraso de atualização conforme [L13](../architecture/GAPS.md).
 
 A [PB-22](../contracts/22-dashboard.md) permite exibir blocos independentes e repetir a consulta de uma seção no mesmo corte. Bloquear o painel se a sessão ou o acesso ao workspace não puderem ser validados. Remover resultados e totais dependentes de uma fonte revogada.
+
+A [UX-03](../ux/03-dashboard.md) separa o corte do saldo livre das datas do resultado. A [PB-22](../contracts/22-dashboard.md) detalha a paginação e as preferências em analytics.dashboard_preferences, dashboard_layout_items e dashboard_seen_indicators. Não persistir valores financeiros nessas preferências.
 
 ### Verificações previstas
 
