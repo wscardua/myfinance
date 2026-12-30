@@ -1,9 +1,9 @@
 # FEATURE 08 — CONTAS A PAGAR E RECEBER
 
-**V1.0 · escopo funcional aprovado** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Gestão de compromissos futuros.
-- Calendário de vencimentos.
+- Calendário de vencimentos. Aplicar a [RN-01.01](../business-rules/01-nucleo-financeiro.md) somente às previsões recorrentes. Respeitar exceções manuais e priorizar o vencimento confirmado pelo emissor sem gerar nova ocorrência, baixa ou alteração automática de competência.
 - Baixa total e parcial.
 - Controle de atrasos.
 - Juros, multas e descontos.

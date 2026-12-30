@@ -1,6 +1,6 @@
 # Bloco 1 — Núcleo financeiro
 
-**Em análise · RN-01.01 pendente** · v1.0 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Em análise · RN-01.01 aprovada · RN-01.02 pendente** · v1.1 · 30/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -22,19 +22,39 @@ A [ARQ-05](../architecture/ARQ-05-financial.md) e o [refinamento funcional](../f
 
 ## RN-01.01 — Calendário de recorrências
 
-**Pendente de aprovação.** Para [recorrências](../features/FEATURE-07.md) e [contas a pagar e receber](../features/FEATURE-08.md), como gerar previsões quando o dia escolhido não existir no mês ou cair em um fim de semana?
+Para [recorrências](../features/FEATURE-07.md) e [contas a pagar e receber](../features/FEATURE-08.md), como gerar previsões quando o dia escolhido não existir no mês ou cair em um fim de semana?
 
 | Opção | Regra proposta | Consequência |
 |---|---|---|
 | A · Data civil | Usar o último dia do mês quando o dia não existir. Manter sábados e domingos. | Simples de prever, mas obriga a corrigir individualmente séries que mudam nos fins de semana. |
 | B · Ajuste por série | Aplicar o mesmo tratamento aos meses curtos e permitir manter a data, antecipar para sexta ou adiar para segunda. Manter a data por padrão. | Acomoda regras diferentes por série. O ajuste pode deslocar a previsão para outro mês. |
 
-### Recomendação para validação
+### Decisão aprovada · 30/12/2026
 
-**Opção B.** Calcular cada ocorrência a partir do dia original da série. Primeiro ajustar o mês curto e depois aplicar a preferência de fim de semana. Limitar a regra às previsões geradas, respeitando as [datas civis](../adr/ADR-048.md), as exceções manuais e o vencimento confirmado pelo emissor. Não presumir feriados, pagamentos ou mudança de competência. Se a data ajustada atravessar o mês, preservar a identidade da ocorrência.
+**Opção B.** Manter a data por padrão. Para cada série, permitir antecipar sábados e domingos para a sexta-feira anterior ou adiá-los para a segunda-feira seguinte. Calcular cada ocorrência a partir do dia original da série. Se o dia não existir, usar o último dia do mês. Só então aplicar a preferência de fim de semana. Aplicar apenas às previsões geradas, conforme as [datas civis](../adr/ADR-048.md). Preservar ajustes manuais individuais e priorizar o vencimento confirmado pelo emissor. Não presumir feriados, pagamentos ou mudança de competência. Se a data ajustada atravessar o mês, preservar a identidade da ocorrência.
 
-### Exemplos propostos
+### Exemplos de verificação
 
 - Série mensal no dia 31, mantendo fins de semana. Em 2027, os vencimentos previstos são 31 de janeiro, 28 de fevereiro e 31 de março. Em fevereiro de 2028, usar dia 29.
 - Com adiamento para segunda, 28 de fevereiro de 2027 cai em domingo e passa para 1º de março. A ocorrência de março permanece no dia 31. Projetar as duas saídas em março sem recriar a ocorrência de fevereiro.
 - Se o emissor informar outro vencimento para a mesma ocorrência, preservar a data confirmada e substituir a previsão, sem gerar baixa automática.
+- Com antecipação para sexta, 1º de maio de 2027, sábado, passa para 30 de abril. A ocorrência seguinte permanece em 1º de junho. A mudança de mês não antecipa o reconhecimento de despesa.
+
+## RN-01.02 — Custo médio de moeda estrangeira entre contas próprias
+
+**Pendente de aprovação.** O [ADR-034](../adr/ADR-034.md) definiu a média ponderada móvel para fins gerenciais. Falta escolher quais aquisições compõem a média quando o usuário mantém a mesma moeda em várias contas.
+
+| Opção | Base da média | Consequência |
+|---|---|---|
+| A · Por moeda no workspace | Reunir as posições na mesma moeda e base de avaliação. | Facilita a visão geral, mas mistura custos de contas diferentes e requer cuidados para que dados privados não influenciem resultados visíveis. |
+| B · Por conta e moeda | Calcular a média em cada conta e consolidar os custos das posições autorizadas na mesma base. | Preserva a origem e o isolamento das contas, mas exige transportar o custo junto com a moeda transferida. |
+
+### Recomendação para validação
+
+**Opção B.** Em [transferências próprias](../adr/ADR-039.md) na mesma moeda, transportar o custo proporcional pela média da origem, inclusive durante o trânsito. Incorporar o custo à média do destino no recebimento. Registrar encargos separadamente. O principal transferido não realiza ganho ou perda cambial. Conversões entre moedas continuam sujeitas às [regras cambiais](../adr/ADR-033.md).
+
+Quando faltar histórico, preservar quantidade e saldo, identificar a base incompleta e não atribuir custo zero. Sinalizar como indisponíveis os resultados que dependam da base ausente. Preservar permissões por recurso, [precisão decimal](../adr/ADR-037.md) e valores liquidados. O tratamento fiscal permanece fora do escopo.
+
+### Exemplo proposto
+
+A conta A tem US$ 1.000 adquiridos por R$ 5.000. A conta B tem US$ 1.000 adquiridos por R$ 5.400. Uma transferência de US$ 250 de A para B, sem tarifa, leva R$ 1.250 de custo. Após o recebimento, A retém US$ 750 com custo de R$ 3.750. B passa a US$ 1.250 com custo de R$ 6.650 e média de R$ 5,32 por dólar. A posição conjunta permanece em US$ 2.000 com custo de R$ 10.400.

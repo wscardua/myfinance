@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.53 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.54 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -344,6 +344,7 @@ Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro te
 
 **Opção B.** O domínio Financial versiona a regra a partir da ocorrência escolhida. Automation agenda a reposição da janela. Planning usa a mesma regra e as exceções para projetar períodos além dela. A extensão da janela permanece configurável, sem prazo fixado nesta etapa.
 
+- Aplicar o [calendário da RN-01.01](../business-rules/01-nucleo-financeiro.md) às previsões, mantendo o dia original da série nos períodos seguintes.
 - Identificar cada ocorrência pela série e posição lógica original, preservando a identidade ao editar o vencimento. Reexecutar a geração deve manter uma única ocorrência por posição e respeitar cancelamentos individuais.
 - Oferecer edição individual ou desta ocorrência em diante. Preservar fatos contabilizados e vínculos. Sinalizar conflitos com exceções, pagamentos parciais ou mudanças de frequência para revisão.
 - Suspender a geração no intervalo indicado ou encerrar a série a partir do corte escolhido. Excluir da projeção as previsões simples atingidas, preservando o histórico e submetendo compromissos já assumidos a revisão.
@@ -544,7 +545,7 @@ Preservar esses componentes separados de consumo, receitas operacionais e fluxo 
 
 Três compras de US$ 1.000 a R$ 5,00, R$ 5,20 e R$ 5,40 resultam em custo médio de R$ 5,20 por dólar. Converter US$ 1.000 a R$ 5,60 sem encargos realiza ganho de R$ 400 e deixa custo remanescente de R$ 10.400.
 
-O agrupamento das posições, a movimentação da base entre contas próprias e o histórico incompleto ainda exigem refinamento.
+O agrupamento das posições, a movimentação da base entre contas próprias e o histórico incompleto estão em análise na [RN-01.02](../business-rules/01-nucleo-financeiro.md).
 
 ### ARQ-05.17.5 — Como consolidar posições e fluxos em uma moeda de referência?
 

@@ -1,9 +1,9 @@
 # FEATURE 07 — RECORRÊNCIAS
 
-**V1.0 · escopo funcional aprovado** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Receitas e despesas recorrentes.
-- Frequências configuráveis.
+- Frequências configuráveis. Aplicar o [calendário aprovado na RN-01.01](../business-rules/01-nucleo-financeiro.md). Usar o último dia do mês quando faltar o dia escolhido e depois aplicar a preferência da série para fins de semana. Manter a data por padrão, com opções de antecipar para sexta ou adiar para segunda. Preservar o dia original da série. Feriados ficam fora do ajuste automático.
 - Valores fixos e estimados.
 - Data inicial e final.
 - Geração de lançamentos previstos.
