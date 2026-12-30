@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Experiência do usuário e design system em andamento** · v1.99 · 30/12/2026 · [Índice](INDEX.md)
+**Experiência do usuário e design system em andamento** · v1.100 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -100,6 +100,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [UX-04 · Escolha de objetivos na configuração inicial](ux/04-objetivos.md)
 - [UX-05 · Saldo inicial da primeira conta](ux/05-saldo-inicial.md)
 - [UX-06 · Revisão de importações com pendências](ux/06-revisao-importacao.md)
+- [UX-07 · Conciliação de pagamentos agrupados](ux/07-conciliacao.md)
 
 ## Arquitetura
 

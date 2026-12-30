@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.156 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.157 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -758,6 +758,8 @@ Após a [validação dos formatos](../adr/ADR-285.md) de um CSV com 100 lançame
 ### Decisão aprovada · [ADR-289](../adr/ADR-289.md)
 
 **Opção B.** Mostrar as contagens, as linhas e os motivos das pendências na prévia. Permitir corrigir antes de importar, importar apenas registros válidos e independentes ou cancelar. Exigir confirmação explícita para importar parcialmente. Bloquear também registros dependentes das linhas pendentes. Identificar o lote como parcial e permitir revisar o restante com [controle de duplicidade](../adr/ADR-044.md). Se não for possível garantir a independência, aguardar a correção antes de efetivar o grupo afetado.
+
+Na [UX-06](../ux/06-revisao-importacao.md), abrir a revisão de CSV e XLSX com pendências agrupadas por motivo principal. Contar cada linha uma vez, exibir todos os motivos no detalhe e permitir consultar a ordem original. Filtrar a lista preserva os totais e o escopo da confirmação.
 
 ## ARQ-11.55 — Como corrigir linhas pendentes de uma importação manual?
 

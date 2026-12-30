@@ -1,10 +1,12 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo funcional aprovado** · v1.24 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.25 · 30/12/2026 · [Índice](../INDEX.md)
 
 **Parcelamentos em andamento · [PB-30](../contracts/30-parcelamentos.md).** Recusar a projeção das parcelas restantes preserva a cobrança importada. A linha 07/12 não comprova o pagamento das seis anteriores.
 
 - Na [UX-05](../ux/05-saldo-inicial.md), destacar linhas anteriores à abertura da conta e impedir dupla contagem. A revisão do histórico preserva valores liquidados.
+- Na [UX-06](../ux/06-revisao-importacao.md), abrir a revisão de CSV e XLSX com pendências agrupadas por motivo principal. Contar cada linha uma vez, exibir todos os motivos no detalhe e permitir consultar a ordem original. Filtrar a lista preserva os totais e o escopo da confirmação.
+
 - Arquivos OFX.
 - CSV.
 - XLSX.
