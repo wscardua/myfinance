@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.44 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.45 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -165,6 +165,8 @@ A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a
 - user_profiles
 - memories
 - memory_sources
+- learning_exclusions
+- learning_exclusion_previews
 - suggestion_blocks
 - interactions
 - recommendations
@@ -175,6 +177,8 @@ A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a
 - quota_periods
 - usage_reservations
 - usage_adjustments
+
+A [PB-36](../contracts/36-aprendizado.md) separa as prévias temporárias da escolha persistente por workspace, usuário e compra. Excluir um lote altera as mesmas escolhas individuais disponíveis em Minhas Memórias.
 
 A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
 

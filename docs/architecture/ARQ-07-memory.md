@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Aprovada conceitualmente · 23 de 23 decisões** · v1.25 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 23 de 23 decisões** · v1.26 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -278,6 +278,8 @@ Um usuário compra um eletrodoméstico para um familiar. Quer manter a despesa n
 ### Decisão aprovada · [ADR-108](../adr/ADR-108.md)
 
 **Opção B.** Permitir excluir uma compra específica do aprendizado pessoal pelo lançamento. Aplicar a escolha apenas ao usuário e à compra naquele workspace. [Reavaliar os padrões dependentes](../adr/ADR-093.md) e preservar a escolha ao reimportar a mesma compra identificada. Permitir desfazer a exclusão individual sem anular o [filtro de suspensão](../adr/ADR-106.md) ou as permissões vigentes. Manter intactos o lançamento, os saldos, os orçamentos, os relatórios e as preferências dos demais membros.
+
+A [PB-36](../contracts/36-aprendizado.md) permite confirmar juntas exclusões individuais da seleção explícita no mesmo espaço. Bloquear imediatamente o uso direto e indireto das compras pelo aprendizado pessoal, inclusive na entrega de resultados já preparados. Preservar a revisão e a reversão por item.
 
 ## ARQ-07.19 — Onde revisar as compras excluídas individualmente do aprendizado?
 

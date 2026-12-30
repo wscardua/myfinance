@@ -1,6 +1,8 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo funcional aprovado** · v1.19 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.20 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Aprendizado pessoal · [PB-36](../contracts/36-aprendizado.md).** Permitir selecionar várias compras para exclusão do aprendizado pessoal. Preservar os lançamentos e manter a escolha ao conciliar ou reimportar a mesma compra identificada.
 
 - Lançamentos manuais. A [PB-06](../contracts/06-operacoes.md) separa os métodos de receita, despesa, correção, reversão e estorno.
 - [Validar com teclado e leitor de tela](../adr/ADR-350.md) o cadastro, a correção de erros, a conferência e a confirmação de um lançamento manual. Respeitar a ocultação de dados também nos anúncios acessíveis.

@@ -1,6 +1,8 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo funcional aprovado** · v1.29 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.30 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Aprendizado pessoal · [PB-36](../contracts/36-aprendizado.md).** Exibir a seleção exata antes da confirmação conjunta. A escolha afeta somente o solicitante no espaço atual. Desfazer por compra, respeitando suspensões e a autorização pessoal para compras compartilhadas.
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 

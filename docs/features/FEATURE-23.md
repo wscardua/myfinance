@@ -1,6 +1,8 @@
 # FEATURE 23 — ANÁLISE COMPORTAMENTAL
 
-**V1.0 · escopo funcional aprovado** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Aprendizado pessoal · [PB-36](../contracts/36-aprendizado.md).** Desconsiderar as compras selecionadas e seus efeitos indiretos nas inferências pessoais. Preservar relatórios e análises solicitadas. Revalidar resultados preparados antes da exclusão.
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
