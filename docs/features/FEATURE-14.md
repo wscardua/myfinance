@@ -1,6 +1,6 @@
 # FEATURE 14 — METAS FINANCEIRAS
 
-**V1.0 · escopo preliminar** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Curto, médio e longo prazo.
 - Valor-alvo e prazo.
@@ -11,6 +11,8 @@
 - Identificação de desvios.
 - Replanejamento assistido.
 
-[Integração com o motor financeiro · ADR-045](../adr/ADR-045.md) · **Em análise · Questão 10.** [Vínculo opcional entre metas e projetos](PENDING.md).
+[Integração com o motor financeiro · ADR-045](../adr/ADR-045.md)
+
+**[Questão 10 aprovada · 30/12/2026](PENDING.md).** Vincular opcionalmente uma meta a um [projeto](FEATURE-15.md). Acompanhar a evolução pelo valor-alvo da meta e mostrar separadamente a cobertura do orçamento do projeto. O vínculo preserva permissões e não movimenta nem duplica reservas.
 
 [Catálogo](INDEX.md)

@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.50 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.51 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -762,7 +762,7 @@ Conforme as [REV-03 e REV-04](REVIEW.md), Financial fornece fatos, saldos e baix
 
 ### Decisão aprovada · [ADR-045](../adr/ADR-045.md)
 
-**Opção B.** Permitir vínculos N:M por valor entre itens planejados e fatos financeiros, inclusive parciais. Usar a competência para comparar despesas com o [orçamento](../features/FEATURE-12.md) e os custos do [projeto](../features/FEATURE-15.md). No [fluxo de caixa](../features/FEATURE-13.md), separar pagamentos realizados, obrigações abertas e estimativas ainda aplicáveis. Substituir apenas a parcela prevista já coberta por um compromisso. Manter as [metas](../features/FEATURE-14.md) vinculadas às [reservas](../adr/ADR-040.md) sem tratá-las como despesas.
+**Opção B.** Permitir vínculos N:M por valor entre itens planejados e fatos financeiros, inclusive parciais. Usar a competência para comparar despesas com o [orçamento](../features/FEATURE-12.md) e os custos do [projeto](../features/FEATURE-15.md). No [fluxo de caixa](../features/FEATURE-13.md), separar pagamentos realizados, obrigações abertas e estimativas ainda aplicáveis. Substituir apenas a parcela prevista já coberta por um compromisso. Manter as [metas](../features/FEATURE-14.md) vinculadas às [reservas](../adr/ADR-040.md) sem tratá-las como despesas. No [vínculo opcional com um projeto](../features/PENDING.md), distinguir o progresso da meta da cobertura do orçamento e contar cada alocação uma única vez.
 
 Limitar atribuições dentro de cada plano ao valor do fato. Um mesmo fato pode aparecer em visões diferentes e entra uma única vez no consolidado. Respeitar permissões de conta e projeto também nos totais derivados. Reavaliar os vínculos após cancelamentos e reversões, sinalizando recálculos pendentes conforme o [ADR-023](../adr/ADR-023.md).
 

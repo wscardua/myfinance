@@ -1,6 +1,6 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo preliminar** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.14 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
 
@@ -44,7 +44,7 @@ O assistente deverá acompanhar o projeto após sua criação.
 
 [Integração com o motor financeiro · ADR-045](../adr/ADR-045.md)
 
-**Em análise · Questão 10.** [Vínculo opcional entre metas e projetos](PENDING.md).
+**[Questão 10 aprovada · 30/12/2026](PENDING.md).** Permitir associar uma [meta financeira](FEATURE-14.md) e acompanhar sua evolução, o valor reservado para o projeto, o percentual de cobertura e o valor ainda necessário. Atualizar a comparação quando o orçamento mudar. Restringir os indicadores e as sugestões da IA a quem tiver acesso às fontes. Exigir confirmação antes de aplicar propostas de replanejamento.
 
 ## Melhoria futura fora da V1.0
 

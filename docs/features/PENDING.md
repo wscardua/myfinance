@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 9 aprovadas** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 10 aprovadas** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -140,11 +140,32 @@ O limite do período resulta da soma do limite base com a margem recebida. Deduz
 
 ## FEATURE 14 e FEATURE 15 — Metas e projetos
 
-10. **Pendente de aprovação.** Permitir que o usuário associe uma [meta financeira](FEATURE-14.md) a um [projeto](FEATURE-15.md) para comparar os recursos reservados com o custo planejado?
+10. **Opção B aprovada em 30/12/2026.** Permitir que o usuário associe uma [meta financeira](FEATURE-14.md) a um [projeto](FEATURE-15.md) para comparar os recursos reservados com o custo planejado?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Acompanhamento separado | Consultar a meta e o orçamento do projeto em suas próprias telas. | Simplifica a apresentação, mas exige comparar os valores manualmente. |
 | B · Vínculo opcional | Exibir no projeto o orçamento, o valor reservado pela meta vinculada e o montante ainda sem cobertura. | Facilita planejar a captação de recursos, mas exige evitar dupla contagem e respeitar a privacidade da meta. |
 
-**Recomendação em análise · B.** Manter metas e projetos independentes quando não houver vínculo. Mostrar a comparação somente a quem tiver acesso aos dados necessários. O vínculo não concede acesso à meta, não movimenta recursos e não permite usar a mesma parcela de uma [reserva](../adr/ADR-040.md) duas vezes.
+**Decisão.** Manter metas e projetos independentes quando não houver vínculo. Mostrar a comparação somente a quem tiver acesso aos dados necessários. O vínculo não concede acesso à meta, não movimenta recursos e não permite usar a mesma parcela de uma [reserva](../adr/ADR-040.md) duas vezes.
+
+Distinguir a evolução da meta em relação ao seu valor-alvo da cobertura do projeto em relação ao orçamento. O motor financeiro fornece os valores autorizados. Planning compara os recursos reservados para o projeto com o orçamento na mesma moeda e data de referência, conforme o [ADR-035](../adr/ADR-035.md). Mostrar o valor reservado, a cobertura percentual e o montante ainda necessário. Se o orçamento for zero, não calcular percentual. Evidenciar eventuais insuficiências de cobertura das reservas.
+
+Recalcular os indicadores após mudanças no orçamento ou nas alocações. Preservar os valores históricos e o alvo da meta. As sugestões de replanejamento da IA exigem [validação e confirmação](../adr/ADR-046.md). Revalidar no servidor o acesso ao projeto, à meta e às fontes, inclusive em consultas de indicadores e tarefas em segundo plano. Omitir valores e indicadores derivados que revelem informações privadas.
+
+### Exemplos de verificação propostos
+
+- Viagem orçada em R$ 30.000, meta de R$ 20.000 e reserva integralmente coberta de R$ 18.000 destinada à viagem. A meta está em 90%, a cobertura do projeto em 60% e faltam R$ 12.000.
+- Aumentar o orçamento para R$ 36.000. A cobertura passa a 50% e faltam R$ 18.000. A meta permanece em 90%. Repetir o vínculo não aumenta os recursos reservados.
+- Compartilhar apenas o projeto. Conferir que o participante sem acesso à meta não vê o valor reservado, a cobertura ou o montante faltante, inclusive em sugestões da IA.
+
+## FEATURE 17 e FEATURE 18 — Reversão de importações
+
+11. **Pendente de aprovação.** Ao revisar um [lote importado](FEATURE-17.md), como proceder se parte das linhas já tiver [conciliações](FEATURE-18.md) ou outras dependências?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Reversão integral | Bloquear a reversão do lote até resolver todas as dependências. | Simplifica o acompanhamento, mas uma linha pode impedir a correção das demais. |
+| B · Reversão seletiva | Exibir uma prévia, permitir selecionar itens independentes e separar os casos que exigem revisão. | Permite corrigir parte do lote, mas exige indicar com clareza o que permaneceu efetivo. |
+
+**Recomendação em análise · B.** Revalidar no servidor permissões, vínculos e períodos fechados antes da confirmação explícita. Aplicar [reversões vinculadas](../adr/ADR-024.md) apenas aos efeitos do lote, preservar lançamentos preexistentes e identificar no histórico os itens revertidos e os que permaneceram ativos.

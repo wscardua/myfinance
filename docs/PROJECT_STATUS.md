@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 5 de 11 · refinamento funcional individual** · v1.391 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 5 de 11 · refinamento funcional individual** · v1.392 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [FEATURE 14 e FEATURE 15 · Vínculo entre metas e projetos](features/PENDING.md).
+**Próxima validação** — [FEATURE 17 e FEATURE 18 · Reversão de lotes importados](features/PENDING.md).
 
-**Última aprovação** — A [questão 9 de FEATURE 12](features/PENDING.md) aprovou o acúmulo opcional da margem positiva por categoria, desativado por padrão. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [questão 10 de FEATURE 14 e FEATURE 15](features/PENDING.md) aprovou o vínculo opcional entre metas e projetos, com acompanhamento da cobertura financeira e replanejamento assistido. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -461,3 +461,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — FEATURE 07, 08 e 13, questão 7 aprovada com a opção B. Atualizar estimativas de despesas variáveis sem sobrescrever exceções individuais ou valores confirmados. Aberta a questão 8 sobre simulação de antecipação de parcelas.
 - 30/12/2026 — FEATURE 09 e FEATURE 16, questão 8 aprovada com a opção B. Separar simulação, registro de antecipação e pagamento. Aberta a questão 9 sobre limites não utilizados em orçamentos recorrentes.
 - 30/12/2026 — FEATURE 12, questão 9 aprovada com a opção B. Separar limite base e margem acumulada sem alterar caixa ou reservas. Aberta a questão 10 sobre vínculo entre metas e projetos.
+- 30/12/2026 — FEATURE 14 e FEATURE 15, questão 10 aprovada com a opção B. Comparar reservas vinculadas e orçamento sem duplicar recursos nem ampliar permissões. Aberta a questão 11 sobre reversão de lotes importados.
