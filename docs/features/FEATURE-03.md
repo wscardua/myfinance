@@ -1,6 +1,8 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo funcional aprovado** · v1.20 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.21 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Painel adaptável · [UX-01](../ux/01-area-de-trabalho.md).** Ao registrar uma despesa manual, manter a lista protegida ao fundo. A revelação de valores fica restrita ao formulário quando a privacidade global estiver ativa. Em janela estreita ou por escolha do usuário, ocupar a área inteira.
 
 **Aprendizado pessoal · [PB-36](../contracts/36-aprendizado.md).** Permitir selecionar várias compras para exclusão do aprendizado pessoal. Preservar os lançamentos e manter a escolha ao conciliar ou reimportar a mesma compra identificada.
 

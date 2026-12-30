@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="576" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">MyFinance — Espaçamento uniforme ou por tarefa</title>
+<desc id="desc">Dados fictícios. A mesma altura mostra cinco lançamentos na opção A e seis na B. No portal, a opção B separa mais a mensagem dos comandos.</desc>
+<style>text{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="900" fill="#eef3f8" rx="18" stroke="none"/>
+<rect x="32" y="28" width="42" height="42" fill="#164bb1" rx="10" stroke="none"/>
+<text x="53" y="57" font-size="23" fill="white" font-weight="700" text-anchor="middle">A</text>
+<text x="88" y="58" font-size="26" fill="#152d49" font-weight="700" text-anchor="start">Espaçamento uniforme</text>
+<text x="32" y="106" font-size="14" fill="#486079" font-weight="700" text-anchor="start">DESKTOP   /   CONSULTA</text>
+<rect x="32" y="120" width="554" height="340" fill="white" rx="12" stroke="#ccd7e3"/>
+<text x="54" y="158" font-size="22" fill="#152d49" font-weight="700" text-anchor="start">Lançamentos</text>
+<text x="564" y="157" font-size="15" fill="#415974" font-weight="400" text-anchor="end">Dezembro de 2026</text>
+<rect x="33" y="175" width="552" height="32" fill="#f1f5fa" rx="0" stroke="none"/>
+<text x="54" y="197" font-size="14" fill="#43566b" font-weight="700" text-anchor="start">Data</text>
+<text x="166" y="197" font-size="14" fill="#43566b" font-weight="700" text-anchor="start">Descrição</text>
+<text x="564" y="197" font-size="14" fill="#43566b" font-weight="700" text-anchor="end">Valor</text>
+<text x="54" y="237.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">30 dez</text>
+<text x="166" y="237.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Mercado</text>
+<text x="564" y="237.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 185,20</text>
+<rect x="54" y="255" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="54" y="285.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">29 dez</text>
+<text x="166" y="285.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Salário</text>
+<text x="564" y="285.0" font-size="16" fill="#11724e" font-weight="700" text-anchor="end">+ R$ 4.500,00</text>
+<rect x="54" y="303" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="54" y="333.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">28 dez</text>
+<text x="166" y="333.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Transporte</text>
+<text x="564" y="333.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 42,00</text>
+<rect x="54" y="351" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="54" y="381.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">27 dez</text>
+<text x="166" y="381.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Farmácia</text>
+<text x="564" y="381.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 68,90</text>
+<rect x="54" y="399" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="54" y="429.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">26 dez</text>
+<text x="166" y="429.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Internet</text>
+<text x="564" y="429.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 99,90</text>
+<text x="32" y="503" font-size="14" fill="#486079" font-weight="700" text-anchor="start">PORTAL ADMINISTRATIVO   /   RESPOSTA</text>
+<rect x="32" y="517" width="554" height="326" fill="#122339" rx="12" stroke="none"/>
+<text x="56" y="556" font-size="22" fill="white" font-weight="700" text-anchor="start">Chamado #1042</text>
+<text x="562" y="555" font-size="16" fill="#a4caff" font-weight="700" text-anchor="end">Notas internas</text>
+<text x="56" y="591" font-size="16" fill="#deebff" font-weight="700" text-anchor="start">Resposta ao usuário</text>
+<rect x="56" y="601" width="506" height="110" fill="#1b314d" rx="7" stroke="#7991ac"/>
+<text x="72" y="633" font-size="17" fill="white" font-weight="400" text-anchor="start">Olá! A importação foi concluída.</text>
+<text x="72" y="662" font-size="17" fill="white" font-weight="400" text-anchor="start">Você pode conferir o resultado em Importações.</text>
+<rect x="372" y="723" width="190" height="48" fill="#9ec8ff" rx="7" stroke="none"/>
+<text x="467" y="753" font-size="17" fill="#10243e" font-weight="700" text-anchor="middle">Enviar resposta</text>
+<text x="56" y="753" font-size="16" fill="#c8d9ee" font-weight="700" text-anchor="start">Cancelar</text>
+<text x="32" y="876" font-size="16" fill="#354e6a" font-weight="400" text-anchor="start">5 linhas visíveis   ·   Intervalos de 12 px entre grupos</text>
+<rect x="614" y="28" width="42" height="42" fill="#164bb1" rx="10" stroke="none"/>
+<text x="635" y="57" font-size="23" fill="white" font-weight="700" text-anchor="middle">B</text>
+<text x="670" y="58" font-size="26" fill="#152d49" font-weight="700" text-anchor="start">Espaçamento por tarefa</text>
+<text x="614" y="106" font-size="14" fill="#486079" font-weight="700" text-anchor="start">DESKTOP   /   CONSULTA</text>
+<rect x="614" y="120" width="554" height="340" fill="white" rx="12" stroke="#ccd7e3"/>
+<text x="636" y="158" font-size="22" fill="#152d49" font-weight="700" text-anchor="start">Lançamentos</text>
+<text x="1146" y="157" font-size="15" fill="#415974" font-weight="400" text-anchor="end">Dezembro de 2026</text>
+<rect x="615" y="175" width="552" height="32" fill="#f1f5fa" rx="0" stroke="none"/>
+<text x="636" y="197" font-size="14" fill="#43566b" font-weight="700" text-anchor="start">Data</text>
+<text x="748" y="197" font-size="14" fill="#43566b" font-weight="700" text-anchor="start">Descrição</text>
+<text x="1146" y="197" font-size="14" fill="#43566b" font-weight="700" text-anchor="end">Valor</text>
+<text x="636" y="233.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">30 dez</text>
+<text x="748" y="233.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Mercado</text>
+<text x="1146" y="233.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 185,20</text>
+<rect x="636" y="247" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="636" y="273.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">29 dez</text>
+<text x="748" y="273.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Salário</text>
+<text x="1146" y="273.0" font-size="16" fill="#11724e" font-weight="700" text-anchor="end">+ R$ 4.500,00</text>
+<rect x="636" y="287" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="636" y="313.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">28 dez</text>
+<text x="748" y="313.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Transporte</text>
+<text x="1146" y="313.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 42,00</text>
+<rect x="636" y="327" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="636" y="353.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">27 dez</text>
+<text x="748" y="353.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Farmácia</text>
+<text x="1146" y="353.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 68,90</text>
+<rect x="636" y="367" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="636" y="393.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">26 dez</text>
+<text x="748" y="393.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Internet</text>
+<text x="1146" y="393.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 99,90</text>
+<rect x="636" y="407" width="510" height="1" fill="#dae3ec" rx="0" stroke="none"/>
+<text x="636" y="433.0" font-size="16" fill="#415974" font-weight="400" text-anchor="start">25 dez</text>
+<text x="748" y="433.0" font-size="16" fill="#152d49" font-weight="400" text-anchor="start">Livraria</text>
+<text x="1146" y="433.0" font-size="16" fill="#ae2935" font-weight="700" text-anchor="end">− R$ 72,00</text>
+<text x="614" y="503" font-size="14" fill="#486079" font-weight="700" text-anchor="start">PORTAL ADMINISTRATIVO   /   RESPOSTA</text>
+<rect x="614" y="517" width="554" height="326" fill="#122339" rx="12" stroke="none"/>
+<text x="638" y="556" font-size="22" fill="white" font-weight="700" text-anchor="start">Chamado #1042</text>
+<text x="1144" y="555" font-size="16" fill="#a4caff" font-weight="700" text-anchor="end">Notas internas</text>
+<text x="638" y="599" font-size="16" fill="#deebff" font-weight="700" text-anchor="start">Resposta ao usuário</text>
+<rect x="638" y="609" width="506" height="110" fill="#1b314d" rx="7" stroke="#7991ac"/>
+<text x="654" y="641" font-size="17" fill="white" font-weight="400" text-anchor="start">Olá! A importação foi concluída.</text>
+<text x="654" y="670" font-size="17" fill="white" font-weight="400" text-anchor="start">Você pode conferir o resultado em Importações.</text>
+<rect x="954" y="739" width="190" height="48" fill="#9ec8ff" rx="7" stroke="none"/>
+<text x="1049" y="769" font-size="17" fill="#10243e" font-weight="700" text-anchor="middle">Enviar resposta</text>
+<text x="638" y="769" font-size="16" fill="#c8d9ee" font-weight="700" text-anchor="start">Cancelar</text>
+<text x="614" y="876" font-size="16" fill="#354e6a" font-weight="400" text-anchor="start">6 linhas visíveis   ·   Intervalos de 20 px entre grupos</text>
+</svg>

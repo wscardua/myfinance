@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.153 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.154 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1581,6 +1581,8 @@ Ao aumentar o zoom, o usuário pode perder de vista o botão de confirmação de
 ### Decisão aprovada · [ADR-351](../adr/ADR-351.md)
 
 **Opção B.** No desktop e no portal, empilhar campos e ações quando faltar largura. Limitar a rolagem horizontal às tabelas que precisem manter colunas lado a lado. Preservar dados digitados, foco e acesso às ações ao ampliar a interface ou redimensionar a janela. Conferir o comportamento no lançamento manual e na resposta ao chamado, inclusive com mensagens de erro visíveis.
+
+A [UX-01](../ux/01-area-de-trabalho.md) aplica o painel lateral adaptável aos dois fluxos iniciais do ADR-350. Preservar filtros e posição ao retornar. Expandir ou redimensionar mantém foco, dados e estado de envio, respeitando o acesso vigente.
 
 ## ARQ-11.117 — Como oferecer controles de zoom no desktop?
 

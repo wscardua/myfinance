@@ -1,6 +1,6 @@
 # UX-01 — Área de trabalho para ações frequentes
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,9 +13,11 @@ Ao iniciar um lançamento na lista ou abrir um chamado no portal, quanto do cont
 
 ![Comparação da mesma despesa em página dedicada e painel lateral com a lista de origem preservada](01-layout.svg)
 
-**Recomendação para validação · opção B.** Aplicar inicialmente aos dois fluxos do [ADR-350](../adr/ADR-350.md). No desktop, preservar a navegação por tarefa e a proteção dos valores. No portal, manter o atendimento direto. O [painel de solicitações do usuário](../adr/ADR-323.md) continua com a regra já aprovada. Operações extensas, como conciliação de extratos, terão especificação própria.
+**Opção B aprovada em 30/12/2026.** Aplicar inicialmente aos dois fluxos do [ADR-350](../adr/ADR-350.md). No desktop, preservar a navegação por tarefa e a proteção dos valores. No portal, manter o atendimento direto. O [painel de solicitações do usuário](../adr/ADR-323.md) continua com a regra já aprovada. Operações extensas, como conciliação de extratos, terão especificação própria.
 
-## Composição proposta
+## Composição e parâmetros de referência
+
+O painel preserva a lista quando houver espaço e ocupa a área inteira quando necessário ou a pedido do usuário. As dimensões e a tipografia continuam sujeitas à [UX-02](02-densidade.md).
 
 - Cabeçalho com título da tarefa, contexto e ações “Expandir” e “Fechar”. Corpo com uma coluna de campos na ordem de revisão. Rodapé com “Cancelar” e a ação principal por extenso. Manter o campo ativo, sua mensagem de erro e os botões alcançáveis com zoom.
 - Como referência para o protótipo, reservar 440 a 560 px ao painel e ao menos 480 px úteis à lista. Se essa combinação não couber após descontar navegação e margens, usar a área inteira. Recalcular com a largura disponível. Preservar dados digitados, seleção e foco. As medidas são hipóteses de desenho.
@@ -49,4 +51,4 @@ O [administrador geral](../adr/ADR-345.md) abre um protocolo da lista única. Ex
 
 Os complementos da PB-06 e da PB-20 são especificações documentais para estes fluxos. Permanecem pendentes os limites de texto, a validação visual em tema escuro, os testes de teclado e leitor de tela e a conferência dos demais fluxos do [mapa](../contracts/COVERAGE.md). Nenhum teste de interface foi executado.
 
-**Histórico · 30/12/2026.** Primeira proposta para validação conjunta dos dois clientes.
+**Histórico · 30/12/2026.** Proposta inicial para os dois clientes. O proprietário aprovou a opção B. Conferir a passagem entre os dois tamanhos com erro visível, campo em edição e ação de envio pendente. Redimensionar não envia, reinicia ou fecha a tarefa.

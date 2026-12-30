@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.471 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.472 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-01 · Área de trabalho para ações frequentes](ux/01-area-de-trabalho.md).
+**Próxima validação** — [UX-02 · Densidade visual de listas e formulários](ux/02-densidade.md).
 
-**Última aprovação** — O proprietário aprovou o [encerramento da etapa 8 pela opção B](contracts/REVIEW.md). As 39 decisões permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-01](ux/01-area-de-trabalho.md) definiu o painel lateral adaptável para despesas manuais e respostas a chamados. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -540,3 +540,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-38 aprovada com a opção B. Deduzir da abertura somente a quantidade líquida já incluída e preservar o histórico sem duplicar posições. PB-39 em análise.
 - 30/12/2026 — PB-39 aprovada com a opção B. Preservar consumo e reservas e manter suspensão emergencial independente. [Revisão dos oito domínios](contracts/REVIEW.md) apresentada para validação antes da etapa 9.
 - 30/12/2026 — Encerramento da etapa 8 aprovado com a opção B. Etapa 9 aberta com a [UX-01 · Área de trabalho para ações frequentes](ux/01-area-de-trabalho.md) em análise.
+- 30/12/2026 — UX-01 aprovada com a opção B. Preservar contexto, foco e privacidade no painel adaptável. [UX-02 · Densidade visual de listas e formulários](ux/02-densidade.md) em análise.

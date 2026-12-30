@@ -1,6 +1,8 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.104 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.105 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Painel adaptável · [UX-01](../ux/01-area-de-trabalho.md).** Ao responder a um chamado, preservar a posição na lista e separar a resposta pública das notas internas. O atendimento permanece direto pelo administrador geral. Em janela estreita ou por escolha do usuário, ocupar a área inteira.
 
 **Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** O administrador geral resolve variações atípicas inconclusivas no portal. Respeitar licenças, cotas e orçamento na conferência automática. Agentes e usuários comuns não aprovam preços públicos.
 
