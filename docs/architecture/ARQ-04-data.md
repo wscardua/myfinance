@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.41 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.42 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -43,6 +43,7 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 ### financial
 
 - accounts
+- reserve_coverage_previews
 - account_closure_history
 - account_closure_previews
 - transactions
@@ -99,6 +100,8 @@ A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-
 A [PB-27](../contracts/27-recorrencias.md) vincula as versões de valor fixo à série em recurring_rules pelo workspace e identificador. Buscar o próximo início vigente pela posição lógica, mesmo fora da janela de geração. O descarte da prévia preserva as versões confirmadas.
 
 A [PB-31](../contracts/31-cotacoes.md) mantém as decisões sobre variações atípicas em financial.public_quote_reviews. Registrar versões da política e das observações, origem independente e instante da decisão. Tornar a revisão pública elegível uma única vez na mesma transação da aprovação.
+
+A [PB-33](../contracts/33-reservas.md) mantém em financial.reserve_coverage_previews o escopo autorizado, o corte do saldo livre e as versões consultadas. Vincular as duas alterações virtuais à mesma operação e preservar o histórico após o descarte da prévia.
 
 A [PB-28](../contracts/28-transferencias.md) vincula os lançamentos da transferência a financial.transfers. Derivar a pendência do residual da evidência de crédito. Preservar a linha original e evitar a duplicação de valores na importação da outra ponta.
 

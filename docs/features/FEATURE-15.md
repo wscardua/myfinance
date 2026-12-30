@@ -1,6 +1,8 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo funcional aprovado** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.19 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Reservas · [PB-33](../contracts/33-reservas.md).** Preservar a cobertura vinculada ao projeto sem duplicar reservas ou expor outras contas aos participantes. Excluir da sugestão valores cuja realocação exigiria mudar um compromisso vinculado.
 
 **Revisão de rateios · [PB-32](../contracts/32-rateios.md).** Revisar somente o plano afetado por uma redução da despesa. Permitir editar a sugestão proporcional antes de confirmar. Preservar os vínculos válidos em outros planos e as permissões de cada recurso.
 

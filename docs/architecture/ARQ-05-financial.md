@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.77 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.78 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -693,6 +693,7 @@ Uma conta com R$ 10.000 tem R$ 3.000 destinados a emergências e R$ 2.000 a uma 
 - Validar novas alocações de forma atômica contra recursos próprios elegíveis por conta e moeda. Excluir crédito e recursos em trânsito. Cada unidade monetária só pode integrar uma reserva por vez.
 - Se uma movimentação real reduzir a cobertura, preservar o fato financeiro e sinalizar o déficit. Não reduzir reservas silenciosamente nem impedir a importação do movimento.
 - Permitir vínculos com [metas](../features/FEATURE-14.md), [projetos](../features/FEATURE-15.md) e compromissos sem duplicar os valores. Controlar a sobreposição por valor vinculado, inclusive em usos parciais.
+- Conforme a [PB-33](../contracts/33-reservas.md), sugerir a realocação virtual na mesma moeda até o menor valor entre déficit, parcela realocável e saldo livre positivo da outra conta no corte escolhido. Revalidar as duas contas e os vínculos ao confirmar. Registrar as alterações atomicamente sem transferir dinheiro.
 - Financial controla as alocações. Planning consome os dados autorizados para acompanhar objetivos. A ARQ-05.22 detalha os saldos livre e comprometido.
 
 ## ARQ-05.22 — Quanto dos recursos atuais está livre?

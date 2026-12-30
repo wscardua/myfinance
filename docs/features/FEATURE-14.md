@@ -1,6 +1,8 @@
 # FEATURE 14 — METAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Reservas · [PB-33](../contracts/33-reservas.md).** A realocação virtual preserva o total da reserva e o vínculo com a meta. Manter visível eventual insuficiência restante.
 
 **[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Renomear a meta preserva reservas e vínculos com projetos.
 

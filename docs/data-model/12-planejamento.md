@@ -1,6 +1,6 @@
 # MD-12 — Orçamentos, projetos e metas
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -37,6 +37,8 @@ Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplic
 - Separar a evolução da meta da cobertura do [projeto](../features/FEATURE-15.md). Comparar na mesma moeda e data de referência. Uma [simulação](11-simulacoes.md) não altera os planos efetivos.
 
 A [PB-32](../contracts/32-rateios.md) acrescenta a fact_allocations a versão do fato, a revisão positiva do rateio em BIGINT e o estado do vínculo. Identificar cada revisão por workspace, plano, fato, item e revisão. Aplicar unicidade parcial por workspace, plano, fato e item para vínculos vigentes. Preservar rateios suspensos no histórico. Gravar o novo conjunto confirmado em uma transação.
+
+A [PB-33](../contracts/33-reservas.md) mantém as realocações no domínio Financial. Planning preserva a identidade da reserva em goal_reservations e consulta a cobertura atual autorizada sem criar um novo vínculo a cada mudança de conta.
 
 ### Verificações previstas
 

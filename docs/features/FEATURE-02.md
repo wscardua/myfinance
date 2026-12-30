@@ -1,6 +1,6 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Impedir o arquivamento com saldo positivo ou negativo, subconta ativa, transferência em trânsito ou operação futura dependente. A reativação exige autorização própria.
 
@@ -16,7 +16,7 @@
 - Contas internacionais.
 - Carteiras digitais.
 - Dinheiro em espécie.
-- Contas de reserva.
+- Contas de reserva. A [PB-33](../contracts/33-reservas.md) permite escolher uma reserva e revisar alternativas de cobertura na mesma moeda. Exibir o corte usado no cálculo do saldo livre e manter o déficit residual visível.
 - [Reservas virtuais](../adr/ADR-040.md) com alocações por conta e moeda e histórico próprio.
 - Múltiplas contas por instituição.
 - Múltiplas contas na mesma moeda.
