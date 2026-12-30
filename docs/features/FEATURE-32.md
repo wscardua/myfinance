@@ -1,6 +1,8 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.24 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.25 · 30/12/2026 · [Catálogo](INDEX.md)
+
+**Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Bloquear o arquivamento se houver quantidade diferente de zero em qualquer ativo, mesmo sem cotação, ou movimentação pendente, inclusive em trânsito.
 
 **[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Renomear a carteira preserva os ativos, as posições e as movimentações.
 

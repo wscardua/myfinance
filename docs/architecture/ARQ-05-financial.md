@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.71 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.72 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -744,6 +744,8 @@ O [ADR-024](../adr/ADR-024.md) já exige preservar partidas contabilizadas e cor
 ### Decisão aprovada · [ADR-043](../adr/ADR-043.md)
 
 **Opção B.** Reservar a exclusão lógica para rascunhos sem efeitos nem vínculos. Arquivar contas, categorias e cartões já utilizados, preservando as referências históricas. Cancelar compromissos em aberto quando a obrigação deixar de existir. Em compromissos parcialmente pagos, preservar as baixas e cancelar apenas o residual. Para corrigir uma duplicata contabilizada, reverter somente o lançamento indevido, respeitando o [fechamento por conta](../adr/ADR-042.md).
+
+A [PB-25](../contracts/25-arquivamento.md) detalha o arquivamento. O motor verifica saldos, posições por ativo e dependências ao gravar. Manter as obrigações que possam seguir integralmente por registro ativo já vinculado, inclusive parcelas de cartão substituído.
 
 Por exemplo, se R$ 400 de uma obrigação de R$ 1.000 já foram pagos e o credor dispensou o restante, cancelar os R$ 600 pendentes. O extrato mantém a saída de R$ 400. Uma devolução efetiva seria registrada separadamente na data em que ocorreu.
 

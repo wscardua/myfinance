@@ -1,6 +1,6 @@
 # MD-10 — Cartões, parcelas e revisões de faturas
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -25,7 +25,7 @@ No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão de
 
 | Tabelas | Estrutura e integridade |
 |---|---|
-| credit_accounts, cards | Vincular cada cartão à conta de crédito. Preservar a identidade do instrumento em compras históricas. A conta de pagamento é independente. |
+| credit_accounts, cards | Em cards, version BIGINT e archived_at TIMESTAMPTZ opcional. Vincular cada cartão à conta de crédito. Preservar a identidade do instrumento em compras históricas. A conta de pagamento é independente. |
 | credit_limits, credit_limit_accounts | Vincular contas ao limite individual ou compartilhado. Contar cada limite comum uma vez e distinguir tetos por cartão. Crédito disponível não integra recursos próprios. |
 | installment_plans, installments | Vincular o plano à operação original e exigir número de parcela único por plano. Preservar cronograma original, ajustes confirmados e identidade de cada parcela. |
 | statements | Identificar a fatura pela conta de crédito e ciclo estável. Manter referência opcional ao compromisso a pagar e à versão vigente. Uma fatura projetada pode existir antes da confirmação. |
@@ -39,6 +39,8 @@ No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão de
 A [PB-09](../contracts/09-liquidacoes.md) exige a revisão vigente da fatura e a versão do compromisso ao registrar um pagamento. Se alguma mudar, interromper a gravação e solicitar nova conferência. Preservar pagamentos anteriores e evitar repetir a despesa das compras.
 
 A [PB-12](../contracts/12-antecipacao.md) permite usar a seleção de parcelas e o desconto simulado como rascunho. Preservar o registro manual independente. Exigir nova conferência das condições do emissor e confirmação explícita antes de alterar o cronograma.
+
+**Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Permitir arquivar o cartão quando as parcelas existentes continuarem visíveis e pagáveis pela conta de crédito ativa. Bloquear se uma cobrança futura exigir o cartão.
 
 ### Verificações previstas
 

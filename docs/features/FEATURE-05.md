@@ -1,6 +1,8 @@
 # FEATURE 05 — CATEGORIAS E SUBCATEGORIAS
 
-**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Impedir o arquivamento com subcategoria ativa, regra, orçamento ou padrão vigente dependente. Manter as classificações históricas.
 
 **[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Editar nome, ícone ou cor preserva a direção e a hierarquia.
 

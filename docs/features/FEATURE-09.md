@@ -1,6 +1,8 @@
 # FEATURE 09 — CARTÕES DE CRÉDITO
 
-**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Permitir arquivar o cartão quando as parcelas existentes continuarem visíveis e pagáveis pela conta de crédito ativa. Bloquear se uma cobrança futura exigir o cartão.
 
 - Cartões físicos e virtuais.
 - Limites individuais e compartilhados.

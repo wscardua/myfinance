@@ -1,6 +1,6 @@
 # MD-07 — Posições de criptoativos por carteira
 
-**Opção B aprovada** · v1.4 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.5 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -25,7 +25,7 @@ Financial mantém as tabelas no schema financial. Todas exigem workspace_id UUID
 
 | Tabela | Campos principais | Integridade e consulta |
 |---|---|---|
-| crypto_wallets | name TEXT, kind TEXT, visibility TEXT, included BOOLEAN, archived_at TIMESTAMPTZ opcional | Respeitar a [seleção de consulta](02-acesso.md) e preservar o histórico ao arquivar. |
+| crypto_wallets | name TEXT, kind TEXT, visibility TEXT, included BOOLEAN, version BIGINT, archived_at TIMESTAMPTZ opcional | Respeitar a [seleção de consulta](02-acesso.md) e preservar o histórico ao arquivar. |
 | crypto_assets | network TEXT, asset_key TEXT, symbol TEXT | Unicidade por workspace, rede e identificador canônico do protocolo. Manter identidade ambígua em revisão fora das somas. |
 | crypto_facts | operation_id UUID, version BIGINT positiva, kind TEXT, recorded_at TIMESTAMPTZ | Unicidade por workspace, operação e versão confirmada. Vincular evidências e lançamentos no mesmo workspace conforme a [PB-11](../contracts/11-movimentacoes.md). |
 | crypto_entries | operation_id UUID, effective_date DATE, recorded_at TIMESTAMPTZ, reversal_of_id UUID opcional | Referenciar [operations](04-lancamentos.md) e o lançamento auxiliar original nas reversões. Indexar por workspace e operação. |
@@ -37,6 +37,8 @@ Financial mantém as tabelas no schema financial. Todas exigem workspace_id UUID
 - Aplicar a [RN-01.03](../business-rules/01-nucleo-financeiro.md) à avaliação patrimonial. Selecionar as referências conforme a [MD-08](08-cotacoes.md). Uma cotação ausente não apaga a quantidade. Uma nova cotação não altera partidas, saldos bancários ou quantidades.
 
 A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página juntos. Manter o mesmo corte e as mesmas versões de posições, preços e câmbio nas páginas seguintes. Revalidar todo o escopo autorizado a cada consulta. Atualizar a carteira inicia outra avaliação.
+
+**Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Bloquear o arquivamento se houver quantidade diferente de zero em qualquer ativo, mesmo sem cotação, ou movimentação pendente, inclusive em trânsito.
 
 ### Verificações previstas
 

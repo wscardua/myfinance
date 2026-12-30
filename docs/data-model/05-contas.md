@@ -1,6 +1,6 @@
 # MD-05 — Contas financeiras, contas contábeis e saldos
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -23,7 +23,7 @@ Financial mantém as três tabelas no schema financial. Aplicar a [MD-01](01-cha
 
 | Tabela | Campos adicionais | Integridade e consultas |
 |---|---|---|
-| accounts | id UUID, name TEXT, kind TEXT, parent_id UUID opcional, visibility TEXT, version BIGINT | Chave primária id. Unicidade de (workspace_id, id). Referenciar o agrupador no mesmo espaço. Indexar (workspace_id, parent_id) para listar subcontas. |
+| accounts | id UUID, name TEXT, kind TEXT, parent_id UUID opcional, visibility TEXT, version BIGINT, archived_at TIMESTAMPTZ opcional | Chave primária id. Unicidade de (workspace_id, id). Referenciar o agrupador no mesmo espaço. Indexar (workspace_id, parent_id) para listar subcontas. |
 | ledger_accounts | id UUID, account_id UUID opcional, currency_code TEXT, purpose TEXT | Chave primária id. Unicidade de (workspace_id, id, currency_code) para partidas e saldos. Para contas de saldo, exigir a referência composta a accounts e unicidade de (workspace_id, account_id, currency_code). Para contas internas, deixar account_id nulo. |
 | current_balances | ledger_account_id UUID, currency_code TEXT, amount NUMERIC, version BIGINT | Chave composta (workspace_id, ledger_account_id, currency_code) que também referencia ledger_accounts. Valor finito com sinal, derivado das partidas válidas conforme a [MD-06](06-precisao.md). |
 
@@ -32,6 +32,8 @@ Financial mantém as três tabelas no schema financial. Aplicar a [MD-01](01-cha
 - Gravar o [saldo atual](../adr/ADR-017.md) na mesma transação das partidas, com [controle de concorrência](../adr/ADR-044.md). Manter o [livro como fonte oficial](../adr/ADR-016.md) e calcular o [histórico sob demanda](../adr/ADR-018.md). Preservar o [custo por conta e moeda](../business-rules/01-nucleo-financeiro.md).
 - Consolidar por moeda antes de aplicar as [regras de conversão](../adr/ADR-035.md). A atualização de todas as contas afetadas é atômica. Uma falha reverte as partidas e os saldos. A repetição da mesma intenção não reaplica a variação.
 - Preservar os cortes de efeito e de conhecimento nas [consultas históricas](../adr/ADR-019.md). A reconstrução deve coincidir com o saldo atual quando considerar os mesmos fatos e o mesmo corte.
+
+**Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Impedir o arquivamento com saldo positivo ou negativo, subconta ativa, transferência em trânsito ou operação futura dependente. A reativação exige autorização própria.
 
 ### Verificações previstas
 
