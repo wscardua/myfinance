@@ -1,6 +1,6 @@
 # MD-11 — Histórico de simulações salvas
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -34,6 +34,8 @@ Planning mantém no schema planning os registros abaixo. Aplicar [chaves por wor
 Gravar a versão e seus componentes atomicamente. Aplicar [REV-03, REV-04, REV-07 e REV-08](../architecture/REVIEW.md). Revalidar as permissões ao salvar, reabrir e comparar. Se uma fonte perder autorização, bloquear a exibição dos resultados que dependem dela, inclusive totais e explicações. Preservar as políticas de retenção e exclusão. Sinalizar alterações de método ou cobertura que impeçam uma comparação direta.
 
 A [PB-12](../contracts/12-antecipacao.md) permite usar a seleção de parcelas e o desconto simulado como rascunho. Preservar o registro manual independente. Exigir nova conferência das condições do emissor e confirmação explícita antes de alterar o cronograma.
+
+A [PB-13](../contracts/13-projecoes.md) mantém o contexto temporário da comparação separado das versões salvas. Selecionar um cenário no dashboard não salva nem recalcula uma simulação histórica.
 
 ### Verificações previstas
 
