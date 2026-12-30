@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.168 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.169 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -157,6 +157,8 @@
 - [Ao cancelar a exclusão da conta](../adr/ADR-220.md), mostrar previamente e invalidar apenas os convites de transferência ainda pendentes daquele pedido. Preservar convites independentes e decisões já efetivadas. Em caso de concorrência, prevalece a primeira operação efetivada no servidor.
 - [Confirmação final da exclusão da conta](../adr/ADR-221.md). Avisar o solicitante após resolver as pendências. Mostrar as transferências concluídas, espaços excluídos e dados a eliminar ou reter. Permitir confirmar ou cancelar. Revalidar o pedido e as titularidades no servidor e voltar ao fluxo guiado se surgir nova pendência.
 - [Vencimento do pedido de exclusão da conta](../adr/ADR-222.md). Contar [sete dias corridos (168 horas)](../adr/ADR-223.md) desde a disponibilização da confirmação final. Exibir o vencimento no aviso e na tela e validá-lo no servidor. Ao vencer, encerrar apenas o pedido, manter a conta ativa e preservar ações concluídas. Exigir nova solicitação para excluir a conta.
+
+A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigente no workspace e, separadamente, no máximo um papel administrativo por usuário. A sessão identifica a pessoa. O servidor revalida as permissões atuais em cada acesso. O papel administrativo não substitui as concessões específicas por recurso.
 
 **Papéis inicialmente considerados**
 

@@ -1,21 +1,21 @@
 # MD-03 — Papéis por escopo e sessões
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Decisão estrutural
 
-A [FEATURE 30](../features/FEATURE-30.md) distingue administração da plataforma e participação em espaços financeiros. A [MD-02](02-acesso.md) vincula a consulta restrita à participação vigente. Falta definir quantos papéis podem valer simultaneamente em cada escopo.
+A [FEATURE 30](../features/FEATURE-30.md) distingue administração da plataforma e participação em espaços financeiros. A [MD-02](02-acesso.md) vincula a consulta restrita à participação vigente. A decisão estabelece quantos papéis podem valer simultaneamente em cada escopo.
 
 | Opção | Organização | Consequência |
 |---|---|---|
 | A · Papéis cumulativos | Somar permissões de vários papéis vigentes dentro do mesmo escopo. | Facilita combinar funções, mas uma permissão removida de um papel pode continuar autorizada por outro. |
 | B · Um papel por escopo | Um papel por vínculo vigente e, separadamente, no máximo um papel administrativo por usuário. | Simplifica verificar e revogar permissões. Combinações novas podem exigir outro perfil ou uma concessão específica prevista nas regras de negócio. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Uma pessoa pode ter papéis diferentes em espaços distintos. O papel administrativo não libera conteúdo privado. Preservar a análise de [feedback](../adr/ADR-234.md) e o [atendimento direto](../adr/ADR-345.md) exclusivos do administrador geral. Manter o [MFA](../adr/ADR-192.md) como melhoria futura.
+**Opção B.** Atribuir um papel por vínculo vigente e, separadamente, no máximo um papel administrativo por usuário. Uma pessoa pode ter papéis diferentes em espaços distintos. O papel administrativo não libera conteúdo privado. Preservar a análise de [feedback](../adr/ADR-234.md) e o [atendimento direto](../adr/ADR-345.md) exclusivos do administrador geral. Manter o [MFA](../adr/ADR-192.md) como melhoria futura.
 
-### Modelo físico proposto para Identity
+### Modelo físico de Identity
 
 Campos obrigatórios salvo indicação contrária. Os catálogos são globais e distinguem os escopos platform e workspace. Aplicar as convenções da [ARQ-04](../architecture/ARQ-04-data.md) e da [MD-01](01-chaves.md).
 
@@ -27,11 +27,13 @@ Campos obrigatórios salvo indicação contrária. Os catálogos são globais e 
 | identity.platform_roles | user_id UUID, role_scope TEXT fixo em platform, role_id UUID | Chave primária user_id referencia users.id. Mesma referência composta a roles. Ausência de linha indica ausência de papel administrativo. |
 | identity.sessions | id UUID, user_id UUID, client TEXT, device_label TEXT opcional, created_at, last_seen_at, expires_at e revoked_at opcional, todos os instantes TIMESTAMPTZ | Chave primária id e referência a users.id. Indexar (user_id, last_seen_at) onde revoked_at IS NULL e filtrar a expiração ao listar sessões. |
 
-Cada aplicação ou dispositivo pode manter sessões distintas. A sessão identifica o usuário. O servidor revalida o vínculo, o papel, a ação e o recurso em cada acesso. Não gravar na sessão uma cópia definitiva das permissões. Aplicar os mesmos critérios aos workers e derivados conforme [REV-03 e REV-04](../architecture/REVIEW.md).
+Cada aplicação ou dispositivo pode manter sessões distintas. A sessão identifica o usuário. O servidor revalida o vínculo, o papel, a ação e o recurso em cada acesso. Uma revogação passa a valer imediatamente, inclusive nas sessões já abertas. Não gravar na sessão uma cópia definitiva das permissões. Aplicar os mesmos critérios aos workers e derivados conforme [REV-03 e REV-04](../architecture/REVIEW.md).
 
 A mudança de papel encerra [delegações incompatíveis](../adr/ADR-177.md). Recuperar o papel não restaura essas delegações. Distinguir [exportação própria e de terceiros](../adr/ADR-204.md). Manter a titularidade do workspace sujeita aos [requisitos de transferência](../adr/ADR-219.md), sem permitir mudança de proprietário pela simples edição de um papel.
 
 ### Verificações previstas
+
+- Retirar uma permissão do papel durante uma sessão ativa. Negar a próxima operação afetada e revalidar o acesso antes de enviar novos dados por fluxos abertos.
 
 - Um usuário é membro em A e visualizador em B. Alterar o papel em A não afeta B. Rejeitar papel administrativo em qualquer vínculo de workspace.
 - Revogar [uma sessão](../adr/ADR-193.md) entre duas do mesmo dispositivo. [Interromper os fluxos](../adr/ADR-194.md) apenas da sessão revogada e impedir sua renovação. A tarefa persistente depende de autorização própria.

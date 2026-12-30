@@ -1,6 +1,6 @@
 # MD-02 — Vínculos e acesso a recursos restritos
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Regras já aprovadas
 
@@ -10,7 +10,7 @@ A [visibilidade](../adr/ADR-174.md) pode ser privada, compartilhada ou restrita.
 
 ## Modelo parcial de identidade
 
-Aplicar a [MD-01](01-chaves.md). Identity responde pelos registros abaixo. Os campos listados são obrigatórios, exceto os marcados como opcionais. Este recorte cobre referências e ciclo de vida dos vínculos. A [MD-03](03-papeis-sessoes.md) propõe a composição dos papéis e o registro de sessões. Credenciais e convites serão detalhados separadamente.
+Aplicar a [MD-01](01-chaves.md). Identity responde pelos registros abaixo. Os campos listados são obrigatórios, exceto os marcados como opcionais. Este recorte cobre referências e ciclo de vida dos vínculos. A [MD-03](03-papeis-sessoes.md) define a composição dos papéis e o registro de sessões. Credenciais e convites serão detalhados separadamente.
 
 | Tabela | Colunas do recorte | Integridade |
 |---|---|---|

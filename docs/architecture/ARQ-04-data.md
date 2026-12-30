@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -34,7 +34,11 @@ configurações administrativas especializadas por tipo documental.
 - memberships
 - roles
 - permissions
+- role_permissions
+- platform_roles
 - sessions
+
+A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigente no workspace e, separadamente, no máximo um papel administrativo por usuário. A sessão identifica a pessoa. O servidor revalida as permissões atuais em cada acesso.
 
 ### financial
 
