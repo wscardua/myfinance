@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.32 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.33 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -46,6 +46,10 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - transactions
 - categories
 - suppliers
+- category_merge_previews
+- supplier_merge_previews
+- category_merges
+- supplier_merges
 - currencies
 - public_quotes
 - workspace_quotes
@@ -84,6 +88,8 @@ A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior
 A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
 
 A [PB-23](../contracts/23-cadastros.md) exige versão por cadastro e atualização atômica dos campos selecionados. Em financial.suppliers, restringir a categoria padrão opcional ao mesmo workspace. Remover o vínculo preserva as classificações históricas.
+
+A [PB-24](../contracts/24-mesclagem.md) separa as prévias temporárias dos vínculos definitivos de mesclagem. Preservar a origem das movimentações e aplicar as permissões por recurso também nas consultas consolidadas.
 
 A [PB-09](../contracts/09-liquidacoes.md) mantém prévias temporárias em financial.settlement_previews. Preservar o recibo confirmado independentemente do descarte da prévia.
 

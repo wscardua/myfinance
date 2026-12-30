@@ -1,6 +1,6 @@
 # FEATURE 05 — CATEGORIAS E SUBCATEGORIAS
 
-**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
 
 **[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Editar nome, ícone ou cor preserva a direção e a hierarquia.
 
@@ -15,5 +15,7 @@
 - Sugestão de novas categorias pela IA.
 
 **[Questão 5 aprovada · 29/12/2026](PENDING.md).** Oferecer filtro “A classificar” para receitas e despesas manuais sem categoria. Permitir classificação individual ou em lote com revalidação de acesso por recurso, histórico e [reprocessamento dos indicadores afetados](../adr/ADR-023.md). As [sugestões da IA](FEATURE-21.md) dependem de confirmação.
+
+**[PB-24 · Prévia obrigatória](../contracts/24-mesclagem.md).** Conferir origem, destino e vínculos afetados antes de confirmar. Impedir ciclos e mesclagens entre receitas e despesas. Se o impacto mudar, renovar a prévia e a confirmação.
 
 [Catálogo](INDEX.md)

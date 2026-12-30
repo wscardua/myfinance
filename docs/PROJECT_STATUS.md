@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.454 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.455 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-24 · Prévia de mesclagem de categorias e fornecedores](contracts/24-mesclagem.md).
+**Próxima validação** — [PB-25 · Arquivamento com pendências](contracts/25-arquivamento.md).
 
-**Última aprovação** — A [PB-23](contracts/23-cadastros.md) definiu a edição por campo em seis cadastros com controle de versão e autorização por recurso. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-24](contracts/24-mesclagem.md) tornou obrigatória a prévia antes de mesclar categorias ou fornecedores. Mudanças de impacto exigem nova confirmação. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -523,3 +523,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-21 aprovada com a opção B. Restringir recortes identificáveis e separar avaliações de trechos compartilhados. PB-22 em análise.
 - 30/12/2026 — PB-22 aprovada com a opção B. Preservar indicadores independentes e renovar o conjunto quando o corte expirar. PB-23 em análise.
 - 30/12/2026 — PB-23 aprovada com a opção B. Preservar campos fora da seleção e exigir revisão de conflitos. PB-24 em análise.
+- 30/12/2026 — PB-24 aprovada com a opção B. Revalidar a prévia e preservar vínculos históricos e permissões na consolidação. PB-25 em análise.
