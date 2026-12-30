@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.73 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.74 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -666,6 +666,7 @@ Até o crédito, o disponível nas contas diminui R$ 1.010 e há R$ 1.000 em tr�
 
 **Opção B.** Uma operação reúne origem, destino, valores, datas, evidências e lançamentos. Previsão isolada não movimenta o ledger. Confirmar o recebimento posterior uma única vez e manter o vínculo com a saída. Não presumir a ponta ausente quando uma evidência chega primeiro.
 
+- Conforme a [PB-28](../contracts/28-transferencias.md), exibir o crédito importado sem saída confirmada como pendência de conciliação. A confirmação manual da saída exige acesso às duas contas e validação das datas de efeito. O extrato posterior permite conciliar a saída já registrada.
 - Aplicar o [ADR-025](../adr/ADR-025.md) à conciliação independente das pontas. Reimportar evidências não pode repetir a transferência.
 - Preservar moedas, [conversões](../adr/ADR-032.md) e [encargos](../adr/ADR-038.md). Investigar diferenças antes de classificar tarifas ou dar baixa no saldo em trânsito.
 - Respeitar o [escopo de consolidação](../adr/ADR-035.md) e as permissões. O principal não constitui receita ou despesa.

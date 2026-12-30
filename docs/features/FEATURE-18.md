@@ -1,12 +1,12 @@
 # FEATURE 18 — CONCILIAÇÃO
 
-**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Identificação de duplicidades.
 - Correspondência por valor, data e descrição.
 - Correspondência aproximada.
 - Conciliação de lançamentos previstos.
-- Identificação de transferências.
+- Identificação de transferências. Conforme a [PB-28](../contracts/28-transferencias.md), manter o crédito sem saída confirmada pendente e fora do saldo registrado. Se a transferência já existir, conciliar a ponta disponível sem repetir o movimento.
 - Divergências com [conferência guiada de comprovantes e lançamentos](../adr/ADR-081.md). A investigação preserva os vínculos e o histórico.
 - Conciliação automática conforme critérios confiáveis.
 - Revisão manual de casos ambíguos.

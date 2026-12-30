@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.458 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.459 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-28 · Crédito identificado antes da saída](contracts/28-transferencias.md).
+**Próxima validação** — [PB-29 · Fechamento de conta com pendências](contracts/29-fechamento.md).
 
-**Última aprovação** — A [PB-27](contracts/27-recorrencias.md) preserva reajustes já programados ao editar o valor fixo de uma receita ou despesa recorrente. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-28](contracts/28-transferencias.md) mantém o crédito importado pendente até confirmar a saída entre contas próprias. O usuário pode confirmar manualmente antes de receber o extrato da origem. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -527,3 +527,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-25 aprovada com a opção B. Bloquear saldos, posições e dependências que exijam o cadastro ativo. Preservar histórico e obrigações. PB-26 em análise.
 - 30/12/2026 — PB-26 aprovada com a opção B. Preservar as pendências e gravar em uma transação os itens explicitamente confirmados. PB-27 em análise.
 - 30/12/2026 — PB-27 aprovada com a opção B. Limitar a alteração à posição anterior à próxima versão da série, inclusive nas projeções. PB-28 em análise.
+- 30/12/2026 — PB-28 aprovada com a opção B. Exibir a divergência sem alterar saldos. Conciliar o extrato posterior sem repetir a transferência. PB-29 em análise.
