@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 15 aprovadas** · v1.15 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 16 aprovadas** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -264,11 +264,32 @@ Automation agenda o resumo e evita duplicidade por ocorrência conforme o [ADR-1
 
 ## FEATURE 24 e FEATURE 32 — Alertas de preço de criptoativos
 
-16. **Pendente de aprovação.** Permitir que o usuário defina alertas de preço para ativos da [carteira de criptoativos](FEATURE-32.md)?
+16. **Opção B aprovada em 30/12/2026.** Permitir que o usuário defina alertas de preço para ativos da [carteira de criptoativos](FEATURE-32.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Consulta na carteira | Mostrar as referências de preço na carteira sem avisos por limite. | Mantém o fluxo simples, mas exige consulta manual. |
 | B · Alertas opcionais | Permitir escolher ativo, moeda e limite superior ou inferior. Avaliar a regra a cada nova cotação válida. | Facilita o acompanhamento, mas oscilações entre duas coletas podem passar despercebidas. |
 
-**Recomendação em análise · B.** Usar as [cotações já previstas](../adr/ADR-087.md), inicialmente diárias. Informar fonte e horário no aplicativo. Ignorar referências ausentes ou defasadas e evitar repetir o aviso enquanto a condição persistir. Manter o alerta informativo, sem negociação automática ou promessa de acompanhamento em tempo real.
+**Decisão.** Permitir ao usuário escolher ativo, moeda de referência e condição “acima de” ou “abaixo de” um limite. Usar as [cotações já previstas](../adr/ADR-087.md), inicialmente diárias. Informar fonte e horário no aplicativo. Ignorar referências ausentes ou defasadas e evitar repetir o aviso enquanto a condição persistir. Manter o alerta informativo, sem negociação automática ou promessa de acompanhamento em tempo real.
+
+O motor financeiro compara os valores com precisão decimal, respeitando a prioridade das referências manuais válidas do espaço e a elegibilidade do câmbio. Na falta de preço ou conversão válida, não emitir aviso nem considerar que a condição deixou de ser atendida. Uma nova cotação válida fora da condição permite novo aviso quando o limite voltar a ser ultrapassado. Não usar a recuperação de cotações históricas para emitir alertas como se fossem atuais.
+
+Revalidar o acesso ao espaço, à carteira e aos recursos na avaliação, entrega e consulta. Respeitar a [privacidade no aplicativo](../adr/ADR-276.md) e manter as [notificações nativas](../adr/ADR-277.md) sem dados financeiros. Nenhum alerta altera posições, saldos ou liquidações.
+
+### Exemplos de verificação propostos
+
+- Para “acima de 100”, observar 99, 100, 101, 103, 98 e 102 na mesma moeda. Emitir avisos apenas em 101 e 102. Reprocessar a última cotação não duplica o aviso.
+- Para “abaixo de 50”, observar 49, uma referência defasada e depois 48. O aviso em 49 permanece único. Uma cotação sem câmbio válido também não reinicia a condição.
+- Revogar o acesso à carteira entre avaliação e entrega. Verificar que o aviso não revela dados da carteira.
+
+## FEATURE 24 e FEATURE 28 — Vencimentos e renovações de documentos
+
+17. **Pendente de aprovação.** Como oferecer [lembretes](FEATURE-24.md) quando um [documento](FEATURE-28.md) contém uma data de vencimento ou renovação?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Configuração manual | O usuário informa o evento, a data e a antecedência. | Mantém o controle direto, mas exige localizar e digitar cada prazo. |
+| B · Sugestão com confirmação | Além do cadastro manual, sugerir o evento e a data com acesso ao trecho original. O usuário revisa a data, escolhe a antecedência e confirma. | Reduz digitação, mas requer distinguir datas com finalidades diferentes e revisar leituras incertas. |
+
+**Recomendação em análise · B.** Respeitar os [perfis documentais](../ai/PROFILES.md) e a [revisão de OCR](../adr/ADR-123.md). Permitir editar ou descartar a sugestão. Agendar somente após confirmação e revalidar o acesso ao documento antes de notificar. O lembrete não executa pagamentos ou renovações.

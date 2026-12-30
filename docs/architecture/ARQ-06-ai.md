@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.47 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.48 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -569,6 +569,8 @@ O [ADR-031](../adr/ADR-031.md) já permite câmbio automático. A [FEATURE 32](.
 - Informar fonte e defasagem. Sem preço elegível, manter a quantidade e sinalizar avaliação parcial. Uma coleta não altera caixa, quantidades ou liquidações anteriores. Custódia, negociação e sincronização de corretoras continuam fora desta proposta.
 
 **Verificação proposta.** Repetir a mesma coleta, simular indisponibilidade e testar ativos com símbolos iguais em redes diferentes. Conferir que nenhum preço indevido substitui uma referência válida. Provedores, horários, custos e tolerâncias seguem pendentes. O ADR-087 substitui a exclusão anterior da coleta automática no ADR-054.
+
+A [questão funcional 16](../features/PENDING.md) aprovou o uso dessas referências nos alertas de preço de criptoativos. Financial compara os limites e Automation entrega os avisos autorizados, sem depender de inferência.
 
 ## ARQ-06.33 — Como orientar a configuração inicial do espaço?
 

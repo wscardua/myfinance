@@ -1,6 +1,6 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo preliminar** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -21,6 +21,8 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 
 **[Questão 15 aprovada · 30/12/2026](PENDING.md).** Permitir ativar ou desativar o resumo semanal ou mensal por usuário e espaço no aplicativo. Agrupar tendências, desvios e vencimentos sem repetir avisos sem novidade. Alertas urgentes seguem independentes. Revalidar permissões antes de gerar, entregar e exibir o resumo.
 
-**Em análise · Questão 16.** [Alertas de preço de criptoativos](PENDING.md).
+**[Questão 16 aprovada · 30/12/2026](PENDING.md).** Oferecer alertas opcionais por [criptoativo](FEATURE-32.md), moeda e limite superior ou inferior. Avaliar cada nova cotação válida, ignorar dados ausentes ou defasados e não repetir o aviso enquanto a condição persistir. Revalidar o acesso à carteira antes da entrega.
+
+**Em análise · Questão 17.** [Lembretes de vencimento e renovação de documentos](PENDING.md).
 
 [Catálogo](INDEX.md)
