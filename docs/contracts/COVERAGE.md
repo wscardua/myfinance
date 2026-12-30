@@ -1,12 +1,12 @@
 # Etapa 8 — Cobertura dos contratos por fluxo
 
-**Acompanhamento na etapa 9** · v1.20 · 30/12/2026 · [Índice da etapa](INDEX.md)
+**Acompanhamento na etapa 9** · v1.21 · 30/12/2026 · [Índice da etapa](INDEX.md)
 
 A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-39 estão aprovadas. A [revisão transversal](REVIEW.md) registra a aprovação da opção B. Completar as operações pendentes nos [fluxos da etapa 9](../ux/INDEX.md).
 
 | Funcionalidades | Base existente | Detalhamento restante |
 |---|---|---|
-| 01 e 27 · Dashboard e saúde financeira | PB-10, PB-13, PB-22 e MD-17 | Consulta de histórico e detalhes das dimensões da nota. |
+| 01 e 27 · Dashboard e saúde financeira | PB-10, PB-13, PB-22 e MD-17 | [UX-03 em análise](../ux/03-dashboard.md) para a ordem inicial e o saldo livre. Detalhar vencimentos, personalização, histórico e dimensões da nota. |
 | 02, 05 e 06 · Contas, categorias e fornecedores | PB-02, PB-03, PB-06, PB-23, PB-24, PB-25, PB-26, PB-29 e PB-33 | Conferir os contratos de criação e consulta dos cadastros. |
 | 03, 04, 07, 08, 09 e 29 · Movimentos, recorrências, compromissos, cartões e moedas | PB-06, PB-08, PB-09, PB-12, PB-25, PB-27, PB-28, PB-29, PB-30, PB-31, PB-35 e PB-36 | Criação, suspensão e encerramento de séries, recebimentos parciais e devoluções em trânsito, registro de compras parceladas completas e manutenção de cotações manuais. |
 | 12, 13, 14, 15 e 16 · Planejamento | PB-12, PB-13, PB-23, PB-30, PB-32, PB-33, MD-11 e MD-12 | Orçamentos, metas, projetos, permissões e versões de simulações salvas. |

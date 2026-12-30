@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.154 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.155 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -47,6 +47,8 @@ Um diálogo de confirmação deve ter comportamento consistente no desktop e no 
 ### Decisão aprovada · [ADR-237](../adr/ADR-237.md)
 
 **Opção B.** Adotar Tailwind CSS e incorporar seletivamente componentes do shadcn/ui à biblioteca React interna. Centralizar cores, tipografia, espaçamentos, dimensões e estados visuais em variáveis compartilhadas. Manter uma única versão interna de cada componente nos dois aplicativos. Começar com botão, campo, diálogo e indicador de andamento. Verificar contraste, teclado, leitura assistiva e foco nos dois ambientes antes de ampliar a biblioteca.
+
+A [UX-02](../ux/02-densidade.md) define espaçamento por tarefa no desktop e no portal. Usar linhas compactas para consultas e mais espaço entre grupos de campos e ações. Expandir as linhas conforme o texto, os controles e o zoom.
 
 A escolha não define a identidade visual final, bibliotecas de gráficos, gerenciamento de estado ou a tecnologia do aplicativo móvel.
 

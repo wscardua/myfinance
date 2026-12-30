@@ -1,6 +1,6 @@
 # UX-01 — Área de trabalho para ações frequentes
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -17,7 +17,7 @@ Ao iniciar um lançamento na lista ou abrir um chamado no portal, quanto do cont
 
 ## Composição e parâmetros de referência
 
-O painel preserva a lista quando houver espaço e ocupa a área inteira quando necessário ou a pedido do usuário. As dimensões e a tipografia continuam sujeitas à [UX-02](02-densidade.md).
+O painel preserva a lista quando houver espaço e ocupa a área inteira quando necessário ou a pedido do usuário. Aplicar o espaçamento por tarefa da [UX-02](02-densidade.md). As medidas de referência podem ser refinadas após testes.
 
 - Cabeçalho com título da tarefa, contexto e ações “Expandir” e “Fechar”. Corpo com uma coluna de campos na ordem de revisão. Rodapé com “Cancelar” e a ação principal por extenso. Manter o campo ativo, sua mensagem de erro e os botões alcançáveis com zoom.
 - Como referência para o protótipo, reservar 440 a 560 px ao painel e ao menos 480 px úteis à lista. Se essa combinação não couber após descontar navegação e margens, usar a área inteira. Recalcular com a largura disponível. Preservar dados digitados, seleção e foco. As medidas são hipóteses de desenho.
