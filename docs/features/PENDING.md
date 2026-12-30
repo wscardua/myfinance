@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 5 aprovadas** · v1.5 · 29/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 6 aprovadas** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -64,11 +64,30 @@ A [classificação inteligente](FEATURE-21.md) pode sugerir uma categoria com ba
 
 ## FEATURE 03 e FEATURE 06 — Fornecedores
 
-6. **Pendente de aprovação.** Como identificar o [fornecedor](FEATURE-06.md) em uma [despesa manual](FEATURE-03.md) quando ele ainda não está cadastrado?
+6. **Opção B aprovada em 30/12/2026.** Como identificar o [fornecedor](FEATURE-06.md) em uma [despesa manual](FEATURE-03.md) quando ele ainda não está cadastrado?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Cadastro obrigatório | Exigir a seleção ou criação de um fornecedor antes de salvar. | Favorece históricos completos, mas pode gerar cadastros genéricos para pequenas despesas. |
 | B · Vínculo opcional | Permitir salvar sem fornecedor, informar um nome livre ou vincular um cadastro existente. | Facilita o registro, mas nomes diferentes podem representar o mesmo fornecedor. |
 
-**Recomendação em análise · B.** Sugerir correspondências por nome e apelidos entre fornecedores autorizados do workspace. Oferecer criação ou vínculo posterior mediante confirmação, preservando a descrição original. Evitar cadastro automático a partir de texto livre e compartilhamento entre espaços, conforme a [REV-10](../architecture/REVIEW.md).
+**Decisão.** Permitir registrar uma despesa sem fornecedor, com nome livre ou com vínculo a um cadastro. Sugerir correspondências por nome, abreviações e apelidos entre fornecedores autorizados do workspace. Oferecer criação ou vínculo posterior mediante confirmação, preservando a descrição original. Manter os cadastros privados por workspace. O texto livre não cria cadastro automaticamente, conforme a [REV-10](../architecture/REVIEW.md).
+
+A [classificação inteligente](FEATURE-21.md) pode sugerir fornecedores existentes, criação de novos cadastros e possíveis duplicidades. Confirmar um vínculo individual não autoriza mesclar cadastros. Para mesclar, identificar o cadastro de destino, pedir confirmação explícita e revalidar no servidor as permissões sobre os recursos afetados. Preservar descrições originais, vínculos históricos e permissões. A mesclagem não deduplica despesas nem altera categorias, saldos ou valores liquidados.
+
+### Exemplos de verificação propostos
+
+- Salvar “MERCEARIA CENTRAL LTDA” como nome livre. Vincular depois a “Mercearia Central” e conferir que a descrição original e o valor continuam disponíveis.
+- Identificar dois cadastros semelhantes e recusar a mesclagem. Conferir que ambos permanecem separados. Após confirmação autorizada, verificar que cada despesa aparece uma única vez no histórico consolidado, inclusive quando duas compras têm o mesmo valor.
+- Cadastrar o mesmo nome em outro espaço. Conferir que o sistema não sugere vínculos entre espaços e impede a mesclagem entre eles.
+
+## FEATURE 07, 08 e 13 — Recorrências de valor variável
+
+7. **Pendente de aprovação.** Como estimar no [fluxo de caixa](FEATURE-13.md) uma [despesa recorrente](FEATURE-07.md) como a conta de energia, antes de conhecer o [valor da fatura](FEATURE-08.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Estimativa manual | Repetir o valor informado pelo usuário até que ele o ajuste. | É previsível, mas exige manutenção quando o consumo muda. |
+| B · Estimativa manual ou histórica | Permitir escolher por série entre o valor manual e a média das três últimas ocorrências liquidadas comparáveis. | Reduz ajustes frequentes, mas a média pode refletir meses atípicos. |
+
+**Recomendação em análise · B.** Permitir ajustar uma ocorrência sem alterar a série. Para a média, exigir três ocorrências completas da mesma série e moeda, com acesso autorizado. Se faltar histórico, solicitar uma estimativa manual. O motor financeiro calcula os valores. Quando a fatura chegar, substituir a estimativa pelo compromisso correspondente e projetar apenas o saldo em aberto, conforme [ADR-026](../adr/ADR-026.md) e [ADR-045](../adr/ADR-045.md). A estimativa não gera baixa nem altera o saldo efetivo.

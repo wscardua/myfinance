@@ -1,10 +1,10 @@
 # FEATURE 21 — CLASSIFICAÇÃO INTELIGENTE
 
-**V1.0 · escopo preliminar** · v1.6 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
-- Reconhecimento de fornecedores.
+- [Reconhecimento de fornecedores](FEATURE-06.md) por nome, apelidos e abreviações no workspace autorizado. Aplicar os [critérios de evidência](../adr/ADR-091.md) às sugestões de vínculo, criação e duplicidade. A [mesclagem](PENDING.md) exige confirmação própria.
 - Categorias e subcategorias.
 - Classificação baseada em regras aprendidas.
 - [Regras individuais privadas e compartilhamento explícito](../adr/ADR-096.md) de condição e categoria sugerida no workspace. Pedir esclarecimento se houver conflito sem escolha clara. Oferecer [preferência pessoal para o mesmo conflito](../adr/ADR-097.md) com aceite separado e revalidação antes de sugerir.

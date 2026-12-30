@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 5 de 11 · refinamento funcional individual** · v1.387 · 29/12/2026 · [Índice](INDEX.md)
+**Etapa 5 de 11 · refinamento funcional individual** · v1.388 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [FEATURE 03 e FEATURE 06 · Fornecedores no lançamento manual](features/PENDING.md).
+**Próxima validação** — [FEATURE 07, 08 e 13 · Estimativa de recorrências variáveis](features/PENDING.md).
 
-**Última aprovação** — A [questão 5 de FEATURE 03 e FEATURE 05](features/PENDING.md) aprovou o lançamento manual sem categoria, com filtro “A classificar” e classificação posterior individual ou em lote. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [questão 6 de FEATURE 03 e FEATURE 06](features/PENDING.md) aprovou o vínculo opcional de fornecedores, sugestões de correspondência e mesclagem confirmada no workspace. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -457,3 +457,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 29/12/2026 — ARQ-12.03 aprovada com a opção B. Encerramento conceitual da ARQ-12 e da etapa 4. Início do refinamento funcional com as questões 1 e 4 de FEATURE 02 e FEATURE 29.
 - 29/12/2026 — FEATURE 02 e FEATURE 29, questões 1 e 4 aprovadas com a opção B. A conta principal apenas consolida as subcontas autorizadas. Instituições privadas coexistem com o catálogo global. Aberta a questão 5 de FEATURE 03 e FEATURE 05.
 - 29/12/2026 — FEATURE 03 e FEATURE 05, questão 5 aprovada com a opção B. Registrar receitas e despesas sem categoria, preservar os totais e permitir sugestões de IA mediante confirmação. Aberta a questão 6 sobre fornecedores.
+- 30/12/2026 — FEATURE 03 e FEATURE 06, questão 6 aprovada com a opção B. Permitir despesas sem fornecedor, com nome livre ou cadastro vinculado. Preservar o histórico e a privacidade nas associações e mesclagens. Aberta a questão 7 sobre estimativas de recorrências variáveis.

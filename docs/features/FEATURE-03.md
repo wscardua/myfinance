@@ -1,6 +1,6 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo preliminar** · v1.15 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Lançamentos manuais.
 - [Validar com teclado e leitor de tela](../adr/ADR-350.md) o cadastro, a correção de erros, a conferência e a confirmação de um lançamento manual. Respeitar a ocultação de dados também nos anúncios acessíveis.
@@ -32,6 +32,6 @@
 
 **[Questão 5 aprovada · 29/12/2026](PENDING.md).** Permitir salvar receitas e despesas manuais sem categoria. Exibir “A classificar” e incluir o valor uma única vez no total correspondente, preservando a distinção entre previsto e realizado. Classificar depois mantém saldo, moeda, valor liquidado e histórico.
 
-**Em análise · Questão 6.** [Vínculo de fornecedor em despesas manuais](PENDING.md).
+**[Questão 6 aprovada · 30/12/2026](PENDING.md).** Permitir salvar sem fornecedor, com nome livre ou com um [fornecedor do workspace](FEATURE-06.md). Permitir vínculo posterior confirmado, preservando descrição, histórico e valores da despesa.
 
 [Catálogo](INDEX.md)

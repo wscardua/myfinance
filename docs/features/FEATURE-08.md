@@ -1,6 +1,6 @@
 # FEATURE 08 — CONTAS A PAGAR E RECEBER
 
-**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Gestão de compromissos futuros.
 - Calendário de vencimentos.
@@ -13,3 +13,5 @@
 - Impacto no fluxo de caixa.
 
 [Catálogo](INDEX.md)
+
+**Em análise · Questão 7.** [Estimativa de despesas recorrentes de valor variável](PENDING.md).
