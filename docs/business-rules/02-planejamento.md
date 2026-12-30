@@ -1,6 +1,6 @@
 # Bloco 2 — Planejamento
 
-**Em análise · RN-02.01 aprovada · RN-02.02 pendente** · v1.1 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Planejamento · RN-02.01 e RN-02.02 aprovadas** · v1.2 · 30/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -30,17 +30,19 @@ Como tratar valores confirmados ainda em aberto, sem nova data prevista, quando 
 
 ## RN-02.02 — Cenários para despesas variáveis
 
-**Pendente de aprovação.** A [FEATURE 07](../features/FEATURE-07.md) permite estimativa manual ou média das três últimas ocorrências comparáveis. O [ADR-242](../adr/ADR-242.md) permite comparar cenários. Falta definir como variar a estimativa histórica de despesa entre eles.
+A [FEATURE 07](../features/FEATURE-07.md) permite estimativa manual ou média das três últimas ocorrências comparáveis. O [ADR-242](../adr/ADR-242.md) permite comparar cenários. A regra abaixo define como variar a estimativa histórica de despesa entre eles.
 
 | Opção | Regra | Consequência |
 |---|---|---|
 | A · Variação manual | Repetir a média nos três cenários até o usuário informar valores alternativos. | Evita influência automática de extremos, mas exige ajustes para diferenciar as projeções. |
 | B · Faixa histórica | Usar o menor gasto no otimista, a média no provável e o maior no pessimista. | Permite comparar cenários de imediato, mas um mês atípico pode ampliar a faixa. |
 
-### Recomendação para validação
+### Decisão aprovada · 30/12/2026
 
-**Opção B.** Usar as mesmas três ocorrências integralmente liquidadas, autorizadas, da mesma série e moeda. Identificar a faixa como histórico observado, sem atribuir probabilidades. O motor financeiro fornece os valores e Planning compõe cada cenário separadamente.
+**Opção B.** Usar as três últimas ocorrências comparáveis, integralmente liquidadas e autorizadas da mesma série e moeda. Aplicar o mínimo no otimista, a média aritmética no provável e o máximo no pessimista. Identificar a faixa como histórico observado, sem atribuir probabilidades. O motor financeiro fornece os valores e Planning compõe cada cenário separadamente.
 
 Preservar estimativas manuais e ajustes individuais nos três cenários. Se faltarem dados para a média, solicitar valor manual. Ao confirmar o compromisso, substituir a estimativa correspondente em todos os cenários e projetar apenas o residual. Manter simulações e lançamentos efetivos separados.
 
-**Exemplo proposto.** Com despesas de R$ 180, R$ 210 e R$ 270, projetar R$ 180 no otimista, R$ 220 no provável e R$ 270 no pessimista. Uma cobrança confirmada de R$ 230 ainda em aberto substitui os três valores.
+**Exemplo de verificação.** Com despesas de R$ 180, R$ 210 e R$ 270, projetar R$ 180 no otimista, R$ 220 no provável e R$ 270 no pessimista. Uma cobrança confirmada de R$ 230 ainda em aberto substitui os três valores. Após uma baixa de R$ 80, restam R$ 150 em cada cenário.
+
+Com apenas duas ocorrências elegíveis, solicitar a estimativa manual sem preencher a terceira com zero. Um ajuste individual de R$ 200 prevalece nos três cenários até a confirmação da cobrança, mesmo após recálculo da série.

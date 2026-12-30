@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.57 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.58 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -770,6 +770,8 @@ Conforme as [REV-03 e REV-04](REVIEW.md), Financial fornece fatos, saldos e baix
 Limitar atribuições dentro de cada plano ao valor do fato. Um mesmo fato pode aparecer em visões diferentes e entra uma única vez no consolidado. Respeitar permissões de conta e projeto também nos totais derivados. Reavaliar os vínculos após cancelamentos e reversões, sinalizando recálculos pendentes conforme o [ADR-023](../adr/ADR-023.md).
 
 No cenário provável, a [RN-02.01](../business-rules/02-planejamento.md) parte do caixa realizado. Sem nova data prevista, incluir o residual a pagar vencido uma única vez no primeiro dia projetado e listar o residual a receber vencido fora do saldo. Usar a nova data prevista quando informada, preservando o vencimento original.
+
+Conforme a [RN-02.02](../business-rules/02-planejamento.md), para despesas variáveis com estimativa histórica, Financial fornece mínimo, média aritmética e máximo das três últimas ocorrências comparáveis, autorizadas e integralmente liquidadas da mesma série e moeda. Planning aplica esses valores aos cenários otimista, provável e pessimista, respectivamente. Preservar ajustes manuais e substituir a previsão pelo residual confirmado em todos os cenários.
 
 ### Exemplo · Hospedagem de uma viagem
 

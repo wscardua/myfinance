@@ -1,6 +1,6 @@
 # FEATURE 07 — RECORRÊNCIAS
 
-**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Receitas e despesas recorrentes.
 - Frequências configuráveis. Aplicar o [calendário aprovado na RN-01.01](../business-rules/01-nucleo-financeiro.md). Usar o último dia do mês quando faltar o dia escolhido e depois aplicar a preferência da série para fins de semana. Manter a data por padrão, com opções de antecipar para sexta ou adiar para segunda. Preservar o dia original da série. Feriados ficam fora do ajuste automático.
@@ -15,3 +15,5 @@
 [Catálogo](INDEX.md)
 
 **[Questão 7 aprovada · 30/12/2026](PENDING.md).** Escolher por série o valor manual ou a média das três últimas ocorrências comparáveis integralmente liquidadas na mesma moeda. Contar cada ocorrência uma vez. Atualizar automaticamente quando o histórico autorizado mudar e preservar ajustes individuais. Solicitar estimativa manual quando faltarem dados.
+
+**Cenários aprovados · 30/12/2026.** Conforme a [RN-02.02](../business-rules/02-planejamento.md), para despesas variáveis com estimativa histórica, Financial fornece mínimo, média aritmética e máximo das três últimas ocorrências comparáveis, autorizadas e integralmente liquidadas da mesma série e moeda. Planning aplica esses valores aos cenários otimista, provável e pessimista, respectivamente. Preservar ajustes manuais e substituir a previsão pelo residual confirmado em todos os cenários.

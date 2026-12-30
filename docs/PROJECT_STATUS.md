@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 6 de 11 · regras de negócio** · v1.404 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 6 de 11 · regras de negócio** · v1.405 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [RN-02.02 · Cenários para despesas variáveis](business-rules/02-planejamento.md).
+**Próxima validação** — [RN-03.01 · Índice de saúde financeira](business-rules/03-inteligencia-artificial.md).
 
-**Última aprovação** — A [RN-02.01](business-rules/02-planejamento.md) definiu o tratamento dos compromissos vencidos no cenário provável. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [RN-02.02](business-rules/02-planejamento.md) definiu os cenários de despesas variáveis pela faixa histórica. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -473,3 +473,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — RN-01.02 aprovada com a opção B. Consolidar as posições autorizadas pela média ponderada e sinalizar bases incompletas. RN-01.03 em análise.
 - 30/12/2026 — RN-01.03 aprovada com a opção B. Até uma publicação cambial diária perdida e preços de criptoativos de até 24 horas, sem disparar alertas com dados defasados. RN-02.01 em análise.
 - 30/12/2026 — RN-02.01 aprovada com a opção B. Sem nova previsão, projetar pagamentos vencidos imediatamente e listar recebimentos vencidos à parte. RN-02.02 em análise.
+- 30/12/2026 — RN-02.02 aprovada com a opção B. Usar mínimo, média e máximo das três últimas ocorrências comparáveis, preservando ajustes manuais. RN-03.01 em análise.
