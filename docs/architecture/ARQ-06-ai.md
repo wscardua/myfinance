@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.45 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.46 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -8,7 +8,7 @@ A [ARQ-05](ARQ-05-review.md) foi aprovada conceitualmente. A aplicação control
 
 Financial calcula saldos e efeitos financeiros. Planning calcula projeções e simulações. Analytics fornece indicadores. Identity participa da autorização. Documents fornece conteúdo autorizado conforme os [perfis documentais](../ai/PROFILES.md). Automation agenda tarefas e entrega notificações. Administration mantém configurações e governança. A autorização do workspace e de cada recurso se aplica também a dados derivados, memórias, documentos e workers.
 
-O [ADR-046](../adr/ADR-046.md) exige prévia versionada e confirmação explícita para mudanças financeiras sugeridas. O servidor revalida permissões e impactos, pede nova confirmação se os efeitos mudarem e aplica [idempotência](../adr/ADR-044.md). As operações determinísticas permanecem disponíveis sem o LLM externo.
+O [ADR-046](../adr/ADR-046.md) exige prévia versionada e confirmação explícita para mudanças financeiras sugeridas. O servidor revalida permissões e impactos, pede nova confirmação se os efeitos mudarem e aplica [idempotência](../adr/ADR-044.md). A [confirmação conjunta de lançamentos](../features/PENDING.md) cobre somente as versões selecionadas de operações independentes e esclarecidas. As operações determinísticas permanecem disponíveis sem o LLM externo.
 
 ## ARQ-06.01 — Como coordenar pedidos simples e compostos?
 

@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 12 aprovadas** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 13 aprovadas** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -203,11 +203,32 @@ Quando houver uma compra correspondente, associar o comprovante ao registro conf
 
 ## FEATURE 20 e FEATURE 22 — Vários lançamentos em uma mensagem
 
-13. **Pendente de aprovação.** Quando o [assistente](FEATURE-22.md) identificar várias operações em uma [mensagem](FEATURE-20.md), como o usuário deverá confirmá-las?
+13. **Opção B aprovada em 30/12/2026.** Quando o [assistente](FEATURE-22.md) identificar várias operações em uma [mensagem](FEATURE-20.md), como o usuário deverá confirmá-las?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Confirmação individual | Revisar e confirmar cada operação separadamente. | Facilita a conferência isolada, mas repete etapas em mensagens longas. |
 | B · Seleção na prévia | Exibir uma prévia por operação e permitir confirmar juntas as operações independentes selecionadas. | Reduz etapas, mas exige identificar claramente o que será registrado e o que ainda depende de esclarecimento. |
 
-**Recomendação em análise · B.** Permitir editar e desmarcar itens. Manter operações ambíguas fora da confirmação até esclarecer os dados. Preservar as duas pontas de uma transferência como uma única operação. Exigir [confirmação explícita das versões selecionadas](../adr/ADR-046.md), revalidar cada recurso no servidor e [evitar duplicidades](../adr/ADR-044.md) em reenvios.
+**Decisão.** Apresentar as operações em uma prévia consolidada. Permitir editar, desmarcar, cancelar ou confirmar um ou mais itens independentes. Solicitar esclarecimento sobre dados ambíguos. Manter operações ambíguas fora da confirmação até esclarecer os dados. Preservar as duas pontas de uma transferência como uma única operação. Exigir [confirmação explícita das versões selecionadas](../adr/ADR-046.md), revalidar cada recurso no servidor e [evitar duplicidades](../adr/ADR-044.md) em reenvios.
+
+Mostrar descrição, natureza, valor, moeda, data e contas ou cartões de cada operação. O motor financeiro recalcula a quantidade e o impacto líquido dos itens selecionados após cada alteração, separando moedas e previsões de valores efetivos. Informar quantas operações serão confirmadas. Preservar a [privacidade ativa](../adr/ADR-275.md) e exigir que a prévia completa da seleção esteja aberta e atual.
+
+O servidor revalida as permissões e os efeitos da seleção antes de executar. Mudanças nos efeitos exigem nova prévia e confirmação. A confirmação anterior não abrange itens desmarcados ou esclarecidos depois. Identificar o resultado por operação e preservar a rastreabilidade de cada versão.
+
+### Exemplos de verificação propostos
+
+- Na mesma conta em reais, selecionar despesas de R$ 150, R$ 80 e R$ 35 e uma receita de R$ 500. Conferir quatro operações e impacto líquido de +R$ 235. Desmarcar a receita e conferir três operações e impacto de −R$ 265.
+- Deixar a conta da receita ambígua. Confirmar as despesas independentes e esclarecer a receita depois. Verificar que a receita exige nova confirmação e que repetir a solicitação original não duplica as despesas.
+- Revogar o acesso à conta de destino de uma transferência após a prévia. Conferir que o servidor impede a execução das duas pontas.
+
+## FEATURE 27 — Saúde financeira
+
+14. **Pendente de aprovação.** A [saúde financeira](FEATURE-27.md) deve incluir um índice geral na V1.0?
+
+| Opção | Apresentação | Consequência |
+|---|---|---|
+| A · Indicadores separados | Mostrar evolução, critérios e recomendações por dimensão. | Facilita interpretar cada dimensão, mas exige avaliar vários indicadores para acompanhar a evolução geral. |
+| B · Indicadores e índice geral | Acrescentar uma nota de 0 a 100, com evolução e explicação da contribuição de cada dimensão. | Facilita acompanhar tendências, mas uma nota pode ocultar dados ausentes ou fragilidades específicas. |
+
+**Recomendação em análise · B.** Mostrar o índice somente quando os dados autorizados forem suficientes. Manter os indicadores disponíveis separadamente e explicar as limitações. O índice é informativo, sem finalidade de avaliação de crédito. Definir fórmula, pesos e critérios mínimos de cobertura na etapa de regras de negócio e [versionar o método](../architecture/REVIEW.md).

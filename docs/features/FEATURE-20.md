@@ -1,6 +1,6 @@
 # FEATURE 20 — LANÇAMENTOS EM LINGUAGEM NATURAL
 
-**V1.0 · escopo preliminar** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -19,6 +19,6 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 
 "Gastei 150 reais no supermercado ontem no cartão Nubank."
 
-**Em análise · Questão 13.** [Confirmação de vários lançamentos em uma mensagem](PENDING.md).
+**[Questão 13 aprovada · 30/12/2026](PENDING.md).** Apresentar em uma única prévia as operações de cada mensagem. Permitir editar e desmarcar itens, mostrar a quantidade e o impacto da seleção e confirmar em conjunto ou individualmente. Manter itens ambíguos pendentes de esclarecimento. Uma transferência inclui as duas pontas.
 
 [Catálogo](INDEX.md)
