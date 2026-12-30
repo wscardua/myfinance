@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.69 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.70 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -968,6 +968,8 @@ As duas alternativas preservam o [livro lógico por workspace](../adr/ADR-014.md
 ### Decisão aprovada · [ADR-055](../adr/ADR-055.md)
 
 **Opção B.** Dentro do mesmo livro lógico, reconstruir a posição de cada carteira pelas partidas de quantidade válidas. Balancear por identidade de ativo com contrapartidas identificadas. Manter os saldos bancários nas partidas monetárias. Registrar atomicamente os efeitos de cada fato confirmado com [idempotência](../adr/ADR-044.md), preservando datas distintas de liquidação. Vincular movimentos importados sem repetir seus efeitos.
+
+A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página juntos. Manter o mesmo corte e as mesmas versões de posições, preços e câmbio nas páginas seguintes. Revalidar todo o escopo autorizado a cada consulta. Atualizar a carteira inicia outra avaliação.
 
 Na consolidação autorizada, somar os ativos e passivos monetários elegíveis pelos respectivos sinais e incorporar a [avaliação das posições](../adr/ADR-054.md) uma vez. Excluir contrapartidas técnicas e evitar somar custo de aquisição e valor de mercado da mesma posição. Incluir o [trânsito](../adr/ADR-053.md) uma vez. Evidenciar avaliações incompletas. Uma troca direta entre ativos não cria caixa fictício, e uma atualização de cotação não cria partidas.
 

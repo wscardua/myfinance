@@ -1,6 +1,6 @@
 # MD-08 — Cotações públicas e privadas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -30,6 +30,8 @@ Financial mantém as tabelas abaixo. Usar id UUID como chave primária, [referê
 Em cada histórico, registrar valor NUMERIC finito positivo, unidade, finalidade, origem, vigência, instantes de referência, coleta quando aplicável e conhecimento em TIMESTAMPTZ. Identificar unicamente cada revisão da observação dentro do escopo e da fonte. Repetir uma coleta não duplica a mesma revisão. Uma correção acrescenta versão. Indexar pelo escopo aplicável, instrumento, moeda, fonte e instantes de referência e conhecimento para reconstruir avaliações.
 
 ### Seleção e verificações previstas
+
+A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página juntos. Manter o mesmo corte e as mesmas versões de posições, preços e câmbio nas páginas seguintes. Revalidar todo o escopo autorizado a cada consulta. Atualizar a carteira inicia outra avaliação.
 
 - Priorizar a referência manual válida e autorizada conforme [ADR-036](../adr/ADR-036.md) e [ADR-054](../adr/ADR-054.md). Preservar as versões de preço, mapeamento e câmbio usadas. Excluir referências posteriores à data de avaliação e versões conhecidas apenas após o corte de conhecimento. Manter taxas simuladas e de liquidação fora dos históricos de referência.
 - Aplicar a [RN-01.03](../business-rules/01-nucleo-financeiro.md) para avaliação patrimonial. Dados defasados não disparam alertas. Uma nova avaliação não altera as [quantidades](07-criptoativos.md).

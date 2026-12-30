@@ -1,6 +1,6 @@
 # MD-07 — Posições de criptoativos por carteira
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -34,6 +34,8 @@ Financial mantém as tabelas no schema financial. Todas exigem workspace_id UUID
 - Balancear cada lançamento auxiliar por ativo. Verificar também a correspondência econômica com os efeitos monetários. Atualizar todas as posições afetadas atomicamente. Falha em qualquer efeito reverte o conjunto. Repetir a [mesma intenção](../adr/ADR-044.md) não duplica quantidades.
 - Separar [taxas e trânsito](../adr/ADR-053.md). Consolidar somente posições autorizadas e selecionadas. Contar o principal em trânsito uma vez, fora do disponível. Excluir contrapartidas técnicas. Revalidar permissões em workers e totais derivados conforme a [REV-04](../architecture/REVIEW.md).
 - Aplicar a [RN-01.03](../business-rules/01-nucleo-financeiro.md) à avaliação patrimonial. Selecionar as referências conforme a [MD-08](08-cotacoes.md). Uma cotação ausente não apaga a quantidade. Uma nova cotação não altera partidas, saldos bancários ou quantidades.
+
+A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página juntos. Manter o mesmo corte e as mesmas versões de posições, preços e câmbio nas páginas seguintes. Revalidar todo o escopo autorizado a cada consulta. Atualizar a carteira inicia outra avaliação.
 
 ### Verificações previstas
 
