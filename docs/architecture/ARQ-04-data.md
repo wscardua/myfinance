@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.45 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.46 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -233,6 +233,9 @@ A [MD-14](../data-model/14-geracoes.md) permite que gerações da mesma versão 
 - outbox_events
 - event_deliveries
 - notifications
+- financial_alert_reads
+
+A [PB-37](../contracts/37-alertas.md) mantém em automation.financial_alert_reads a maior revisão lida por workspace, destinatário e alerta. Atualizar read_at somente quando a revisão lida avançar.
 
 A [PB-19](../contracts/19-reconexao.md) mantém a revisão visível da tarefa e ordena notificações por destinatário e escopo. A posição de recuperação é independente do estado de leitura.
 

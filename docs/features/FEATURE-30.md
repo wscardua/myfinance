@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.175 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.176 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -45,6 +45,7 @@
 - [Mostrar mensagem](../adr/ADR-274.md) por clique ou teclado com a privacidade ativa. Manter o restante da conversa protegido e ocultar novamente o conteúdo ao sair.
 - [Revisar apenas a proposta selecionada](../adr/ADR-275.md) com a privacidade ativa. Permitir cancelar sem revelar detalhes. Exigir a prévia completa e atual aberta para confirmar e nova confirmação se os efeitos mudarem.
 - [Ver alerta](../adr/ADR-276.md) com a privacidade ativa. Informar apenas a prioridade do alerta financeiro, inclusive para leitores de tela. Revalidar o acesso antes de exibir detalhes e ocultá-los ao fechar. Manter os avisos de segurança independentes.
+- Sincronizar a [leitura de alertas financeiros](../contracts/37-alertas.md) por usuário e espaço. Ao reconectar, consultar o estado antes de emitir avisos pendentes.
 - [Ativar notificações financeiras nativas](../adr/ADR-277.md) por usuário e dispositivo, desativadas por padrão. Ao abrir o aplicativo pelo aviso genérico, revalidar a sessão e as permissões antes de consultar o alerta.
 - [Ativar notificações nativas de respostas do suporte](../adr/ADR-309.md) separadamente por usuário e dispositivo, desativadas por padrão. Respeitar a permissão do sistema. Com o aplicativo em execução, exibir aviso genérico e revalidar sessão e autoria no servidor antes do envio e da abertura direta do chamado.
 - [Ativar notificações nativas sobre sugestões](../adr/ADR-316.md) por usuário e dispositivo, desativadas por padrão e independentes dos demais canais. Com permissão do sistema e aplicativo em execução, avisar sobre mudanças de situação e mensagens sem revelar o conteúdo. Revalidar sessão e autoria antes de enviar e abrir a sugestão. Registrar a leitura somente após a visualização.

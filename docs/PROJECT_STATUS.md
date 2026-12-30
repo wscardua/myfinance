@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.467 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.468 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-37 · Leitura de alertas financeiros em vários dispositivos](contracts/37-alertas.md).
+**Próxima validação** — [PB-38 · Histórico anterior ao saldo inicial de criptoativos](contracts/38-abertura-cripto.md).
 
-**Última aprovação** — A [PB-36](contracts/36-aprendizado.md) permite excluir várias compras do aprendizado pessoal em uma confirmação. A reversão continua individual e respeita as demais restrições. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-37](contracts/37-alertas.md) sincroniza a leitura de alertas financeiros por destinatário, workspace e revisão. A preferência por notificações nativas continua individual por dispositivo. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -536,3 +536,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-34 aprovada com a opção B. Gravar a seleção em uma transação, preservar as leituras originais e exigir nova revisão em caso de conflito. PB-35 em análise.
 - 30/12/2026 — PB-35 aprovada com a opção B. Gravar a seleção inteira ou nenhum item. Recuperar o recibo do grupo sem repetir operações. PB-36 em análise.
 - 30/12/2026 — PB-36 aprovada com a opção B. Restringir as compras selecionadas ao aprendizado do solicitante, inclusive após reimportação e nas inferências derivadas. PB-37 em análise.
+- 30/12/2026 — PB-37 aprovada com a opção B. Suprimir avisos pendentes da revisão lida e preservar novos agravamentos. PB-38 em análise.

@@ -1,6 +1,6 @@
 # PB-19 — Recuperação de tarefas e notificações
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -36,6 +36,8 @@ Chamadas de Automation. Usar os [tipos comuns](04-compatibilidade.md). Campos ob
 ### Correspondência física aprovada
 
 Reutilizar automation.jobs e automation.job_attempts. Atribuir revisão BIGINT positiva ao estado visível da tarefa. Em automation.notifications, exigir id UUID primário, destinatário UUID, escopo e categoria TEXT, revisão e posição BIGINT positivas e criação TIMESTAMPTZ. Exigir workspace_id UUID apenas no escopo do espaço. Indexar por destinatário, escopo, workspace e posição. Ordenar as alterações confirmadas por escopo sem perder commits concorrentes. Separar a posição de recuperação do estado de leitura mantido pelo domínio de origem. Definir a janela de recuperação por categoria antes da implementação.
+
+A [PB-37](37-alertas.md) sincroniza a leitura dos alertas financeiros. Propagar o avanço da leitura pelo fluxo autorizado sem gerar nova revisão de conteúdo. Verificar o estado vigente antes de emitir avisos nativos após reconexão.
 
 ### Verificações previstas
 

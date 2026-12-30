@@ -1,6 +1,6 @@
 # MD-18 — Filas e histórico de execução
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -33,6 +33,8 @@ Automation mantém os registros de execução. Aplicar [chaves por workspace](01
 - Ao esgotar as tentativas, manter a tarefa em FAILED e preservar a [revisão operacional](../adr/ADR-168.md) separada do atendimento de suporte. A criação de outra tentativa não reinicia limites de consumo de IA nem cria uma nova intenção financeira.
 
 A [PB-19](../contracts/19-reconexao.md) recupera o estado atual das tarefas e os avisos relevantes individualmente. Reconectar não repete comandos nem marca mensagens como lidas. O resumo do cliente preserva o histórico de tentativas e as obrigações de entrega no servidor.
+
+A [PB-37](../contracts/37-alertas.md) mantém a leitura em automation.financial_alert_reads. Usar chave primária (workspace_id, user_id, alert_id), todos UUID. Atualizar read_revision BIGINT positiva e read_at TIMESTAMPTZ apenas ao avançar a revisão. Não copiar conteúdo financeiro.
 
 ### Verificação prevista
 

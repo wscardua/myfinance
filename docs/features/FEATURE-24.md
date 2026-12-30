@@ -1,6 +1,8 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo funcional aprovado** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Leitura sincronizada · [PB-37](../contracts/37-alertas.md).** Abrir os detalhes autorizados registra a leitura nos dispositivos do destinatário. Um aviso genérico mantém a pendência. Preservar novos agravamentos e o estado dos demais usuários.
 
 **Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** Excluir cotações pendentes ou defasadas dos alertas. Após liberação, revalidar a elegibilidade do preço e do câmbio.
 
