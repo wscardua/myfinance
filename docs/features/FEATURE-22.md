@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo funcional aprovado** · v1.62 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.63 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -53,7 +53,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Avisar sobre instruções indevidas dirigidas à IA](../adr/ADR-232.md) quando houver evidência clara, mesmo com resumo completo. Informar que a instrução foi ignorada sem reproduzi-la. Indicar a página apenas quando validada.
 - [Sinalizar possível engano](../adr/ADR-233.md) diretamente no aviso, com ou sem voto no resumo. Preservar a avaliação e exigir autorização separada para enviar um trecho.
 - Respostas sobre documentos com [referências junto às informações relevantes](../adr/ADR-079.md) e indicação de evidências insuficientes. Apresentar [divergências entre fontes](../adr/ADR-080.md) e esclarecer o dado antes de preparar uma operação que dependa dele.
-- [Interface MCP de usuário](../adr/ADR-086.md) limitada ao workspace e aos recursos autorizados, sem efetivação financeira pelo modelo.
+- [Interface MCP de usuário](../adr/ADR-086.md) limitada ao workspace e aos recursos autorizados, sem efetivação financeira pelo modelo. A [PB-18](../contracts/18-ferramentas.md) separa consulta de saldos, localização de documentos, simulação de compras e preparação de despesas.
 - Acesso aos serviços financeiros e documentais por [ferramentas selecionadas a cada etapa](../adr/ADR-064.md), com [validação das entradas e respostas](../adr/ADR-065.md) no servidor.
 
 O assistente deverá estar integrado à experiência do aplicativo. A [orquestração híbrida](../adr/ADR-056.md) permite combinar consultas e simulações autorizadas e informar resultados parciais quando uma etapa falhar.

@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.99 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.100 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - [Separar o estado da interface das consultas do portal](../adr/ADR-355.md). Usar uma instância própria do [TanStack Query](../adr/ADR-356.md) para as consultas. Preservar edições durante atualizações autorizadas e invalidar dados e indicadores restritos ao perder acesso.
@@ -43,7 +43,7 @@
 - [Revisão de feedback restrita ao administrador geral responsável pelo caso](../adr/ADR-224.md). Mostrar apenas dados mínimos na fila. A cada leitura, validar o compartilhamento explícito, papel, autorização e atribuição. Encerrar o acesso anterior na troca de responsável e auditar cada consulta sem copiar o trecho. Bloquear imediatamente novas leituras após [revogação ou retirada do voto](../adr/ADR-225.md), inclusive em casos abertos.
 - [Eliminar a cópia de feedback após revogação](../adr/ADR-226.md). Repetir tentativas elegíveis, auditar o resultado sem copiar o trecho e manter o bloqueio inclusive em falhas e restaurações.
 - [Bloquear a leitura e iniciar a eliminação](../adr/ADR-227.md) ao encerrar o caso ou completar 30 dias corridos desde o compartilhamento, o que ocorrer primeiro. Troca de responsável e reabertura não renovam a autorização. Preservar indicadores agregados e auditoria sem conteúdo privado.
-- [Interface MCP administrativa](../adr/ADR-086.md) com acesso restrito por rotina, identidades próprias para agentes e auditoria. Sem acesso implícito a dados privados.
+- [Interface MCP administrativa](../adr/ADR-086.md) com acesso restrito por rotina, identidades próprias para agentes e auditoria. Sem acesso implícito a dados privados. A [PB-18](../contracts/18-ferramentas.md) separa consulta de coletas, preparação de nova coleta, consumo agregado e consulta de falhas operacionais.
 - Usuários.
 - Papéis e permissões.
 - Configurações globais. A [MD-20](../data-model/20-configuracoes.md) compartilha o histórico de versões e ativações em Administration. Rotas e cotas mantêm campos próprios. Vincular cada tentativa às versões aplicadas e preservar o consumo e as reservas ao trocar a política.

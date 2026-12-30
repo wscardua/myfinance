@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.54 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.55 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -543,6 +543,8 @@ Adotar o Model Context Protocol (MCP) como interface para o [catálogo de ferram
 | B | Duas interfaces MCP isoladas, com credenciais, permissões e listas de ferramentas distintas. | Reduz a exposição entre públicos. Exige testar e auditar as duas interfaces. |
 
 ### Decisão aprovada · [ADR-086](../adr/ADR-086.md)
+
+A [PB-18](../contracts/18-ferramentas.md) define uma ferramenta por finalidade em cada interface MCP. Validar o contrato, a permissão, os limites e o efeito de cada ferramenta na etapa atual. A separação não exige um serviço por ferramenta.
 
 **Opção B.** Segregar interfaces, credenciais, permissões e ferramentas de administração e de usuário. Reutilizar o backend modular e os contratos versionados. Separar os acessos sem exigir dois novos serviços. Exemplos de ferramentas propostas:
 

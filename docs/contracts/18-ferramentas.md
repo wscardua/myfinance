@@ -1,6 +1,6 @@
 # PB-18 — Ferramentas MCP do usuário e da administração
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ O [ADR-086](../adr/ADR-086.md) separa as interfaces MCP, credenciais e permissõ
 | A · Por área | Expor uma ferramenta por área com ações enumeradas e entradas específicas por ação. | Reduz o número de ferramentas. A seleção, a autorização e a auditoria precisam distinguir cada variante. |
 | B · Por finalidade | Expor uma ferramenta para cada operação autorizada, com entradas, saída e efeito próprios. | Facilita limitar o acesso e testar cada ação. Exige manter mais contratos no catálogo. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Manter as duas interfaces no backend modular. Selecionar somente as ferramentas necessárias à etapa atual. Os nomes abaixo são exemplos de contratos. Não criar um serviço por ferramenta. Os adaptadores MCP usam os contratos públicos dos domínios e os [tipos da PB-04](04-compatibilidade.md).
+**Opção B.** Expor uma ferramenta específica para cada finalidade. Manter as duas interfaces no backend modular. Selecionar somente as ferramentas necessárias à etapa atual. Os nomes abaixo são exemplos de contratos. Não criar um serviço por ferramenta. Os adaptadores MCP usam os contratos públicos dos domínios e os [tipos da PB-04](04-compatibilidade.md).
 
-### Primeiro conjunto proposto
+### Primeiro conjunto aprovado
 
 | Interface e ferramenta | Entrada e resposta permitidas | Limites |
 |---|---|---|
@@ -26,8 +26,9 @@ O [ADR-086](../adr/ADR-086.md) separa as interfaces MCP, credenciais e permissõ
 | Administração · ConsultarColeta | Rotina autorizada e data. Retornar estado, horário e motivo seguro de eventual falha. | Excluir carteiras, posições, documentos e identificadores privados dos usuários. |
 | Administração · PrepararNovaColeta | Referência da rotina e execução original. Retornar prévia limitada à execução elegível. | Aplicar a [revisão administrativa](../adr/ADR-170.md) quando exigida. A preparação não executa o reprocessamento. |
 | Administração · ConsultarConsumo | Período, finalidade e filtros operacionais autorizados. Retornar totais agregados e pendências de conciliação. | Não expor conversas, feedback privado ou credenciais. Preservar as [cotas e reservas](../data-model/16-consumo-ia.md). |
+| Administração · ConsultarFalhasOperacionais | Rotina autorizada, período e situação. Retornar referência da execução, categoria segura do erro, tentativas e instante da última falha. | Somente leitura da [fila de falhas](../adr/ADR-168.md). Não revelar dados privados, credenciais ou respostas brutas. Não iniciar reprocessamento nem alterar chamados de suporte. |
 
-### Contrato interno proposto
+### Contrato interno aprovado
 
 Os campos numerados abaixo pertencem ao contrato interno entre adaptador e orquestrador. Não alteram o protocolo MCP. O servidor deriva interface, identidade, workspace aplicável e rotina da sessão ou identidade de serviço. Recusar parâmetros que tentem substituir esse contexto.
 
@@ -48,3 +49,4 @@ Os campos numerados abaixo pertencem ao contrato interno entre adaptador e orque
 2. Retirar uma permissão após selecionar a ferramenta. Impedir a invocação direta e conferir a recusa na auditoria sem conteúdo privado.
 3. Preparar uma despesa e tentar confirmá-la pelo modelo. Impedir a execução. Permitir a confirmação somente pela interface autorizada e com a versão vigente.
 4. Com o provedor de IA indisponível, verificar a continuidade da coleta programada e a ausência de chamadas duplicadas após reconexão.
+5. Consultar falhas de duas rotinas com autorização para apenas uma. Restringir resultados e totais à rotina autorizada. Verificar que a consulta não cria tarefas, não encerra revisões e não altera o atendimento de suporte.
