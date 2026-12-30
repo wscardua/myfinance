@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo funcional aprovado** · v1.60 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.61 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -46,6 +46,7 @@ No desktop, se o usuário perder acesso ao documento aberto, [voltar à lista au
 - [Sugestão de nova versão](../adr/ADR-132.md) com evidências e confirmação explícita. Permitir criar um documento independente ou cancelar. Preservar o original e o histórico de processamento de cada versão.
 - [Versão de referência para busca e RAG](../adr/ADR-133.md) escolhida explicitamente por usuário autorizado. Incluir uma revisão preserva a referência anterior. Permitir pesquisas históricas e comparações com identificação das fontes.
 - Visualizador integrado.
+- A [PB-15](../contracts/15-consulta-documental.md) separa a lista de resultados da consulta de trechos. Na busca manual, carregar texto somente a pedido e revalidar o acesso ao cadastro, à versão e à geração antes de exibi-lo.
 - Busca textual.
 - Busca semântica. O [ADR-134](../adr/ADR-134.md) define estratégias versionadas por perfil para consultas exatas, conceituais e mistas. Em caso de intenção incerta, aplicar a estratégia padrão do perfil sem relaxar filtros explícitos. O [ADR-135](../adr/ADR-135.md) permite consolidar sobreposições comprovadas no contexto da IA, preservando as partes exclusivas e suas fontes. O [ADR-136](../adr/ADR-136.md) orienta a recuperação seletiva de trechos vizinhos por perfil e exige indicar lacunas relevantes. O [ADR-137](../adr/ADR-137.md) prioriza evidências por fonte e critério em comparações explícitas e exige identificar lacunas. O [ADR-138](../adr/ADR-138.md) permite reformular a consulta apenas para a fonte e o critério pendentes, respeitando o perfil e os limites da tarefa. O [ADR-139](../adr/ADR-139.md) inclui pares de cenários com trechos semelhantes para avaliar a recuperação, a interpretação e as citações com e sem evidência suficiente. O [ADR-140](../adr/ADR-140.md) mantém os resultados individuais e calcula a taxa de acerto sobre os pares conclusivos, com indicação da cobertura. O [ADR-141](../adr/ADR-141.md) acrescenta a comparação nos pares conclusivos comuns às configurações selecionadas. O [ADR-142](../adr/ADR-142.md) separa segurança e qualidade ao avaliar resumos com e sem instruções indevidas. O [ADR-143](../adr/ADR-143.md) prevê verificar as versões da estratégia de busca e a origem do índice após uma mudança controlada e sua reversão.
 - Busca por metadados.

@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.36 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.37 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -308,6 +308,8 @@ A [ARQ-04](ARQ-04-data.md) prevê busca textual, vetorial e por metadados. Os [p
 | B · Prioridades por perfil e consulta | Definir estratégias versionadas dentro do perfil para consultas exatas, conceituais e mistas. | Permite ajustar a busca ao pedido, mas exige testar a seleção da estratégia e tratar ambiguidades. |
 
 ### Decisão aprovada · [ADR-134](../adr/ADR-134.md)
+
+A [PB-15](../contracts/15-consulta-documental.md) separa a lista de resultados da consulta de trechos. Na busca manual, carregar texto somente a pedido e revalidar o acesso ao cadastro, à versão e à geração antes de exibi-lo.
 
 **Opção B.** Priorizar identificadores estruturados e correspondências textuais em consultas exatas. Para perguntas conceituais, combinar texto e similaridade semântica. Em pedidos mistos, restringir a busca pelos filtros explícitos antes de ordenar os trechos. Se a intenção for incerta, usar a combinação padrão do perfil.
 

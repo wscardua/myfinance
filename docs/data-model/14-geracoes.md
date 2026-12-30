@@ -1,6 +1,6 @@
 # MD-14 — Trechos e vetores entre gerações de busca
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -29,6 +29,8 @@ Documents mantém as tabelas no schema documents. Exigir workspace_id UUID e [re
 - Publicar atomicamente a geração validada. Conferir se a versão documental e as revisões humanas permanecem vigentes. Revalidar o acesso ao workspace e ao recurso antes da publicação e em cada consulta, inclusive em workers e na recuperação pela IA.
 - Impedir que uma consulta misture vetores incompatíveis. Preservar busca textual autorizada quando a vetorial estiver indisponível. Manter os pilotos fora dos resultados dos usuários e revalidar as fontes em qualquer restauração.
 - Retirar de uso conteúdo excluído ou sem autorização imediatamente. Coordenar o descarte físico com novas referências e políticas de retenção. Ao retirar uma geração, remover apenas seus vínculos elegíveis para descarte. Conservar a identificação da origem dos resultados ainda referenciados. Não apagar um resultado ainda necessário a outra geração válida. Em caso de dúvida sobre compatibilidade, reprocessar o escopo afetado.
+
+A [PB-15](../contracts/15-consulta-documental.md) vincula a referência temporária do trecho à geração consultada. Se ela for substituída, solicitar nova pesquisa mesmo quando o trecho físico for reutilizado.
 
 ### Verificações previstas
 

@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -208,9 +208,13 @@ A [PB-14](../contracts/14-envios.md) retoma a mesma intenção a partir do prime
 - GetUploadStatus.
 - CompleteUpload.
 - DownloadDocument.
+- SearchDocuments.
+- GetDocumentExcerpt.
 - ListDocuments.
 - GetDocumentStatus.
 - WatchDocumentProcessing.
+
+A [PB-15](../contracts/15-consulta-documental.md) separa a lista de resultados da consulta de trechos. Na busca manual, carregar texto somente a pedido e revalidar o acesso ao cadastro, à versão e à geração antes de exibi-lo.
 
 Acesso ao S3 coordenado pelo servidor.
 
