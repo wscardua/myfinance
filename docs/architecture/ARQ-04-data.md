@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.26 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.27 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -118,6 +118,8 @@ A [MD-11](../data-model/11-simulacoes.md) preserva hipóteses, fontes, datas, m�
 A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos independentes e usa uma estrutura comum para planos, itens e atribuições por valor. Cada fato entra uma vez no consolidado autorizado. O vínculo opcional da meta com um projeto preserva as permissões e não duplica reservas.
 
 ### intelligence
+
+A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a etapa ativa e a última sequência. O progresso não exige persistir fragmentos brutos do provedor.
 
 - user_profiles
 - memories

@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -183,6 +183,8 @@ A [PB-01](../contracts/01-gravacoes.md) define uma consulta de leitura por domí
 - Controle de versão para concorrência otimista. A [PB-02](../contracts/02-conflitos.md) sinaliza a versão desatualizada com ABORTED e VERSION_CONFLICT, sem valores privados. Consultar novamente o recurso no serviço de origem e revalidar as permissões antes da comparação.
 
 ## 8.6. Streaming estruturado de IA
+
+A [PB-16](../contracts/16-respostas.md) permite transmitir blocos independentes após validação no servidor. Aguardar a conferência conjunta quando uma ressalva puder mudar o sentido ou houver dúvida sobre a independência. Revalidar o acesso e a etapa ativa antes de cada envio.
 
 **Eventos conceituais**
 

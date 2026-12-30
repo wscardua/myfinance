@@ -1,6 +1,6 @@
 # PB-16 — Entrega de respostas do assistente
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [ARQ-03](../architecture/ARQ-03-grpc.md) prevê transmissão estruturada de pr
 | A · Resposta completa | Liberar o texto após validar toda a resposta. | Simplifica a revisão conjunta de conclusões e ressalvas. O usuário aguarda o fim do processamento para começar a leitura. |
 | B · Blocos validados | Liberar cada parte independente após conferir seu conteúdo e as fontes necessárias. | Permite ler resultados parciais mais cedo. Exige identificar dependências e aguardar a validação conjunta quando uma ressalva puder mudar o sentido. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Exibir primeiro os resultados independentes já verificados. Uma conclusão que dependa de outras partes aguarda a conferência do conjunto. Se houver dúvida sobre a independência dos blocos, aguardar a resposta completa. Nunca enviar texto bruto do provedor diretamente ao cliente.
 
-### Contrato proposto
+### Contrato aprovado
 
 A [FEATURE 22](../features/FEATURE-22.md) usa Assist com fluxo do servidor. Usar mensagens comuns ao chat e à [configuração inicial opcional](../adr/ADR-088.md). Os campos são obrigatórios salvo indicação contrária.
 
@@ -30,10 +30,10 @@ A [FEATURE 22](../features/FEATURE-22.md) usa Assist com fluxo do servidor. Usar
 
 - Revalidar a sessão, o workspace, cada recurso e a etapa ativa antes de cada envio. Aplicar a [matriz de privacidade](../adr/ADR-067.md) e tratar conteúdo documental como dado. Bloquear a parte sem suporte. Se o acesso for revogado, interromper o fluxo e retirar os resultados afetados.
 - Somente os domínios responsáveis calculam valores e validam propostas. O progresso e a entrega de texto não executam alterações. Uma proposta só pode ser apresentada depois de validar todas as suas dependências.
-- Se o provedor falhar, preservar resultados determinísticos autorizados, explicar a limitação e oferecer o [formulário manual](../adr/ADR-069.md) quando aplicável. Após o aceite, [descartar respostas tardias](../adr/ADR-070.md). Não reabrir a interação nem preencher campos manualmente editados.
-- Em desconexão, identificar a intenção original e consultar o estado autorizado antes de repetir chamadas. Ignorar eventos duplicados. Uma retransmissão não cria nova tentativa cobrável. Cada nova chamada ao provedor respeita as [reservas de cota](../data-model/16-consumo-ia.md) e os limites acumulados.
+- Se o provedor falhar, preservar resultados determinísticos autorizados, explicar a limitação e oferecer o [formulário manual](../adr/ADR-069.md) quando aplicável. Após o aceite, invalidar a etapa anterior e [descartar respostas tardias](../adr/ADR-070.md). Não reabrir a interação nem preencher campos manualmente editados.
+- Em desconexão, identificar a intenção original e consultar o estado autorizado antes de repetir chamadas. Ignorar eventos duplicados pela combinação de interação e sequência. Se uma sequência faltar, não apresentar a resposta como completa. Uma retransmissão não cria nova tentativa cobrável. Cada nova chamada ao provedor respeita as [reservas de cota](../data-model/16-consumo-ia.md) e os limites acumulados.
 
-### Correspondência física proposta
+### Correspondência física aprovada
 
 Em intelligence.interactions, usar id UUID primário, workspace_id e user_id UUID, intent_key TEXT, finalidade e estado TEXT, etapa vigente e última sequência BIGINT obrigatórios. Garantir unicidade por workspace, usuário, finalidade e intenção. Usar referências às versões de fontes, políticas e tentativas aplicáveis. Não persistir fragmentos brutos do provedor nem copiar conteúdo privado para logs ou auditoria. A sequência registra progresso e não garante recuperação integral do texto.
 
@@ -42,3 +42,4 @@ Em intelligence.interactions, usar id UUID primário, workspace_id e user_id UUI
 1. Conferir um saldo com Financial enquanto o assistente investiga um contrato. Exibir o saldo validado se for independente. Reter uma conclusão sobre multa até verificar a cláusula e suas exceções.
 2. Revogar acesso ao contrato antes da entrega. Impedir o envio do trecho, da conclusão e de propostas dependentes. Revalidar a autorização antes de retomar.
 3. Aceitar a continuação manual durante a configuração inicial. Descartar uma resposta tardia, preservar os campos editados e conferir a contabilização da tentativa uma única vez.
+4. Interromper o fluxo após um bloco validado e repetir o último evento. Conferir que o cliente não duplica o bloco, não presume conclusão e não solicita outra execução do modelo para recuperar o estado.

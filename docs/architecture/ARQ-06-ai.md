@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.52 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.53 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -606,6 +606,8 @@ Os controles aprovados de autorização, [privacidade](../adr/ADR-067.md), [ferr
 | B | Regras comuns versionadas por finalidade, com controles antes, durante e depois da execução. | Facilita auditoria e testes. Exige acompanhar bloqueios indevidos e impacto na latência. |
 
 ### Decisão aprovada · [ADR-089](../adr/ADR-089.md)
+
+A [PB-16](../contracts/16-respostas.md) permite transmitir blocos independentes após validação no servidor. Aguardar a conferência conjunta quando uma ressalva puder mudar o sentido ou houver dúvida sobre a independência. Revalidar o acesso e a etapa ativa antes de cada envio.
 
 **Opção B.** Aplicar regras comuns versionadas por finalidade no servidor, independentemente do provedor, inclusive em MCPs, agentes administrativos, tarefas em segundo plano e rotas alternativas. Manter disponíveis os usos documentais pessoais permitidos pela [FEATURE 28](../features/FEATURE-28.md).
 
