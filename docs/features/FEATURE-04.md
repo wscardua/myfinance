@@ -1,6 +1,6 @@
 # FEATURE 04 — TRANSFERÊNCIAS
 
-**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Transferências entre contas próprias.
 - Transferências na mesma moeda.

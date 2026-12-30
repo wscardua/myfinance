@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**17 aprovadas · encerramento da etapa em validação** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
+**17 aprovadas · etapa 5 encerrada** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 

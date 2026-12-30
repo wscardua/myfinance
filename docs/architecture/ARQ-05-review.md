@@ -1,6 +1,6 @@
 # ARQ-05 — Revisão de encerramento
 
-**Conjunto aprovado conceitualmente · 36 questões** · v1.2 · 27/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Conjunto aprovado conceitualmente · 36 questões** · v1.3 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [arquitetura do motor financeiro](ARQ-05-financial.md) reúne as 29 questões originais e sete da [FEATURE 32](../features/FEATURE-32.md). As subdivisões de 05.06 e 05.17 explicam os 43 registros de decisão.
 
@@ -48,6 +48,6 @@ A [arquitetura do motor financeiro](ARQ-05-financial.md) reúne as 29 questões 
 - **Reconstrução e concorrência.** Comparar saldos e posições reconstruídos com os valores materializados após estorno, operação retroativa e confirmação repetida. Verificar a correspondência econômica além do balanceamento.
 - **Consolidação.** Conferir transferências parciais, taxas em outro ativo, reservas vinculadas, preços ausentes e acesso revogado. Manter trânsito e posições sem dupla contagem e sinalizar subtotais incompletos.
 - **Independência da IA.** Verificar cálculos e operações manuais com o provedor indisponível. Exigir nova confirmação se mudar o impacto de uma proposta.
-- **Escopo e pendências.** Permanecem as [questões funcionais 1 e 4](../features/PENDING.md) e as [15 lacunas transversais](GAPS.md), inclusive L07. Investimentos gerais, financiamentos especializados e relatórios inteligentes avançados seguem adiados.
+- **Escopo e pendências.** As [questões funcionais 1 e 4](../features/PENDING.md), abertas no encerramento da ARQ-05, foram aprovadas em 29/12/2026. Permanecem as [15 lacunas transversais](GAPS.md), inclusive L07. Investimentos gerais, financiamentos especializados e relatórios inteligentes avançados seguem adiados.
 
 Esta revisão é documental. Os cenários acima ainda exigem testes no produto. O proprietário aprovou o conjunto em 26/12/2026 e autorizou o avanço para a [ARQ-06](ARQ-06-ai.md).

@@ -1,8 +1,8 @@
 # Etapa 5 — Revisão do escopo funcional da V1.0
 
-**Encerramento pendente de validação** · v1.0 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Encerramento aprovado** · v1.1 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
-As [17 questões registradas](PENDING.md) foram aprovadas. Esta revisão reúne as 29 funcionalidades selecionadas no [catálogo](INDEX.md) e preserva as decisões anteriores. A proposta é encerrar a etapa 5 e passar às regras de negócio, mantendo os detalhes de cada ficha.
+As [17 questões registradas](PENDING.md) foram aprovadas. Esta revisão reúne as 29 funcionalidades selecionadas no [catálogo](INDEX.md) e preserva as decisões anteriores. Em 30/12/2026, o proprietário aprovou o encerramento da etapa 5 e autorizou a [etapa 6 em cinco blocos](../business-rules/INDEX.md). Os detalhes de cada ficha permanecem vigentes.
 
 ## Escopo por funcionalidade
 

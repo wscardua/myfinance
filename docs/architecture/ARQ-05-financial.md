@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.52 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.53 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -8,7 +8,7 @@ A [revisão das 36 questões](ARQ-05-review.md) reúne 43 ADRs. As 29 questões 
 
 - **Integridade financeira.** Cada efeito monetário é balanceado por moeda e cada efeito de quantidade por ativo. Uma baixa reduz o compromisso sem repetir a despesa. O saldo atual deve ser reconstruível a partir do livro, inclusive após correções e mudanças de fuso.
 - **Planejamento e IA.** A cobertura explícita evita deduzir duas vezes um compromisso reservado. Projeções e prévias não alteram o caixa. A confirmação de uma proposta exige autorização atual e execução idempotente.
-- **Escopo.** As [questões funcionais 1 e 4](../features/PENDING.md) seguem abertas. As FEATURES 10 e 11 continuam adiadas. Os critérios da [L07](GAPS.md) ainda precisam de verificação no produto.
+- **Escopo.** As [questões funcionais 1 e 4](../features/PENDING.md), inicialmente abertas, foram aprovadas em 29/12/2026. As FEATURES 10 e 11 continuam adiadas. Os critérios da [L07](GAPS.md) ainda precisam de verificação no produto.
 
 O proprietário aprovou o encerramento conceitual do conjunto em 26/12/2026. A [ARQ-06](ARQ-06-ai.md) está em análise.
 

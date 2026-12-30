@@ -1,6 +1,6 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo preliminar** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Lançamentos manuais.
 - [Validar com teclado e leitor de tela](../adr/ADR-350.md) o cadastro, a correção de erros, a conferência e a confirmação de um lançamento manual. Respeitar a ocultação de dados também nos anúncios acessíveis.

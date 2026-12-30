@@ -1,8 +1,8 @@
 # Catálogo funcional
 
-**Escopo selecionado** · v1.20 · 30/12/2026 · [Índice](../INDEX.md)
+**Escopo aprovado** · v1.21 · 30/12/2026 · [Índice](../INDEX.md)
 
-Das 32 funcionalidades mapeadas, 29 estão selecionadas para a V1.0 (18 fundamentais e 11 diferenciais inteligentes) e três foram adiadas. A profundidade proposta para a V1.0 consta na [revisão para validação](REVIEW.md). Os itens adiados preservam o escopo futuro. Consulte as [17 decisões funcionais](PENDING.md).
+Das 32 funcionalidades mapeadas, 29 estão selecionadas para a V1.0 (18 fundamentais e 11 diferenciais inteligentes) e três foram adiadas. O escopo da V1.0 consta na [revisão aprovada](REVIEW.md). Os itens adiados preservam o escopo futuro. Consulte as [17 decisões funcionais](PENDING.md).
 
 A [navegação do desktop por tarefa](../adr/ADR-246.md) distribui 28 funcionalidades entre destinos e ações contextuais. A administração da plataforma permanece no portal web. Os grupos abaixo organizam o escopo funcional.
 

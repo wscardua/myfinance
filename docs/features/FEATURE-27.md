@@ -1,6 +1,6 @@
 # FEATURE 27 — INDICADOR DE SAÚDE FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 

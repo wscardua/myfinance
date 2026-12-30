@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Refinamento funcional em andamento** · v1.26 · 30/12/2026 · [Índice](INDEX.md)
+**Regras de negócio em andamento** · v1.27 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -8,8 +8,13 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 
 - [Catálogo das 32 funcionalidades](features/INDEX.md)
 - [Decisões de refinamento funcional](features/PENDING.md)
-- [Revisão da etapa 5 para validação](features/REVIEW.md)
+- [Revisão aprovada da etapa 5](features/REVIEW.md)
 - [Glossário](GLOSSARY.md)
+
+## Regras de negócio
+
+- [Etapa 6 · Cinco blocos](business-rules/INDEX.md)
+- [Bloco 1 · Núcleo financeiro](business-rules/01-nucleo-financeiro.md)
 
 ## Arquitetura
 

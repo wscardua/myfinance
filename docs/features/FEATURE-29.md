@@ -1,6 +1,6 @@
 # FEATURE 29 — GESTÃO MULTIMOEDAS
 
-**V1.0 · escopo preliminar** · v1.4 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
 
 Capacidade estrutural obrigatória desde a primeira versão.
 

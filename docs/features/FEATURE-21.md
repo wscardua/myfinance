@@ -1,6 +1,6 @@
 # FEATURE 21 — CLASSIFICAÇÃO INTELIGENTE
 
-**V1.0 · escopo preliminar** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 

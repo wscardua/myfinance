@@ -1,0 +1,40 @@
+# Bloco 1 — Núcleo financeiro
+
+**Em análise · RN-01.01 pendente** · v1.0 · 30/12/2026 · [Etapa 6](INDEX.md)
+
+## Regras vigentes
+
+A [ARQ-05](../architecture/ARQ-05-financial.md) e o [refinamento funcional](../features/PENDING.md) fundamentam as regras abaixo. O servidor revalida o workspace, os recursos e as permissões, inclusive em tarefas automáticas. Financial calcula os efeitos monetários. A IA requer [prévia e confirmação](../adr/ADR-046.md) para propor mudanças que o usuário queira executar.
+
+| Tema | Regra e efeito observável |
+|---|---|
+| Contas e saldos | O [livro financeiro](../adr/ADR-016.md) fundamenta os saldos. Uma conta consolidadora soma as [subcontas](../features/FEATURE-02.md) autorizadas e incluídas uma única vez, sem receber lançamentos próprios. |
+| Receitas e despesas | Separar [competência e caixa](../adr/ADR-020.md). Permitir lançamento manual sem categoria ou fornecedor. Classificar depois preserva o saldo. Uma baixa parcial reduz o compromisso pelo valor alocado e mantém apenas o residual em aberto. |
+| Reservas e saldo livre | Aplicar [D − R − (C − V)](../adr/ADR-041.md) até o corte escolhido. D representa recursos próprios disponíveis, R as reservas ativas, C os compromissos confirmados em aberto até o corte e V a cobertura explícita entre R e C. Excluir crédito e trânsito de D. |
+| Transferências | O principal transferido entre contas próprias consolidadas não gera receita ou despesa. Separar encargos. Se a saída anteceder o recebimento, manter [recursos em trânsito](../adr/ADR-039.md) fora do saldo livre. |
+| Recorrências | Identificar cada [ocorrência](../adr/ADR-026.md) pela série e posição original. Preservar exceções e liquidações. Nas [despesas variáveis](../features/FEATURE-07.md), usar valor manual ou média das três últimas ocorrências comparáveis liquidadas. A confirmação do compromisso substitui a previsão correspondente. |
+| Cartões | Contar limites compartilhados uma vez. A [fatura](../adr/ADR-028.md) inclui parcelas e encargos vinculados. Seu pagamento não reconhece de novo a compra. Simular antecipação não altera a cobrança e antecipar a cobrança não comprova pagamento. |
+| Moedas | Balancear por moeda. Preservar valores liquidados. Usar [precisão decimal](../adr/ADR-037.md) e o arredondamento interno aprovado, respeitando exceções documentadas. Se faltar [cotação elegível](../adr/ADR-036.md), identificar a parcela sem conversão. |
+| Criptoativos | Controlar [quantidades por ativo](../adr/ADR-055.md), com taxas discriminadas e sem custódia. Variação de preço não gera movimento de caixa. Preço indisponível não equivale a valor zero. |
+| Correções | Preservar o lançamento original mediante [reversão vinculada](../adr/ADR-024.md). Se um efeito atingir [período fechado](../adr/ADR-042.md), bloquear a operação inteira. Repetir a [mesma intenção](../adr/ADR-044.md) não duplica efeitos. |
+
+**Exemplo de conferência do saldo livre.** Com R$ 5.000 disponíveis, R$ 1.000 reservados, R$ 1.500 em compromissos e R$ 600 desses compromissos já cobertos pelas reservas, o saldo livre é R$ 3.100. A cobertura evita deduzir os mesmos R$ 600 duas vezes.
+
+## RN-01.01 — Calendário de recorrências
+
+**Pendente de aprovação.** Para [recorrências](../features/FEATURE-07.md) e [contas a pagar e receber](../features/FEATURE-08.md), como gerar previsões quando o dia escolhido não existir no mês ou cair em um fim de semana?
+
+| Opção | Regra proposta | Consequência |
+|---|---|---|
+| A · Data civil | Usar o último dia do mês quando o dia não existir. Manter sábados e domingos. | Simples de prever, mas obriga a corrigir individualmente séries que mudam nos fins de semana. |
+| B · Ajuste por série | Aplicar o mesmo tratamento aos meses curtos e permitir manter a data, antecipar para sexta ou adiar para segunda. Manter a data por padrão. | Acomoda regras diferentes por série. O ajuste pode deslocar a previsão para outro mês. |
+
+### Recomendação para validação
+
+**Opção B.** Calcular cada ocorrência a partir do dia original da série. Primeiro ajustar o mês curto e depois aplicar a preferência de fim de semana. Limitar a regra às previsões geradas, respeitando as [datas civis](../adr/ADR-048.md), as exceções manuais e o vencimento confirmado pelo emissor. Não presumir feriados, pagamentos ou mudança de competência. Se a data ajustada atravessar o mês, preservar a identidade da ocorrência.
+
+### Exemplos propostos
+
+- Série mensal no dia 31, mantendo fins de semana. Em 2027, os vencimentos previstos são 31 de janeiro, 28 de fevereiro e 31 de março. Em fevereiro de 2028, usar dia 29.
+- Com adiamento para segunda, 28 de fevereiro de 2027 cai em domingo e passa para 1º de março. A ocorrência de março permanece no dia 31. Projetar as duas saídas em março sem recriar a ocorrência de fevereiro.
+- Se o emissor informar outro vencimento para a mesma ocorrência, preservar a data confirmada e substituir a previsão, sem gerar baixa automática.

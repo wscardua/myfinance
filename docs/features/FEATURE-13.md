@@ -1,6 +1,6 @@
 # FEATURE 13 — FLUXO DE CAIXA E PROJEÇÕES
 
-**V1.0 · escopo preliminar** · v1.14 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.15 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Fluxo realizado.
 - Fluxo previsto.

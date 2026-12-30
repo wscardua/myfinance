@@ -1,0 +1,15 @@
+# Etapa 6 — Regras de negócio
+
+**Organização aprovada · bloco 1 em análise** · v1.0 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+
+O proprietário aprovou o [encerramento da etapa 5](../features/REVIEW.md) e a organização abaixo. As 29 funcionalidades da V1.0 mantêm o [escopo aprovado](../features/INDEX.md). Cada bloco consolida regras vigentes e destaca apenas as decisões de negócio ainda abertas. Os exemplos servem para conferir a especificação.
+
+| Bloco | Escopo principal | Estado |
+|---|---|---|
+| 1 · [Núcleo financeiro](01-nucleo-financeiro.md) | Contas, lançamentos, saldos, transferências, compromissos, recorrências, cartões, moedas e criptoativos | RN-01.01 pendente |
+| 2 · Planejamento | Orçamentos, fluxo projetado, metas, projetos e simulações | A detalhar |
+| 3 · Inteligência artificial | Classificação, assistente, memória, comportamento e fórmula do índice de saúde financeira | A detalhar |
+| 4 · Documentos e automações | Importação, conciliação, OCR, busca documental, cotações e alertas | A detalhar |
+| 5 · Administração e governança | Acesso, suporte, ferramentas administrativas, custos e limites operacionais | A detalhar |
+
+Aplicar as [diretrizes aprovadas](../architecture/REVIEW.md) e preservar as [17 decisões funcionais](../features/PENDING.md). A ordem dos blocos não altera os contratos dos oito domínios. As [lacunas técnicas](../architecture/GAPS.md) continuam abertas até verificação.

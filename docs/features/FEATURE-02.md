@@ -1,6 +1,6 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo preliminar** · v1.6 · 29/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 - [Instituições globais e privadas do workspace](PENDING.md). Permitir cadastrar uma instituição ausente do catálogo global e distinguir sua origem. Manter o cadastro privado restrito ao espaço e aos usuários autorizados, sem publicação automática.
 - Cadastro e alteração de contas.

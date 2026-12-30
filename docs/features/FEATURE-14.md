@@ -1,6 +1,6 @@
 # FEATURE 14 — METAS FINANCEIRAS
 
-**V1.0 · escopo preliminar** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Curto, médio e longo prazo.
 - Valor-alvo e prazo.

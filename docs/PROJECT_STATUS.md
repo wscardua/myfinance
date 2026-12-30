@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 5 de 11 · refinamento funcional individual** · v1.399 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 6 de 11 · regras de negócio** · v1.400 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [Etapa 5 · Revisão do escopo das 29 funcionalidades da V1.0](features/REVIEW.md).
+**Próxima validação** — [RN-01.01 · Calendário de recorrências](business-rules/01-nucleo-financeiro.md).
 
-**Última aprovação** — A [questão 17 de FEATURE 24 e FEATURE 28](features/PENDING.md) aprovou lembretes manuais e sugestões de prazos documentais com confirmação explícita. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — O proprietário aprovou o [escopo das 29 funcionalidades da V1.0](features/REVIEW.md) e o início das [regras de negócio em cinco blocos](business-rules/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -57,8 +57,7 @@ As [15 lacunas](architecture/GAPS.md) continuam abertas. A [REV-11](architecture
 
 Etapa atual e próximas etapas, em ordem de trabalho.
 
-5. Refinamento funcional individual.
-6. Regras de negócio.
+6. [Regras de negócio](business-rules/INDEX.md).
 7. Modelagem física.
 8. Contratos Protobuf detalhados.
 9. Experiência e design system.
@@ -469,3 +468,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — FEATURE 23 e FEATURE 24, questão 15 aprovada com a opção B. Reunir tendências e pendências autorizadas em resumo periódico configurável. Aberta a questão 16 sobre alertas de preço de criptoativos.
 - 30/12/2026 — FEATURE 24 e FEATURE 32, questão 16 aprovada com a opção B. Avaliar limites por cotação válida sem repetir avisos enquanto a condição persistir. Aberta a questão 17 sobre lembretes de documentos.
 - 30/12/2026 — FEATURE 24 e FEATURE 28, questão 17 aprovada com a opção B. As 17 questões registradas foram deliberadas. A revisão de encerramento da etapa 5 aguarda validação do proprietário.
+- 30/12/2026 — O proprietário aprovou o encerramento da etapa 5 com 29 funcionalidades na V1.0 e a abertura da etapa 6 em cinco blocos. RN-01.01 em análise.
