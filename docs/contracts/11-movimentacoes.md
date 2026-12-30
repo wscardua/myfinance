@@ -1,6 +1,6 @@
 # PB-11 — Movimentações de criptoativos em etapas
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [FEATURE 32](../features/FEATURE-32.md) registra operações realizadas fora d
 | A · Reenviar a operação completa | O cliente envia a composição atual e a versão esperada. Financial identifica as novidades e preserva os fatos anteriores. | Simplifica o formato do formulário. Exige comparar todo o histórico e distinguir dados omitidos de alterações. |
 | B · Registrar somente o novo fato | O cliente identifica a operação, a versão esperada e o novo crédito, taxa, liquidação ou restituição. | Reduz o risco de repetir efeitos anteriores. Exige identificar cada confirmação e controlar o saldo pendente no servidor. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Aceitar uma única chamada quando todos os efeitos forem conhecidos juntos. Quando houver novas confirmações, acrescentar apenas os fatos comprovados à mesma operação. Registrar correções pela [reversão vinculada](../adr/ADR-024.md). Nenhum método envia ordens, movimenta ativos externos ou recebe chaves privadas.
 
-### Contratos propostos
+### Contratos aprovados
 
 Usar chamadas unárias de Financial com [WriteContext e OperationReceipt](06-operacoes.md). Os números são locais a cada mensagem. Campos obrigatórios salvo indicação contrária.
 
@@ -31,18 +31,20 @@ Usar chamadas unárias de Financial com [WriteContext e OperationReceipt](06-ope
 | RecordCryptoPurchase e RecordCryptoSale | 1 · context WriteContext, 2 · asset CryptoLeg opcional, 3 · cash CashLeg opcional, 4 · fees repeated CryptoFee, 5 · unit_price string decimal e 6 · price_currency string opcionais em conjunto | Exigir ao menos uma ponta comprovada. Preservar preços conhecidos sem inferir a liquidação da outra ponta. |
 | RecordCryptoSwap | 1 · context WriteContext, 2 · delivered CryptoLeg, 3 · received CryptoLeg opcional, 4 · fees repeated CryptoFee | Vincular os ativos trocados sem criar passagem fictícia pelo caixa. |
 | RecordCryptoTransfer | 1 · context WriteContext, 2 · debit CryptoLeg, 3 · destination_id string UUID, 4 · credit CryptoLeg opcional, 5 · fees repeated CryptoFee, 6 · network e 7 · tx_id strings opcionais | Identificar o mesmo ativo nas duas pontas. Registrar diretamente quando ambas forem confirmadas juntas na mesma data. Nos demais casos, acompanhar o trânsito. |
-| RecordCryptoSettlement | 1 · fact FactContext, 2 · asset CryptoLeg ou 3 · cash CashLeg, 4 · fees repeated CryptoFee | Registrar uma ponta pendente da negociação conforme o tipo original. |
+| RecordCryptoSettlement | 1 · fact FactContext, 2 · asset CryptoLeg ou 3 · cash CashLeg, 4 · fees repeated CryptoFee | Registrar uma ponta pendente da negociação conforme o tipo original. Vincular o movimento já importado sem repetir seu efeito de caixa. |
 | RecordTransferCredit e RecordTransferRefund | 1 · fact FactContext, 2 · leg CryptoLeg | Abater do principal em trânsito somente o crédito no destino ou a restituição comprovada na origem. |
 | RecordCryptoFee | 1 · fact FactContext, 2 · fee CryptoFee | Incorporar cobrança tardia comprovada. Taxa já incluída não gera novo débito. |
 
-- Conferir workspace, carteiras, contas e ativo de cada parte, inclusive da taxa. Se a rede alterar a identidade do ativo, interromper a classificação como transferência simples. Uma divergência sem explicação permanece em conciliação.
+- Conferir workspace, carteiras, contas e ativo de cada parte, inclusive da taxa. Se a rede alterar a identidade do ativo, interromper a classificação como transferência simples. Uma divergência sem explicação permanece em conciliação. Uma rejeição sem restituição comprovada não recompõe a posição de origem.
 - Aplicar a [PB-01](01-gravacoes.md) antes da [verificação de versão](02-conflitos.md) para repetições autorizadas. Revalidar o residual e rejeitar excesso ou efeito já identificado. Uma nova evidência do mesmo fato segue a [PB-08](08-conciliacao.md). O TxID opcional não identifica sozinho cada crédito parcial.
 - Manter os cálculos no motor financeiro. Aplicar [confirmação explícita de propostas da IA](../adr/ADR-046.md). A [avaliação patrimonial](10-carteira.md) não substitui dados da negociação.
 
-### Correspondência física proposta
+### Correspondência física aprovada
 
 Reutilizar financial.operations, write_outcomes e as [partidas auxiliares da MD-07](../data-model/07-criptoativos.md). Em financial.crypto_facts, usar id UUID primário, workspace_id e operation_id UUID obrigatórios, versão BIGINT positiva, tipo TEXT e instante de registro TIMESTAMPTZ obrigatórios. Garantir unicidade por workspace, operação e versão confirmada. Associar os lançamentos e evidências do fato no mesmo workspace. Atualizar partidas, posições, versão e recibo na mesma transação. Preservar a data efetiva de cada efeito e o histórico de correções.
 
 ### Verificações previstas
 
 Debitar 0,0200 BTC com taxa incluída de 0,0001 BTC. Após crédito parcial de 0,0100 BTC, restam 0,0099 BTC em trânsito. Repetir a confirmação e conferir que o residual não muda. Registrar o crédito restante e verificar que o trânsito zera. Se a taxa for adicional em outro ativo, conferir a redução apenas na posição pagadora dessa taxa e preservar o principal transferido.
+
+Em outro cenário, após o crédito parcial de 0,0100 BTC, registrar devolução comprovada de 0,0040 BTC à origem. Manter 0,0059 BTC em trânsito. Repetir a devolução sem alterar o residual e recusar um novo crédito acima dele.

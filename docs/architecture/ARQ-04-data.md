@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.22 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.23 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -50,6 +50,7 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - public_quotes
 - workspace_quotes
 - crypto_quote_mappings
+- crypto_facts
 - commitments
 - settlements
 - settlement_allocations
@@ -76,6 +77,8 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 A [PB-08](../contracts/08-conciliacao.md) confirma em uma única transação as alocações de cada grupo revisado. Um conflito impede a gravação do grupo inteiro. Desfazer um vínculo libera apenas o valor correspondente nos dois lados e preserva o saldo bancário.
 
 A [PB-07](../contracts/07-importacoes.md) vincula a confirmação ao lote, à versão da prévia, ao escopo e à quantidade revisada. Exigir nova revisão se a composição mudar, mesmo com quantidade idêntica. Registrar a aceitação da tarefa separadamente dos efeitos financeiros por linha.
+
+A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior à operação original, com versão esperada e chave de intenção própria. Preservar os efeitos já registrados e acrescentar somente o novo fato comprovado.
 
 A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
 

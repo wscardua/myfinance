@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.22 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.23 · 30/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
@@ -89,3 +89,7 @@ A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com com
 ## Consulta da carteira · 30/12/2026
 
 A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página juntos. Manter o mesmo corte e as mesmas versões de posições, preços e câmbio nas páginas seguintes. Revalidar todo o escopo autorizado a cada consulta. Atualizar a carteira inicia outra avaliação. Exibir o subtotal parcial quando houver posições sem avaliação e preservar as quantidades sem preço.
+
+## Confirmações posteriores · 30/12/2026
+
+A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior à operação original, com versão esperada e chave de intenção própria. Preservar os efeitos já registrados e acrescentar somente o novo fato comprovado. Créditos parciais e restituições reduzem o trânsito apenas pelo montante comprovado.

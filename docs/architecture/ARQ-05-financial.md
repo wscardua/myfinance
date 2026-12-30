@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.70 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.71 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -936,6 +936,8 @@ Separar a tarifa da corretora e a taxa de rede quando identificadas. Reconhecer 
 ### Exemplo hipotético · Taxa incluída no débito
 
 No [exemplo da FEATURE 32](../features/FEATURE-32.md), a origem debita 0,0200 BTC, dos quais 0,0001 BTC são taxa comprovada. Ficam 0,0199 BTC em trânsito até o crédito. Se primeiro chegarem 0,0150 BTC, restam 0,0049 BTC em trânsito. O crédito final zera o trânsito. O principal transferido não gera receita ou despesa.
+
+A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior à operação original, com versão esperada e chave de intenção própria. Preservar os efeitos já registrados e acrescentar somente o novo fato comprovado.
 
 ## ARQ-05.35 — Como avaliar criptoativos com cotações manuais?
 

@@ -1,6 +1,6 @@
 # MD-07 — Posições de criptoativos por carteira
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -27,6 +27,7 @@ Financial mantém as tabelas no schema financial. Todas exigem workspace_id UUID
 |---|---|---|
 | crypto_wallets | name TEXT, kind TEXT, visibility TEXT, included BOOLEAN, archived_at TIMESTAMPTZ opcional | Respeitar a [seleção de consulta](02-acesso.md) e preservar o histórico ao arquivar. |
 | crypto_assets | network TEXT, asset_key TEXT, symbol TEXT | Unicidade por workspace, rede e identificador canônico do protocolo. Manter identidade ambígua em revisão fora das somas. |
+| crypto_facts | operation_id UUID, version BIGINT positiva, kind TEXT, recorded_at TIMESTAMPTZ | Unicidade por workspace, operação e versão confirmada. Vincular evidências e lançamentos no mesmo workspace conforme a [PB-11](../contracts/11-movimentacoes.md). |
 | crypto_entries | operation_id UUID, effective_date DATE, recorded_at TIMESTAMPTZ, reversal_of_id UUID opcional | Referenciar [operations](04-lancamentos.md) e o lançamento auxiliar original nas reversões. Indexar por workspace e operação. |
 | crypto_postings | entry_id UUID, asset_id UUID, wallet_id UUID opcional, kind TEXT, quantity NUMERIC, policy_version BIGINT | Quantidade com sinal, finita e não nula nem zero. Exigir carteira nas partidas de posição. Identificar contrapartidas, taxas e trânsito separadamente. Indexar por workspace, carteira e ativo e por workspace, lançamento e ativo. |
 | crypto_positions | wallet_id UUID, asset_id UUID, quantity NUMERIC, version BIGINT | Chave primária composta por workspace, carteira e ativo. A linha é derivada e reconstruível. Valor monetário de mercado calculado à parte. |
