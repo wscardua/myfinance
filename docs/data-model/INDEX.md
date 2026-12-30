@@ -1,6 +1,6 @@
 # Etapa 7 — Modelagem física dos dados
 
-**MD-01 a MD-14 aprovadas · MD-15 em análise** · v1.14 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**MD-01 a MD-15 aprovadas · MD-16 em análise** · v1.15 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 Em 30/12/2026, o proprietário aprovou a [revisão da etapa 6](../business-rules/REVIEW.md). A etapa 7 transforma as regras em especificações físicas do PostgreSQL. A [ARQ-04](../architecture/ARQ-04-data.md) e a [revisão de arquitetura](../architecture/REVIEW.md) permanecem vigentes. Exemplos e propostas permanecem preliminares até a aprovação da decisão correspondente.
 
@@ -13,7 +13,7 @@ Em 30/12/2026, o proprietário aprovou a [revisão da etapa 6](../business-rules
 | Núcleo financeiro | [MD-04 · Integridade dos lançamentos financeiros](04-lancamentos.md). [MD-05 · Contas financeiras, contas contábeis e saldos](05-contas.md). [MD-07 · Posições de criptoativos por carteira](07-criptoativos.md). [MD-08 · Cotações públicas e privadas](08-cotacoes.md). [MD-09 · Contas a pagar e a receber](09-compromissos.md). [MD-10 · Cartões, parcelas e revisões de faturas](10-faturas.md) | MD-04, MD-05 e MD-07 a MD-10 aprovadas |
 | Planejamento | [MD-11 · Histórico de simulações salvas](11-simulacoes.md). [MD-12 · Orçamentos, projetos e metas](12-planejamento.md) | MD-11 e MD-12 aprovadas |
 | Documentos | [MD-13 · Metadados por tipo de documento](13-metadados.md). [MD-14 · Trechos e vetores entre gerações de busca](14-geracoes.md) | MD-13 e MD-14 aprovadas |
-| Inteligência | [MD-15 · Memórias da IA e suas fontes](15-memorias.md). Consumo a detalhar | MD-15 pendente |
+| Inteligência | [MD-15 · Memórias da IA e suas fontes](15-memorias.md). [MD-16 · Consumo e saldo das cotas de IA](16-consumo-ia.md) | MD-15 aprovada · MD-16 pendente |
 | Análises e execução | analytics e automation, agregações, filas, notificações e outbox | A detalhar |
 | Administração e revisão transversal | administration, configurações, cotas, auditoria, retenção e dependências dos oito domínios | A detalhar |
 

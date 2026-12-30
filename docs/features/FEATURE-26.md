@@ -1,10 +1,10 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo funcional aprovado** · v1.28 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.29 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
-- Construção progressiva de perfil.
+- Construção progressiva de perfil. A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
 - Preferências. Uma [escolha diferente no pedido atual](../adr/ADR-077.md) preserva a preferência salva, salvo solicitação explícita de mudança.
 - O [destaque do cartão preferido](../adr/ADR-078.md) exige preferência explícita e acesso à memória e ao cartão no workspace atual.
 - Hábitos.

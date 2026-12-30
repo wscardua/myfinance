@@ -1,12 +1,13 @@
 # ARQ-07 — Memória e personalização
 
-**Aprovada conceitualmente · 23 de 23 decisões** · v1.24 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 23 de 23 decisões** · v1.25 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
 A [ARQ-04, seção 9.4](ARQ-04-data.md) estabelece memória estruturada e evolutiva, com origem, escopo e estados como inferida, confirmada, corrigida e descartada. A [FEATURE 26](../features/FEATURE-26.md) prevê aprendizado com correções, adaptação da comunicação e possibilidade de corrigir e excluir memórias. A [ARQ-06](ARQ-06-review.md) foi aprovada conceitualmente em 27/12/2026.
 
 - Conforme as [REV-03 e REV-04](REVIEW.md), Intelligence responde pela memória e pelo contexto. Analytics fornece indicadores e padrões. Identity participa da autorização. As consultas usam os contratos públicos dos domínios. Preferências pessoais pertencem ao usuário. Memórias derivadas de dados financeiros permanecem no contexto autorizado do workspace e dos recursos de origem, inclusive em tarefas de segundo plano.
+- A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
 - Selecionar apenas o contexto necessário conforme a [matriz de privacidade](../adr/ADR-067.md). O histórico de conversa isolado não sustenta a memória financeira. Consultar o motor para obter dados e cálculos financeiros. Uma alteração financeira proposta pela IA exige [prévia e confirmação explícita](../adr/ADR-046.md).
 - A [escolha explícita atual](../adr/ADR-077.md) prevalece sobre a preferência salva sem substituí-la. A frequência de uso é insuficiente para [destacar um cartão como preferido](../adr/ADR-078.md). Respostas temporárias da [configuração inicial](../adr/ADR-088.md) e [votos sobre respostas](../adr/ADR-090.md) não criam preferências permanentes automaticamente.
 

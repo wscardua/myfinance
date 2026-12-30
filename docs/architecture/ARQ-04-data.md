@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.14 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -98,11 +98,15 @@ A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos indep
 
 - user_profiles
 - memories
+- memory_sources
+- suggestion_blocks
 - interactions
 - recommendations
 - feedback
 - prompt_versions
 - llm_usage
+
+A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
 
 ### documents
 

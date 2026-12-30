@@ -1,6 +1,6 @@
 # MD-15 — Memórias da IA e suas fontes
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -15,11 +15,11 @@ Uma sugestão pode depender de várias compras, e uma compra pode sustentar mais
 | A · Lista na memória | Guardar referências às fontes em um campo JSONB de cada memória. | Reduz o número de tabelas. Exige consultar e validar a estrutura interna para localizar dependências. |
 | B · Vínculos individuais | Registrar cada relação entre memória e fonte em uma tabela própria, indexada nos dois sentidos. | Facilita localizar memórias afetadas e conferir a origem das sugestões. Exige manter os vínculos sincronizados e limpar referências obsoletas. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Registrar apenas os identificadores e versões necessários à comprovação da origem. Consultar os dados pelo contrato do domínio responsável. Não copiar extratos, conversas ou documentos completos para a memória.
+**Opção B.** Registrar cada vínculo individualmente em memory_sources, com índices para consultar as fontes de uma memória e as memórias afetadas por uma fonte. Guardar apenas os identificadores e versões necessários à comprovação da origem. Consultar os dados pelo contrato do domínio responsável. Não copiar extratos, conversas ou documentos completos para a memória.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 No schema intelligence, aplicar a [MD-01](01-chaves.md) às referências locais. Exigir usuário e workspace nos registros de aprendizado financeiro. As preferências pessoais globais de apresentação ficam separadas e admitem [exceções por workspace](../adr/ADR-095.md).
 
@@ -34,6 +34,8 @@ No schema intelligence, aplicar a [MD-01](01-chaves.md) às referências locais.
 - Excluir a memória pessoal preserva os fatos financeiros e as regras compartilhadas. Aplicar a política de retenção aos vínculos. Preservar apenas o controle mínimo necessário para impedir que evidências antigas recriem o padrão. Distinguir esse controle da escolha explícita de bloquear novas sugestões.
 - Revalidar o acesso antes de explicar a origem. Uma sugestão de alteração financeira continua sujeita à [prévia e confirmação](../adr/ADR-046.md).
 
-### Verificação prevista
+### Verificações previstas
 
 Uma sugestão de categoria depende de três compras. Ao excluir uma delas do aprendizado, suspender o padrão e reavaliá-lo com as evidências restantes. Se não forem suficientes, omitir a sugestão e preservar a escolha manual. A explicação não revela a compra retirada e nenhum lançamento é modificado.
+
+Revogar o acesso a uma fonte enquanto uma tarefa prepara uma justificativa. Impedir a entrega do resultado dependente mesmo que a reavaliação ainda não tenha começado. Se o usuário excluir a memória, impedir a recriação pelo histórico anterior. Se também escolher bloquear sugestões, manter o bloqueio pessoal no contexto indicado, sem guardar cópia do conteúdo excluído.
