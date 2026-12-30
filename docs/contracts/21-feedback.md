@@ -1,6 +1,6 @@
 # PB-21 — Indicadores e privacidade do feedback de IA
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ O [ADR-090](../adr/ADR-090.md) permite ao autor avaliar uma resposta, alterar ou
 | A · Filtros combináveis | Permitir combinações das dimensões autorizadas, sujeitas a controles de privacidade entre consultas. | Facilita investigar problemas específicos. Exige controlar mais combinações e comparações que poderiam isolar avaliações individuais. |
 | B · Relatórios predefinidos | Oferecer conjuntos de indicadores por período, funcionalidade ou versão, com combinações previamente avaliadas. | Simplifica a validação de privacidade. Uma investigação fora dos recortes previstos exige revisar o relatório. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Começar com visão geral por período, qualidade por funcionalidade e comparação de versões. Usar períodos fechados e dimensões previstas por relatório. Omitir grupos pequenos ou identificáveis, inclusive totais ou comparações que permitam deduzir o grupo oculto. Se a proteção não puder ser verificada, não publicar o recorte. Definir os limites de divulgação antes de habilitar os relatórios.
+**Opção B.** Usar relatórios predefinidos. Começar com visão geral por período, qualidade por funcionalidade e comparação de versões de modelos e prompts. Usar períodos fechados e dimensões previstas por relatório. Omitir grupos pequenos ou identificáveis, inclusive totais ou comparações que permitam deduzir o grupo oculto. Se a proteção não puder ser verificada, não publicar o recorte. Definir os limites de divulgação antes de habilitar os relatórios.
 
-### Contratos propostos
+### Contratos aprovados
 
 Chamadas unárias. A identidade e o papel vêm da sessão. Campos obrigatórios salvo indicação contrária. Separar a avaliação do usuário no assistente, os indicadores administrativos e a leitura de um trecho compartilhado. Preservar a independência dos [protocolos de atendimento](20-solicitacoes.md).
 
@@ -25,14 +25,14 @@ Chamadas unárias. A identidade e o papel vêm da sessão. Campos obrigatórios 
 | ShareFeedbackExcerpt | 1 · response_id string UUID, 2 · vote_version int64, 3 · reviewed_excerpt string, 4 · intent_key string | Conferir autoria, autorização explícita, versão e trecho selecionado. Informar prazo antes do envio. Retornar a referência do compartilhamento e o vencimento. |
 | RevokeFeedbackShare | 1 · share_id string UUID, 2 · intent_key string | Bloquear novas leituras e iniciar a eliminação, preservando o voto. Retirar o voto também revoga o compartilhamento. |
 | GetFeedbackReport | 1 · report enum, 2 · period_id string | Verificar o papel de administrador geral em cada consulta. Recusar filtros livres, identificadores pessoais ou de workspace. Retornar apenas grupos permitidos. |
-| FeedbackGroup | 1 · group_code string, 2 · responses, 3 · votes e 4 · positive_votes int64, 5 · participation e 6 · satisfaction strings decimais opcionais, 7 · reasons repeated ReasonCount | Medir participação por votos vigentes sobre respostas e satisfação por positivos sobre votos vigentes no mesmo conjunto. Omitir taxas sem denominador. |
+| FeedbackGroup | 1 · group_code string, 2 · responses, 3 · votes e 4 · positive_votes int64, 5 · participation e 6 · satisfaction strings decimais opcionais, 7 · reasons repeated ReasonCount | Medir participação por votos vigentes sobre respostas e satisfação por positivos sobre votos vigentes no mesmo conjunto. Calcular a proporção negativa pelos votos negativos sobre os vigentes. Omitir taxas sem denominador. |
 | ReasonCount | 1 · reason_code string, 2 · count int64 | Incluir somente motivos agregados permitidos, sem comentários ou trechos. |
 | GetSharedExcerpt | 1 · case_id string UUID | Verificar o administrador geral responsável pelo caso, a autorização e o prazo a cada leitura. Auditar sem copiar o conteúdo. Não incluir prévia na fila. |
 
 - Aplicar o [ADR-224](../adr/ADR-224.md) à leitura de trechos. A autorização termina na [revogação](../adr/ADR-225.md), no encerramento do caso ou após [30 dias corridos](../adr/ADR-227.md), o que ocorrer primeiro. Bloquear a leitura mesmo se a [eliminação](../adr/ADR-226.md) ainda estiver pendente. Não reativar o acesso ao reabrir o caso.
 - Manter separadas as denúncias de segurança, a [sinalização de avisos documentais](../adr/ADR-233.md) e a avaliação de alertas. Um voto não gera chamado, treinamento ou mudança automática de prompt. Validar ajustes com [avaliações versionadas](../adr/ADR-058.md) e aprovação administrativa.
 
-### Correspondência física proposta
+### Correspondência física aprovada
 
 Em intelligence.feedback, exigir id UUID primário, workspace_id, user_id e response_id UUID, versão BIGINT positiva, estado TEXT e atualização TIMESTAMPTZ. Restringir a um voto vigente por usuário e resposta. Vincular a resposta às versões efetivas de tarefa, modelo, prompt e política. Manter motivo e comentário opcionais e privados. Indexar por período e dimensão dos relatórios autorizados.
 
@@ -40,4 +40,4 @@ Separar as cópias autorizadas em intelligence.feedback_shares. Vincular o voto 
 
 ### Verificações previstas
 
-Em um grupo ilustrativo autorizado de 100 respostas com 40 votos vigentes e 30 positivos, conferir participação de 40% e satisfação de 75%. Sem votos, mostrar satisfação indisponível. Impedir a identificação de um grupo oculto por diferença entre relatórios. Recusar o acesso de um administrador comum. Revogar o compartilhamento e conferir que o voto permanece válido e o trecho fica inacessível inclusive ao administrador geral.
+Em um grupo ilustrativo autorizado de 100 respostas com 40 votos vigentes e 30 positivos, conferir participação de 40% e satisfação de 75%. Com 10 votos negativos, conferir 25% de avaliações negativas. Sem votos, mostrar satisfação indisponível. Impedir a identificação de um grupo oculto por diferença entre relatórios. Recusar o acesso de um administrador comum. Revogar o compartilhamento e conferir que o voto permanece válido e o trecho fica inacessível inclusive ao administrador geral.

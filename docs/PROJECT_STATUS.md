@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.451 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.452 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-21 · Indicadores e privacidade do feedback de IA](contracts/21-feedback.md).
+**Próxima validação** — [PB-22 · Disponibilidade dos indicadores do dashboard](contracts/22-dashboard.md).
 
-**Última aprovação** — A [PB-20](contracts/20-solicitacoes.md) definiu dados comuns dos protocolos e uma lista pessoal, com filas separadas para suporte e sugestões. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-21](contracts/21-feedback.md) definiu relatórios predefinidos de feedback exclusivos do administrador geral. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -520,3 +520,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-18 aprovada com a opção B. Separar consulta de falhas, supervisão de coletas, preparação de nova coleta e consumo agregado. PB-19 em análise.
 - 30/12/2026 — PB-19 aprovada com a opção B. Preservar pendências e recuperar avisos sem repetir tarefas ou registrar leitura. PB-20 em análise.
 - 30/12/2026 — PB-20 aprovada com a opção B. Preservar atendimento direto pelo administrador geral e separar o feedback da IA. PB-21 em análise.
+- 30/12/2026 — PB-21 aprovada com a opção B. Restringir recortes identificáveis e separar avaliações de trechos compartilhados. PB-22 em análise.

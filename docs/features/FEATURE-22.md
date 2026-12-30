@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo funcional aprovado** · v1.63 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.64 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -28,6 +28,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Intervalo por tipo](../adr/ADR-102.md) antes de repetir uma sugestão opcional ignorada pelo mesmo usuário no mesmo workspace e contexto.
 - [Sugestão pontual](../adr/ADR-100.md) apenas para o item solicitado explicitamente, com aviso de que o bloqueio permanece ativo.
 - O [feedback sobre respostas](../adr/ADR-234.md) permite ao administrador geral avaliar e orientar ajustes. Somente ele acessa a análise administrativa. Sugestões de melhoria e pedidos de suporte têm canais próprios na [área do usuário](FEATURE-30.md).
+- A [PB-21](../contracts/21-feedback.md) limita o painel do administrador geral a relatórios predefinidos por período, funcionalidade e versão. Omitir grupos e combinações de resultados que permitam identificar pessoas, inclusive por diferença entre totais.
 - [Avaliação por resposta](../adr/ADR-090.md) com 👍 ou 👎, motivo e comentário opcionais, alteração ou retirada do voto e compartilhamento explícito de trechos revisados. Somente o [administrador geral responsável pelo caso](../adr/ADR-224.md) pode ler o trecho na revisão administrativa.
 - [Parar de compartilhar](../adr/ADR-225.md) preserva a avaliação. Retirar o voto também encerra o compartilhamento. Um novo voto não concede acesso ao trecho sem nova autorização explícita.
 - Ao encerrar o compartilhamento por qualquer dessas ações, [iniciar automaticamente a eliminação da cópia de feedback](../adr/ADR-226.md), preservando a conversa original e o voto quando mantido.

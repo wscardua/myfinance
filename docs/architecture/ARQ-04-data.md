@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.29 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.30 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -128,6 +128,7 @@ A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a
 - interactions
 - recommendations
 - feedback
+- feedback_shares
 - prompt_versions
 - llm_usage
 - quota_periods
@@ -135,6 +136,8 @@ A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a
 - usage_adjustments
 
 A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
+
+A [PB-21](../contracts/21-feedback.md) separa o voto vigente da cópia do trecho compartilhado com autorização explícita. A revogação do compartilhamento preserva o voto.
 
 ### documents
 

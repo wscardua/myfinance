@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Contratos Protobuf detalhados em andamento** · v1.74 · 30/12/2026 · [Índice](INDEX.md)
+**Contratos Protobuf detalhados em andamento** · v1.75 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -70,6 +70,8 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [PB-19 · Recuperação de tarefas e notificações](contracts/19-reconexao.md)
 - [PB-20 · Protocolos de suporte e sugestões](contracts/20-solicitacoes.md)
 - [PB-21 · Indicadores e privacidade do feedback de IA](contracts/21-feedback.md)
+- [PB-22 · Disponibilidade dos indicadores do dashboard](contracts/22-dashboard.md)
+- [Etapa 8 · Cobertura do catálogo](contracts/COVERAGE.md)
 
 ## Arquitetura
 

@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.55 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.56 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -634,6 +634,8 @@ A avaliação de uma resposta do assistente complementa o feedback sobre alertas
 | B | 👍 ou 👎, motivo opcional e comentário opcional. | Permite investigar falhas específicas. Exige cuidado com comentários privados e votos repetidos. |
 
 ### Decisão aprovada · [ADR-090](../adr/ADR-090.md)
+
+A [PB-21](../contracts/21-feedback.md) limita o painel do administrador geral a relatórios predefinidos por período, funcionalidade e versão. Omitir grupos e combinações de resultados que permitam identificar pessoas, inclusive por diferença entre totais.
 
 **Opção B.** Oferecer 👍 ou 👎 por resposta, com motivo e comentário opcionais. Permitir ao autor alterar ou retirar o voto. Manter um voto vigente por usuário e resposta. Após 👎, oferecer motivos como valor incorreto, interpretação errada, fonte ausente, resposta incompleta, bloqueio indevido ou privacidade. Oferecer denúncia específica para incidentes sensíveis. Não exigir justificativa para votar.
 

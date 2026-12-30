@@ -1,0 +1,20 @@
+# Etapa 8 — Cobertura preliminar dos contratos
+
+**Revisão em andamento** · v1.0 · 30/12/2026 · [Índice da etapa](INDEX.md)
+
+A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-21 estão aprovadas. A [PB-22](22-dashboard.md) é proposta.
+
+| Funcionalidades | Base existente | Detalhamento restante |
+|---|---|---|
+| 01 e 27 · Dashboard e saúde financeira | PB-10, PB-13, MD-17 | Disponibilidade por indicador na PB-22, dimensões, períodos e consulta de histórico. |
+| 02, 05 e 06 · Contas, categorias e fornecedores | PB-02, PB-03, PB-06 | Contratos de cadastro, edição, arquivamento e referências em uso. |
+| 03, 04, 07, 08, 09 e 29 · Movimentos, recorrências, compromissos, cartões e moedas | PB-06, PB-08, PB-09, PB-12 | Operações recorrentes, trânsito entre contas, fechamento, compras parceladas e manutenção das cotações. |
+| 12, 13, 14, 15 e 16 · Planejamento | PB-12, PB-13, MD-11 e MD-12 | Orçamentos, metas, projetos, permissões e versões de simulações salvas. |
+| 17, 18, 19 e 28 · Importação, conciliação, comprovantes e documentos | PB-07, PB-08, PB-14 e PB-15 | Revisões de campos do OCR, origem das evidências, reprocessamento e histórico documental. |
+| 20, 21, 22, 23 e 26 · Assistente e personalização | PB-16, PB-17, PB-18 e PB-21 | Confirmação de propostas selecionadas, classificação, memórias, padrões e exclusões do aprendizado. |
+| 24 · Alertas | PB-19 | Preferências, condições de disparo e controle de leitura por canal. |
+| 30 e 31 · Identidade e administração | PB-04, PB-05 e PB-17 a PB-21 | Ciclo da conta, acesso aos recursos, configurações versionadas, cotas e auditoria. |
+| 32 · Criptoativos | PB-10 e PB-11 | Cadastro de carteiras e ativos, saldos iniciais e mapeamento de cotações. |
+| 10, 11 e 25 · Adiadas | Fora da V1.0 | Preservar o adiamento de dívidas e financiamentos, investimentos e relatórios avançados. |
+
+Consolidar os detalhes por domínio conforme os [critérios da etapa](INDEX.md) e o [modelo físico](../data-model/INDEX.md). Levar ao proprietário apenas mudanças de escopo, autorização, risco, custos, disponibilidade ou contratos relevantes. A validação documental não substitui a futura verificação Protobuf com Buf e os testes entre clientes e servidor.
