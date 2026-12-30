@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.78 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.79 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -813,6 +813,8 @@ A [FEATURE 22](../features/FEATURE-22.md) prevê consultas e preparação de aç
 ### Decisão aprovada · [ADR-046](../adr/ADR-046.md)
 
 **Opção B.** Mostrar valores, moedas, recursos afetados e impacto antes da confirmação. Pedir esclarecimento quando faltar uma informação necessária. Vincular a confirmação ao usuário, workspace e versão da proposta. Revalidar no servidor permissões, dados e regras aplicáveis ao executar. Se o impacto mudar, apresentar nova prévia para confirmação. Se o acesso for revogado, bloquear a ação e proteger os dados. Aplicar o [ADR-044](../adr/ADR-044.md) para evitar duplicidade.
+
+A [PB-35](../contracts/35-propostas.md) exige que Financial grave a seleção confirmada de uma mensagem em uma transação. Preservar operações compostas indivisíveis. Revalidar todos os efeitos e impedir aplicação parcial. Uma resposta perdida exige consultar o recibo do grupo.
 
 Permitir alteração ou cancelamento. Impedir a execução de versões canceladas, substituídas ou expiradas. Registrar a versão confirmada e o resultado para auditoria. A prévia não altera saldos nem mantém bloqueios enquanto o usuário decide. Preservar as operações manuais e os cálculos determinísticos sem o provedor de IA conforme a [REV-05](REVIEW.md). A escolha de modelos e a orquestração permanecem na ARQ-06.
 

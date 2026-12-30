@@ -1,6 +1,6 @@
 # PB-01 — Consulta de gravações após perda de conexão
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -47,6 +47,8 @@ Detalhar o registro de idempotência previsto no ADR-044 em `financial.write_out
 | recorded_at | TIMESTAMPTZ obrigatório. Aplicar a política de retenção validada para a operação. Não confundir expiração da referência local com descarte no servidor. |
 
 Resolver o lançamento por meio da operação confirmada. Manter o vínculo mínimo necessário para revalidar os recursos de origem. Se a autorização não puder ser comprovada, omitir o resultado. Registrar uma rejeição definitiva somente quando a intenção não puder ser efetivada por outra tentativa concorrente. Um erro transitório não encerra a intenção.
+
+Para a [PB-35](35-propostas.md), consultar o recibo do grupo em financial.proposal_confirmations e suas operações vinculadas. O formato de write_outcomes acima continua destinado a uma operação por intenção.
 
 ### Verificações previstas
 

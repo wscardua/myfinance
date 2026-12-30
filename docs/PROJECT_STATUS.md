@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.465 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.466 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-35 · Gravação de operações financeiras selecionadas no assistente](contracts/35-propostas.md).
+**Próxima validação** — [PB-36 · Exclusão de compras do aprendizado em lote](contracts/36-aprendizado.md).
 
-**Última aprovação** — A [PB-34](contracts/34-revisao-documental.md) permite salvar juntas as decisões explícitas sobre campos da mesma versão documental. Campos adiados continuam pendentes. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-35](contracts/35-propostas.md) exige gravar todas as operações financeiras selecionadas no assistente em uma transação. Após perda de resposta, consultar o resultado da seleção original. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -534,3 +534,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-32 aprovada com a opção B. Suspender apenas rateios incompatíveis, preservar o histórico e contar o fato corrigido uma vez no consolidado. PB-33 em análise.
 - 30/12/2026 — PB-33 aprovada com a opção B. Respeitar o saldo livre até o corte, preservar vínculos e mostrar a insuficiência restante. PB-34 em análise.
 - 30/12/2026 — PB-34 aprovada com a opção B. Gravar a seleção em uma transação, preservar as leituras originais e exigir nova revisão em caso de conflito. PB-35 em análise.
+- 30/12/2026 — PB-35 aprovada com a opção B. Gravar a seleção inteira ou nenhum item. Recuperar o recibo do grupo sem repetir operações. PB-36 em análise.

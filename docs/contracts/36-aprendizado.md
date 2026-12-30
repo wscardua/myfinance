@@ -1,0 +1,32 @@
+# PB-36 — Exclusão de compras do aprendizado em lote
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+
+## Base aprovada
+
+O [ADR-108](../adr/ADR-108.md) permite excluir uma compra do aprendizado pessoal sem apagar o lançamento. O [ADR-109](../adr/ADR-109.md) permite rever cada escolha em Minhas Memórias. A decisão trata de aplicar essa restrição a várias compras já identificadas no mesmo workspace.
+
+| Opção | Ação | Consequência |
+|---|---|---|
+| A · Uma compra por vez | Manter apenas a ação individual. | Facilita conferir cada escolha. Exige repetir a ação em despesas excepcionais de uma viagem, por exemplo. |
+| B · Seleção explícita | Permitir marcar várias compras e confirmar juntas as exclusões pessoais. | Reduz a repetição. Exige mostrar a seleção exata e revalidar cada compra antes de aplicar. |
+
+## Recomendação para validação
+
+**Opção B.** Permitir selecionar despesas de uma viagem para que deixem de influenciar sugestões de hábitos. Manter as despesas em saldos, orçamentos, relatórios e análises solicitadas. A restrição vale apenas para o usuário atual. Não estender a compras futuras, a itens fora da seleção ou a outros membros.
+
+Manter individual a ação de desfazer, sujeita às [suspensões](../adr/ADR-106.md) e à [autorização de compras compartilhadas](../adr/ADR-110.md). Excluir do aprendizado não altera a compra nem apaga o histórico financeiro.
+
+### Contrato proposto
+
+Chamadas unárias de Intelligence no desktop autenticado. Consultar Financial pelo contrato público. Aplicar os controles da [MD-15](../data-model/15-memorias.md).
+
+- PreviewLearningExclusions recebe 1 · workspace_id string UUID e 2 · purchase_ids lista explícita não vazia de UUID distintos. Rejeitar filtros como substitutos de identificadores. Revalidar acesso por compra e identificar a mesma compra após [reimportação](../adr/ADR-107.md). Retornar 1 · preview_id string UUID, 2 · expires_at Timestamp e 3 · items lista com 1 · purchase_id string UUID e 2 · status enum. Distinguir novas exclusões das já existentes. Se o acesso for insuficiente, recusar sem expor compras privadas.
+- ConfirmLearningExclusions recebe 1 · workspace_id string UUID, 2 · preview_id string UUID e 3 · intent_key string. Vincular a prévia ao usuário, espaço, seleção e versões consultadas. Revalidar acesso, versões e escolhas. Uma mudança exige nova revisão. Gravar as restrições selecionadas em uma transação. Retornar 1 · receipt_id string UUID e 2 · excluded_count uint32 de novas exclusões. Repetir a mesma intenção recupera o recibo autorizado conforme a [PB-01](01-gravacoes.md).
+- Impedir imediatamente o uso das fontes excluídas e dos resultados dependentes. Reavaliar padrões em segundo plano sem liberar sugestões antigas durante a espera. Revalidar também antes de entregar resultados ou explicações preparados anteriormente.
+
+### Persistência proposta e verificações previstas
+
+Registrar uma escolha por workspace, usuário e identidade estável da compra em intelligence.learning_exclusions. Usar chave composta pelos três UUID, versão BIGINT positiva e instante TIMESTAMPTZ. Guardar na prévia temporária apenas referências, versões e escopo, com vencimento indexado. Preservar as escolhas individuais após descarte da prévia.
+
+Selecionar três compras e deixar uma quarta fora. Conferir que apenas as três deixam de influenciar o aprendizado do solicitante. Reimportar uma delas, revogar acesso antes de confirmar outro grupo e repetir uma confirmação após desconexão. Desfazer uma exclusão individual e conferir que as restrições de suspensão permanecem.

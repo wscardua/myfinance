@@ -1,6 +1,6 @@
 # PB-16 — Entrega de respostas do assistente
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -36,6 +36,8 @@ A [FEATURE 22](../features/FEATURE-22.md) usa Assist com fluxo do servidor. Usar
 ### Correspondência física aprovada
 
 Em intelligence.interactions, usar id UUID primário, workspace_id e user_id UUID, intent_key TEXT, finalidade e estado TEXT, etapa vigente e última sequência BIGINT obrigatórios. Garantir unicidade por workspace, usuário, finalidade e intenção. Usar referências às versões de fontes, políticas e tentativas aplicáveis. Não persistir fragmentos brutos do provedor nem copiar conteúdo privado para logs ou auditoria. A sequência registra progresso e não garante recuperação integral do texto.
+
+A [PB-35](35-propostas.md) detalha a prévia e a confirmação conjunta de referências selecionadas. Retomar a entrega da resposta do assistente não reenvia a confirmação financeira.
 
 ### Verificações previstas
 
