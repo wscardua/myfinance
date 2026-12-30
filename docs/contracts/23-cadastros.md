@@ -1,6 +1,6 @@
 # PB-23 — Edição de cadastros por campo
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [PB-02](02-conflitos.md) impede sobrescrita de versões desatualizadas. A [PB-
 | A · Formulário completo | Reenviar todos os campos editáveis da versão do formulário. O servidor preserva os campos fora dessa versão. | Simplifica a montagem do pedido. Exige distinguir valores omitidos por incompatibilidade ou restrição de acesso. |
 | B · Campos selecionados | Enviar os valores editados e uma lista explícita dos campos que devem mudar. | Evita retransmitir dados intocados. Exige validar a lista e distinguir remoção intencional, ausência e valores como zero. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Aplicar uma convenção comum aos métodos de edição de cada domínio. Manter contratos próprios para criação, mudança de titularidade, permissões, arquivamento, mesclagem e operações financeiras. Uma edição de nome nunca altera o saldo, o histórico, a moeda ou a visibilidade.
 
-### Contratos propostos
+### Contratos aprovados
 
 Cada método unário recebe uma mensagem específica com os mesmos quatro campos externos. Usar os [tipos comuns](04-compatibilidade.md). A sessão determina a identidade. O servidor verifica o vínculo, o recurso e cada campo solicitado antes de gravar.
 
@@ -40,7 +40,7 @@ Cada método unário recebe uma mensagem específica com os mesmos quatro campos
 - Devolver 1 · resource_id string UUID e 2 · version int64 positiva. A mesma intenção com os mesmos campos e valores recupera o recibo original. Incluir a seleção normalizada na comparação de conteúdo. Uma nova edição recebe outra chave.
 - Preservar as regras de [arquivamento e cancelamento](../adr/ADR-043.md), a confirmação específica de mesclagens e a [reversão vinculada](../adr/ADR-024.md). A lista de campos não autoriza produzir uma movimentação ou aprovar proposta de IA.
 
-### Correspondência física proposta
+### Correspondência física
 
 Reutilizar as chaves da [MD-01](../data-model/01-chaves.md) e a versão BIGINT positiva do registro no domínio responsável. Para cada cadastro, name TEXT obrigatório e não vazio. Em financial.categories, icon e color TEXT opcionais. Em financial.suppliers, default_category_id UUID opcional com referência composta a (workspace_id, id) da categoria e índice pelas mesmas colunas. Conferir a versão e avançá-la na mesma transação da alteração. A lista de campos é transitória. Manter o recibo de intenção por usuário, workspace e método conforme a [PB-01](01-gravacoes.md), sem criar lançamento monetário para uma edição cadastral.
 

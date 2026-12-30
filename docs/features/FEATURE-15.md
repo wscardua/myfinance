@@ -1,6 +1,8 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo funcional aprovado** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
+
+**[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Renomear o projeto exige autorização vigente e titularidade definida.
 
 DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
 

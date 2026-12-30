@@ -1,6 +1,8 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
+
+**[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Renomear a conta preserva instituição, saldo e moeda.
 
 - [Instituições globais e privadas do workspace](PENDING.md). Permitir cadastrar uma instituição ausente do catálogo global e distinguir sua origem. Manter o cadastro privado restrito ao espaço e aos usuários autorizados, sem publicação automática.
 - Cadastro e alteração de contas.

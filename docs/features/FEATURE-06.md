@@ -1,6 +1,8 @@
 # FEATURE 06 — FORNECEDORES
 
-**V1.0 · escopo funcional aprovado** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
+
+**[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Editar nome ou categoria padrão preserva as classificações anteriores. Remover a categoria exige seleção explícita.
 
 - Pessoas físicas e jurídicas.
 - Nomes alternativos e aliases.

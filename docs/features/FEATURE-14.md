@@ -1,6 +1,8 @@
 # FEATURE 14 — METAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+
+**[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Renomear a meta preserva reservas e vínculos com projetos.
 
 - Curto, médio e longo prazo.
 - Valor-alvo e prazo.

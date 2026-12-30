@@ -1,6 +1,8 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.23 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.24 · 30/12/2026 · [Catálogo](INDEX.md)
+
+**[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Renomear a carteira preserva os ativos, as posições e as movimentações.
 
 ## Objetivo confirmado
 
