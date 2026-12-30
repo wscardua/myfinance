@@ -1,6 +1,8 @@
 # FEATURE 29 — GESTÃO MULTIMOEDAS
 
-**V1.0 · escopo funcional aprovado** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** Validar variações atípicas com referência independente do mesmo par, sentido, finalidade e período. Preservar taxas manuais elegíveis e valores liquidados.
 
 Capacidade estrutural obrigatória desde a primeira versão.
 

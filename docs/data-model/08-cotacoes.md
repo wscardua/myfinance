@@ -1,6 +1,6 @@
 # MD-08 — Cotações públicas e privadas
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -28,6 +28,8 @@ Financial mantém as tabelas abaixo. Usar id UUID como chave primária, [referê
 | financial.crypto_quote_mappings | workspace_id UUID, asset_id UUID, fonte, identificador público, versão e vigência | Mapear o [ativo local confirmado](../adr/ADR-049.md) pelo identificador inequívoco da fonte e pela rede aplicável. Impedir mapeamentos simultâneos conflitantes e preservar o histórico. |
 
 Em cada histórico, registrar valor NUMERIC finito positivo, unidade, finalidade, origem, vigência, instantes de referência, coleta quando aplicável e conhecimento em TIMESTAMPTZ. Identificar unicamente cada revisão da observação dentro do escopo e da fonte. Repetir uma coleta não duplica a mesma revisão. Uma correção acrescenta versão. Indexar pelo escopo aplicável, instrumento, moeda, fonte e instantes de referência e conhecimento para reconstruir avaliações.
+
+A [PB-31](../contracts/31-cotacoes.md) acrescenta financial.public_quote_reviews. Preservar referências às observações originais, política, versão, estado, motivo, responsável e instante da decisão. Indexar pendências por estado e data. A elegibilidade começa na liberação, mantendo o instante original de referência para verificar defasagem. Nunca usar a aprovação para renovar a idade de um preço.
 
 ### Seleção e verificações previstas
 

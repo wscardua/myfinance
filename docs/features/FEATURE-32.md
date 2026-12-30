@@ -1,6 +1,8 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.25 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.26 · 30/12/2026 · [Catálogo](INDEX.md)
+
+**Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** Exigir o mesmo ativo, rede aplicável e moeda na validação independente. Sem referência elegível, preservar as quantidades e indicar avaliação parcial.
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Bloquear o arquivamento se houver quantidade diferente de zero em qualquer ativo, mesmo sem cotação, ou movimentação pendente, inclusive em trânsito.
 

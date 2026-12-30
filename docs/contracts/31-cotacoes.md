@@ -1,6 +1,6 @@
 # PB-31 — Validação de cotações públicas atípicas
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,15 +11,15 @@ O [ADR-087](../adr/ADR-087.md) atribui a coleta diária a Automation e a valida�
 | A · Revisão manual | Aguardar decisão do administrador geral em todos os casos sinalizados. | Dispensa consulta adicional. Pode atrasar a atualização em dias de alta volatilidade. |
 | B · Conferência independente | Financial compara a observação com outra fonte independente já autorizada. Se os dados forem comparáveis e concordarem dentro da tolerância aprovada, liberar a observação original. Nos demais casos, pedir revisão ao administrador geral. | Reduz revisões manuais. A consulta adicional pode consumir cota e gerar custo. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Restringir a conferência automática a fontes com licença, independência, orçamento e limites verificados. Reutilizar uma observação elegível já coletada quando possível. Se faltar política válida, fonte independente ou capacidade autorizada, manter pendente para revisão. Fontes, limites de variação, tolerância entre fontes e janela de comparação ainda precisam ser especificados. A proposta não autoriza contratação.
+**Opção B.** Restringir a conferência automática a fontes com licença, independência, orçamento e limites verificados. Reutilizar uma observação elegível já coletada quando possível. Se faltar política válida, fonte independente ou capacidade autorizada, manter pendente para revisão. Fontes, limites de variação, tolerância entre fontes e janela de comparação ainda precisam ser especificados. A decisão não autoriza contratação.
 
 - Exigir mesmo instrumento, rede aplicável, unidade, moeda, sentido do par, finalidade e referência temporal comparável. Duas APIs com a mesma origem de dados não constituem confirmação independente. Divergência de identidade, inconsistência de unidade ou preço inválido impede liberação automática.
 - Preservar a prioridade das referências manuais privadas. Enquanto houver pendência, aplicar as regras de [contingência cambial](../adr/ADR-036.md) e [validade patrimonial](../business-rules/01-nucleo-financeiro.md). Sem referência elegível, sinalizar avaliação parcial. Nunca disparar alertas com observações pendentes ou defasadas. Preservar liquidações e avaliações históricas.
 - Registrar o instante em que a observação se tornou elegível. Uma confirmação posterior não modifica uma consulta com corte de conhecimento anterior. Não calcular média entre provedores.
 
-### Contrato proposto
+### Contrato aprovado
 
 Chamadas unárias internas de Financial. Campos obrigatórios salvo indicação contrária. Exigir identidade de serviço restrita à rotina ou sessão administrativa com permissão específica. Não transmitir dados de usuários, carteiras ou posições.
 
@@ -27,8 +27,10 @@ Chamadas unárias internas de Financial. Campos obrigatórios salvo indicação 
 - ResolvePublicQuoteReview recebe 1 · review_id string UUID, 2 · version int64 positiva, 3 · decision enum de aprovação ou rejeição, 4 · reason string não vazia e 5 · idempotency_key string. Reservar ao administrador geral no portal. Impedir a chamada pelos agentes e pelo MCP de usuário. Revalidar política e observação. Uma correção da fonte exige nova revisão da versão correspondente. Impedir aprovação de referência inválida. Retornar o mesmo formato de CheckPublicQuote.
 - Revalidar a autorização antes de recuperar o resultado de uma tentativa. Recusar versão superada e impedir publicação duplicada na disputa entre rotina automática e revisão manual.
 
-### Persistência proposta e verificações previstas
+### Persistência e verificações previstas
 
 Em financial.public_quote_reviews, manter id UUID primário, referências à observação e à comparação opcional, versões positivas da política e da revisão, estado, motivo, responsável e instante TIMESTAMPTZ. Indexar pendências por estado e data. Preservar a trilha das decisões e publicar uma única vez cada revisão elegível em financial.public_quotes na mesma transação da decisão.
+
+Verificar que uma variação atípica captada por duas APIs do mesmo provedor original permanece pendente. Se a cota estiver esgotada e faltar comparação elegível já coletada, encaminhar à revisão sem consultar outra API. Recusar tentativas de aprovação pelo MCP administrativo.
 
 Verificar concordância independente, origem comum, ativo homônimo em outra rede, ausência de segunda fonte, cota esgotada e correção durante a revisão. Conferir que a repetição do pedido não duplica a publicação e que a consulta anterior à liberação mantém o resultado original.

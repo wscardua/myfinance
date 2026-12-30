@@ -1,6 +1,8 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo funcional aprovado** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** Excluir cotações pendentes ou defasadas dos alertas. Após liberação, revalidar a elegibilidade do preço e do câmbio.
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 

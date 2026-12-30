@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.461 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.462 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-31 · Validação de cotações públicas atípicas](contracts/31-cotacoes.md).
+**Próxima validação** — [PB-32 · Revisão de rateios em orçamentos e projetos](contracts/32-rateios.md).
 
-**Última aprovação** — A [PB-30](contracts/30-parcelamentos.md) permite projetar parcelas futuras de compras importadas em andamento após confirmação do usuário. Cada cobrança confirmada substitui a estimativa correspondente. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-31](contracts/31-cotacoes.md) permite validar variações atípicas de cotações públicas por fonte independente autorizada. Casos inconclusivos seguem para o administrador geral. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -530,3 +530,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-28 aprovada com a opção B. Exibir a divergência sem alterar saldos. Conciliar o extrato posterior sem repetir a transferência. PB-29 em análise.
 - 30/12/2026 — PB-29 aprovada com a opção B. Revalidar pendências no fechamento e manter avisos documentais até a resolução. PB-30 em análise.
 - 30/12/2026 — PB-30 aprovada com a opção B. Separar a importação da cobrança da confirmação das estimativas e preservar o histórico incompleto. PB-31 em análise.
+- 30/12/2026 — PB-31 aprovada com a opção B. Respeitar licenças, cotas e orçamento. Excluir observações pendentes de avaliações e alertas. PB-32 em análise.
