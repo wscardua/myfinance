@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.432 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.433 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-02 · Conflitos de edição e releitura](contracts/02-conflitos.md).
+**Próxima validação** — [PB-03 · Paginação e estabilidade das listas](contracts/03-paginacao.md).
 
-**Última aprovação** — A [PB-01](contracts/01-gravacoes.md) definiu a consulta de gravações por domínio com mensagens comuns após perda de conexão. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-02](contracts/02-conflitos.md) definiu a releitura autorizada após conflito de edição, sem expor dados privados no erro. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -501,3 +501,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-20 aprovada com a opção B. Preservar consumo e reservas nas mudanças de política. [Revisão dos oito domínios](data-model/REVIEW.md) apresentada para validação antes da etapa 8.
 - 30/12/2026 — Encerramento da etapa 7 aprovado com a opção B. Etapa 8 aberta com a [PB-01](contracts/01-gravacoes.md) em análise.
 - 30/12/2026 — PB-01 aprovada com a opção B. Consultar o resultado sem reenviar a gravação. PB-02 em análise.
+- 30/12/2026 — PB-02 aprovada com a opção B. Revalidar o acesso e renovar a comparação antes de salvar uma edição revisada. PB-03 em análise.

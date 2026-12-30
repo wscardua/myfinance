@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -177,7 +177,7 @@ A [PB-01](../contracts/01-gravacoes.md) define uma consulta de leitura por domí
 - Persistência transacional da chave e do resultado.
 - Verificação do conteúdo da solicitação.
 - Prevenção de duplicidade após perda de conexão.
-- Controle de versão para concorrência otimista.
+- Controle de versão para concorrência otimista. A [PB-02](../contracts/02-conflitos.md) sinaliza a versão desatualizada com ABORTED e VERSION_CONFLICT, sem valores privados. Consultar novamente o recurso no serviço de origem e revalidar as permissões antes da comparação.
 
 ## 8.6. Streaming estruturado de IA
 

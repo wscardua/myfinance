@@ -1,6 +1,6 @@
 # MD-04 — Integridade dos lançamentos financeiros
 
-**Opção B aprovada** · v1.5 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.6 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -24,7 +24,7 @@ No schema financial, cada tabela possui id UUID como chave primária e workspace
 | Tabela | Colunas adicionais | Integridade e consultas |
 |---|---|---|
 | write_outcomes | [PB-01](../contracts/01-gravacoes.md) · Resultado da intenção por usuário, workspace, operação e chave. | Garantir unicidade dessa combinação. Vincular o sucesso à operação no mesmo workspace e na mesma transação. |
-| operations | kind TEXT, created_at TIMESTAMPTZ, version BIGINT | Unicidade de (workspace_id, id). Versão positiva. A [idempotência](../adr/ADR-044.md) distingue uma nova intenção de uma repetição. |
+| operations | kind TEXT, created_at TIMESTAMPTZ, version BIGINT | Unicidade de (workspace_id, id). Versão positiva. A [PB-02](../contracts/02-conflitos.md) exige conferir a versão na transação de edição e avançá-la apenas ao confirmar a alteração. A [idempotência](../adr/ADR-044.md) distingue uma nova intenção de uma repetição. |
 | journal_entries | operation_id UUID, effective_date DATE, recorded_at TIMESTAMPTZ, reversal_of_id UUID opcional | Referenciar a operação e o lançamento original de eventual [reversão](../adr/ADR-024.md). Unicidade de (workspace_id, id). Indexar por workspace e operação para reconstruir o histórico. |
 | postings | entry_id UUID, ledger_account_id UUID, currency_code TEXT, side TEXT, amount NUMERIC | Referenciar o lançamento e a conta contábil na moeda correspondente. Aceitar débito ou crédito e valor finito positivo conforme a [MD-06](06-precisao.md). Indexar (workspace_id, entry_id, currency_code) para conferir as partidas. |
 
