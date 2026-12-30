@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Contratos Protobuf detalhados em andamento** · v1.61 · 30/12/2026 · [Índice](INDEX.md)
+**Contratos Protobuf detalhados em andamento** · v1.62 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -57,6 +57,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [PB-06 · Operações financeiras de escrita](contracts/06-operacoes.md)
 - [PB-07 · Confirmação de importações por lote](contracts/07-importacoes.md)
 - [PB-08 · Conciliação de múltiplos movimentos](contracts/08-conciliacao.md)
+- [PB-09 · Prévia de pagamentos, recebimentos e faturas](contracts/09-liquidacoes.md)
 
 ## Arquitetura
 

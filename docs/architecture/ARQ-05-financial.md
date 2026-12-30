@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.68 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.69 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -328,6 +328,8 @@ Um débito bancário de R$ 900 liquida dois pagamentos de R$ 300 e R$ 600 já re
 ### Decisão aprovada · [ADR-025](../adr/ADR-025.md)
 
 **Opção B.** Permitir todas as cardinalidades pelo mesmo mecanismo, começando a automação por correspondências 1:1 inequívocas. Validar workspace, conta, moeda, direção, valor disponível e identidade da origem. Exigir identificador externo estável e correspondente no movimento para o vínculo automático inicial. Submeter agrupamentos, diferenças e candidatos ambíguos à revisão. Similaridade de data, valor e descrição serve para ordenar sugestões.
+
+A [PB-08](../contracts/08-conciliacao.md) confirma em uma única transação as alocações de cada grupo revisado. Um conflito impede a gravação do grupo inteiro. Desfazer um vínculo libera apenas o valor correspondente nos dois lados e preserva o saldo bancário.
 
 Tratar separadamente reimportação, conciliação e lançamento ausente. Reprocessar a mesma evidência identificada deve preservar os vínculos sem duplicá-los. Linhas idênticas sem identificação confiável podem representar compras distintas. Se só existir uma previsão, propor a baixa para confirmação e vincular a evidência ao movimento efetivo. Para transferências próprias, conciliar cada ponta na conta correspondente. Desfazer um vínculo exige histórico e libera o valor alocado. Uma correção financeira segue o [ADR-024](../adr/ADR-024.md).
 

@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.20 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.21 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -68,6 +68,11 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - import_preview_items
 - import_confirmations
 - import_row_effects
+- reconciliation_groups
+- reconciliation_allocations
+- reconciliation_releases
+
+A [PB-08](../contracts/08-conciliacao.md) confirma em uma única transação as alocações de cada grupo revisado. Um conflito impede a gravação do grupo inteiro. Desfazer um vínculo libera apenas o valor correspondente nos dois lados e preserva o saldo bancário.
 
 A [PB-07](../contracts/07-importacoes.md) vincula a confirmação ao lote, à versão da prévia, ao escopo e à quantidade revisada. Exigir nova revisão se a composição mudar, mesmo com quantidade idêntica. Registrar a aceitação da tarefa separadamente dos efeitos financeiros por linha.
 
