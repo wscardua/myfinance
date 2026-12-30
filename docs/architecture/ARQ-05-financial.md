@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.58 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.59 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -108,7 +108,7 @@ Estrutura conceitual aprovada — `FinancialOperation → JournalEntry → Posti
 
 Uma transferência de R$ 500 com tarifa de R$ 5 cobrada no mesmo ato pode gerar um único lançamento com três partidas. A existência de três níveis não exige separar cada componente em um lançamento distinto.
 
-A operação financeira referencia os dados específicos de origem sem replicar o cadastro da fatura ou do compromisso. A modelagem física, as regras de reconhecimento e a alocação de um pagamento entre vários compromissos permanecem abertas.
+A operação financeira referencia os dados específicos de origem sem replicar o cadastro da fatura ou do compromisso. A [MD-04](../data-model/04-lancamentos.md) exige validação pelo motor Financial e conferência diferida no PostgreSQL antes da confirmação. Cada lançamento monetário deve ter pelo menos duas partidas e equilibrar débitos e créditos por moeda. Uma falha reverte toda a transação, inclusive as atualizações dos [saldos atuais](../adr/ADR-017.md).
 
 ## ARQ-05.04 — Qual é a fonte oficial do saldo registrado de uma conta?
 

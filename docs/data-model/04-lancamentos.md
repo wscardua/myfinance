@@ -1,6 +1,6 @@
 # MD-04 — Integridade dos lançamentos financeiros
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -13,11 +13,11 @@ Financial traduz as operações em [partidas dobradas](../adr/ADR-013.md) e grav
 | A · Motor financeiro | Financial valida o conjunto. O banco aplica tipos, referências e restrições de cada linha. | Menor custo de gravação, mas uma falha no caminho de escrita pode deixar passar um lançamento desequilibrado. |
 | B · Motor e banco | Manter a validação de Financial e verificar novamente o equilíbrio no PostgreSQL antes de confirmar a transação. | Bloqueia inconsistências mesmo se a validação inicial falhar. Exige manter a verificação adicional e medir o custo em lotes. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Financial calcula valores e valida a coerência econômica. O PostgreSQL verifica apenas a integridade do conjunto persistido. Uma diferença em qualquer moeda impede a confirmação de toda a transação. Não compensar lançamentos distintos nem gerar ajustes automáticos.
+**Opção B.** Financial calcula valores e valida a coerência econômica. O PostgreSQL verifica apenas a integridade do conjunto persistido. Uma diferença em qualquer moeda impede a confirmação de toda a transação, inclusive dos [saldos atuais](../adr/ADR-017.md) e das demais partidas vinculadas ao fato. Não compensar lançamentos distintos nem gerar ajustes automáticos.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 No schema financial, cada tabela possui id UUID como chave primária e workspace_id UUID obrigatório. Aplicar a [MD-01](01-chaves.md) a todas as referências internas. Os campos abaixo são obrigatórios salvo indicação contrária.
 
@@ -27,7 +27,7 @@ No schema financial, cada tabela possui id UUID como chave primária e workspace
 | journal_entries | operation_id UUID, effective_date DATE, recorded_at TIMESTAMPTZ, reversal_of_id UUID opcional | Referenciar a operação e o lançamento original de eventual [reversão](../adr/ADR-024.md). Unicidade de (workspace_id, id). Indexar por workspace e operação para reconstruir o histórico. |
 | postings | entry_id UUID, ledger_account_id UUID, currency_code TEXT, side TEXT, amount NUMERIC | Referenciar o lançamento e a conta contábil na moeda correspondente. Aceitar débito ou crédito e valor finito positivo. Indexar (workspace_id, entry_id, currency_code) para conferir as partidas. |
 
-As contas contábeis incluem contrapartidas técnicas. O cadastro das contas e a representação das partidas auxiliares de criptoativos serão detalhados separadamente. Preservar [precisão decimal](../adr/ADR-037.md), datas de efeito e valores liquidados. Previsões e simulações não criam partidas efetivas.
+As contas contábeis incluem contrapartidas técnicas. A [MD-05](05-contas.md) propõe o cadastro das contas. A representação física das partidas auxiliares de criptoativos será detalhada separadamente. Preservar [precisão decimal](../adr/ADR-037.md), datas de efeito e valores liquidados. Previsões e simulações não criam partidas efetivas.
 
 ### Como verificar na implementação
 
@@ -35,4 +35,5 @@ As contas contábeis incluem contrapartidas técnicas. O cadastro das contas e a
 - Conferir o conjunto completo dentro do workspace, evitando validação sobre um subconjunto filtrado pela visibilidade do usuário. Preservar RLS e autorização de cada recurso nos contratos públicos conforme [REV-03 e REV-04](../architecture/REVIEW.md). Não expor detalhes privados em erros.
 - Transferir R$ 500 com tarifa de R$ 5. Débitos de R$ 500 e R$ 5 fecham com crédito de R$ 505. Se faltar a partida de R$ 5, rejeitar a transação inteira.
 - Rejeitar um lançamento vazio e outro com débito de 100 BRL e crédito de 100 USD. Rejeitar também dois lançamentos com diferenças opostas, mesmo quando a operação total parecer equilibrada.
+- Reverter o lançamento de R$ 505 com débito de R$ 505 e créditos de R$ 500 e R$ 5, preservando o original. Uma reversão incompleta também deve falhar.
 - Medir o custo em importações e gravações concorrentes conforme [L13](../architecture/GAPS.md). Um lançamento equilibrado ainda pode estar duplicado ou classificado incorretamente. Essas verificações continuam no motor.
