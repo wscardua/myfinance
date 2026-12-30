@@ -1,6 +1,6 @@
 # FEATURE 01 — DASHBOARD FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.27 · 28/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.28 · 30/12/2026 · [Índice](../INDEX.md)
 
 - [Ocultar valores pelo cabeçalho](../adr/ADR-265.md) em indicadores, gráficos, tabelas acessíveis e detalhes. Manter a ocultação ao navegar para outras consultas.
 - [Iniciar com os valores ocultos](../adr/ADR-266.md) antes de exibir ou anunciar o dashboard a cada abertura do desktop.
@@ -31,7 +31,7 @@
 - [Comparação opcional de cenários](../adr/ADR-242.md). Exibir o provável por padrão e permitir sobrepor o otimista, o pessimista ou ambos. Distinguir as projeções por traços e rótulos, preservando uma única série realizada.
 - [Déficits projetados](../adr/ADR-243.md). Destacar saldos negativos no gráfico e na tabela. Para cada cenário visível afetado, mostrar a primeira data negativa e o menor saldo com sua data no período selecionado.
 - [Painel lateral de composição do saldo projetado](../adr/ADR-244.md) em modo de leitura, acessível pelo resumo de déficits, gráfico e tabela. Preservar os filtros ao fechar ou abrir o fluxo de caixa completo.
-- Indicadores inteligentes.
+- Indicadores inteligentes. Apresentar o [índice de saúde financeira](FEATURE-27.md), sua evolução e o detalhamento por dimensão. Sinalizar dados insuficientes sem exibir uma pontuação geral.
 - [Cores por finalidade](../adr/ADR-240.md) nos dois temas. Distinguir saldos positivos e negativos também por sinais e rótulos. Usar azul nas ações principais e âmbar nos avisos.
 - Alertas.
 - [Personalizar dashboard](../adr/ADR-366.md) por usuário e workspace. Permitir mostrar, ocultar, mover para cima ou para baixo e restaurar a disposição padrão dos indicadores opcionais autorizados. Oferecer controles por teclado e preservar a ocultação de valores.

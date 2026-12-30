@@ -1,6 +1,6 @@
 # FEATURE 23 — ANÁLISE COMPORTAMENTAL
 
-**V1.0 · escopo preliminar** · v1.6 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -20,5 +20,7 @@ Uma [compra compartilhada](../adr/ADR-110.md) só pode influenciar hábitos indi
 Apresentar a [cobertura das médias pessoais](../adr/ADR-112.md) com contagens e percentual sobre as compras elegíveis para frequência. Se as bases não forem comparáveis ou autorizadas, limitar a explicação da média válida ao critério de inclusão.
 
 Ao [comparar médias pessoais entre períodos](../adr/ADR-113.md), validar a composição das compras e o impacto dos dados ausentes. Se a comparação for inconclusiva, apresentar os resultados autorizados separadamente e explicar a limitação.
+
+**Em análise · Questão 15.** [Resumo periódico de comportamento e alertas](PENDING.md).
 
 [Catálogo](INDEX.md)

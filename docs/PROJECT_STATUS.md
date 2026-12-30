@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 5 de 11 · refinamento funcional individual** · v1.395 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 5 de 11 · refinamento funcional individual** · v1.396 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [FEATURE 27 · Índice de saúde financeira na V1.0](features/PENDING.md).
+**Próxima validação** — [FEATURE 23 e FEATURE 24 · Resumo periódico de comportamento e alertas](features/PENDING.md).
 
-**Última aprovação** — A [questão 13 de FEATURE 20 e FEATURE 22](features/PENDING.md) aprovou a prévia consolidada e a confirmação seletiva ou conjunta dos lançamentos independentes de uma mensagem. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [questão 14 de FEATURE 27](features/PENDING.md) aprovou o índice informativo de saúde financeira de 0 a 100 na V1.0. Fórmula, pesos e cobertura mínima ficam para a etapa 6. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -465,3 +465,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — FEATURE 17 e FEATURE 18, questão 11 aprovada com a opção B. Preservar lançamentos preexistentes, revisar dependências e atualizar saldos e indicadores após reversões vinculadas. Aberta a questão 12 sobre classificação por item do comprovante.
 - 30/12/2026 — FEATURE 19 e FEATURE 21, questão 12 aprovada com a opção B. Conferir a divisão por categoria, permitir categoria única e reaproveitar a movimentação existente. Aberta a questão 13 sobre vários lançamentos em uma mensagem.
 - 30/12/2026 — FEATURE 20 e FEATURE 22, questão 13 aprovada com a opção B. Limitar a confirmação às operações e versões selecionadas. Excluir ambiguidades e evitar duplicidades. Aberta a questão 14 sobre o índice de saúde financeira.
+- 30/12/2026 — FEATURE 27, questão 14 aprovada com a opção B. Indicadores individuais, índice explicável, histórico, recomendações e simulações. Aberta a questão 15 sobre resumo periódico de comportamento e alertas.

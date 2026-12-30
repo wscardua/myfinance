@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 13 aprovadas** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 14 aprovadas** · v1.14 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -224,11 +224,30 @@ O servidor revalida as permissões e os efeitos da seleção antes de executar. 
 
 ## FEATURE 27 — Saúde financeira
 
-14. **Pendente de aprovação.** A [saúde financeira](FEATURE-27.md) deve incluir um índice geral na V1.0?
+14. **Opção B aprovada em 30/12/2026.** A [saúde financeira](FEATURE-27.md) deve incluir um índice geral na V1.0?
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
 | A · Indicadores separados | Mostrar evolução, critérios e recomendações por dimensão. | Facilita interpretar cada dimensão, mas exige avaliar vários indicadores para acompanhar a evolução geral. |
 | B · Indicadores e índice geral | Acrescentar uma nota de 0 a 100, com evolução e explicação da contribuição de cada dimensão. | Facilita acompanhar tendências, mas uma nota pode ocultar dados ausentes ou fragilidades específicas. |
 
-**Recomendação em análise · B.** Mostrar o índice somente quando os dados autorizados forem suficientes. Manter os indicadores disponíveis separadamente e explicar as limitações. O índice é informativo, sem finalidade de avaliação de crédito. Definir fórmula, pesos e critérios mínimos de cobertura na etapa de regras de negócio e [versionar o método](../architecture/REVIEW.md).
+**Decisão.** Incluir na V1.0 os indicadores individuais e um índice geral de 0 a 100. Mostrar o índice somente quando os dados autorizados forem suficientes. Manter os indicadores disponíveis separadamente e explicar as limitações. O índice é informativo, sem finalidade de avaliação de crédito. Definir fórmula, pesos e critérios mínimos de cobertura na etapa de regras de negócio e [versionar o método](../architecture/REVIEW.md).
+
+O motor financeiro calcula a pontuação. Analytics apresenta o histórico, os critérios e os fatores que reduziram a nota. A IA pode explicar os resultados e sugerir melhorias personalizadas. O [simulador](FEATURE-16.md) permite avaliar cenários sem alterar o histórico observado. Os valores numéricos apresentados durante a discussão foram ilustrativos.
+
+### Exemplos de verificação propostos
+
+- Com dados insuficientes, manter as dimensões válidas e explicar a indisponibilidade da nota geral sem atribuir zero a informações ausentes.
+- Simular uma redução de gastos e verificar que o resultado hipotético não substitui a nota observada nem altera lançamentos.
+- Revalidar as permissões após uma revogação. Impedir que a pontuação, o histórico ou a explicação revelem dados restritos. Manter os cálculos disponíveis sem IA externa.
+
+## FEATURE 23 e FEATURE 24 — Resumo periódico de comportamento e alertas
+
+15. **Pendente de aprovação.** Além dos [alertas pontuais](FEATURE-24.md), oferecer um resumo periódico das [mudanças de comportamento](FEATURE-23.md) e pendências financeiras?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Consulta sob demanda | Manter os alertas pontuais e permitir consultar análises quando o usuário quiser. | Evita novos avisos, mas depende da iniciativa do usuário para acompanhar tendências. |
+| B · Resumo opcional | Permitir ativar um resumo semanal ou mensal no aplicativo, por usuário e espaço. | Reúne tendências e pendências, mas pode repetir alertas ou gerar ruído. |
+
+**Recomendação em análise · B.** Agrupar mudanças relevantes de gastos, desvios de orçamento e próximos vencimentos. Evitar repetir avisos sem novidade. Preservar os alertas urgentes, as preferências de privacidade e os limites do aprendizado pessoal. Comparar somente períodos com dados suficientes e autorizados.

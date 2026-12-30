@@ -1,12 +1,12 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.46 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.47 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
 A [ARQ-05](ARQ-05-review.md) foi aprovada conceitualmente. A aplicação controla a orquestração e o acesso aos dados. O domínio Intelligence interpreta e coordena chamadas aos contratos públicos dos oito domínios, respeitando as [REV-03 a REV-08](REVIEW.md). O LLM não acessa diretamente o banco, calcula valores financeiros ou executa alterações.
 
-Financial calcula saldos e efeitos financeiros. Planning calcula projeções e simulações. Analytics fornece indicadores. Identity participa da autorização. Documents fornece conteúdo autorizado conforme os [perfis documentais](../ai/PROFILES.md). Automation agenda tarefas e entrega notificações. Administration mantém configurações e governança. A autorização do workspace e de cada recurso se aplica também a dados derivados, memórias, documentos e workers.
+Financial calcula saldos e efeitos financeiros. Planning calcula projeções e simulações. Analytics fornece indicadores. Na [FEATURE 27](../features/FEATURE-27.md), apresenta a pontuação calculada pelo motor financeiro e sua evolução. A IA explica os fatores e sugere melhorias sem atribuir notas. Identity participa da autorização. Documents fornece conteúdo autorizado conforme os [perfis documentais](../ai/PROFILES.md). Automation agenda tarefas e entrega notificações. Administration mantém configurações e governança. A autorização do workspace e de cada recurso se aplica também a dados derivados, memórias, documentos e workers.
 
 O [ADR-046](../adr/ADR-046.md) exige prévia versionada e confirmação explícita para mudanças financeiras sugeridas. O servidor revalida permissões e impactos, pede nova confirmação se os efeitos mudarem e aplica [idempotência](../adr/ADR-044.md). A [confirmação conjunta de lançamentos](../features/PENDING.md) cobre somente as versões selecionadas de operações independentes e esclarecidas. As operações determinísticas permanecem disponíveis sem o LLM externo.
 
