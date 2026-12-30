@@ -1,6 +1,8 @@
 # FEATURE 19 — LEITURA INTELIGENTE DE COMPROVANTES
 
-**V1.0 · escopo funcional aprovado** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Revisão do comprovante · [PB-34](../contracts/34-revisao-documental.md).** Salvar juntos os campos revisados, deixando os demais pendentes. A confirmação documental preserva as etapas próprias de classificação, rateio e lançamento financeiro.
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 

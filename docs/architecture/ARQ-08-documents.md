@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.37 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.38 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -163,6 +163,8 @@ Em uma nota fiscal de tipo confirmado, o [OCR seletivo](../adr/ADR-122.md) recup
 ### Decisão aprovada · [ADR-123](../adr/ADR-123.md)
 
 **Opção B.** Manter os campos confiáveis e independentes disponíveis. Isolar o campo incerto e suspender os resultados que dependam dele até a revalidação. Mostrar ao usuário autorizado a leitura sugerida e a confiança, quando disponíveis, junto ao trecho da página original. Permitir confirmar, corrigir ou manter a pendência. Se não for possível delimitar a incerteza, ampliar a revisão para a página afetada. Preservar a leitura original e registrar a correção documental. Uma mudança financeira continua sujeita à [prévia e confirmação explícita](../adr/ADR-046.md).
+
+A [PB-34](../contracts/34-revisao-documental.md) permite salvar juntas as decisões explícitas de uma versão documental e extração. Conferir cada campo selecionado na mesma transação. Se houver conflito, recusar a seleção inteira e renovar a revisão. Campos adiados continuam pendentes.
 
 ## ARQ-08.11 — Como tratar correções humanas ao reprocessar um documento?
 

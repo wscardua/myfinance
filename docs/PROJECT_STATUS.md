@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.464 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.465 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-34 · Revisão conjunta de campos documentais](contracts/34-revisao-documental.md).
+**Próxima validação** — [PB-35 · Gravação de operações financeiras selecionadas no assistente](contracts/35-propostas.md).
 
-**Última aprovação** — A [PB-33](contracts/33-reservas.md) permite sugerir cobertura de reservas por outra conta autorizada na mesma moeda. A realocação virtual exige confirmação e preserva os saldos bancários. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-34](contracts/34-revisao-documental.md) permite salvar juntas as decisões explícitas sobre campos da mesma versão documental. Campos adiados continuam pendentes. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -533,3 +533,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-31 aprovada com a opção B. Respeitar licenças, cotas e orçamento. Excluir observações pendentes de avaliações e alertas. PB-32 em análise.
 - 30/12/2026 — PB-32 aprovada com a opção B. Suspender apenas rateios incompatíveis, preservar o histórico e contar o fato corrigido uma vez no consolidado. PB-33 em análise.
 - 30/12/2026 — PB-33 aprovada com a opção B. Respeitar o saldo livre até o corte, preservar vínculos e mostrar a insuficiência restante. PB-34 em análise.
+- 30/12/2026 — PB-34 aprovada com a opção B. Gravar a seleção em uma transação, preservar as leituras originais e exigir nova revisão em caso de conflito. PB-35 em análise.

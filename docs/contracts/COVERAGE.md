@@ -1,8 +1,8 @@
 # Etapa 8 — Cobertura preliminar dos contratos
 
-**Revisão em andamento** · v1.12 · 30/12/2026 · [Índice da etapa](INDEX.md)
+**Revisão em andamento** · v1.13 · 30/12/2026 · [Índice da etapa](INDEX.md)
 
-A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-33 estão aprovadas. A [PB-34](34-revisao-documental.md) trata da revisão de vários campos de um mesmo documento.
+A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-34 estão aprovadas. A [PB-35](35-propostas.md) trata da gravação de operações financeiras selecionadas no assistente.
 
 | Funcionalidades | Base existente | Detalhamento restante |
 |---|---|---|
@@ -10,8 +10,8 @@ A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) 
 | 02, 05 e 06 · Contas, categorias e fornecedores | PB-02, PB-03, PB-06, PB-23, PB-24, PB-25, PB-26, PB-29 e PB-33 | Conferir os contratos de criação e consulta dos cadastros. |
 | 03, 04, 07, 08, 09 e 29 · Movimentos, recorrências, compromissos, cartões e moedas | PB-06, PB-08, PB-09, PB-12, PB-25, PB-27, PB-28, PB-29, PB-30 e PB-31 | Criação, suspensão e encerramento de séries, recebimentos parciais e devoluções em trânsito, registro de compras parceladas completas e manutenção de cotações manuais. |
 | 12, 13, 14, 15 e 16 · Planejamento | PB-12, PB-13, PB-23, PB-30, PB-32, PB-33, MD-11 e MD-12 | Orçamentos, metas, projetos, permissões e versões de simulações salvas. |
-| 17, 18, 19 e 28 · Importação, conciliação, comprovantes e documentos | PB-07, PB-08, PB-14, PB-15, PB-28, PB-29 e PB-30 | Revisões de campos do OCR (PB-34), origem das evidências, reprocessamento e histórico documental. |
-| 20, 21, 22, 23 e 26 · Assistente e personalização | PB-16, PB-17, PB-18, PB-21 e PB-26 | Confirmação de outras propostas selecionadas, memórias, padrões e exclusões do aprendizado. |
+| 17, 18, 19 e 28 · Importação, conciliação, comprovantes e documentos | PB-07, PB-08, PB-14, PB-15, PB-28, PB-29, PB-30 e PB-34 | Origem das evidências, reprocessamento e histórico documental. |
+| 20, 21, 22, 23 e 26 · Assistente e personalização | PB-16, PB-17, PB-18, PB-21 e PB-26 | Gravação de propostas selecionadas (PB-35), memórias, padrões e exclusões do aprendizado. |
 | 24 · Alertas | PB-19 e PB-31 | Preferências, condições de disparo e controle de leitura por canal. |
 | 30 e 31 · Identidade e administração | PB-04, PB-05, PB-17 a PB-21 e PB-31 | Ciclo da conta, acesso aos recursos, configurações versionadas, cotas e auditoria. |
 | 32 · Criptoativos | PB-10, PB-11, PB-23, PB-25 e PB-31 | Cadastro de carteiras e ativos, saldos iniciais e mapeamento de cotações. |

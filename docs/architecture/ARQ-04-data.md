@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.42 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.43 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -198,6 +198,8 @@ A [PB-14](../contracts/14-envios.md) mantém no PostgreSQL a posição confirmad
 - processing_runs
 - index_generations
 - generation_items
+
+A [PB-34](../contracts/34-revisao-documental.md) agrupa as decisões de field_reviews por review_id. Preservar a revisão por campo e gravar o grupo atomicamente após conferir a origem e as versões selecionadas.
 
 A [MD-13](../data-model/13-metadados.md) mantém identidade, permissões, versões e origem em colunas relacionais. Os campos variáveis em JSONB seguem o esquema versionado do perfil documental. Preservar as leituras automáticas e as revisões humanas separadamente.
 

@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Contratos Protobuf detalhados em andamento** · v1.87 · 30/12/2026 · [Índice](INDEX.md)
+**Contratos Protobuf detalhados em andamento** · v1.88 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -83,6 +83,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [PB-32 · Revisão de rateios em orçamentos e projetos](contracts/32-rateios.md)
 - [PB-33 · Cobertura insuficiente de reservas](contracts/33-reservas.md)
 - [PB-34 · Revisão conjunta de campos documentais](contracts/34-revisao-documental.md)
+- [PB-35 · Gravação de operações financeiras selecionadas no assistente](contracts/35-propostas.md)
 - [Etapa 8 · Cobertura do catálogo](contracts/COVERAGE.md)
 
 ## Arquitetura

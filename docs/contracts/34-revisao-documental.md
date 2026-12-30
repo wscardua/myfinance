@@ -1,6 +1,6 @@
 # PB-34 — Revisão conjunta de campos documentais
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ O [ADR-123](../adr/ADR-123.md) permite confirmar, corrigir ou adiar cada campo i
 | A · Individual | Salvar uma decisão de cada vez. | Isola conflitos. Uma revisão longa pode exigir várias confirmações e revalidações. |
 | B · Seleção revisada | Salvar em uma transação as decisões individuais selecionadas pelo usuário. | Permite uma única confirmação. Se um campo selecionado mudar, o conjunto precisa de nova revisão. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Em um comprovante, permitir corrigir o valor, confirmar a data e deixar o fornecedor pendente. Mostrar “Salvar 2 campos revisados”. Permitir salvar um só campo. Exigir uma escolha explícita para cada campo incluído, sem aprovação geral das leituras automáticas.
 
-### Contrato proposto
+### Contrato aprovado
 
 Chamadas unárias de Documents para o desktop autenticado. Aplicar os [tipos comuns](04-compatibilidade.md) e o [perfil por tipo documental](../ai/PROFILES.md). Campos obrigatórios salvo indicação contrária.
 
@@ -24,8 +24,8 @@ Chamadas unárias de Documents para o desktop autenticado. Aplicar os [tipos com
 - Revalidar acesso ao espaço, documento e derivados. Conferir a versão de origem, a extração e cada revisão selecionada na gravação. Em conflito, recusar o conjunto inteiro e aplicar a [PB-02](02-conflitos.md). Após revogação, ocultar o conteúdo protegido. Recuperar o recibo após desconexão pela [PB-01](01-gravacoes.md).
 - Retornar 1 · review_id string UUID e 2 · saved_count uint32. Revalidar resultados dependentes antes de liberá-los. A gravação documental não altera lançamentos, confirma rateios ou agenda lembretes. Essas ações conservam as confirmações próprias.
 
-### Persistência proposta e verificações previstas
+### Persistência e verificações previstas
 
-Reutilizar field_reviews da [MD-13](../data-model/13-metadados.md). Associar cada decisão ao grupo por review_id UUID e à evidência original. Exigir revisão positiva e única por workspace, versão documental, extração e campo. Preservar histórico, leitura automática e autoria. Excluir conteúdo privado dos registros administrativos.
+Reutilizar field_reviews da [MD-13](../data-model/13-metadados.md). Associar cada decisão ao grupo por review_id UUID e à evidência original. Exigir revision BIGINT positiva. Garantir unicidade de (workspace_id, document_version_id, extraction_id, field_id, revision) e impedir duplicação do campo no mesmo grupo. Preservar histórico, leitura automática e autoria. Excluir conteúdo privado dos registros administrativos.
 
-Salvar duas decisões e conferir a terceira pendente. Reprocessar a origem entre consulta e gravação e verificar a rejeição integral. Repetir uma confirmação após perda da resposta sem duplicar decisões. Revogar o acesso antes de abrir a evidência e antes de executar o reprocessamento.
+Salvar duas decisões e conferir a terceira pendente. Alterar apenas um campo selecionado em outra sessão e conferir que a tentativa desatualizada não grava nenhum deles. Após reprocessamento compatível, preservar a correção humana conforme o [ADR-124](../adr/ADR-124.md). Reprocessar a origem entre consulta e gravação e verificar a rejeição integral. Repetir uma confirmação após perda da resposta sem duplicar decisões. Revogar o acesso antes de abrir a evidência e antes de executar o reprocessamento.

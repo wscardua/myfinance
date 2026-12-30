@@ -1,0 +1,31 @@
+# PB-35 — Gravação de operações financeiras selecionadas no assistente
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+
+## Base aprovada
+
+A [questão 13](../features/PENDING.md) permite confirmar juntas operações independentes selecionadas na prévia. O [ADR-046](../adr/ADR-046.md) exige nova confirmação quando os efeitos mudam. Itens ambíguos ou desmarcados ficam fora da seleção. Uma transferência permanece indivisível. A decisão trata de uma falha durante a gravação de operações já revisadas e confirmadas em conjunto no domínio Financial.
+
+| Opção | Gravação | Consequência |
+|---|---|---|
+| A · Por operação independente | Após validar a seleção, gravar cada operação separadamente e indicar quais foram concluídas. | Preserva os registros concluídos antes de uma falha. O efeito total pode ficar diferente da prévia. |
+| B · Seleção inteira | Gravar as operações selecionadas em uma única transação. | Mantém o efeito financeiro confirmado. Se uma gravação falhar, o conjunto continua sem aplicação e precisa ser retomado. |
+
+## Recomendação para validação
+
+**Opção B.** Se o usuário confirmar uma receita de R$ 500 e uma despesa de R$ 150, o efeito conjunto esperado é de R$ 350 na mesma conta. Se a gravação da despesa falhar antes da conclusão da transação, a receita também fica sem registro. O usuário ainda pode escolher uma seleção menor em nova prévia.
+
+### Contrato proposto
+
+Chamadas unárias de Financial para o desktop autenticado. Usar os [tipos comuns](04-compatibilidade.md) e ProposalRef da [PB-16](16-respostas.md). O modelo não recebe acesso ao método de confirmação. O recorte cobre receitas, despesas e transferências imediatas da [PB-06](06-operacoes.md) do mesmo workspace. A [configuração inicial](17-configuracao.md) mantém seu fluxo próprio.
+
+- PreviewSelectedOperations recebe 1 · workspace_id string UUID e 2 · selected lista obrigatória de referências versionadas distintas de uma mesma proposta consolidada. Exigir ao menos uma operação completa, independente e autorizada. Recusar itens ambíguos, expirados ou substituídos. Limitar a seleção à capacidade configurada de uma transação curta. Se excedida, pedir nova seleção sem dividir a confirmação silenciosamente.
+- Retornar 1 · preview_id string UUID, 2 · expires_at Timestamp, 3 · operations lista das operações tipadas com referência, contas, descrição, natureza, datas e valores e 4 · impacts lista de saldos antes e depois por conta e moeda. Financial recalcula a seleção inteira. Alterar a seleção invalida a prévia anterior. Exigir exibição completa conforme o [ADR-275](../adr/ADR-275.md).
+- ConfirmSelectedOperations recebe 1 · context WriteContext e 2 · preview_id string UUID. Vincular a prévia ao usuário, workspace, referências, versões e efeitos exibidos. Revalidar permissões, contas, períodos, dependências e validade na gravação. Se os efeitos mudarem, exigir nova prévia e confirmação. Se o acesso for revogado, recusar sem revelar dados protegidos.
+- Retornar 1 · confirmation_id string UUID e 2 · results lista de pares 1 · proposal ProposalRef e 2 · operation_id string UUID. Gravar efeitos, vínculos, recibo e eventos na mesma transação. Impedir reutilização da mesma versão em outra confirmação. Em perda de resposta, consultar o recibo pela [PB-01](01-gravacoes.md) antes de repetir a intenção. Uma desconexão não comprova falha da gravação.
+
+### Persistência proposta e verificações previstas
+
+Em financial.operation_previews, manter id UUID primário, workspace_id e user_id UUID, seleção versionada, referências aos efeitos calculados e expires_at TIMESTAMPTZ obrigatório indexado para descarte. Em financial.confirmed_proposal_items, exigir unicidade por workspace, proposta individual e versão BIGINT positiva. Vincular cada item à confirmação, à operação e ao autor. Preservar o recibo após descarte da prévia.
+
+Simular falha na segunda operação e verificar ausência de efeitos e eventos da primeira. Perder a resposta após a confirmação e recuperar os mesmos dois identificadores. Tentar confirmar a mesma versão em duas sessões. Revogar o acesso ao destino de uma transferência e verificar que nenhum item selecionado foi gravado.
