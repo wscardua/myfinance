@@ -1,6 +1,6 @@
 # Etapa 6 — Revisão das regras de negócio
 
-**Nove decisões aprovadas · encerramento pendente de validação** · v1.0 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Nove decisões aprovadas · encerramento aprovado** · v1.1 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 Os [cinco blocos](INDEX.md) preservam as [17 decisões da etapa 5](../features/PENDING.md), o [catálogo de 32 funcionalidades](../features/INDEX.md) e os contratos dos oito domínios da [arquitetura revisada](../architecture/REVIEW.md). O escopo permanece em 29 funcionalidades na V1.0 e três adiadas.
 
@@ -18,6 +18,6 @@ Os [cinco blocos](INDEX.md) preservam as [17 decisões da etapa 5](../features/P
 - Os parâmetros do índice são critérios de produto sem validação empírica. A [FEATURE 10](../features/FEATURE-10.md) segue adiada. Quando faltar informação sobre dívida, usar a regra de cobertura sem presumir saldo zero.
 - Manter [MFA como melhoria futura](../adr/ADR-192.md), [atendimento direto pelo administrador geral](../adr/ADR-345.md) e [análise de feedback restrita](../adr/ADR-234.md). Preservar a autorização por recurso em consultas, automações e resultados derivados.
 
-## Próxima validação
+## Encerramento aprovado · 30/12/2026
 
-Recomenda-se encerrar a etapa 6 e abrir a etapa 7 de modelagem física dos dados. A [ARQ-04](../architecture/ARQ-04-data.md) orienta a definição de tabelas, chaves, restrições, isolamento por workspace e índices por domínio. A abertura aguarda o proprietário. As esteiras permanecem locais e a implementação da aplicação aguarda a conclusão da especificação.
+O proprietário aprovou o encerramento da etapa 6 e a abertura da [etapa 7 de modelagem física dos dados](../data-model/INDEX.md). A [ARQ-04](../architecture/ARQ-04-data.md) orienta a definição de tabelas, chaves, restrições, isolamento por workspace e índices por domínio. As esteiras permanecem locais e a implementação da aplicação aguarda a conclusão da especificação.

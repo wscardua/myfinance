@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 6 de 11 · regras de negócio** · v1.409 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.410 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [Encerramento da etapa 6 e abertura da etapa 7 · Modelagem física dos dados](business-rules/REVIEW.md).
+**Próxima validação** — [MD-01 · Chaves e integridade por workspace](data-model/01-chaves.md).
 
-**Última aprovação** — A [RN-05.01](business-rules/05-administracao-governanca.md) definiu cotas diárias e mensais simultâneas de IA. As nove decisões dos cinco blocos estão aprovadas. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — O proprietário aprovou o [encerramento da etapa 6](business-rules/REVIEW.md) com nove decisões em cinco blocos e a [abertura da etapa 7](data-model/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -478,3 +478,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — RN-03.02 aprovada com a opção B. Aplicar as seis escalas de 0 a 100 antes da ponderação e preservar as regras de cobertura da RN-03.01. RN-04.01 em análise.
 - 30/12/2026 — RN-04.01 aprovada com a opção B. Avisar uma vez por nível enquanto persistir o risco, com prioridade para o cenário provável. RN-05.01 em análise.
 - 30/12/2026 — RN-05.01 aprovada com a opção B. Renovar as cotas em UTC, sem acumular sobras. Valores e faixas dependem de L15. Revisão da etapa 6 pronta para validação do proprietário.
+- 30/12/2026 — Encerramento da etapa 6 e abertura da etapa 7 aprovados pelo proprietário. MD-01 em análise.

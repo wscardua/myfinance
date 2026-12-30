@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Regras de negócio em revisão de encerramento** · v1.32 · 30/12/2026 · [Índice](INDEX.md)
+**Modelagem física dos dados em andamento** · v1.33 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -20,6 +20,11 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [Bloco 3 · Inteligência artificial](business-rules/03-inteligencia-artificial.md)
 - [Bloco 4 · Documentos e automações](business-rules/04-documentos-automacoes.md)
 - [Bloco 5 · Administração e governança](business-rules/05-administracao-governanca.md)
+
+## Modelagem física dos dados
+
+- [Etapa 7 · Escopo e sequência de trabalho](data-model/INDEX.md)
+- [MD-01 · Chaves e integridade por workspace](data-model/01-chaves.md)
 
 ## Arquitetura
 

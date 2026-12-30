@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.2 · 29/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -114,7 +114,7 @@ configurações administrativas especializadas por tipo documental.
 
 Essas entidades são conceituais e preliminares.
 
-Não existe ainda modelagem física definitiva.
+A [etapa 7](../data-model/INDEX.md) detalha a modelagem física. As propostas aguardam validação antes de se tornarem definitivas.
 Não criar tabelas desnecessárias apenas porque foram citadas.
 
 A propriedade definitiva de entidades transversais, como

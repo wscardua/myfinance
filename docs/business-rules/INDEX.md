@@ -1,8 +1,8 @@
 # Etapa 6 — Regras de negócio
 
-**Nove decisões aprovadas · encerramento em revisão** · v1.9 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Nove decisões aprovadas · encerramento aprovado** · v1.10 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
-O proprietário aprovou o [encerramento da etapa 5](../features/REVIEW.md) e a organização abaixo. As 29 funcionalidades da V1.0 mantêm o [escopo aprovado](../features/INDEX.md). Cada bloco reúne regras vigentes e decisões aprovadas. A [revisão de encerramento](REVIEW.md) aguarda validação do proprietário. Os exemplos servem para conferir a especificação.
+O proprietário aprovou o [encerramento da etapa 5](../features/REVIEW.md) e a organização abaixo. As 29 funcionalidades da V1.0 mantêm o [escopo aprovado](../features/INDEX.md). Cada bloco reúne regras vigentes e decisões aprovadas. O proprietário aprovou a [revisão de encerramento](REVIEW.md) e a abertura da [etapa 7](../data-model/INDEX.md). Os exemplos servem para conferir a especificação.
 
 | Bloco | Escopo principal | Estado |
 |---|---|---|
