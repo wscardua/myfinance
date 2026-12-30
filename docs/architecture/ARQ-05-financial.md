@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.51 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.52 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -305,6 +305,8 @@ Nos dois casos, o caixa acumulado varia em −R$ 450. A consulta com conheciment
 **Opção B.** Vincular original, reversão e eventual substituição com motivo, autor e instante de conhecimento. Registrar a correção, os saldos afetados e o evento de outbox atomicamente, aplicando o [ADR-023](../adr/ADR-023.md). Uma duplicata confirmada pode exigir apenas reversão. Não gerar receita fictícia pela compensação técnica.
 
 Suportar estornos totais, parciais e múltiplos. Validar o valor ainda reversível e a idempotência. Reavaliar baixas e conciliações afetadas sem duplicar fluxos externos. Preservar a consulta detalhada para auditoria e apresentar a operação corrigida de forma agrupada. Aplicar o [fechamento por conta](../adr/ADR-042.md) e a [política de exclusão](../adr/ADR-043.md).
+
+A [questão funcional 11](../features/PENDING.md), aprovada em 30/12/2026, permite reversão integral ou seletiva de lotes importados. Preservar operações preexistentes e revalidar as dependências da seleção confirmada antes de aplicar os efeitos.
 
 ## ARQ-05.12 — Como conciliar evidências externas com movimentos internos?
 

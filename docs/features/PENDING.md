@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 10 aprovadas** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 11 aprovadas** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -161,11 +161,32 @@ Recalcular os indicadores após mudanças no orçamento ou nas alocações. Pres
 
 ## FEATURE 17 e FEATURE 18 — Reversão de importações
 
-11. **Pendente de aprovação.** Ao revisar um [lote importado](FEATURE-17.md), como proceder se parte das linhas já tiver [conciliações](FEATURE-18.md) ou outras dependências?
+11. **Opção B aprovada em 30/12/2026.** Ao revisar um [lote importado](FEATURE-17.md), como proceder se parte das linhas já tiver [conciliações](FEATURE-18.md) ou outras dependências?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Reversão integral | Bloquear a reversão do lote até resolver todas as dependências. | Simplifica o acompanhamento, mas uma linha pode impedir a correção das demais. |
 | B · Reversão seletiva | Exibir uma prévia, permitir selecionar itens independentes e separar os casos que exigem revisão. | Permite corrigir parte do lote, mas exige indicar com clareza o que permaneceu efetivo. |
 
-**Recomendação em análise · B.** Revalidar no servidor permissões, vínculos e períodos fechados antes da confirmação explícita. Aplicar [reversões vinculadas](../adr/ADR-024.md) apenas aos efeitos do lote, preservar lançamentos preexistentes e identificar no histórico os itens revertidos e os que permaneceram ativos.
+**Decisão.** Permitir reverter todo o lote quando todos os efeitos forem elegíveis ou selecionar operações independentes. Apresentar os impactos nos saldos por conta e moeda, os vínculos afetados, os impedimentos e o que permanecerá ativo. Exigir confirmação explícita da seleção. O servidor revalida acesso ao workspace e aos recursos, vínculos e períodos fechados na prévia e na execução. Se os impactos mudarem, atualizar a prévia e solicitar nova confirmação. Aplicar [reversões vinculadas](../adr/ADR-024.md) apenas aos efeitos do lote, preservar lançamentos preexistentes e identificar no histórico os itens revertidos e os que permaneceram ativos.
+
+Encaminhar conciliações e outras dependências à revisão. Distinguir o movimento criado pela importação do movimento que já existia e apenas recebeu um vínculo. Preservar as evidências externas originais. Se uma parte de uma operação composta atingir um [período fechado](../adr/ADR-042.md), bloquear a operação inteira, sem impedir a seleção de outras operações independentes.
+
+Registrar lote, linhas, autor, motivo, instante e resultado de cada reversão. Atualizar os saldos no motor financeiro, [reprocessar indicadores afetados](../adr/ADR-023.md) e sinalizar cálculos pendentes. [Repetir a mesma confirmação](../adr/ADR-044.md) após falha de comunicação não pode duplicar efeitos.
+
+### Exemplos de verificação propostos
+
+- Em um lote de 100 linhas, com 80 independentes, 15 conciliadas e 5 com outras dependências, selecionar 30 das independentes. Conferir 30 reversões e 70 linhas preservadas, incluindo as 20 que exigem revisão.
+- Verificar que uma linha conciliada com despesa manual preexistente não gera reversão da despesa. Bloquear as duas pontas de uma transferência quando uma delas estiver em período fechado.
+- Reverter um lote integralmente elegível. Repetir a solicitação e conferir que os saldos, os indicadores e o histórico não registram uma segunda reversão.
+
+## FEATURE 19 e FEATURE 21 — Classificação por item do comprovante
+
+12. **Pendente de aprovação.** Ao ler um [comprovante](FEATURE-19.md) com produtos de categorias diferentes, como oferecer a [classificação inteligente](FEATURE-21.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Uma sugestão por compra | Sugerir uma categoria para o total e permitir divisão manual. | Exige menos revisão, mas o usuário precisa separar compras mistas. |
+| B · Sugestões por item | Sugerir categorias para os itens identificados e agrupá-los em uma única compra com divisão por categoria. | Detalha os gastos, mas exige conferir itens, descontos e divergências. |
+
+**Recomendação em análise · B.** Permitir corrigir as sugestões ou usar uma categoria única. O motor financeiro verifica se a soma da divisão coincide com o total após descontos e acréscimos. Resolver [leituras incertas](../adr/ADR-123.md) que afetem a divisão antes de aplicá-la. Exigir confirmação e preservar uma única [movimentação](FEATURE-03.md), inclusive quando já existir um lançamento correspondente.

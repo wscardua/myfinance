@@ -1,6 +1,6 @@
 # FEATURE 18 — CONCILIAÇÃO
 
-**V1.0 · escopo preliminar** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Identificação de duplicidades.
 - Correspondência por valor, data e descrição.
@@ -11,6 +11,6 @@
 - Conciliação automática conforme critérios confiáveis.
 - Revisão manual de casos ambíguos.
 
-**Em análise · Questão 11.** [Reversão de lotes com dependências](PENDING.md).
+**[Questão 11 aprovada · 30/12/2026](PENDING.md).** Na reversão de um lote, separar os vínculos de conciliação dos movimentos preexistentes. Revisar dependências, preservar a evidência externa e bloquear operações que afetem [períodos fechados](../adr/ADR-042.md). Revalidar permissões e alocações antes de executar a seleção confirmada.
 
 [Catálogo](INDEX.md)
