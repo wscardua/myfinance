@@ -1,0 +1,39 @@
+# MD-15 — Memórias da IA e suas fontes
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+
+## Base aprovada
+
+A [ARQ-07](../architecture/ARQ-07-memory.md) separa preferências pessoais de apresentação e memórias derivadas de dados financeiros. Estas permanecem no workspace de origem. O usuário pode consultar, corrigir e excluir memórias em [Minhas Memórias](../adr/ADR-098.md). O servidor verifica o acesso à memória e às fontes antes de usar ou explicar uma sugestão, inclusive em tarefas em segundo plano.
+
+## Decisão estrutural
+
+Uma sugestão pode depender de várias compras, e uma compra pode sustentar mais de um padrão. Como localizar as memórias afetadas por uma correção, exclusão ou revogação de acesso?
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A · Lista na memória | Guardar referências às fontes em um campo JSONB de cada memória. | Reduz o número de tabelas. Exige consultar e validar a estrutura interna para localizar dependências. |
+| B · Vínculos individuais | Registrar cada relação entre memória e fonte em uma tabela própria, indexada nos dois sentidos. | Facilita localizar memórias afetadas e conferir a origem das sugestões. Exige manter os vínculos sincronizados e limpar referências obsoletas. |
+
+## Recomendação para validação
+
+**Opção B.** Registrar apenas os identificadores e versões necessários à comprovação da origem. Consultar os dados pelo contrato do domínio responsável. Não copiar extratos, conversas ou documentos completos para a memória.
+
+### Recorte físico proposto
+
+No schema intelligence, aplicar a [MD-01](01-chaves.md) às referências locais. Exigir usuário e workspace nos registros de aprendizado financeiro. As preferências pessoais globais de apresentação ficam separadas e admitem [exceções por workspace](../adr/ADR-095.md).
+
+| Tabela | Dados e integridade |
+|---|---|
+| memories | id UUID, workspace_id UUID, user_id UUID, kind TEXT, state TEXT, version BIGINT, conteúdo estruturado, confiança quando aplicável, última validação e validade. Indexar por workspace, usuário, categoria e estado. |
+| memory_sources | workspace_id UUID, memory_id UUID, memory_version BIGINT, source_domain TEXT, resource_kind TEXT, resource_id UUID, source_version TEXT. Impedir repetição do mesmo vínculo na versão. Indexar por memória e por recurso de origem dentro do workspace. |
+| suggestion_blocks | Registrar apenas usuário, escopo, finalidade e contexto necessários ao [bloqueio opcional](../adr/ADR-099.md). A exclusão simples não cria um bloqueio permanente. |
+
+- Ao atualizar uma memória, gravar conjuntamente a versão e seus vínculos. Exigir validação do domínio de origem quanto ao workspace, ao recurso e à versão. Rastrear evidências indiretas para que uma [exclusão do aprendizado](../adr/ADR-108.md) também alcance resultados derivados.
+- Conforme o [ADR-093](../adr/ADR-093.md), impedir imediatamente o uso de fontes revogadas e das inferências e explicações dependentes. O índice auxilia a reavaliação em lote. A autorização atual é obrigatória mesmo antes do processamento dessa fila. Uma tarefa atrasada não pode restaurar uma memória descartada.
+- Excluir a memória pessoal preserva os fatos financeiros e as regras compartilhadas. Aplicar a política de retenção aos vínculos. Preservar apenas o controle mínimo necessário para impedir que evidências antigas recriem o padrão. Distinguir esse controle da escolha explícita de bloquear novas sugestões.
+- Revalidar o acesso antes de explicar a origem. Uma sugestão de alteração financeira continua sujeita à [prévia e confirmação](../adr/ADR-046.md).
+
+### Verificação prevista
+
+Uma sugestão de categoria depende de três compras. Ao excluir uma delas do aprendizado, suspender o padrão e reavaliá-lo com as evidências restantes. Se não forem suficientes, omitir a sugestão e preservar a escolha manual. A explicação não revela a compra retirada e nenhum lançamento é modificado.
