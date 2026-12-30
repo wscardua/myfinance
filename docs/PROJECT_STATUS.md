@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.425 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.426 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-16 · Consumo e saldo das cotas de IA](data-model/16-consumo-ia.md).
+**Próxima validação** — [MD-17 · Indicadores e agregações do dashboard](data-model/17-indicadores.md).
 
-**Última aprovação** — A [MD-15](data-model/15-memorias.md) definiu vínculos individuais entre memórias e fontes, com revalidação de acesso e bloqueio opcional de sugestões. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-16](data-model/16-consumo-ia.md) definiu totais de consumo e reservas por cota e período, reconstruíveis pelo histórico de tentativas. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -494,3 +494,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-13 aprovada com a opção B. Separar extrações automáticas e revisões humanas, preservando a origem por campo. MD-14 em análise.
 - 30/12/2026 — MD-14 aprovada com a opção B. Preservar referências e revalidar compatibilidade e acesso ao restaurar gerações. MD-15 em análise.
 - 30/12/2026 — MD-15 aprovada com a opção B. Manter vínculos por versão, rastrear evidências indiretas e impedir uso de fontes revogadas. MD-16 em análise.
+- 30/12/2026 — MD-16 aprovada com a opção B. Conciliar cada tentativa nos períodos de origem sem duplicar custos. MD-17 em análise.

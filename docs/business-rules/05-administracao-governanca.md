@@ -1,6 +1,6 @@
 # Bloco 5 — Administração e governança
 
-**Administração e governança · RN-05.01 aprovada** · v1.1 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Administração e governança · RN-05.01 aprovada** · v1.2 · 30/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -22,6 +22,8 @@ Ambas as opções mantêm os limites de cada execução.
 **Opção B.** Exigir simultaneamente margem diária e mensal nos limites configuráveis por usuário, finalidade e workspace. Aplicar dias e meses civis em UTC. Verificar e reservar em todos os limites aplicáveis na mesma transação. Uma tentativa conta uma vez em cada período, sem somar os dois controles como gastos distintos. Uma nova tentativa cobrável exige nova verificação.
 
 A cota diária se renova à meia-noite UTC e a mensal no primeiro dia do mês, sem acumular sobras. Manter pendências no período de origem até a [conciliação](../adr/ADR-062.md). Se faltar margem, impedir a chamada, informar o motivo e a próxima renovação aplicável e manter as alternativas manuais. A renovação não dispara reenvio automático.
+
+A [MD-16](../data-model/16-consumo-ia.md) mantém o consumo apurado e as reservas pendentes por cota e período UTC na mesma transação dos registros da tentativa. O histórico permite reconstruir os totais. Contar cada tentativa uma única vez nos relatórios de gasto, mesmo quando ela afeta várias cotas.
 
 **Exemplo de verificação.** Se a margem diária acabar na terça e ainda houver margem mensal, uma nova tentativa pode ser admitida na quarta após a renovação, desde que passe nas outras verificações. Se o limite mensal também estiver esgotado, a renovação diária não basta.
 

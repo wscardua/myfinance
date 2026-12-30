@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.96 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.97 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - [Separar o estado da interface das consultas do portal](../adr/ADR-355.md). Usar uma instância própria do [TanStack Query](../adr/ADR-356.md) para as consultas. Preservar edições durante atualizações autorizadas e invalidar dados e indicadores restritos ao perder acesso.
@@ -57,7 +57,7 @@
 - Versionamento de prompts.
 - Configuração versionada do [roteamento de LLMs por tarefa](../adr/ADR-057.md), com prioridades, alternativas autorizadas e limites.
 - [Governança de custos](../adr/ADR-388.md) com projeções por serviço, alertas progressivos ao administrador geral e aprovação antes de ampliar capacidade. A [RN-05.01](../business-rules/05-administracao-governanca.md) exige margem simultânea nas cotas diárias e mensais de IA por usuário, finalidade e workspace. Renovar pelos dias e meses civis em UTC, sem acumular sobras. Informar o motivo do bloqueio e a próxima renovação aplicável, mantendo as alternativas manuais.
-- Consumo e custo de IA, distinguindo [reservas por tentativa](../adr/ADR-061.md), consumo contabilizado e orçamento disponível.
+- Consumo e custo de IA, distinguindo [reservas por tentativa](../adr/ADR-061.md), consumo contabilizado e orçamento disponível. A [MD-16](../data-model/16-consumo-ia.md) mantém o consumo apurado e as reservas pendentes por cota e período UTC na mesma transação dos registros da tentativa. O histórico permite reconstruir os totais. Contar cada tentativa uma única vez nos relatórios de gasto, mesmo quando ela afeta várias cotas.
 - [Conciliação de consumo de IA](../adr/ADR-062.md) com quantidade e valor das pendências, tempo de espera, provedor, modelo, histórico, evidências, notificações e resolução manual autorizada e auditável.
 - Quotas.
 - [Perfis versionados de execução por tarefa](../adr/ADR-063.md) com limites de tokens, contexto, etapas, chamadas, repetições, duração e custo. Definir [prioridade e desempate das memórias opcionais](../adr/ADR-101.md) sem expor o conteúdo pessoal.

@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.14 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.15 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -105,6 +105,9 @@ A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos indep
 - feedback
 - prompt_versions
 - llm_usage
+- quota_periods
+- usage_reservations
+- usage_adjustments
 
 A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
 
@@ -300,6 +303,8 @@ Não utilizar RAG como substituto de SQL para operações
 financeiras estruturadas.
 
 ## 9.5. Governança do consumo de IA
+
+A [MD-16](../data-model/16-consumo-ia.md) mantém o consumo apurado e as reservas pendentes por cota e período UTC na mesma transação dos registros da tentativa. O histórico permite reconstruir os totais. Contar cada tentativa uma única vez nos relatórios de gasto, mesmo quando ela afeta várias cotas.
 
 **Registrar**
 
