@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.19 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -159,12 +159,16 @@ A [MD-18](../data-model/18-filas.md) consolidou as filas lógicas em `automation
 ### administration
 
 - settings
+- setting_versions
+- setting_activations
 - ai_providers
 - ai_models
 - routing_rules
 - quotas
 - feature_flags
 - audit_events
+
+A [MD-20](../data-model/20-configuracoes.md) compartilha o histórico de versões e ativações em Administration. Rotas e cotas mantêm campos próprios. Vincular cada tentativa às versões aplicadas e preservar o consumo e as reservas ao trocar a política.
 
 A [MD-19](../data-model/19-auditoria.md) centraliza a auditoria em `administration.audit_events`. Restringir consultas por finalidade, escopo e recurso. Aplicar retenção por registro sem copiar conteúdo privado ou credenciais.
 
@@ -174,7 +178,7 @@ A [etapa 7](../data-model/INDEX.md) detalha a modelagem física. As propostas ag
 Não criar tabelas desnecessárias apenas porque foram citadas.
 
 A propriedade definitiva de entidades transversais, como
-prompts e configurações, deverá ser consolidada
+prompts e perfis especializados, deverá ser consolidada
 sem duplicação entre schemas.
 
 ## 9.2. Multitenancy

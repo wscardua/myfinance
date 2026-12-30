@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.98 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.99 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - [Separar o estado da interface das consultas do portal](../adr/ADR-355.md). Usar uma instância própria do [TanStack Query](../adr/ADR-356.md) para as consultas. Preservar edições durante atualizações autorizadas e invalidar dados e indicadores restritos ao perder acesso.
@@ -46,7 +46,7 @@
 - [Interface MCP administrativa](../adr/ADR-086.md) com acesso restrito por rotina, identidades próprias para agentes e auditoria. Sem acesso implícito a dados privados.
 - Usuários.
 - Papéis e permissões.
-- Configurações globais.
+- Configurações globais. A [MD-20](../data-model/20-configuracoes.md) compartilha o histórico de versões e ativações em Administration. Rotas e cotas mantêm campos próprios. Vincular cada tentativa às versões aplicadas e preservar o consumo e as reservas ao trocar a política.
 - [Retomada após pausa administrativa](../adr/ADR-167.md) com período suspenso, ocorrências afetadas e próximo horário. Retomar apenas os próximos agendamentos por padrão. Registrar a escolha explícita do administrador autorizado para recuperar também as ocorrências históricas elegíveis.
 - Moedas, fontes cambiais e fontes de preços de criptoativos. [Configuração e supervisão das coletas diárias](../adr/ADR-087.md), com alertas e novas tentativas autorizadas.
 - Provedores e modelos de IA.

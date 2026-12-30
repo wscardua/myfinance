@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.429 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.430 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-20 · Configurações administrativas e cotas](data-model/20-configuracoes.md).
+**Próxima validação** — [Revisão transversal e encerramento da etapa 7](data-model/REVIEW.md).
 
-**Última aprovação** — A [MD-19](data-model/19-auditoria.md) definiu uma trilha compartilhada com acesso restrito e retenção por categoria e finalidade. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-20](data-model/20-configuracoes.md) definiu o histórico comum de versões e ativações com dados específicos por família. As 20 decisões estão aprovadas. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -58,7 +58,7 @@ As [15 lacunas](architecture/GAPS.md) continuam abertas. A [REV-11](architecture
 Etapa atual e próximas etapas, em ordem de trabalho.
 
 6. [Regras de negócio](business-rules/INDEX.md).
-7. Modelagem física.
+7. [Modelagem física](data-model/INDEX.md).
 8. Contratos Protobuf detalhados.
 9. Experiência e design system.
 10. Roadmap, backlog e critérios de aceite.
@@ -498,3 +498,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-17 aprovada com a opção B. Recalcular grupos afetados e revalidar permissões antes de exibir indicadores. MD-18 em análise.
 - 30/12/2026 — MD-18 aprovada com a opção B. Preservar prioridades e limites por fila e retomar apenas entregas pendentes. MD-19 em análise.
 - 30/12/2026 — MD-19 aprovada com a opção B. Centralizar a auditoria em Administration e verificar o descarte sem prolongar a guarda do conteúdo de origem. MD-20 em análise.
+- 30/12/2026 — MD-20 aprovada com a opção B. Preservar consumo e reservas nas mudanças de política. [Revisão dos oito domínios](data-model/REVIEW.md) apresentada para validação antes da etapa 8.

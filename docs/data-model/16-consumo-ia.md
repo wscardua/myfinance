@@ -1,6 +1,6 @@
 # MD-16 — Consumo e saldo das cotas de IA
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -23,7 +23,7 @@ Administration mantém as políticas de cotas. Intelligence registra tentativas 
 
 | Tabela | Dados e integridade |
 |---|---|
-| administration.quotas | Identificar limite, escopo, finalidade, periodicidade, moeda, valor, versão e vigência. Trocar a configuração não zera o uso do período. |
+| administration.quotas | Identificar limite, escopo, finalidade, periodicidade, moeda e valor. Referenciar a [versão da política e sua ativação](20-configuracoes.md) sem duplicar a vigência. Trocar a configuração não zera o uso do período. |
 | intelligence.llm_usage | Uma linha por tentativa, identificada unicamente dentro da execução. Identificar usuário, workspace e finalidade nas chamadas de uso privado. Registrar provedor, modelo, revisão disponível, tarefa, versões de prompt e preço, estimativa, custo apurado quando conhecido, tokens disponíveis por tipo, latência, estado e código de erro. |
 | intelligence.quota_periods | Uma linha por cota e período UTC, com início, fim exclusivo, consumo apurado, reserva pendente e versão. Impedir duplicidade por escopo, cota e início. |
 | intelligence.usage_reservations | Referenciar a tentativa e cada período afetado. Exigir uma única reserva por par e indexar pendências por período. |

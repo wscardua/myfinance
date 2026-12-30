@@ -1,6 +1,6 @@
 # MD-20 — Configurações administrativas e cotas
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [FEATURE 31](../features/FEATURE-31.md) reúne configurações administrativas
 | A · Histórico por família | Cada família de configurações controla suas versões e ativações em tabelas próprias. | Facilita regras específicas, mas repete controles de concorrência, histórico e reversão. |
 | B · Histórico comum com dados específicos | Administration compartilha o controle de versões e ativações. Cada família mantém seus próprios campos e restrições. | Uniformiza a troca de versão. Exige impedir vínculos entre famílias e escopos incompatíveis. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Compartilhar o mecanismo de publicação. Manter as regras de cada família nos respectivos contratos e os segredos fora das configurações, conforme a [ARQ-02](../architecture/ARQ-02-backend.md).
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 | Tabela em administration | Dados e integridade |
 |---|---|
