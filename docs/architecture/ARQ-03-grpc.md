@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.19 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -236,8 +236,7 @@ GetJob e WatchJob indicam [“Aguardando revisão”](../adr/ADR-161.md) no prog
 Uma tarefa persistente já aceita deverá continuar mesmo se
 o cliente fechar o aplicativo.
 
-O canal de notificações deverá permitir recuperação dos
-eventos relevantes após reconexão.
+A [PB-19](../contracts/19-reconexao.md) recupera o estado atual das tarefas e os avisos relevantes individualmente. Reconectar não repete comandos nem marca mensagens como lidas. WatchNotifications retoma o fluxo por cursor. Se a posição expirar, usar ListNotifications para recuperar a seleção autorizada antes de retomar o fluxo.
 
 ## 8.9. Erros
 

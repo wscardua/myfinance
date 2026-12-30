@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.27 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.28 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -182,6 +182,8 @@ A [MD-14](../data-model/14-geracoes.md) permite que gerações da mesma versão 
 - outbox_events
 - event_deliveries
 - notifications
+
+A [PB-19](../contracts/19-reconexao.md) mantém a revisão visível da tarefa e ordena notificações por destinatário e escopo. A posição de recuperação é independente do estado de leitura.
 
 A [MD-18](../data-model/18-filas.md) consolidou as filas lógicas em `automation.jobs` e separou as tentativas em `automation.job_attempts` e as entregas por evento e consumidor em `automation.event_deliveries`.
 

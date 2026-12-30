@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.32 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.33 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -11,6 +11,8 @@ O proprietário aprovou o [encerramento da ARQ-08](ARQ-08-review.md) e autorizou
 - A [REV-01](REVIEW.md) prevê inicialmente um worker consolidado com filas lógicas para documentos, importações, IA, automações, eventos e notificações. Limitar a concorrência por fila e reservar capacidade para tarefas prioritárias. Servidor, agendador e serviço de embeddings permanecem separados. A reserva de trabalho usa transações curtas e prazo de posse da tarefa. Evitar bloqueios durante operações demoradas.
 - A [ARQ-03, seção 8.8](ARQ-03-grpc.md) preserva tarefas aceitas após a desconexão do cliente e prevê consulta, acompanhamento, cancelamento e nova tentativa. Distinguir o histórico de progresso de uma tarefa dos eventos de negócio da [ARQ-01](ARQ-01-solution.md).
 - Respeitar os contratos públicos dos oito domínios e as [REV-03 e REV-04](REVIEW.md). Revalidar no servidor o acesso ao workspace e ao recurso, inclusive nos workers. Preservar a separação entre [MCPs administrativos e do usuário](../adr/ADR-086.md). Cálculos e efeitos financeiros seguem a [ARQ-05](ARQ-05-financial.md). Propostas financeiras da IA continuam sujeitas à [confirmação do usuário](../adr/ADR-046.md).
+
+A [PB-19](../contracts/19-reconexao.md) recupera o estado atual das tarefas e os avisos relevantes individualmente. Reconectar não repete comandos nem marca mensagens como lidas. Preservar as entregas obrigatórias de cada consumidor conforme o [ADR-146](../adr/ADR-146.md).
 
 ## ARQ-09.01 — Quais eventos precisam ser processados em ordem?
 

@@ -1,6 +1,6 @@
 # MD-18 — Filas e histórico de execução
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -31,6 +31,8 @@ Automation mantém os registros de execução. Aplicar [chaves por workspace](01
 - Cada nova reserva tem identidade própria. Impedir que um worker com [reserva expirada](../adr/ADR-152.md) publique resultados. Confirmar [efeitos locais e entrega](../adr/ADR-148.md) atomicamente quando possível. Verificar [resultados externos incertos](../adr/ADR-149.md) antes de repetir chamadas.
 - Renovar somente a reserva válida do worker autorizado, sem reiniciar o limite de tempo sem progresso. Um [pedido de cancelamento](../adr/ADR-154.md) aceito bloqueia renovação, retomada e conclusão tardia. Confirmar CANCELLED após garantir a parada local. Preservar efeitos já confirmados.
 - Ao esgotar as tentativas, manter a tarefa em FAILED e preservar a [revisão operacional](../adr/ADR-168.md) separada do atendimento de suporte. A criação de outra tentativa não reinicia limites de consumo de IA nem cria uma nova intenção financeira.
+
+A [PB-19](../contracts/19-reconexao.md) recupera o estado atual das tarefas e os avisos relevantes individualmente. Reconectar não repete comandos nem marca mensagens como lidas. O resumo do cliente preserva o histórico de tentativas e as obrigações de entrega no servidor.
 
 ### Verificação prevista
 

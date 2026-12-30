@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.449 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.450 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-19 · Recuperação de tarefas e notificações](contracts/19-reconexao.md).
+**Próxima validação** — [PB-20 · Protocolos de suporte e sugestões](contracts/20-solicitacoes.md).
 
-**Última aprovação** — A [PB-18](contracts/18-ferramentas.md) definiu ferramentas por finalidade nas interfaces MCP segregadas do usuário e da administração. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-19](contracts/19-reconexao.md) definiu recuperação do estado atual das tarefas e das notificações relevantes após reconexão. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -518,3 +518,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-16 aprovada com a opção B. Bloquear conteúdo sem suporte e descartar respostas tardias após transição manual. PB-17 em análise.
 - 30/12/2026 — PB-17 aprovada com a opção B. Preservar escolhas independentes e exigir confirmação explícita das versões vigentes. PB-18 em análise.
 - 30/12/2026 — PB-18 aprovada com a opção B. Separar consulta de falhas, supervisão de coletas, preparação de nova coleta e consumo agregado. PB-19 em análise.
+- 30/12/2026 — PB-19 aprovada com a opção B. Preservar pendências e recuperar avisos sem repetir tarefas ou registrar leitura. PB-20 em análise.
