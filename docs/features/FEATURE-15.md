@@ -1,6 +1,8 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo funcional aprovado** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Revisão de rateios · [PB-32](../contracts/32-rateios.md).** Revisar somente o plano afetado por uma redução da despesa. Permitir editar a sugestão proporcional antes de confirmar. Preservar os vínculos válidos em outros planos e as permissões de cada recurso.
 
 **[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Renomear o projeto exige autorização vigente e titularidade definida.
 

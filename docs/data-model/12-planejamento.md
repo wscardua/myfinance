@@ -1,6 +1,6 @@
 # MD-12 — Orçamentos, projetos e metas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -36,7 +36,11 @@ Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplic
 - Reavaliar vínculos após correção, reversão ou cancelamento. Para o consolidado, usar a identidade do fato e o valor autorizado, evitando somar as duas visões. Não expor vínculos privados em totais derivados conforme [REV-03 e REV-04](../architecture/REVIEW.md).
 - Separar a evolução da meta da cobertura do [projeto](../features/FEATURE-15.md). Comparar na mesma moeda e data de referência. Uma [simulação](11-simulacoes.md) não altera os planos efetivos.
 
+A [PB-32](../contracts/32-rateios.md) acrescenta a fact_allocations a versão do fato, a revisão positiva do rateio em BIGINT e o estado do vínculo. Identificar cada revisão por workspace, plano, fato, item e revisão. Aplicar unicidade parcial por workspace, plano, fato e item para vínculos vigentes. Preservar rateios suspensos no histórico. Gravar o novo conjunto confirmado em uma transação.
+
 ### Verificações previstas
+
+Após reduzir de R$ 600 para R$ 450 uma despesa distribuída em R$ 400 e R$ 200, conferir a sugestão de R$ 300 e R$ 150. Preservar uma atribuição de R$ 100 em outro plano. O consolidado autorizado continua em R$ 450.
 
 Uma hospedagem de R$ 600 aparece no orçamento mensal e no projeto de viagem. O consolidado registra R$ 600. Dentro do projeto, atribuições de R$ 400 e R$ 200 esgotam o valor. Rejeitar nova atribuição de R$ 1 ao mesmo fato nesse plano.
 

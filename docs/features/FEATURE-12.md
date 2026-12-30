@@ -1,6 +1,8 @@
 # FEATURE 12 — ORÇAMENTO FINANCEIRO
 
-**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Revisão de rateios · [PB-32](../contracts/32-rateios.md).** Se a despesa corrigida ficar abaixo da soma atribuída, suspender o rateio incompatível e oferecer uma sugestão proporcional editável. Aplicar somente após confirmação.
 
 - Orçamento mensal, anual e personalizado.
 - Limites por categoria e subcategoria.
