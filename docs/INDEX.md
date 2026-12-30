@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Regras de negócio em andamento** · v1.30 · 30/12/2026 · [Índice](INDEX.md)
+**Regras de negócio em andamento** · v1.31 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -18,6 +18,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [Bloco 2 · Planejamento](business-rules/02-planejamento.md)
 - [Bloco 3 · Inteligência artificial](business-rules/03-inteligencia-artificial.md)
 - [Bloco 4 · Documentos e automações](business-rules/04-documentos-automacoes.md)
+- [Bloco 5 · Administração e governança](business-rules/05-administracao-governanca.md)
 
 ## Arquitetura
 

@@ -1,6 +1,6 @@
 # Bloco 4 — Documentos e automações
 
-**Em análise · RN-04.01 pendente** · v1.0 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Documentos e automações · RN-04.01 aprovada** · v1.1 · 30/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -11,17 +11,19 @@
 
 ## RN-04.01 — Alertas de saldo projetado negativo
 
-**Pendente de aprovação.** Definir quando avisar o usuário se apenas o cenário pessimista indicar falta de caixa.
+O cenário que indica falta de caixa determina o nível do aviso.
 
 | Opção | Regra | Consequência |
 |---|---|---|
 | A · Apenas provável | Avisar quando o saldo provável ficar abaixo de zero nos próximos 30 dias. | Reduz o volume de avisos, mas pode deixar o usuário sem aviso antecipado. |
 | B · Dois níveis | Manter o aviso do cenário provável e oferecer um pré-alerta opcional se apenas o pessimista indicar déficit no mesmo horizonte. | Antecipa o risco, mas exige distinguir as hipóteses e evitar repetição. |
 
-### Recomendação para validação
+### Decisão aprovada · 30/12/2026
 
-**Opção B.** Para alertas habilitados, verificar diariamente os próximos 30 dias corridos no fuso financeiro do workspace. Deixar o pré-alerta desativado por padrão. Considerar apenas saldos estritamente negativos em projeções válidas. Se faltar a projeção provável, sinalizar a indisponibilidade sem presumir que o déficit seja exclusivo do pessimista.
+**Opção B.** Para alertas habilitados, verificar diariamente os próximos 30 dias corridos no fuso financeiro do workspace. Emitir o aviso principal quando houver déficit no provável, inclusive se o pessimista também indicar déficit. Se apenas o pessimista indicar déficit, emitir o pré-alerta preventivo somente se o usuário o habilitar. Mantê-lo desativado por padrão. Considerar apenas saldos estritamente negativos em projeções válidas. Se faltar a projeção provável, sinalizar a indisponibilidade sem presumir que o déficit seja exclusivo do pessimista.
 
 Agrupar por destinatário, workspace, escopo autorizado e moeda. Enquanto persistir o risco, avisar uma vez por nível, com prioridade para o provável. Repetir a avaliação não duplica entregas. Rearmar após uma avaliação válida sem déficit nos cenários monitorados. Respeitar canais, frequência e [privacidade](../adr/ADR-276.md). Mostrar cenário, primeira data negativa e menor saldo apenas na consulta autorizada.
 
-**Exemplo proposto.** Com mínimo provável de R$ 100 e pessimista de −R$ 200, enviar apenas o pré-alerta se habilitado. Se o provável cair para −R$ 50, emitir o aviso principal uma vez. Saldo zero não caracteriza déficit.
+**Exemplo de verificação.** Com mínimo provável de R$ 100 e pessimista de −R$ 200, enviar apenas o pré-alerta se habilitado. Se o provável cair para −R$ 50, emitir o aviso principal uma vez. Saldo zero não caracteriza déficit.
+
+Reavaliar os mesmos valores não gera novo aviso. Uma projeção indisponível não encerra o risco. Após uma avaliação válida com saldos não negativos em todos os cenários monitorados, um novo déficit no provável volta a gerar o aviso principal.

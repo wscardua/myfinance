@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.151 · 29/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.152 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -128,7 +128,7 @@ Na [comparação de cenários](../adr/ADR-242.md), o saldo provável permanece p
 
 ### Decisão aprovada · [ADR-243](../adr/ADR-243.md)
 
-**Opção B.** Destacar os trechos negativos no gráfico e os saldos negativos na tabela. Para cada cenário visível afetado, resumir a primeira data negativa e o menor saldo projetado com sua data. Atualizar o resumo conforme o período e os cenários selecionados. Identificar explicitamente a projeção e usar os indicadores fornecidos por Planning. Distinguir saldo negativo de saldo zero. Preservar a leitura por sinais e rótulos, sem depender apenas de cor. Essa decisão trata da apresentação no dashboard. Notificações seguem as regras dos [alertas proativos](../features/FEATURE-24.md).
+**Opção B.** Destacar os trechos negativos no gráfico e os saldos negativos na tabela. Para cada cenário visível afetado, resumir a primeira data negativa e o menor saldo projetado com sua data. Atualizar o resumo conforme o período e os cenários selecionados. Identificar explicitamente a projeção e usar os indicadores fornecidos por Planning. Distinguir saldo negativo de saldo zero. Preservar a leitura por sinais e rótulos, sem depender apenas de cor. Essa decisão trata da apresentação no dashboard. Notificações seguem as regras dos [alertas proativos](../features/FEATURE-24.md) e os dois níveis da [RN-04.01](../business-rules/04-documentos-automacoes.md), independentemente dos filtros do dashboard.
 
 ## ARQ-11.09 — Como consultar a composição do saldo projetado?
 

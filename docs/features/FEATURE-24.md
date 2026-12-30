@@ -1,10 +1,10 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo funcional aprovado** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
-- Risco de saldo insuficiente. As alterações nos filtros do [resumo de déficits no dashboard](../adr/ADR-243.md) preservam as regras de notificação.
+- [Risco de saldo insuficiente · RN-04.01](../business-rules/04-documentos-automacoes.md). Verificar diariamente os próximos 30 dias. Avisar se o provável ficar negativo e oferecer pré-alerta opcional, desativado por padrão, para déficit exclusivo do pessimista. Avisar uma vez por nível até uma avaliação válida sem déficit nos cenários monitorados. As alterações nos filtros do [resumo de déficits no dashboard](../adr/ADR-243.md) preservam as regras de notificação.
 - Vencimentos.
 - Orçamentos comprometidos.
 - Desvios de metas.
