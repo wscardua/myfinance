@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.415 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.416 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-06 · Precisão decimal na persistência](data-model/06-precisao.md).
+**Próxima validação** — [MD-07 · Posições de criptoativos por carteira](data-model/07-criptoativos.md).
 
-**Última aprovação** — A [MD-05](data-model/05-contas.md) separou contas financeiras, contas contábeis e saldos atuais por moeda. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-06](data-model/06-precisao.md) definiu precisão decimal por unidade e finalidade, com validação no motor e no banco. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -484,3 +484,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-03 aprovada com a opção B. Revalidar permissões sem depender do papel vigente na abertura da sessão. MD-04 em análise.
 - 30/12/2026 — MD-04 aprovada com a opção B. Rejeitar a transação inteira em caso de desequilíbrio. Medição em lote pendente na L13. MD-05 em análise.
 - 30/12/2026 — MD-05 aprovada com a opção B. Agrupadoras apenas consolidam subcontas autorizadas. Atualizar saldos e partidas na mesma transação. MD-06 em análise.
+- 30/12/2026 — MD-06 aprovada com a opção B. Preservar valores históricos e rejeitar arredondamento implícito. Dimensionar os limites antes das migrações. MD-07 em análise.

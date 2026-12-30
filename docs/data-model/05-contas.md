@@ -1,6 +1,6 @@
 # MD-05 — Contas financeiras, contas contábeis e saldos
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -25,7 +25,7 @@ Financial mantém as três tabelas no schema financial. Aplicar a [MD-01](01-cha
 |---|---|---|
 | accounts | id UUID, name TEXT, kind TEXT, parent_id UUID opcional, visibility TEXT, version BIGINT | Chave primária id. Unicidade de (workspace_id, id). Referenciar o agrupador no mesmo espaço. Indexar (workspace_id, parent_id) para listar subcontas. |
 | ledger_accounts | id UUID, account_id UUID opcional, currency_code TEXT, purpose TEXT | Chave primária id. Unicidade de (workspace_id, id, currency_code) para partidas e saldos. Para contas de saldo, exigir a referência composta a accounts e unicidade de (workspace_id, account_id, currency_code). Para contas internas, deixar account_id nulo. |
-| current_balances | ledger_account_id UUID, currency_code TEXT, amount NUMERIC, version BIGINT | Chave composta (workspace_id, ledger_account_id, currency_code) que também referencia ledger_accounts. Valor finito com sinal, derivado das partidas válidas. |
+| current_balances | ledger_account_id UUID, currency_code TEXT, amount NUMERIC, version BIGINT | Chave composta (workspace_id, ledger_account_id, currency_code) que também referencia ledger_accounts. Valor finito com sinal, derivado das partidas válidas conforme a [MD-06](06-precisao.md). |
 
 - Exigir que apenas subcontas tenham pai e que o pai seja agrupador. Validar o tipo do destino ao criar ou alterar vínculos e impedir reclassificação que invalide partidas anteriores. Usar a mesma referência tripla nas partidas monetárias.
 - A [seleção de consulta](02-acesso.md) incide sobre accounts. O agrupador não concede acesso às filhas. Não revelar detalhes de contrapartidas privadas. As [reservas virtuais](../adr/ADR-040.md) não duplicam o saldo.

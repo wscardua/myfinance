@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.60 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.61 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -608,7 +608,7 @@ A [ARQ-03](ARQ-03-grpc.md) definiu strings decimais no Protobuf e Decimal no bac
 - Em rateios, conservar o total em unidades mínimas. Aplicar a regra de [parcelas iguais](../adr/ADR-027.md) já aprovada. Para proporções desiguais, distribuir sobras pelos maiores restos fracionários, com desempate por ordem estável. Tratar o sinal sobre a magnitude e preservar o balanceamento exato por moeda.
 - Centralizar as regras no motor financeiro, com versão e casos de verificação para empates positivos e negativos, moedas de diferentes escalas, resíduos e conversões. Evitar novo arredondamento implícito na persistência ou no cliente.
 
-Dimensionar a precisão intermediária e os limites físicos de NUMERIC após definir os maiores valores, taxas e volumes de agregação suportados. Nenhum par de precisão e escala foi aprovado nesta etapa.
+Dimensionar a precisão intermediária e os limites físicos de NUMERIC após definir os maiores valores, taxas e volumes de agregação suportados. A arquitetura deixou a definição física para a etapa 7. A [MD-06](../data-model/06-precisao.md) adota NUMERIC sem escala fixa na coluna. Financial e PostgreSQL validam finitude, magnitude e escala conforme a política versionada da unidade e da finalidade. Rejeitar frações incompatíveis sem arredondamento implícito.
 
 ## ARQ-05.19 — Como registrar tarifas, impostos, descontos, juros e multas?
 
@@ -883,7 +883,7 @@ O [ADR-037](../adr/ADR-037.md) já exige strings decimais no Protobuf, Decimal n
 
 **Opção B.** Registrar a escala validada por [ativo](../adr/ADR-049.md). No servidor, exigir múltiplos exatos da unidade mínima. Aceitar zeros excedentes sem alterar o valor. Encaminhar frações incompatíveis ou escala desconhecida para revisão antes de efetivar a movimentação. Preservar o histórico quando a configuração mudar.
 
-Validar cada taxa na unidade do ativo que a paga. Separar a precisão da quantidade, do preço unitário, dos cálculos intermediários e do valor monetário liquidado. Somar quantidades exatas do mesmo ativo antes de formatar a exibição. Permitir consultar o valor integral de posições pequenas. Os limites físicos de magnitude e escala ficam para a modelagem.
+Validar cada taxa na unidade do ativo que a paga. Separar a precisão da quantidade, do preço unitário, dos cálculos intermediários e do valor monetário liquidado. Somar quantidades exatas do mesmo ativo antes de formatar a exibição. Permitir consultar o valor integral de posições pequenas. Aplicar a [MD-06](../data-model/06-precisao.md). Os limites numéricos permanecem pendentes de dimensionamento.
 
 Por exemplo, para um ativo de oito casas, 0,00000003 menos uma taxa de 0,00000001 deixa 0,00000002. Uma entrada de 0,000000010 é válida. Já 0,000000001 requer revisão, pois seria inferior à unidade mínima. Para um ativo de dezoito casas, 0,000000000000000001 representa uma unidade mínima válida.
 

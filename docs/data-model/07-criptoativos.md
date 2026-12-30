@@ -1,0 +1,42 @@
+# MD-07 — Posições de criptoativos por carteira
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+
+## Base aprovada
+
+A [FEATURE 32](../features/FEATURE-32.md) acompanha criptoativos sem custódia. Manter [carteiras independentes](../adr/ADR-050.md) por local de guarda, sem solicitar ou guardar chaves privadas ou frases de recuperação. O [catálogo do workspace](../adr/ADR-049.md) distingue rede e identidade de cada ativo. Símbolos iguais não autorizam agrupamento.
+
+O [ADR-055](../adr/ADR-055.md) mantém partidas auxiliares de quantidade vinculadas à mesma operação financeira. Elas são a fonte oficial das posições. O preço de mercado e o custo de aquisição não alteram a quantidade.
+
+## Decisão estrutural
+
+| Opção | Consulta da quantidade atual | Consequência |
+|---|---|---|
+| A · Sob demanda | Somar as partidas válidas da carteira e do ativo a cada consulta. | Simplifica a gravação. O trabalho de leitura cresce com o histórico. |
+| B · Posição atualizada na gravação | Manter uma posição por workspace, carteira e ativo na mesma transação das partidas. | Evita percorrer o histórico em toda consulta atual. Exige controlar concorrência, reprocessamento e reconstrução. |
+
+## Recomendação para validação
+
+**Opção B.** Seguir o padrão dos [saldos monetários](05-contas.md) com estruturas próprias para quantidades. Consultar o histórico pelas partidas até o corte solicitado. Preservar a identidade e a escala da operação original. Conferir posições reconstruídas e materializadas sob o mesmo corte conforme a [revisão da ARQ-05](../architecture/ARQ-05-review.md).
+
+### Recorte físico proposto
+
+Financial mantém as tabelas no schema financial. Todas exigem workspace_id UUID e seguem a [MD-01](01-chaves.md). Entidades com identidade própria têm id UUID como chave primária. Referências incluem o workspace. Aplicar a [MD-06](06-precisao.md) a quantidades e taxas.
+
+| Tabela | Campos principais | Integridade e consulta |
+|---|---|---|
+| crypto_wallets | name TEXT, kind TEXT, visibility TEXT, included BOOLEAN, archived_at TIMESTAMPTZ opcional | Respeitar a [seleção de consulta](02-acesso.md) e preservar o histórico ao arquivar. |
+| crypto_assets | network TEXT, asset_key TEXT, symbol TEXT | Unicidade por workspace, rede e identificador canônico do protocolo. Manter identidade ambígua em revisão fora das somas. |
+| crypto_entries | operation_id UUID, effective_date DATE, recorded_at TIMESTAMPTZ, reversal_of_id UUID opcional | Referenciar [operations](04-lancamentos.md) e o lançamento auxiliar original nas reversões. Indexar por workspace e operação. |
+| crypto_postings | entry_id UUID, asset_id UUID, wallet_id UUID opcional, kind TEXT, quantity NUMERIC, policy_version BIGINT | Quantidade com sinal, finita e não nula nem zero. Exigir carteira nas partidas de posição. Identificar contrapartidas, taxas e trânsito separadamente. Indexar por workspace, carteira e ativo e por workspace, lançamento e ativo. |
+| crypto_positions | wallet_id UUID, asset_id UUID, quantity NUMERIC, version BIGINT | Chave primária composta por workspace, carteira e ativo. A linha é derivada e reconstruível. Valor monetário de mercado calculado à parte. |
+
+- Balancear cada lançamento auxiliar por ativo. Verificar também a correspondência econômica com os efeitos monetários. Atualizar todas as posições afetadas atomicamente. Falha em qualquer efeito reverte o conjunto. Repetir a [mesma intenção](../adr/ADR-044.md) não duplica quantidades.
+- Separar [taxas e trânsito](../adr/ADR-053.md). Consolidar somente posições autorizadas e selecionadas. Contar o principal em trânsito uma vez, fora do disponível. Excluir contrapartidas técnicas. Revalidar permissões em workers e totais derivados conforme a [REV-04](../architecture/REVIEW.md).
+- Aplicar a [RN-01.03](../business-rules/01-nucleo-financeiro.md) à avaliação patrimonial. Uma cotação ausente não apaga a quantidade. Uma nova cotação não altera partidas, saldos bancários ou quantidades.
+
+### Verificações previstas
+
+Com 0,0500 BTC na origem e zero no destino, debitar 0,0200 BTC incluindo 0,0001 BTC de taxa. Antes do crédito, há 0,0300 BTC na origem e 0,0199 BTC em trânsito. Após o crédito, a posição conjunta é 0,0499 BTC e o trânsito zera. Reprocessar o crédito não altera o resultado.
+
+Conferir também reversões, eventos retroativos, gravações concorrentes e transferência com taxa paga em outro ativo. Medir leituras e escritas conforme [L13](../architecture/GAPS.md) antes de concluir sobre desempenho.

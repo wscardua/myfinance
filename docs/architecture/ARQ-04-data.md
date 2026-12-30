@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -179,6 +179,8 @@ seu contexto de segurança.
 - JSONB quando justificado.
 - vector(1024) para BGE-M3.
 - BIGINT para controle de versão quando aplicável.
+
+A [MD-06](../data-model/06-precisao.md) adota NUMERIC sem escala fixa na coluna. Financial e PostgreSQL validam finitude, magnitude e escala conforme a política versionada da unidade e da finalidade. Rejeitar frações incompatíveis sem arredondamento implícito.
 
 **Campos de controle, conforme necessidade**
 
