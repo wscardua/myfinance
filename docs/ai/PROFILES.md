@@ -1,6 +1,6 @@
 # FEATURE 28 e FEATURE 31 — Perfis de processamento documental
 
-**Requisito confirmado · ARQ-08 aprovada conceitualmente** · v1.32 · 27/12/2026 · [Índice](../INDEX.md)
+**Requisito confirmado · ARQ-08 aprovada conceitualmente** · v1.33 · 30/12/2026 · [Índice](../INDEX.md)
 
 Deverá existir uma capacidade administrativa denominada
 Document Processing Profiles.
@@ -145,6 +145,8 @@ Respeitar a [versão de referência](../adr/ADR-133.md) nas consultas gerais e a
 **Avaliações**
 
 - Métricas específicas por tipo documental.
+
+Ao sugerir [lembretes documentais](../features/PENDING.md), distinguir a finalidade de cada data conforme o perfil. Vincular a sugestão à versão, à página e ao trecho de origem. Uma data incerta ou sem contexto suficiente exige revisão. A extração não agenda o aviso.
 
 ## 10.3. Pipeline adaptativo
 

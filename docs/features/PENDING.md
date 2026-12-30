@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 16 aprovadas** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
+**17 aprovadas · encerramento da etapa em validação** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -285,11 +285,21 @@ Revalidar o acesso ao espaço, à carteira e aos recursos na avaliação, entreg
 
 ## FEATURE 24 e FEATURE 28 — Vencimentos e renovações de documentos
 
-17. **Pendente de aprovação.** Como oferecer [lembretes](FEATURE-24.md) quando um [documento](FEATURE-28.md) contém uma data de vencimento ou renovação?
+17. **Opção B aprovada em 30/12/2026.** Como oferecer [lembretes](FEATURE-24.md) quando um [documento](FEATURE-28.md) contém uma data de vencimento ou renovação?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Configuração manual | O usuário informa o evento, a data e a antecedência. | Mantém o controle direto, mas exige localizar e digitar cada prazo. |
 | B · Sugestão com confirmação | Além do cadastro manual, sugerir o evento e a data com acesso ao trecho original. O usuário revisa a data, escolhe a antecedência e confirma. | Reduz digitação, mas requer distinguir datas com finalidades diferentes e revisar leituras incertas. |
 
-**Recomendação em análise · B.** Respeitar os [perfis documentais](../ai/PROFILES.md) e a [revisão de OCR](../adr/ADR-123.md). Permitir editar ou descartar a sugestão. Agendar somente após confirmação e revalidar o acesso ao documento antes de notificar. O lembrete não executa pagamentos ou renovações.
+**Decisão.** Manter o cadastro manual e permitir que a IA identifique vários eventos no mesmo documento. Apresentar cada evento, sua data e o trecho original correspondente. Permitir definir a antecedência de cada lembrete. Respeitar os [perfis documentais](../ai/PROFILES.md) e a [revisão de OCR](../adr/ADR-123.md). Permitir editar ou descartar a sugestão. Agendar somente após confirmação e revalidar o acesso ao documento antes de notificar. O lembrete não executa pagamentos ou renovações.
+
+A confirmação da leitura de uma data não agenda o lembrete. Registrar somente os eventos escolhidos e confirmados pelo usuário. Revalidar a versão da fonte e as permissões do workspace, do documento e dos trechos derivados, inclusive em segundo plano. Aplicar as regras de [notificação privada](../adr/ADR-277.md) e de [retomada de automações](../adr/ADR-213.md).
+
+### Exemplos de verificação propostos
+
+- Um contrato contém datas diferentes para reajuste e renovação. Exibir o trecho de cada uma. Confirmar apenas o reajuste com antecedência de 30 dias e descartar a renovação. Conferir que existe somente um lembrete. A antecedência é ilustrativa.
+- Com um dígito ilegível na data de renovação, manter esse evento pendente de revisão. Permitir configurar os eventos independentes já validados.
+- Revogar acesso após o agendamento. Verificar que a entrega não revela a existência do documento, o prazo ou o trecho.
+
+[Revisão das funcionalidades da V1.0](REVIEW.md)

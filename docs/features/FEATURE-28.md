@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo preliminar** · v1.55 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.56 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -54,7 +54,7 @@ No desktop, se o usuário perder acesso ao documento aberto, [voltar à lista au
 - Comparação de documentos com [apresentação lado a lado de dados divergentes](../adr/ADR-080.md) e suas fontes autorizadas.
 - Relacionamento entre documentos.
 - Vinculação financeira e [conferência guiada de comprovantes divergentes](../adr/ADR-081.md).
-- Vencimentos e renovações. **Em análise · Questão 17.** [Sugestão de lembretes a partir do documento](PENDING.md).
+- Vencimentos e renovações. **[Questão 17 aprovada · 30/12/2026](PENDING.md).** Identificar vários prazos conforme o perfil documental. Exibir evento, data e trecho original autorizado. Permitir corrigir ou descartar cada sugestão, definir a antecedência e confirmar o [lembrete](FEATURE-24.md). Preservar o cadastro manual e revisar leituras incertas antes de usá-las.
 - [Exportação por workspace](../adr/ADR-202.md). Exigir seleção explícita e autorização de documentos e anexos, inclusive em pacotes integrais. O vínculo com um lançamento não inclui o arquivo automaticamente. Verificar a [permissão pelo papel conforme o titular do arquivo](../adr/ADR-204.md), independentemente de quem seja o titular da conta vinculada. Para arquivos de terceiros, exigir [autorização específica do titular](../adr/ADR-203.md) mesmo quando a consulta já estiver liberada. Após revogação, [bloquear o pacote afetado](../adr/ADR-205.md) e retirar do resumo e do novo pacote os arquivos e referências que revelem dados sem autorização.
 - [Confirmar a exportação com privacidade ativa](../adr/ADR-272.md). Proteger o resumo, permitir revelar detalhes individualmente e avisar que o arquivo contém os dados reais autorizados, sem desativar a privacidade global.
 - [Organização dos anexos no ZIP](../adr/ADR-207.md). Incluir cada anexo selecionado e autorizado uma vez, com referências dos registros correspondentes. Aplicar as permissões também aos nomes, caminhos e índices.

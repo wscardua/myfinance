@@ -1,13 +1,14 @@
 # MyFinance · Guia do projeto
 
-**Refinamento funcional em andamento** · v1.25 · 29/12/2026 · [Índice](INDEX.md)
+**Refinamento funcional em andamento** · v1.26 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
 ## Produto
 
 - [Catálogo das 32 funcionalidades](features/INDEX.md)
-- [Questões funcionais pendentes](features/PENDING.md)
+- [Decisões de refinamento funcional](features/PENDING.md)
+- [Revisão da etapa 5 para validação](features/REVIEW.md)
 - [Glossário](GLOSSARY.md)
 
 ## Arquitetura

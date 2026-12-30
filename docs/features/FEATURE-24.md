@@ -1,6 +1,6 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo preliminar** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -23,6 +23,6 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 
 **[Questão 16 aprovada · 30/12/2026](PENDING.md).** Oferecer alertas opcionais por [criptoativo](FEATURE-32.md), moeda e limite superior ou inferior. Avaliar cada nova cotação válida, ignorar dados ausentes ou defasados e não repetir o aviso enquanto a condição persistir. Revalidar o acesso à carteira antes da entrega.
 
-**Em análise · Questão 17.** [Lembretes de vencimento e renovação de documentos](PENDING.md).
+**[Questão 17 aprovada · 30/12/2026](PENDING.md).** Aceitar cadastro manual e [sugestões de prazos documentais](FEATURE-28.md). Permitir escolher a antecedência por evento e agendar apenas os lembretes confirmados. Revalidar o acesso ao documento antes de notificar. Não executar pagamentos ou renovações.
 
 [Catálogo](INDEX.md)
