@@ -1,6 +1,6 @@
 # MD-03 — Papéis por escopo e sessões
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Decisão estrutural
 
@@ -26,6 +26,7 @@ Campos obrigatórios salvo indicação contrária. Os catálogos são globais e 
 | identity.memberships | Adicionar role_id UUID e role_scope TEXT fixo em workspace ao [vínculo](02-acesso.md) | Referenciar roles (scope, id) por (role_scope, role_id). Registrar alterações de papel em auditoria. |
 | identity.platform_roles | user_id UUID, role_scope TEXT fixo em platform, role_id UUID | Chave primária user_id referencia users.id. Mesma referência composta a roles. Ausência de linha indica ausência de papel administrativo. |
 | identity.sessions | id UUID, user_id UUID, client TEXT, device_label TEXT opcional, created_at, last_seen_at, expires_at e revoked_at opcional, todos os instantes TIMESTAMPTZ | Chave primária id e referência a users.id. Indexar (user_id, last_seen_at) onde revoked_at IS NULL e filtrar a expiração ao listar sessões. |
+| identity.session_revocations | session_id UUID, idempotency_key TEXT, confirmed_at TIMESTAMPTZ | Chave primária (session_id, idempotency_key). Referenciar a sessão solicitante e registrar a intenção na transação de encerramento das demais sessões conforme a [PB-05](../contracts/05-sessoes.md). |
 
 Cada aplicação ou dispositivo pode manter sessões distintas. A sessão identifica o usuário. O servidor revalida o vínculo, o papel, a ação e o recurso em cada acesso. Uma revogação passa a valer imediatamente, inclusive nas sessões já abertas. Não gravar na sessão uma cópia definitiva das permissões. Aplicar os mesmos critérios aos workers e derivados conforme [REV-03 e REV-04](../architecture/REVIEW.md).
 

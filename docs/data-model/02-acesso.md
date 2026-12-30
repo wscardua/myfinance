@@ -1,6 +1,6 @@
 # MD-02 — Vínculos e acesso a recursos restritos
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Regras já aprovadas
 
@@ -15,7 +15,7 @@ Aplicar a [MD-01](01-chaves.md). Identity responde pelos registros abaixo. Os ca
 | Tabela | Colunas do recorte | Integridade |
 |---|---|---|
 | identity.users | id UUID, created_at TIMESTAMPTZ | Chave primária id. Identidade pessoal independente do workspace. |
-| identity.workspaces | id UUID, created_at TIMESTAMPTZ | Chave primária id. É a raiz do espaço, sem duplicar o próprio id em workspace_id. |
+| identity.workspaces | id UUID, created_at TIMESTAMPTZ, display_name TEXT obrigatório e não vazio conforme a [PB-05](../contracts/05-sessoes.md) | Chave primária id. É a raiz do espaço, sem duplicar o próprio id em workspace_id. |
 | identity.memberships | id UUID, workspace_id UUID, user_id UUID, joined_at TIMESTAMPTZ, suspended_at TIMESTAMPTZ opcional, ended_at TIMESTAMPTZ opcional, version BIGINT | Chave primária id. Referências às raízes workspaces.id e users.id. Unicidade em (workspace_id, id) para as referências de acesso. |
 
 - Impedir duas participações simultâneas com índice único parcial em (workspace_id, user_id) onde ended_at IS NULL. Incluir os suspensos. Indexar (user_id, workspace_id) no mesmo subconjunto para listar os espaços do usuário.

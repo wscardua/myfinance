@@ -1,6 +1,6 @@
 # PB-05 — Sessões e abertura do workspace
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [MD-03](../data-model/03-papeis-sessoes.md) separa a sessão pessoal do papel 
 | A · Consultas separadas | Obter o vínculo, as seções e as capacidades em chamadas independentes. | Facilita repetir apenas a consulta que falhou. O cliente precisa conciliar respostas que podem refletir momentos diferentes. |
 | B · Consulta conjunta | Obter o vínculo, as seções permitidas e as capacidades em uma resposta de Identity. | Reduz as chamadas na abertura. Exige coordenar as consultas internas e tratar indisponibilidade parcial. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Usar GetWorkspaceContext na entrada, na troca de espaço e na reconexão. Reaproveitar a consulta de capacidades da PB-04 pelo contrato interno de Administration. Manter GetClientCapabilities para atualização independente. Carregar saldos, documentos e demais recursos somente pelos serviços responsáveis, com autorização própria conforme as [REV-03 e REV-04](../architecture/REVIEW.md).
+**Opção B.** Reunir vínculo, seções e capacidades em uma resposta de Identity. Usar GetWorkspaceContext na entrada, na troca de espaço e na reconexão. Reaproveitar a consulta de capacidades da PB-04 pelo contrato interno de Administration. Manter GetClientCapabilities para atualização independente. Carregar saldos, documentos e demais recursos somente pelos serviços responsáveis, com autorização própria conforme as [REV-03 e REV-04](../architecture/REVIEW.md).
 
-### Chamadas unárias propostas
+### Chamadas unárias aprovadas
 
 Autenticar pelos metadados da [ARQ-03](../architecture/ARQ-03-grpc.md). Derivar usuário e sessão atual no servidor. Os números são locais a cada mensagem. Campos obrigatórios salvo indicação contrária.
 
@@ -36,10 +36,10 @@ Autenticar pelos metadados da [ARQ-03](../architecture/ARQ-03-grpc.md). Derivar 
 
 - Revalidar o vínculo e as permissões antes de responder. A versão do vínculo não substitui a verificação do papel e do recurso. Falha isolada na leitura de capacidades permite apenas as seções básicas comprovadamente autorizadas. Se o vínculo não puder ser verificado, manter a tela neutra e devolver UNAVAILABLE em falha transitória.
 - Em PERMISSION_DENIED por perda do workspace, limpar dados e referências afetados e exigir [escolha explícita](../adr/ADR-257.md), mesmo com um único destino disponível. Distinguir lista vazia de consulta indisponível. Preservar a Central de Ajuda e Sugestões sem workspace ativo.
-- Ignorar respostas da seleção anterior. Preservar a seção somente se permitida e iniciar com [valores ocultos](../adr/ADR-267.md). Respeitar [gravações pendentes na origem](01-gravacoes.md). A consulta de contexto não altera o destino de operações já enviadas.
+- Ignorar respostas da seleção anterior. Preservar a seção somente se permitida e iniciar com [valores ocultos](../adr/ADR-267.md). Respeitar [gravações pendentes na origem](01-gravacoes.md). A consulta de contexto não altera o destino de operações já enviadas. Se uma gravação na origem estiver sem confirmação, manter a troca suspensa conforme o [ADR-251](../adr/ADR-251.md).
 - Em sessão inválida, devolver UNAUTHENTICATED. Aplicar o [ADR-193](../adr/ADR-193.md) e interromper os [fluxos da sessão encerrada](../adr/ADR-194.md), inclusive os ociosos. Revalidar antes de cada envio. Preservar tarefas persistentes ainda autorizadas. O [MFA](../adr/ADR-192.md) continua fora da V1.0.
 
-### Complemento físico proposto
+### Complemento físico aprovado
 
 Usar identity.sessions e os índices da MD-03. Registrar revoked_at ao encerrar a sessão e verificar a titularidade na mesma transação. Para EndOtherSessions, registrar a intenção confirmada junto à revogação em identity.session_revocations, com session_id UUID referenciando a sessão solicitante, idempotency_key TEXT e confirmed_at TIMESTAMPTZ obrigatórios. Chave primária em (session_id, idempotency_key). Manter o registro enquanto a sessão puder repetir a operação e aplicar o descarte por finalidade da [MD-19](../data-model/19-auditoria.md).
 
