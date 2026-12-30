@@ -1,6 +1,6 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo funcional aprovado** · v1.21 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.22 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Arquivos OFX.
 - CSV.
@@ -12,6 +12,7 @@
 - [Modelos reutilizáveis de CSV e XLSX](../adr/ADR-286.md) com mapeamento, formato regional padrão e ajustes por coluna, sem dados de exemplo. Revalidar a compatibilidade a cada arquivo, identificar os formatos na prévia e exigir revisão das inconsistências sem alterar automaticamente o modelo ou as rotinas aceitas.
 - [Aplicar correções somente ao arquivo atual ou salvar nova versão](../adr/ADR-287.md). Mostrar as diferenças antes de criar a versão por escolha explícita. Preservar a anterior e as rotinas aceitas. Salvar o modelo não efetiva o lote.
 - [Sugerir a única versão compatível na importação manual](../adr/ADR-288.md) e justificar na prévia. Comparar apenas versões autorizadas. Em caso de empate, mostrar diferenças e pedir escolha sem pré-seleção. Sem correspondência, oferecer configuração manual. Exigir validação no servidor e confirmação do lote.
+- A [PB-07](../contracts/07-importacoes.md) vincula a confirmação ao lote, à versão da prévia, ao escopo e à quantidade revisada. Exigir nova revisão se a composição mudar, mesmo com quantidade idêntica.
 - [Importar parcialmente CSV ou XLSX](../adr/ADR-289.md) apenas após confirmação explícita dos registros válidos e independentes. Permitir corrigir antes ou cancelar. Mostrar contagens, linhas e motivos, identificar o lote parcial no histórico e retomar pendências sem duplicar registros.
 - [Corrigir pendências no aplicativo ou por reenvio](../adr/ADR-290.md). Comparar original e correção, registrar autoria e revisar vínculos incertos. Revalidar no servidor as linhas e dependências, exigir confirmação e atualizar o lote original sem duplicar lançamentos.
 - [Separar linhas novas no reenvio](../adr/ADR-291.md) em prévia de outro lote, com confirmação própria. Preservar o total e o histórico do lote original, revisar correspondências incertas e impedir duplicação entre lotes.
