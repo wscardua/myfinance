@@ -1,6 +1,8 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.176 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.177 · 30/12/2026 · [Índice](../INDEX.md)
+
+A [UX-04](../ux/04-objetivos.md) inicia a configuração com uma lista sem opções marcadas. Permitir escolher vários objetivos e pedir ajuda sem perder as seleções. A retomada manual independe da IA.
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.

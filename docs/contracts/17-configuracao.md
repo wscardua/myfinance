@@ -1,6 +1,6 @@
 # PB-17 — Revisão da configuração inicial
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -15,14 +15,21 @@ O [ADR-088](../adr/ADR-088.md) prevê configuração opcional do espaço pessoal
 
 **Opção B.** Rever a proposta alterada e todas as dependências afetadas, inclusive indiretas. Preservar escolhas de revisão somente quando os dados, efeitos, permissões e dependências permanecerem válidos. Se o servidor não puder delimitar o impacto, exigir revisão completa das pendências. Toda aplicação exige confirmação explícita das versões atuais. Nenhuma escolha anterior autoriza uma gravação automática.
 
+### Seleção de objetivos · [UX-04](../ux/04-objetivos.md) · 30/12/2026
+
+Ao continuar, validar a seleção no servidor e salvar o rascunho na [ARQ-04](../architecture/ARQ-04-data.md). “Configurar depois” permite sair sem gravar uma seleção vazia. Recalcular o roteiro com um item por step_id, preservar etapas independentes e indicar a próxima etapa pertinente, se houver. Não aplicar mudanças financeiras nem gerar memórias a partir do rascunho.
+
+Ao retomar ou trocar de modo, revalidar o titular e o espaço pessoal. Ignorar respostas de outro espaço ou de revisão anterior. A versão do rascunho controla a edição da etapa e a revisão do roteiro identifica o conjunto apresentado.
+
 ### Contratos aprovados
 
 Usar as mesmas chamadas unárias no assistente e no formulário. O servidor deriva o titular da sessão e revalida o workspace e os recursos. Campos obrigatórios salvo indicação contrária.
 
 | RPC ou mensagem | Campos numerados | Regra |
 |---|---|---|
-| GetSetupReview | 1 · workspace_id string UUID | Retornar 1 · revision int64 positiva, 2 · items repeated SetupItem. Consultar os domínios para identificar mudanças já aplicadas. |
+| GetSetupReview | 1 · workspace_id string UUID | Retornar 1 · revision int64 positiva, 2 · items repeated SetupItem, 3 · next_step_id string opcional, 4 · objectives SetupObjectives opcional. Consultar os domínios para identificar mudanças já aplicadas. |
 | SetupItem | 1 · step_id string, 2 · state enum, 3 · proposal ProposalRef opcional da [PB-16](16-respostas.md), 4 · needs_review bool, 5 · changed_fields repeated string | Separar progresso de preenchimento e situação da proposta. Comparar somente os campos alterados com a [versão imediatamente anterior](../adr/ADR-384.md). |
+| SetupObjectives | 1 · objectives repeated enum | Para step_id objectives, exigir uma ou mais escolhas distintas do catálogo vigente. Recusar valores desconhecidos. |
 | SaveSetupDraft | 1 · workspace_id string UUID, 2 · step_id string, 3 · expected_version int64 opcional na criação, 4 · draft mensagem tipada por etapa, 5 · intent_key string | Retornar versão e instante de salvamento confirmados. Substituir rascunho existente somente após a [escolha explícita](../adr/ADR-377.md) do titular. Salvar não aplica propostas. |
 | ConfirmSetupReview | 1 · workspace_id string UUID, 2 · revision int64 positiva, 3 · selected repeated ProposalRef, 4 · intent_key string | Conferir a seleção, as versões e os efeitos exibidos. Excluir itens já aplicados, etapas puladas e convites. Retornar o estado atualizado da revisão. |
 | GetSetupOutcome | 1 · workspace_id string UUID, 2 · intent_key string | Recuperar o resultado autorizado da intenção sem executar novamente. Mostrar a [conclusão](../adr/ADR-385.md) apenas quando confirmada pelo servidor. |

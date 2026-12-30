@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.49 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.50 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -167,6 +167,7 @@ A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos indep
 A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a etapa ativa e a última sequência. O progresso não exige persistir fragmentos brutos do provedor.
 
 - user_profiles
+- setup_drafts
 - memories
 - memory_sources
 - learning_exclusions
@@ -183,6 +184,8 @@ A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a
 - usage_adjustments
 
 A [PB-36](../contracts/36-aprendizado.md) separa as prévias temporárias da escolha persistente por workspace, usuário e compra. Excluir um lote altera as mesmas escolhas individuais disponíveis em Minhas Memórias.
+
+Para a [PB-17](../contracts/17-configuracao.md), manter em intelligence.setup_drafts um rascunho privado ativo por (workspace_id UUID, user_id UUID, step_id text), com version bigint positiva, saved_at timestamptz e draft jsonb validado por etapa. Na [UX-04](../ux/04-objetivos.md), guardar apenas identificadores de objetivos. Revalidar titular e acesso ao espaço na leitura e na escrita.
 
 A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
 

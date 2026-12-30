@@ -1,6 +1,8 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo funcional aprovado** · v1.65 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.66 · 30/12/2026 · [Índice](../INDEX.md)
+
+A [UX-04](../ux/04-objetivos.md) inicia a configuração com uma lista sem opções marcadas. Permitir escolher vários objetivos e pedir ajuda sem perder as seleções. A retomada manual independe da IA.
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 

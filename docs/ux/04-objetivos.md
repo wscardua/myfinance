@@ -1,6 +1,6 @@
 # UX-04 — Escolha de objetivos na configuração inicial
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,7 +13,7 @@ Ao entrar no espaço pessoal já criado, o usuário pode configurar o MyFinance 
 
 ![A mesma intenção expressa em texto ou por duas escolhas na lista de objetivos](04-objetivos.png)
 
-**Recomendação para validação · opção B.** Começar sem opções pré-marcadas. A [figura](04-objetivos.svg) mostra o momento após o usuário escolher gastos e criptomoedas. Oferecer um roteiro com etapas comuns uma única vez e incluir a carteira somente como etapa sugerida. A escolha não cria lançamentos, contas ou carteiras.
+**Opção B aprovada em 30/12/2026.** Começar sem opções pré-marcadas. A [figura](04-objetivos.svg) mostra o momento após o usuário escolher gastos e criptomoedas. Oferecer um roteiro com etapas comuns uma única vez e incluir a carteira somente como etapa sugerida. A escolha não cria lançamentos, contas ou carteiras.
 
 ## Fluxo e recuperação
 
@@ -22,8 +22,10 @@ Ao entrar no espaço pessoal já criado, o usuário pode configurar o MyFinance 
 - Ao retomar, abrir a etapa indicada pelo servidor com [resumo de progresso](../adr/ADR-373.md). Não forçar o usuário a responder novamente. Ao trocar de espaço, ocultar o rascunho e ignorar retornos tardios.
 - Usar caixas de seleção identificadas por texto, acionáveis por teclado e com estado anunciado. Empilhar ações com zoom e manter o foco na opção ativa.
 
-## Complemento proposto para a PB-17
+## Complemento da PB-17
 
 Reutilizar [SaveSetupDraft](../contracts/17-configuracao.md) com step_id de objetivos e draft tipado SetupObjectives com 1 · objectives repeated enum. Aceitar identificadores distintos do catálogo vigente. As quatro opções ilustradas são exemplos. Vincular o rascunho à revisão, ao titular e ao espaço pessoal. Manter a mesma estrutura ao alternar entre assistente e formulário. Gravar somente escolhas confirmadas pelo usuário como rascunho privado. Não persistir a conversa no campo de objetivos nem converter as respostas em preferências permanentes.
 
 Conferir que selecionar dois objetivos não duplica etapas comuns. Testar interrupção ao salvar e recuperação por GetSetupOutcome, acesso por outro membro e retomada sem IA externa. Os testes são previstos para o desenvolvimento.
+
+**Histórico · 30/12/2026.** Aprovada a seleção direta. A conversa permanece disponível como ajuda. Ao mudar os objetivos, recalcular o roteiro e preservar etapas independentes já preenchidas.
