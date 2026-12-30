@@ -1,6 +1,6 @@
 # MD-20 — Configurações administrativas e cotas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -28,6 +28,8 @@ A [FEATURE 31](../features/FEATURE-31.md) reúne configurações administrativas
 - Ativar somente uma versão completa e compatível. Validar permissões, elegibilidade e versão vigente esperada no servidor. Trocar a vigência e registrar a [auditoria](19-auditoria.md) na mesma transação. Uma reversão abre nova vigência de uma versão ainda elegível.
 - Registrar as versões utilizadas em cada tentativa. Revalidar a rota e as cotas antes de nova chamada. Manter consumo e reservas do período ao alterar limites. Se o novo teto ficar abaixo do comprometido, bloquear novas reservas sem apagar custos ou pendências.
 - Preservar os [períodos UTC e limites simultâneos](../business-rules/05-administracao-governanca.md). Valores de cotas continuam sujeitos a [L15](../architecture/GAPS.md).
+
+A [PB-04](../contracts/04-compatibilidade.md) consulta as configurações vigentes e as permissões para compor as capacidades do cliente. A revisão da resposta é transitória e não concede acesso.
 
 ### Verificações previstas
 

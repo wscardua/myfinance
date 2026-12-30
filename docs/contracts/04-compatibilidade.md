@@ -1,6 +1,6 @@
 # PB-04 — Compatibilidade dos clientes e tipos comuns
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,9 +11,9 @@ A [ARQ-03](../architecture/ARQ-03-grpc.md) define Protobuf, Buf, tipos financeir
 | A · Versão | Cada cliente associa as versões do servidor às operações disponíveis. | Dispensa uma consulta específica. Exige sincronizar a matriz nos clientes e distinguir ambientes com versões iguais e recursos diferentes. |
 | B · Versão e capacidades | O servidor informa quais operações opcionais estão disponíveis para a versão e o contexto atuais. | Permite ativação gradual e reversão sem redistribuir clientes compatíveis. Exige atualizar a informação e tratar sua indisponibilidade. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Usar uma consulta unária GetClientCapabilities no serviço existente de cada superfície, com mensagens comuns em finance.common.v1. Restringir a resposta às funções conhecidas e aplicáveis ao cliente autenticado. Separar portal administrativo e desktop. A lista orienta a interface. O servidor verifica versão, autorização, escopo, recurso e disponibilidade a cada operação, inclusive após revogação.
+**Opção B.** Combinar a versão do cliente com as capacidades disponíveis no contexto atual. Usar uma consulta unária GetClientCapabilities no serviço existente de cada superfície, com mensagens comuns em finance.common.v1. Restringir a resposta às funções conhecidas e aplicáveis ao cliente autenticado. Separar portal administrativo e desktop. A lista orienta a interface. O servidor verifica versão, autorização, escopo, recurso e disponibilidade a cada operação, inclusive após revogação.
 
 | Mensagem | Campo | Tipo e regra |
 |---|---|---|
@@ -21,7 +21,7 @@ A [ARQ-03](../architecture/ARQ-03-grpc.md) define Protobuf, Buf, tipos financeir
 | GetClientCapabilitiesResponse | 1 · capabilities | repeated string de identificadores estáveis e distintos. Ausência de um identificador desabilita a função opcional correspondente. |
 | GetClientCapabilitiesResponse | 2 · revision | string opaca obrigatória que identifica a configuração consultada. Não serve como credencial. |
 
-- Usar a versão do cliente e a sessão dos metadados. Consultar após autenticação, troca de espaço e reconexão. Descartar resultados atrasados de outro contexto. Se a consulta falhar, manter somente o conjunto básico já compatível e autorizado. Clientes anteriores continuam sujeitos à versão mínima.
+- Usar a versão do cliente e a sessão dos metadados. Consultar após autenticação, troca de espaço e reconexão. Descartar resultados atrasados de outro contexto. Se a consulta falhar, manter somente o conjunto básico já compatível e autorizado. Ignorar capacidades desconhecidas. Clientes anteriores continuam sujeitos à versão mínima. Uma falha de autenticação ou revogação impede o uso de permissões em cache.
 - Se uma função for retirada durante o uso, recusar novas operações com FAILED_PRECONDITION e CAPABILITY_UNAVAILABLE após validar acesso. Renovar a consulta sem repetir gravações. Em bloqueio de versão, usar CLIENT_UPDATE_REQUIRED e preservar a revisão de pendências, o download e a instalação conforme o ADR-298.
 - Derivar a resposta das [configurações vigentes](../data-model/20-configuracoes.md) e permissões atuais. Manter a resposta transitória, sem nova tabela de permissões ou serviço adicional. Não divulgar configurações internas, nomes de provedores ou ferramentas administrativas ao usuário comum.
 

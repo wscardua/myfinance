@@ -1,6 +1,6 @@
 # Etapa 8 — Contratos Protobuf e gRPC
 
-**PB-01 a PB-03 aprovadas · PB-04 em análise** · v1.3 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**PB-01 a PB-04 aprovadas · PB-05 em análise** · v1.4 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model/REVIEW.md) com a opção B. Completar os campos físicos pendentes junto a cada operação. Manter os oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md), os contratos da [ARQ-03](../architecture/ARQ-03-grpc.md) e a [revisão aprovada](../architecture/REVIEW.md).
 
@@ -8,8 +8,8 @@ Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model
 
 | Bloco | Especificação e dependências |
 |---|---|
-| Convenções comuns | [PB-01 · Consulta de gravações após perda de conexão](01-gravacoes.md) aprovada. [PB-02 · Conflitos de edição e releitura](02-conflitos.md) aprovada. [PB-03 · Paginação e estabilidade das listas](03-paginacao.md) aprovada. [PB-04 · Compatibilidade dos clientes e tipos comuns](04-compatibilidade.md) em análise. |
-| Identity | Sessões, papéis, workspaces e revogação de acesso durante chamadas e fluxos. |
+| Convenções comuns | [PB-01 · Consulta de gravações após perda de conexão](01-gravacoes.md) aprovada. [PB-02 · Conflitos de edição e releitura](02-conflitos.md) aprovada. [PB-03 · Paginação e estabilidade das listas](03-paginacao.md) aprovada. [PB-04 · Compatibilidade dos clientes e tipos comuns](04-compatibilidade.md) aprovada. |
+| Identity | [PB-05 · Sessões e abertura do workspace](05-sessoes.md) em análise. Papéis e revogação de acesso durante chamadas e fluxos. |
 | Financial e Planning | Lançamentos, importação por linha, conciliação, cartões, criptoativos, cotações, compromissos, projeções e simulações. |
 | Documents e Intelligence | Transferência e busca por perfil, fontes autorizadas, assistente inicial, propostas confirmadas, guardrails e cotas. |
 | Analytics e Automation | Indicadores, execução de tarefas, notificações, recuperação e entregas. |

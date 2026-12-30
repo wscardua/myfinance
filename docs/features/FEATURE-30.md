@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.170 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.171 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -54,6 +54,7 @@
 - [Baixar atualizações em segundo plano](../adr/ADR-295.md) por ação manual ou automação por dispositivo, desativada por padrão. Exibir progresso e tamanho quando conhecido, permitir cancelar e preservar o trabalho. Concluir o download não autoriza instalação ou reinício.
 - [Instalar atualizações opcionais](../adr/ADR-296.md) por escolha explícita, agora com reinício ou ao encerrar o aplicativo. Permitir adiar e cancelar o agendamento. Proteger o trabalho em andamento. Minimizar ou manter o aplicativo em segundo plano não inicia a instalação.
 - [Guiar a revisão de pendências](../adr/ADR-297.md) com acesso a cada item e nova verificação antes da instalação. Preservar formulários e envios locais. Consultar operações incertas sem reenviá-las e permitir que tarefas independentes confirmadas pelo servidor continuem.
+- A [PB-04](../contracts/04-compatibilidade.md) combina a versão do cliente com as funções opcionais disponíveis no contexto autenticado. A lista orienta a interface. O servidor revalida a versão, as permissões e a disponibilidade em cada operação.
 - [Exigir atualização conforme o risco](../adr/ADR-298.md). Informar motivo e prazo restante. O servidor bloqueia novas operações ao vencer o prazo ou imediatamente em caso crítico. Manter a atualização acessível e preservar pendências sem forçar reinício.
 - [Recuperar instalações incompletas](../adr/ADR-299.md) mesmo quando o aplicativo não abrir. Preservar dados e configurações, permitir nova tentativa sem ciclos e restaurar apenas uma versão validada, compatível e permitida. Orientar a reinstalação manual se necessário.
 - [Sugerir o instalador](../adr/ADR-300.md) na página oficial quando a identificação for confiável. Manter a escolha manual e orientar em caso de dúvida. Mostrar sistema, arquitetura, versão, tamanho e notas da versão. Aguardar ação do usuário para baixar.

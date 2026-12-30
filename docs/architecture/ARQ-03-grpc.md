@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -117,6 +117,8 @@ contracts/
 - Quando existir necessidade real.
 
 ## 8.4. Tipos financeiros
+
+A [PB-04](../contracts/04-compatibilidade.md) detalha os campos e a validação de Money, ExchangeRate, AssetQuantity e CivilDate.
 
 **Money**
 
@@ -241,9 +243,11 @@ eventos relevantes após reconexão.
 - UNAVAILABLE
 - INTERNAL
 
-Padronizar códigos de negócio, mensagens seguras e rastreamento.
+Padronizar códigos de negócio, mensagens seguras e rastreamento conforme o [ErrorDetail da PB-04](../contracts/04-compatibilidade.md).
 
 ## 8.10. Versionamento
+
+A [PB-04](../contracts/04-compatibilidade.md) combina a versão do cliente com as funções opcionais disponíveis no contexto autenticado. A lista orienta a interface. O servidor revalida a versão, as permissões e a disponibilidade em cada operação.
 
 - Não renumerar campos Protobuf.
 - Reservar nomes e números removidos.

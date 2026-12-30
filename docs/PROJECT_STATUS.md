@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.434 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.435 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-04 · Compatibilidade dos clientes e tipos comuns](contracts/04-compatibilidade.md).
+**Próxima validação** — [PB-05 · Sessões e abertura do workspace](contracts/05-sessoes.md).
 
-**Última aprovação** — A [PB-03](contracts/03-paginacao.md) definiu paginação por cursor com preservação seletiva da ordem das listas. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-04](contracts/04-compatibilidade.md) definiu a consulta de capacidades por versão e contexto, os tipos comuns e os erros seguros. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -503,3 +503,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-01 aprovada com a opção B. Consultar o resultado sem reenviar a gravação. PB-02 em análise.
 - 30/12/2026 — PB-02 aprovada com a opção B. Revalidar o acesso e renovar a comparação antes de salvar uma edição revisada. PB-03 em análise.
 - 30/12/2026 — PB-03 aprovada com a opção B. Preservar a ordem em Minhas solicitações e usar a última chave em históricos de ordenação imutável. PB-04 em análise.
+- 30/12/2026 — PB-04 aprovada com a opção B. Preservar o fluxo básico compatível e revalidar funções opcionais no servidor. PB-05 em análise.
