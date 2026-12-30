@@ -1,6 +1,6 @@
 # MD-16 — Consumo e saldo das cotas de IA
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -32,6 +32,8 @@ Administration mantém as políticas de cotas. Intelligence registra tentativas 
 - Verificar todos os períodos em ordem estável na mesma transação. Se faltar margem em qualquer limite, não reservar parcialmente nem enviar a chamada. Preservar as funções manuais e determinísticas.
 - Substituir a reserva pelo custo confirmado em todos os períodos de origem. Registrar integralmente eventuais excedentes. Um timeout mantém a pendência quando houver possibilidade de cobrança. Uma nova chamada cobrável exige outra tentativa.
 - Reconciliar os totais com o histórico sem perder atualizações concorrentes. Medir tempos de espera e vazão conforme [L13](../architecture/GAPS.md). Os valores das cotas permanecem sujeitos a [L15](../architecture/GAPS.md).
+
+**Ativação conjunta · [PB-39](../contracts/39-ativacao.md).** Cada nova tentativa usa um conjunto coerente de rota e cotas vigentes. Preservar o consumo e as reservas do período também em reversões. Se faltar margem, bloquear novas reservas.
 
 ### Verificações previstas
 

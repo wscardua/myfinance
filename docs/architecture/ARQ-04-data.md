@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.47 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.48 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -250,6 +250,7 @@ A [MD-18](../data-model/18-filas.md) consolidou as filas lógicas em `automation
 - settings
 - setting_versions
 - setting_activations
+- activation_previews
 - ai_providers
 - ai_models
 - routing_rules
@@ -264,6 +265,8 @@ A [MD-18](../data-model/18-filas.md) consolidou as filas lógicas em `automation
 - support_notes
 
 A [PB-20](../contracts/20-solicitacoes.md) compartilha protocolo, autoria, tipo e datas na lista pessoal. Manter detalhes, permissões e filas administrativas separados por canal. O feedback da IA permanece fora dos dois canais.
+
+A [PB-39](../contracts/39-ativacao.md) agrupa vigências relacionadas em administration.setting_activations pelo mesmo activation_set_id UUID indexado. Descartar prévias vencidas de administration.activation_previews sem perder a trilha da decisão.
 
 A [MD-20](../data-model/20-configuracoes.md) compartilha o histórico de versões e ativações em Administration. Rotas e cotas mantêm campos próprios. Vincular cada tentativa às versões aplicadas e preservar o consumo e as reservas ao trocar a política.
 

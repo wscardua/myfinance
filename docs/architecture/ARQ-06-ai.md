@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.58 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.59 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -110,6 +110,8 @@ O [ADR-059](../adr/ADR-059.md) define aptidão por tarefa. A decisão agora é c
 ### Decisão aprovada · [ADR-060](../adr/ADR-060.md)
 
 **Opção B.** Separar o resultado da avaliação do estado de ativação. Na [FEATURE 31](../features/FEATURE-31.md), apresentar o modelo, a revisão conhecida, a tarefa, as versões avaliadas, os resultados e os limites aplicáveis. Antes de ativar, revalidar a aptidão da configuração exata e registrar responsável, instante, ambiente, tarefa, modelo e revisão disponível, versão da política, configurações anterior e nova, justificativa e referência à avaliação. Uma ativação não concede acesso a novos dados.
+
+A [PB-39](../contracts/39-ativacao.md) permite publicar uma rota e cotas relacionadas em conjunto após revisão dos impactos. Exigir aprovação da versão exata e autorização para cada mudança. Revalidar o conjunto vigente a cada tentativa e preservar o comprometimento do período.
 
 Bloquear imediatamente uma rota suspensa, inclusive como alternativa. Permitir retorno à versão anterior somente se ainda estiver aprovada, autorizada e compatível. Sem alternativa elegível, preservar os resultados determinísticos e informar a limitação. Uma ativação administrativa não substitui a [confirmação de ações financeiras](../adr/ADR-046.md).
 

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.469 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.470 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-39 · Ativação conjunta de rotas de IA e cotas](contracts/39-ativacao.md).
+**Próxima validação** — [Etapa 8 · Revisão transversal e proposta de encerramento](contracts/REVIEW.md).
 
-**Última aprovação** — A [PB-38](contracts/38-abertura-cripto.md) exige esclarecer se uma compra anterior já integra a abertura da carteira e confirmar a prévia antes de registrar o ajuste. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-39](contracts/39-ativacao.md) permite ativar rotas de IA e cotas interdependentes em uma transação, com prévia, revalidação e auditoria. O encerramento da etapa 8 aguarda validação. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -538,3 +538,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-36 aprovada com a opção B. Restringir as compras selecionadas ao aprendizado do solicitante, inclusive após reimportação e nas inferências derivadas. PB-37 em análise.
 - 30/12/2026 — PB-37 aprovada com a opção B. Suprimir avisos pendentes da revisão lida e preservar novos agravamentos. PB-38 em análise.
 - 30/12/2026 — PB-38 aprovada com a opção B. Deduzir da abertura somente a quantidade líquida já incluída e preservar o histórico sem duplicar posições. PB-39 em análise.
+- 30/12/2026 — PB-39 aprovada com a opção B. Preservar consumo e reservas e manter suspensão emergencial independente. [Revisão dos oito domínios](contracts/REVIEW.md) apresentada para validação antes da etapa 9.

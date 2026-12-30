@@ -1,6 +1,6 @@
 # MD-20 — Configurações administrativas e cotas
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -30,6 +30,8 @@ A [FEATURE 31](../features/FEATURE-31.md) reúne configurações administrativas
 - Preservar os [períodos UTC e limites simultâneos](../business-rules/05-administracao-governanca.md). Valores de cotas continuam sujeitos a [L15](../architecture/GAPS.md).
 
 A [PB-04](../contracts/04-compatibilidade.md) consulta as configurações vigentes e as permissões para compor as capacidades do cliente. A revisão da resposta é transitória e não concede acesso.
+
+**Ativação conjunta · [PB-39](../contracts/39-ativacao.md).** Indexar setting_activations por activation_set_id UUID. Em activation_previews, manter id UUID primário, autor UUID, ambiente TEXT, referências às versões e dependências e expires_at TIMESTAMPTZ indexado. Aplicar a mesma data e hora de transição a todas as vigências confirmadas. Registrar a auditoria na mesma transação.
 
 ### Verificações previstas
 
