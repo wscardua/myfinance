@@ -1,6 +1,6 @@
 # FEATURE 04 — TRANSFERÊNCIAS
 
-**V1.0 · escopo funcional aprovado** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Transferências entre contas próprias.
 - Transferências na mesma moeda.
@@ -14,3 +14,7 @@ Transferências entre contas próprias não devem gerar receitas
 ou despesas indevidas.
 
 [Catálogo](INDEX.md)
+
+## Decisão aprovada · 30/12/2026
+
+[RN-01.02](../business-rules/01-nucleo-financeiro.md) — Transferir o custo proporcional junto com a moeda estrangeira entre contas próprias, inclusive no trânsito, sem resultado cambial sobre o principal na mesma moeda.

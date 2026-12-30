@@ -1,6 +1,6 @@
 # FEATURE 29 — GESTÃO MULTIMOEDAS
 
-**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
 
 Capacidade estrutural obrigatória desde a primeira versão.
 
@@ -40,3 +40,7 @@ o valor efetivamente liquidado em uma operação histórica.
 ## Decisão aprovada · 27/12/2026
 
 [ADR-087](../adr/ADR-087.md) · ARQ-06.32 — agendamento diário e supervisão administrativa das coletas cambiais já previstas.
+
+## Decisão aprovada · 30/12/2026
+
+[RN-01.02](../business-rules/01-nucleo-financeiro.md) — Manter custo médio móvel por conta e moeda, preservar cada aquisição e consolidar apenas posições autorizadas pela média ponderada. Indicar quando o histórico for insuficiente.

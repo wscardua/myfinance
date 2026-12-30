@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.54 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.55 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -545,7 +545,7 @@ Preservar esses componentes separados de consumo, receitas operacionais e fluxo 
 
 Três compras de US$ 1.000 a R$ 5,00, R$ 5,20 e R$ 5,40 resultam em custo médio de R$ 5,20 por dólar. Converter US$ 1.000 a R$ 5,60 sem encargos realiza ganho de R$ 400 e deixa custo remanescente de R$ 10.400.
 
-O agrupamento das posições, a movimentação da base entre contas próprias e o histórico incompleto estão em análise na [RN-01.02](../business-rules/01-nucleo-financeiro.md).
+A [RN-01.02](../business-rules/01-nucleo-financeiro.md) aprovou a opção B para o agrupamento por conta e moeda. Transportar o custo proporcional nas transferências próprias na mesma moeda e sinalizar bases incompletas sem presumir custo zero.
 
 ### ARQ-05.17.5 — Como consolidar posições e fluxos em uma moeda de referência?
 
