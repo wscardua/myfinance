@@ -1,6 +1,6 @@
 # FEATURE 12 — ORÇAMENTO FINANCEIRO
 
-**V1.0 · escopo preliminar** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Orçamento mensal, anual e personalizado.
 - Limites por categoria e subcategoria.
@@ -14,4 +14,8 @@
 
 [Integração com o motor financeiro · ADR-045](../adr/ADR-045.md) · [Catálogo](INDEX.md)
 
-**Em análise · Questão 9.** [Acúmulo de limite não utilizado por categoria](PENDING.md).
+## [Questão 9 aprovada · 30/12/2026](PENDING.md)
+
+Em orçamentos recorrentes, permitir ativar o acúmulo por categoria. A opção começa desativada. Exibir separadamente o limite base, a margem trazida do período anterior e o total disponível para planejar.
+
+Apurar o restante com as despesas reconhecidas por competência. Se o acúmulo estiver ativo, transportar somente a margem positiva. Mostrar excessos no período de origem. O acúmulo não cria reservas, movimentações ou previsões de caixa e não altera o limite base.

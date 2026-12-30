@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.49 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.50 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -768,7 +768,7 @@ Limitar atribuições dentro de cada plano ao valor do fato. Um mesmo fato pode 
 
 ### Exemplo · Hospedagem de uma viagem
 
-Para um limite de R$ 1.200, a hospedagem concluída custou R$ 1.000. Foram pagos R$ 400 e faltam R$ 600. A categoria e o projeto mostram a mesma despesa de R$ 1.000. O consolidado reconhece R$ 1.000 uma vez. Os R$ 200 de folga no orçamento não geram uma saída prevista automática.
+Para um limite de R$ 1.200, a hospedagem concluída custou R$ 1.000. Foram pagos R$ 400 e faltam R$ 600. A categoria e o projeto mostram a mesma despesa de R$ 1.000. O consolidado reconhece R$ 1.000 uma vez. Os R$ 200 de folga no orçamento não geram uma saída prevista automática. Em uma categoria recorrente com [acúmulo habilitado](../features/FEATURE-12.md), essa margem aumenta apenas o limite de planejamento do período seguinte.
 
 ## ARQ-05.27 — Como o assistente prepara uma ação financeira para confirmação?
 

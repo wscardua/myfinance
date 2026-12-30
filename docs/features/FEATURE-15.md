@@ -1,6 +1,6 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo preliminar** · v1.12 · 27/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
 
@@ -42,7 +42,11 @@ Se faltar outro aprovador habilitado, o [sucessor indicado previamente](../adr/A
 
 O assistente deverá acompanhar o projeto após sua criação.
 
-[Integração com o motor financeiro · ADR-045](../adr/ADR-045.md) · ## Melhoria futura fora da V1.0
+[Integração com o motor financeiro · ADR-045](../adr/ADR-045.md)
+
+**Em análise · Questão 10.** [Vínculo opcional entre metas e projetos](PENDING.md).
+
+## Melhoria futura fora da V1.0
 
 MFA nas concessões de edição, indicações de sucessor e mudanças de titularidade. Ver [adiamento e desenho aprovado](../adr/ADR-192.md).
 

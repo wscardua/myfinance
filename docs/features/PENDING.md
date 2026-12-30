@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 8 aprovadas** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 9 aprovadas** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -121,11 +121,30 @@ O servidor valida o acesso ao espaço, à conta de crédito e às parcelas. O mo
 
 ## FEATURE 12 — Orçamentos recorrentes
 
-9. **Pendente de aprovação.** No [orçamento recorrente](FEATURE-12.md), permitir que a parte não utilizada do limite de uma categoria aumente o limite do período seguinte?
+9. **Opção B aprovada em 30/12/2026.** No [orçamento recorrente](FEATURE-12.md), permitir que a parte não utilizada do limite de uma categoria aumente o limite do período seguinte?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Renovar o limite | Iniciar cada período com o limite base. | Facilita comparar os períodos, mas exige ajuste manual para acumular uma margem. |
 | B · Permitir acúmulo por categoria | Renovar o limite por padrão e permitir que o usuário ative o acúmulo da margem positiva nas categorias que escolher. | Acomoda gastos irregulares, mas exige distinguir a margem acumulada do limite base. |
 
-**Recomendação em análise · B.** Apurar a margem pelas despesas reconhecidas por competência. Mostrar separadamente limite base, margem trazida e limite disponível. Manter excessos visíveis no período de origem. O acúmulo altera apenas o planejamento, sem criar saldo, reserva ou entrada de caixa, conforme o [ADR-045](../adr/ADR-045.md).
+**Decisão.** Desativar o acúmulo por padrão. Permitir ativá-lo por categoria em orçamentos recorrentes. Para as categorias habilitadas, levar apenas a margem positiva para o período seguinte. Apurar a margem pelas despesas reconhecidas por competência. Mostrar separadamente limite base, margem trazida e limite disponível. Manter excessos visíveis no período de origem. O acúmulo altera apenas o planejamento, sem criar saldo, reserva ou entrada de caixa, conforme o [ADR-045](../adr/ADR-045.md).
+
+O limite do período resulta da soma do limite base com a margem recebida. Deduzir as despesas reconhecidas da categoria para apurar o restante. A margem recebida não altera o limite base dos períodos seguintes. Um excesso não reduz automaticamente o próximo limite. Preservar moeda, precisão decimal e autorização sobre os dados de origem e os totais derivados.
+
+### Exemplos de verificação propostos
+
+- Com limite base de R$ 500 e despesas de R$ 350 em janeiro, fevereiro começa com R$ 650 se o acúmulo estiver ativo e com R$ 500 se estiver desativado.
+- Com R$ 650 disponíveis em fevereiro e despesas de R$ 600, transportar apenas R$ 50. Com o mesmo limite base, março começa com R$ 550. Reprocessar fevereiro não soma a margem novamente.
+- Com despesas de R$ 700 em vez de R$ 600, exibir excesso de R$ 50 em fevereiro. Março começa com R$ 500. Nenhum cenário altera o saldo bancário, as reservas ou as previsões de caixa por causa do acúmulo.
+
+## FEATURE 14 e FEATURE 15 — Metas e projetos
+
+10. **Pendente de aprovação.** Permitir que o usuário associe uma [meta financeira](FEATURE-14.md) a um [projeto](FEATURE-15.md) para comparar os recursos reservados com o custo planejado?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Acompanhamento separado | Consultar a meta e o orçamento do projeto em suas próprias telas. | Simplifica a apresentação, mas exige comparar os valores manualmente. |
+| B · Vínculo opcional | Exibir no projeto o orçamento, o valor reservado pela meta vinculada e o montante ainda sem cobertura. | Facilita planejar a captação de recursos, mas exige evitar dupla contagem e respeitar a privacidade da meta. |
+
+**Recomendação em análise · B.** Manter metas e projetos independentes quando não houver vínculo. Mostrar a comparação somente a quem tiver acesso aos dados necessários. O vínculo não concede acesso à meta, não movimenta recursos e não permite usar a mesma parcela de uma [reserva](../adr/ADR-040.md) duas vezes.
