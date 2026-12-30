@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Modelagem física dos dados em andamento** · v1.50 · 30/12/2026 · [Índice](INDEX.md)
+**Modelagem física dos dados em andamento** · v1.51 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -42,6 +42,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [MD-16 · Consumo e saldo das cotas de IA](data-model/16-consumo-ia.md)
 - [MD-17 · Indicadores e agregações do dashboard](data-model/17-indicadores.md)
 - [MD-18 · Filas e histórico de execução](data-model/18-filas.md)
+- [MD-19 · Auditoria e retenção](data-model/19-auditoria.md)
 
 ## Arquitetura
 

@@ -1,12 +1,13 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.31 · 27/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.32 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
 O proprietário aprovou o [encerramento da ARQ-08](ARQ-08-review.md) e autorizou a abertura desta arquitetura em 27/12/2026.
 
 - A [ARQ-04, seções 9.8 e 9.9](ARQ-04-data.md), o [ADR-008](../adr/ADR-008.md) e o [ADR-009](../adr/ADR-009.md) estabelecem a fila persistente no PostgreSQL e o Transactional Outbox. A operação e o evento crítico são gravados na mesma transação. O dispatcher encaminha os eventos posteriormente. Pode haver reentrega. Cada consumidor deve evitar repetir o efeito de um evento já aplicado, conforme a [REV-08](REVIEW.md).
+- A [MD-18](../data-model/18-filas.md) consolidou as filas lógicas em `automation.jobs` e separou as tentativas em `automation.job_attempts` e as entregas por evento e consumidor em `automation.event_deliveries`.
 - A [REV-01](REVIEW.md) prevê inicialmente um worker consolidado com filas lógicas para documentos, importações, IA, automações, eventos e notificações. Limitar a concorrência por fila e reservar capacidade para tarefas prioritárias. Servidor, agendador e serviço de embeddings permanecem separados. A reserva de trabalho usa transações curtas e prazo de posse da tarefa. Evitar bloqueios durante operações demoradas.
 - A [ARQ-03, seção 8.8](ARQ-03-grpc.md) preserva tarefas aceitas após a desconexão do cliente e prevê consulta, acompanhamento, cancelamento e nova tentativa. Distinguir o histórico de progresso de uma tarefa dos eventos de negócio da [ARQ-01](ARQ-01-solution.md).
 - Respeitar os contratos públicos dos oito domínios e as [REV-03 e REV-04](REVIEW.md). Revalidar no servidor o acesso ao workspace e ao recurso, inclusive nos workers. Preservar a separação entre [MCPs administrativos e do usuário](../adr/ADR-086.md). Cálculos e efeitos financeiros seguem a [ARQ-05](ARQ-05-financial.md). Propostas financeiras da IA continuam sujeitas à [confirmação do usuário](../adr/ADR-046.md).
