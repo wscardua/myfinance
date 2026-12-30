@@ -1,6 +1,8 @@
 # FEATURE 09 — CARTÕES DE CRÉDITO
 
-**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Parcelamentos em andamento · [PB-30](../contracts/30-parcelamentos.md).** Quando o total for desconhecido, oferecer uma prévia das parcelas restantes. Preservar cobranças e pagamentos já registrados.
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Permitir arquivar o cartão quando as parcelas existentes continuarem visíveis e pagáveis pela conta de crédito ativa. Bloquear se uma cobrança futura exigir o cartão.
 

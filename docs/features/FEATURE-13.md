@@ -1,6 +1,8 @@
 # FEATURE 13 — FLUXO DE CAIXA E PROJEÇÕES
 
-**V1.0 · escopo funcional aprovado** · v1.19 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.20 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Parcelamentos em andamento · [PB-30](../contracts/30-parcelamentos.md).** Incluir estimativas futuras somente após confirmação. Ao vincular a cobrança à fatura, usar o residual da fatura e retirar a previsão individual correspondente.
 
 - Fluxo realizado.
 - Fluxo previsto.

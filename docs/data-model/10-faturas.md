@@ -1,6 +1,6 @@
 # MD-10 — Cartões, parcelas e revisões de faturas
 
-**Opção B aprovada** · v1.4 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.5 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -27,7 +27,7 @@ No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão de
 |---|---|
 | credit_accounts, cards | Em cards, version BIGINT e archived_at TIMESTAMPTZ opcional. Vincular cada cartão à conta de crédito. Preservar a identidade do instrumento em compras históricas. A conta de pagamento é independente. |
 | credit_limits, credit_limit_accounts | Vincular contas ao limite individual ou compartilhado. Contar cada limite comum uma vez e distinguir tetos por cartão. Crédito disponível não integra recursos próprios. |
-| installment_plans, installments | Vincular o plano à operação original e exigir número de parcela único por plano. Preservar cronograma original, ajustes confirmados e identidade de cada parcela. |
+| installment_plans, installments | Vincular o plano à operação original e exigir número de parcela único por plano. Conforme a [PB-30](../contracts/30-parcelamentos.md), permitir total desconhecido em plano incompleto e vincular estado, origem e versão da evidência à estimativa. Preservar cronograma original, ajustes confirmados e identidade de cada parcela. |
 | statements | Identificar a fatura pela conta de crédito e ciclo estável. Manter referência opcional ao compromisso a pagar e à versão vigente. Uma fatura projetada pode existir antes da confirmação. |
 | statement_versions | Registrar statement_id UUID, revision BIGINT, recorded_at TIMESTAMPTZ, due_date DATE, currency_code TEXT, total NUMERIC e origem. Exigir revisão única por workspace e fatura. A referência vigente deve apontar para uma versão da própria fatura. |
 | statement_items | Vincular cada item à versão e à origem aplicável, como compra, parcela, encargo ou crédito. Preservar valores e moedas de origem e faturamento. Indexar por workspace e versão para comparar composições. |
@@ -41,6 +41,8 @@ A [PB-09](../contracts/09-liquidacoes.md) exige a revisão vigente da fatura e a
 A [PB-12](../contracts/12-antecipacao.md) permite usar a seleção de parcelas e o desconto simulado como rascunho. Preservar o registro manual independente. Exigir nova conferência das condições do emissor e confirmação explícita antes de alterar o cronograma.
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Permitir arquivar o cartão quando as parcelas existentes continuarem visíveis e pagáveis pela conta de crédito ativa. Bloquear se uma cobrança futura exigir o cartão.
+
+Em financial.installment_projection_previews, vincular a seleção temporária ao usuário, workspace, conta, versão da evidência e posições propostas. Indexar o vencimento para descarte. Manter a mesma identidade ao substituir a previsão pela cobrança confirmada.
 
 ### Verificações previstas
 

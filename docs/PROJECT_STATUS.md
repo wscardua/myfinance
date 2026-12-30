@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.460 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.461 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-30 · Projeção de parcelamentos importados em andamento](contracts/30-parcelamentos.md).
+**Próxima validação** — [PB-31 · Validação de cotações públicas atípicas](contracts/31-cotacoes.md).
 
-**Última aprovação** — A [PB-29](contracts/29-fechamento.md) bloqueia o fechamento por conta quando o impacto financeiro de uma pendência for possível ou incerto. Pendências apenas documentais geram avisos. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-30](contracts/30-parcelamentos.md) permite projetar parcelas futuras de compras importadas em andamento após confirmação do usuário. Cada cobrança confirmada substitui a estimativa correspondente. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -529,3 +529,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-27 aprovada com a opção B. Limitar a alteração à posição anterior à próxima versão da série, inclusive nas projeções. PB-28 em análise.
 - 30/12/2026 — PB-28 aprovada com a opção B. Exibir a divergência sem alterar saldos. Conciliar o extrato posterior sem repetir a transferência. PB-29 em análise.
 - 30/12/2026 — PB-29 aprovada com a opção B. Revalidar pendências no fechamento e manter avisos documentais até a resolução. PB-30 em análise.
+- 30/12/2026 — PB-30 aprovada com a opção B. Separar a importação da cobrança da confirmação das estimativas e preservar o histórico incompleto. PB-31 em análise.

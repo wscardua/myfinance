@@ -1,6 +1,8 @@
 # FEATURE 17 — IMPORTAÇÃO FINANCEIRA
 
-**V1.0 · escopo funcional aprovado** · v1.22 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.23 · 30/12/2026 · [Índice](../INDEX.md)
+
+**Parcelamentos em andamento · [PB-30](../contracts/30-parcelamentos.md).** Recusar a projeção das parcelas restantes preserva a cobrança importada. A linha 07/12 não comprova o pagamento das seis anteriores.
 
 - Arquivos OFX.
 - CSV.
