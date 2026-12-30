@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.72 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.73 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -353,6 +353,7 @@ Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro te
 - Aplicar o [calendário da RN-01.01](../business-rules/01-nucleo-financeiro.md) às previsões, mantendo o dia original da série nos períodos seguintes.
 - Identificar cada ocorrência pela série e posição lógica original, preservando a identidade ao editar o vencimento. Reexecutar a geração deve manter uma única ocorrência por posição e respeitar cancelamentos individuais.
 - Oferecer edição individual ou desta ocorrência em diante. Preservar fatos contabilizados e vínculos. Sinalizar conflitos com exceções, pagamentos parciais ou mudanças de frequência para revisão.
+- Conforme a [PB-27](../contracts/27-recorrencias.md), limitar a mudança de valor fixo ao intervalo entre a posição escolhida, inclusive, e a próxima versão programada, exclusive. Aplicar esse limite na janela e na projeção complementar.
 - Suspender a geração no intervalo indicado ou encerrar a série a partir do corte escolhido. Excluir da projeção as previsões simples atingidas, preservando o histórico e submetendo compromissos já assumidos a revisão.
 - Para cada posição, priorizar a ocorrência existente sobre a projeção virtual. Considerar apenas o residual previsto após uma baixa parcial. Aplicar a [conciliação aprovada](../adr/ADR-025.md) para evitar registrar novamente pagamentos importados.
 - Para despesas variáveis, aplicar o [método escolhido por série](../features/PENDING.md). No modo histórico, recalcular a média com as três últimas ocorrências autorizadas, comparáveis e integralmente liquidadas na mesma moeda. Preservar ajustes individuais e fatos confirmados.

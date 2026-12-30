@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Contratos Protobuf detalhados em andamento** · v1.80 · 30/12/2026 · [Índice](INDEX.md)
+**Contratos Protobuf detalhados em andamento** · v1.81 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -76,6 +76,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [PB-25 · Arquivamento com pendências](contracts/25-arquivamento.md)
 - [PB-26 · Classificação em lote com pendências](contracts/26-classificacao.md)
 - [PB-27 · Alterações programadas em recorrências](contracts/27-recorrencias.md)
+- [PB-28 · Crédito identificado antes da saída](contracts/28-transferencias.md)
 - [Etapa 8 · Cobertura do catálogo](contracts/COVERAGE.md)
 
 ## Arquitetura

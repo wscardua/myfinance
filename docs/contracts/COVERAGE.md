@@ -1,14 +1,14 @@
 # Etapa 8 — Cobertura preliminar dos contratos
 
-**Revisão em andamento** · v1.5 · 30/12/2026 · [Índice da etapa](INDEX.md)
+**Revisão em andamento** · v1.6 · 30/12/2026 · [Índice da etapa](INDEX.md)
 
-A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-26 estão aprovadas. A [PB-27](27-recorrencias.md) trata de alterações que antecedem outra mudança já programada na mesma série.
+A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-27 estão aprovadas. A [PB-28](28-transferencias.md) trata da chegada de evidência de crédito antes da confirmação da saída entre contas próprias.
 
 | Funcionalidades | Base existente | Detalhamento restante |
 |---|---|---|
 | 01 e 27 · Dashboard e saúde financeira | PB-10, PB-13, PB-22 e MD-17 | Consulta de histórico e detalhes das dimensões da nota. |
 | 02, 05 e 06 · Contas, categorias e fornecedores | PB-02, PB-03, PB-06, PB-23, PB-24, PB-25 e PB-26 | Detalhar a reativação de contas. |
-| 03, 04, 07, 08, 09 e 29 · Movimentos, recorrências, compromissos, cartões e moedas | PB-06, PB-08, PB-09, PB-12 e PB-25 | Operações recorrentes (PB-27), trânsito entre contas, fechamento, compras parceladas e manutenção das cotações. |
+| 03, 04, 07, 08, 09 e 29 · Movimentos, recorrências, compromissos, cartões e moedas | PB-06, PB-08, PB-09, PB-12, PB-25 e PB-27 | Criação, suspensão e encerramento de séries, trânsito entre contas (PB-28), fechamento, compras parceladas e manutenção das cotações. |
 | 12, 13, 14, 15 e 16 · Planejamento | PB-12, PB-13, PB-23, MD-11 e MD-12 | Orçamentos, metas, projetos, permissões e versões de simulações salvas. |
 | 17, 18, 19 e 28 · Importação, conciliação, comprovantes e documentos | PB-07, PB-08, PB-14 e PB-15 | Revisões de campos do OCR, origem das evidências, reprocessamento e histórico documental. |
 | 20, 21, 22, 23 e 26 · Assistente e personalização | PB-16, PB-17, PB-18, PB-21 e PB-26 | Confirmação de outras propostas selecionadas, memórias, padrões e exclusões do aprendizado. |
