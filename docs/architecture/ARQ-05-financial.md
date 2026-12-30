@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.62 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.63 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -586,6 +586,8 @@ O [ADR-031](../adr/ADR-031.md) prioriza a referência manual autorizada e vigent
 3. Se necessário, triangular por uma única moeda intermediária autorizada. Usar pernas compatíveis em tipo e corte temporal. Para EUR → USD a 1,10 e USD → BRL a 5,20, a taxa EUR → BRL é 5,72. Registrar ambas as observações e suas versões.
 4. Sem caminho atual, admitir a última referência direta anterior apenas se a política de finalidade, par e calendário permitir. Exibir a data e a defasagem. Fora da tolerância, mostrar o subtotal e as posições sem conversão. Sem nenhuma posição avaliável, indicar total indisponível.
 5. Manter consultas nativas e registros com valores comprovados disponíveis. Não usar uma estimativa para confirmar liquidações. Atualizar derivados afetados quando surgir a cotação, preservando análises anteriores.
+
+A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
 
 Indicar separadamente método de obtenção, atualidade e cobertura. A [RN-01.03](../business-rules/01-nucleo-financeiro.md) admite na avaliação patrimonial até uma publicação diária perdida, conforme o calendário do par, apenas para a última taxa direta anterior após esgotar as alternativas vigentes. Especificar os calendários e a compatibilidade entre fontes.
 

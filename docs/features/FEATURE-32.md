@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.20 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.21 · 30/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
@@ -81,3 +81,7 @@ Sincronização de corretoras ou endereços públicos, rentabilidade, staking e 
 ## Avaliação patrimonial · 30/12/2026
 
 A [RN-01.03](../business-rules/01-nucleo-financeiro.md) limita a idade do preço de criptoativo a 24 horas na avaliação patrimonial. Validar o câmbio separadamente. Informar fonte, data e defasagem. Não usar referências defasadas para disparar alertas ou confirmar liquidações.
+
+## Histórico de cotações · 30/12/2026
+
+A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações. A prioridade da referência manual válida vale somente no espaço autorizado.

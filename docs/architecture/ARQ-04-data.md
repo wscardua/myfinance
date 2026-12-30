@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -47,11 +47,15 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - categories
 - suppliers
 - currencies
-- exchange_rates
+- public_quotes
+- workspace_quotes
+- crypto_quote_mappings
 - cards
 - statements
 - recurring_rules
 - import_batches
+
+A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
 
 ### planning
 

@@ -1,6 +1,6 @@
 # MD-08 — Cotações públicas e privadas
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -13,13 +13,13 @@ O [ADR-031](../adr/ADR-031.md) permite compartilhar referências públicas quand
 | A · Histórico por workspace | Registrar cada cotação utilizada no espaço correspondente, inclusive cópias de referências públicas permitidas. | Simplifica a consulta local, mas multiplica armazenamento e processamento de correções. |
 | B · Histórico público compartilhado e histórico privado separado | Registrar uma vez cada versão pública permitida e manter as referências privadas em tabela com workspace obrigatório. | Evita copiar o histórico público. Exige mapear os ativos com precisão e combinar as fontes na consulta autorizada. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Separar pelo direito de compartilhamento, independentemente do método de coleta. Uma referência automática de uso exclusivo fica no workspace autorizado. Uma entrada manual local nunca substitui a observação pública nem altera outro espaço.
+**Opção B.** Registrar uma vez cada versão pública compartilhável e manter históricos privados separados por workspace. Classificar pelo direito de compartilhamento, independentemente do método de coleta. Uma referência automática de uso exclusivo fica no workspace autorizado. Uma entrada manual local nunca substitui a observação pública nem altera outro espaço.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
-Financial mantém as tabelas abaixo. Usar id UUID como chave primária, [referências compostas](01-chaves.md) no espaço e [precisão decimal](06-precisao.md) para preços e taxas. Os nomes são propostas para a especificação.
+Financial mantém as tabelas abaixo. Usar id UUID como chave primária, [referências compostas](01-chaves.md) no espaço e [precisão decimal](06-precisao.md) para preços e taxas.
 
 | Tabela | Conteúdo | Integridade e consulta |
 |---|---|---|
@@ -31,9 +31,9 @@ Em cada histórico, registrar valor NUMERIC finito positivo, unidade, finalidade
 
 ### Seleção e verificações previstas
 
-- Priorizar a referência manual válida e autorizada conforme [ADR-036](../adr/ADR-036.md) e [ADR-054](../adr/ADR-054.md). Preservar as versões de preço, mapeamento e câmbio usadas. Excluir referências posteriores ao corte de conhecimento. Manter taxas simuladas e de liquidação fora dos históricos de referência.
+- Priorizar a referência manual válida e autorizada conforme [ADR-036](../adr/ADR-036.md) e [ADR-054](../adr/ADR-054.md). Preservar as versões de preço, mapeamento e câmbio usadas. Excluir referências posteriores à data de avaliação e versões conhecidas apenas após o corte de conhecimento. Manter taxas simuladas e de liquidação fora dos históricos de referência.
 - Aplicar a [RN-01.03](../business-rules/01-nucleo-financeiro.md) para avaliação patrimonial. Dados defasados não disparam alertas. Uma nova avaliação não altera as [quantidades](07-criptoativos.md).
-- Com taxa pública de R$ 5,20 por dólar e taxa manual elegível de R$ 5,15 apenas no espaço A, US$ 100 valem R$ 515 em A e R$ 520 em B. Uma correção posterior preserva a versão usada em cada avaliação anterior.
+- Com taxa pública de R$ 5,20 por dólar e taxa manual elegível de R$ 5,15 apenas no espaço A, US$ 100 valem R$ 515 em A e R$ 520 em B. Se a fonte corrigir a taxa pública para R$ 5,22, uma nova avaliação elegível em B passa a R$ 522. A avaliação original em B permanece reproduzível por R$ 520. Em A, manter R$ 515 enquanto a referência manual for elegível.
 - Não associar automaticamente dois tokens com o mesmo símbolo em redes diferentes. Não presumir paridade de stablecoins. Uma referência privada sem permissão não pode influenciar resultados de outro usuário.
 
 A decisão não seleciona provedores nem autoriza contratação. Verificar licenças, cobertura, calendários e custos antes de habilitar cada fonte.

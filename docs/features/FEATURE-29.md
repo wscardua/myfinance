@@ -1,6 +1,6 @@
 # FEATURE 29 — GESTÃO MULTIMOEDAS
 
-**V1.0 · escopo funcional aprovado** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
 
 Capacidade estrutural obrigatória desde a primeira versão.
 
@@ -48,3 +48,7 @@ o valor efetivamente liquidado em uma operação histórica.
 ## Avaliação patrimonial · 30/12/2026
 
 A [RN-01.03](../business-rules/01-nucleo-financeiro.md) admite na avaliação patrimonial até uma publicação diária perdida, conforme o calendário do par, apenas para a última taxa direta anterior após esgotar as alternativas vigentes. Informar fonte, data e defasagem. Não usar referências defasadas para disparar alertas ou confirmar liquidações.
+
+## Histórico de cotações · 30/12/2026
+
+A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações. A prioridade da referência manual válida vale somente no espaço autorizado.

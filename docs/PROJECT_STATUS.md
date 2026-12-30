@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.417 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.418 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-08 · Cotações públicas e privadas](data-model/08-cotacoes.md).
+**Próxima validação** — [MD-09 · Contas a pagar e a receber](data-model/09-compromissos.md).
 
-**Última aprovação** — A [MD-07](data-model/07-criptoativos.md) definiu a atualização das posições de criptoativos na mesma transação das partidas, por carteira e ativo. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-08](data-model/08-cotacoes.md) separou o histórico público compartilhável das cotações privadas de cada workspace. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -486,3 +486,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-05 aprovada com a opção B. Agrupadoras apenas consolidam subcontas autorizadas. Atualizar saldos e partidas na mesma transação. MD-06 em análise.
 - 30/12/2026 — MD-06 aprovada com a opção B. Preservar valores históricos e rejeitar arredondamento implícito. Dimensionar os limites antes das migrações. MD-07 em análise.
 - 30/12/2026 — MD-07 aprovada com a opção B. Preservar as partidas de quantidade como fonte oficial e separar trânsito, taxas e avaliação. MD-08 em análise.
+- 30/12/2026 — MD-08 aprovada com a opção B. Manter versões e prioridade das referências manuais elegíveis. Provedores e licenças ainda em avaliação. MD-09 em análise.
