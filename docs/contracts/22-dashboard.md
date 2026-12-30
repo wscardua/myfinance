@@ -1,6 +1,6 @@
 # PB-22 — Disponibilidade dos indicadores do dashboard
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [FEATURE 01](../features/FEATURE-01.md) reúne indicadores de várias origens.
 | A · Painel completo | Aguardar todos os blocos solicitados. Se uma consulta falhar, repetir a consulta conjunta. | Simplifica o controle da resposta. Uma falha em metas pode impedir a consulta dos saldos. |
 | B · Disponibilidade por bloco | Exibir blocos válidos e independentes. Identificar os indisponíveis e permitir nova consulta seletiva. | Mantém os dados úteis disponíveis. Exige conferir dependências, filtros e datas de referência para evitar totais inconsistentes. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Uma indisponibilidade isolada nas metas pode preservar saldos e vencimentos. Uma falha na validação da sessão ou do workspace bloqueia todo o painel. Se uma fonte perder autorização, retirar imediatamente os indicadores e totais que dependem dela. Quando for impossível delimitar o impacto, suspender a exibição do conjunto afetado até nova validação.
+**Opção B.** Exibir os blocos válidos e independentes e permitir nova consulta seletiva dos indisponíveis. Uma indisponibilidade isolada nas metas pode preservar saldos e vencimentos. Uma falha na validação da sessão ou do workspace bloqueia todo o painel. Se uma fonte perder autorização, retirar imediatamente os indicadores e totais que dependem dela. Quando for impossível delimitar o impacto, suspender a exibição do conjunto afetado até nova validação.
 
-### Contrato proposto
+### Contrato aprovado
 
 GetDashboard é uma chamada unária de Analytics. Reutilizar os contratos públicos dos domínios conforme as [REV-03 e REV-04](../architecture/REVIEW.md). Os campos são obrigatórios salvo indicação contrária.
 
@@ -31,6 +31,12 @@ GetDashboard é uma chamada unária de Analytics. Reutilizar os contratos públi
 - Revalidar o acesso ao repetir uma seção. Se não for possível reproduzir o corte, devolver FAILED_PRECONDITION com DASHBOARD_CONTEXT_EXPIRED e renovar o conjunto. Não combinar respostas de espaços, filtros ou referências diferentes. Manter valores ocultos nas [situações previstas](../adr/ADR-266.md).
 - Reutilizar métricas e dependências da MD-17. A referência temporária do painel registra filtros e versões consultadas durante a validade da consulta. Não criar outra fonte de saldos nem manter transação aberta entre chamadas. Medir custo, latência e retenção conforme [L13](../architecture/GAPS.md).
 
+### Correspondência física
+
+Em analytics.dashboard_contexts, manter id UUID primário, workspace_id e user_id UUID, início e fim DATE, moeda TEXT, known_at e expires_at TIMESTAMPTZ obrigatórios. Garantir unicidade de (workspace_id, id) e indexar o vencimento para descarte. Vincular filtros e referências às versões consultadas, sem copiar saldos. A referência não concede acesso. Revalidar todas as dependências da seção antes de combinar o retorno com os blocos já exibidos.
+
 ### Verificações previstas
 
 Indisponibilizar a consulta de metas e verificar que o saldo autorizado continua visível quando o usuário optar por revelar valores. Recuperar somente as metas na mesma referência. Alterar o período durante a recuperação e descartar a resposta antiga. Revogar a permissão sobre uma conta e conferir a retirada de todos os totais dependentes. Com 85% de cobertura e sem regularidade dos pagamentos, manter a nota geral indisponível.
+
+Expirar a referência durante a repetição de uma seção. Conferir que o cliente solicita uma nova visão completa sem aproveitar totais do corte anterior. Se a sessão for revogada, ocultar também os blocos já carregados.

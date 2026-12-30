@@ -1,6 +1,6 @@
 # FEATURE 27 — INDICADOR DE SAÚDE FINANCEIRA
 
-**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -11,6 +11,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Regularidade de pagamentos.
 - Indicadores de endividamento conforme dados disponíveis.
 - Evolução histórica.
+- A [PB-22](../contracts/22-dashboard.md) distingue nota válida igual a zero, cobertura insuficiente e falha de consulta. Preservar os indicadores independentes quando a nota geral estiver indisponível.
 - Explicação transparente dos critérios.
 - Recomendações de melhoria.
 

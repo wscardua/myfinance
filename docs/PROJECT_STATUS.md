@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.452 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.453 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-22 · Disponibilidade dos indicadores do dashboard](contracts/22-dashboard.md).
+**Próxima validação** — [PB-23 · Edição de cadastros por campo](contracts/23-cadastros.md).
 
-**Última aprovação** — A [PB-21](contracts/21-feedback.md) definiu relatórios predefinidos de feedback exclusivos do administrador geral. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-22](contracts/22-dashboard.md) definiu disponibilidade por bloco e recuperação seletiva do dashboard com revalidação do acesso. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -521,3 +521,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-19 aprovada com a opção B. Preservar pendências e recuperar avisos sem repetir tarefas ou registrar leitura. PB-20 em análise.
 - 30/12/2026 — PB-20 aprovada com a opção B. Preservar atendimento direto pelo administrador geral e separar o feedback da IA. PB-21 em análise.
 - 30/12/2026 — PB-21 aprovada com a opção B. Restringir recortes identificáveis e separar avaliações de trechos compartilhados. PB-22 em análise.
+- 30/12/2026 — PB-22 aprovada com a opção B. Preservar indicadores independentes e renovar o conjunto quando o corte expirar. PB-23 em análise.
