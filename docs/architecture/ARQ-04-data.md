@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.25 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.26 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -136,6 +136,10 @@ A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão
 
 ### documents
 
+A [PB-14](../contracts/14-envios.md) mantém no PostgreSQL a posição confirmada e as referências aos blocos temporários. Os bytes ficam fora do banco. Coordenar o descarte dos envios abandonados com a conclusão de versões.
+
+- uploads
+- upload_blocks
 - documents
 - document_versions
 - collections

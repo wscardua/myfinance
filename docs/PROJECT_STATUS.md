@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.444 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.445 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-14 · Retomada do envio de documentos](contracts/14-envios.md).
+**Próxima validação** — [PB-15 · Busca, trechos e abertura de documentos](contracts/15-consulta-documental.md).
 
-**Última aprovação** — A [PB-13](contracts/13-projecoes.md) definiu cenários sob demanda com uma base comum para o fluxo de caixa, os déficits e a composição dos saldos. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-14](contracts/14-envios.md) definiu a retomada de envios a partir da posição confirmada pelo servidor, com verificação do arquivo integral. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -513,3 +513,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-11 aprovada com a opção B. Registrar cada confirmação posterior sem repetir efeitos anteriores. PB-12 em análise.
 - 30/12/2026 — PB-12 aprovada com a opção B. Preservar a simulação original e distinguir antecipação de pagamento. PB-13 em análise.
 - 30/12/2026 — PB-13 aprovada com a opção B. Preservar a base ao incluir cenários e renovar a consulta ao aplicar outro período. PB-14 em análise.
+- 30/12/2026 — PB-14 aprovada com a opção B. Preservar blocos confirmados e distinguir retomada de novo envio intencional. PB-15 em análise.

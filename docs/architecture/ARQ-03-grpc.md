@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.15 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -200,6 +200,8 @@ de operações, sem depender de uma janela de chat.
 Não expor raciocínio interno dos modelos.
 
 ## 8.7. Contratos documentais
+
+A [PB-14](../contracts/14-envios.md) retoma a mesma intenção a partir do primeiro byte ainda não confirmado pelo servidor. Revalidar o acesso e a identidade do arquivo antes de concluir. Uma retomada não cria outro cadastro nem repete o processamento.
 
 - BeginUpload.
 - UploadDocument.

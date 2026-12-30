@@ -1,11 +1,12 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.35 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.36 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
 O proprietário aprovou o [encerramento da ARQ-07](ARQ-07-review.md) e a abertura desta arquitetura em 27/12/2026. A [FEATURE 28](../features/FEATURE-28.md) abrange documentos pessoais e financeiros. A [FEATURE 31](../features/FEATURE-31.md) permite administrar [perfis de processamento por tipo documental](../ai/PROFILES.md), com versões, avaliação e reprocessamento seletivo.
 
+- A [PB-14](../contracts/14-envios.md) retoma a mesma intenção a partir do primeiro byte ainda não confirmado pelo servidor. Revalidar o acesso e a identidade do arquivo antes de concluir. Uma retomada não cria outro cadastro nem repete o processamento. Manter arquivos incompletos fora do OCR, da busca e da recuperação pela IA.
 - A [MD-13](../data-model/13-metadados.md) mantém identidade, permissões, versões e origem em colunas relacionais. Os campos variáveis em JSONB seguem o esquema versionado do perfil documental. Preservar as leituras automáticas e as revisões humanas separadamente.
 - A [MD-14](../data-model/14-geracoes.md) permite que gerações da mesma versão documental referenciem trechos e vetores imutáveis com compatibilidade comprovada. Restringir o reaproveitamento ao mesmo workspace e cadastro. Preservar a origem e verificar referências e retenção antes do descarte.
 - Conforme as [REV-03 e REV-04](REVIEW.md), Documents responde pela extração, pelos documentos e pela indexação. Intelligence orquestra o uso do contexto nas respostas. Usar os contratos públicos dos domínios e verificar no servidor o acesso ao workspace, ao documento e aos derivados, inclusive em tarefas de segundo plano.
