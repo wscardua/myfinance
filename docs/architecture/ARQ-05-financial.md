@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.66 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.67 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -780,6 +780,8 @@ No cenário provável, a [RN-02.01](../business-rules/02-planejamento.md) parte 
 Conforme a [RN-02.02](../business-rules/02-planejamento.md), para despesas variáveis com estimativa histórica, Financial fornece mínimo, média aritmética e máximo das três últimas ocorrências comparáveis, autorizadas e integralmente liquidadas da mesma série e moeda. Planning aplica esses valores aos cenários otimista, provável e pessimista, respectivamente. Preservar ajustes manuais e substituir a previsão pelo residual confirmado em todos os cenários.
 
 A [MD-11](../data-model/11-simulacoes.md) preserva hipóteses, fontes, datas, métodos e resultados de cada versão salva. Reabrir exige revalidar o acesso às fontes. Recalcular somente a pedido e salvar a atualização em nova versão, sem alterar os fatos observados.
+
+A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos independentes e usa uma estrutura comum para planos, itens e atribuições por valor. Cada fato entra uma vez no consolidado autorizado. O vínculo opcional da meta com um projeto preserva as permissões e não duplica reservas.
 
 ### Exemplo · Hospedagem de uma viagem
 

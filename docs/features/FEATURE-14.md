@@ -1,6 +1,6 @@
 # FEATURE 14 — METAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Curto, médio e longo prazo.
 - Valor-alvo e prazo.
@@ -16,3 +16,5 @@
 **[Questão 10 aprovada · 30/12/2026](PENDING.md).** Vincular opcionalmente uma meta a um [projeto](FEATURE-15.md). Acompanhar a evolução pelo valor-alvo da meta e mostrar separadamente a cobertura do orçamento do projeto. O vínculo preserva permissões e não movimenta nem duplica reservas.
 
 [Catálogo](INDEX.md)
+
+**[MD-12 aprovada · 30/12/2026](../data-model/12-planejamento.md).** Manter a meta independente e relacionar reservas e projetos sem copiar saldos ou ampliar permissões.

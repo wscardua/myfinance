@@ -1,6 +1,6 @@
 # MD-12 — Orçamentos, projetos e metas
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -15,11 +15,11 @@ Como representar os itens planejados e seus vínculos com as despesas realizadas
 | A · Estruturas independentes | Manter itens e atribuições separados para orçamentos e projetos. | Facilita regras específicas, mas duplica as verificações de alocação e as consultas de comparação. |
 | B · Estrutura comum de itens e atribuições | Manter cadastros distintos de orçamentos e projetos e compartilhar a estrutura de planos, itens e vínculos por valor. | Centraliza as regras de comparação. Exige garantir a origem de cada plano e respeitar as permissões específicas de cada recurso. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Cada orçamento ou projeto conserva sua identidade, período e controle de acesso. Reutilizar a estrutura de itens e atribuições. Manter as metas independentes, com vínculo opcional ao projeto. Não compartilhar automaticamente informações entre os participantes de cada plano.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplicar as [chaves compostas](01-chaves.md) aos vínculos do espaço. Entidades com identidade própria têm id UUID como chave primária. Usar [precisão decimal](06-precisao.md) e preservar a moeda de cada valor.
 
@@ -29,7 +29,7 @@ Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplic
 | projects, milestones | Preservar titularidade, [visibilidade](02-acesso.md), marcos e prazos. Revalidar a [permissão de edição](../adr/ADR-188.md) antes de salvar. |
 | plans | budget_period_id UUID ou project_id UUID. Exigir exatamente uma referência válida no mesmo workspace. |
 | plan_items | plan_id UUID, description TEXT, base_amount NUMERIC, currency_code TEXT. Indexar por workspace e plano. Nos orçamentos recorrentes, separar o limite base da margem positiva trazida por categoria conforme a [FEATURE 12](../features/FEATURE-12.md). |
-| fact_allocations | plan_id UUID, item_id UUID, fact_id UUID, amount NUMERIC e currency_code TEXT. Garantir que o item pertença ao plano. Indexar por workspace, plano e fato para conferir os valores atribuídos. |
+| fact_allocations | plan_id UUID, item_id UUID, fact_id UUID, amount NUMERIC e currency_code TEXT. Referenciar plan_items por (workspace_id, plan_id, item_id) contra a chave única (workspace_id, plan_id, id) para impedir vínculos com itens de outro plano. Indexar por workspace, plano e fato para conferir os valores atribuídos. |
 | goals, goal_reservations, goal_projects | Preservar o alvo, a moeda e o prazo da [meta](../features/FEATURE-14.md). Vincular reservas autorizadas e projetos sem copiar saldos ou gerar lançamentos. Impedir repetição do mesmo vínculo. |
 
 - Validar o fato no contrato de Financial. Controlar a soma atribuída por fato dentro de cada plano na moeda de origem, inclusive em gravações concorrentes. A atribuição pode superar o orçamento de um item, evidenciando o excesso, sem ultrapassar o valor do fato no plano.
@@ -41,3 +41,5 @@ Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplic
 Uma hospedagem de R$ 600 aparece no orçamento mensal e no projeto de viagem. O consolidado registra R$ 600. Dentro do projeto, atribuições de R$ 400 e R$ 200 esgotam o valor. Rejeitar nova atribuição de R$ 1 ao mesmo fato nesse plano.
 
 Uma reserva autorizada de R$ 18.000 atende a 90% de uma meta de R$ 20.000 e cobre 60% de um projeto de R$ 30.000. Restam R$ 12.000 sem cobertura no projeto. Vincular novamente a meta não altera esses resultados.
+
+Se um membro puder consultar o orçamento e a despesa, mas perder acesso ao projeto, manter o gasto autorizado no orçamento e ocultar o projeto, seus vínculos e totais. Uma meta vinculada não amplia esse acesso.

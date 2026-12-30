@@ -1,6 +1,6 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo funcional aprovado** · v1.15 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO PELO USUÁRIO.
 
@@ -51,3 +51,5 @@ O assistente deverá acompanhar o projeto após sua criação.
 MFA nas concessões de edição, indicações de sucessor e mudanças de titularidade. Ver [adiamento e desenho aprovado](../adr/ADR-192.md).
 
 [Catálogo](INDEX.md)
+
+**[MD-12 aprovada · 30/12/2026](../data-model/12-planejamento.md).** O projeto usa a mesma estrutura de itens e atribuições dos orçamentos. Revalidar o acesso ao projeto e às fontes dos valores antes de exibir resultados.

@@ -1,6 +1,6 @@
 # FEATURE 12 — ORÇAMENTO FINANCEIRO
 
-**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Orçamento mensal, anual e personalizado.
 - Limites por categoria e subcategoria.
@@ -19,3 +19,5 @@
 Em orçamentos recorrentes, permitir ativar o acúmulo por categoria. A opção começa desativada. Exibir separadamente o limite base, a margem trazida do período anterior e o total disponível para planejar.
 
 Apurar o restante com as despesas reconhecidas por competência. Se o acúmulo estiver ativo, transportar somente a margem positiva. Mostrar excessos no período de origem. O acúmulo não cria reservas, movimentações ou previsões de caixa e não altera o limite base.
+
+**[MD-12 aprovada · 30/12/2026](../data-model/12-planejamento.md).** O limite de atribuição de cada despesa vale por plano. No consolidado, contar a despesa uma única vez, mesmo se também estiver vinculada a um projeto.

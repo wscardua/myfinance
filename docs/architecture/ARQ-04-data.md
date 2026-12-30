@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -74,7 +74,13 @@ A [MD-10](../data-model/10-faturas.md) mantém uma fatura por conta de crédito 
 ### planning
 
 - budgets
+- budget_periods
+- plans
+- plan_items
+- fact_allocations
 - goals
+- goal_reservations
+- goal_projects
 - projects
 - milestones
 - simulations
@@ -85,6 +91,8 @@ A [MD-10](../data-model/10-faturas.md) mantém uma fatura por conta de crédito 
 - forecasts
 
 A [MD-11](../data-model/11-simulacoes.md) preserva hipóteses, fontes, datas, métodos e resultados de cada versão salva. Reabrir exige revalidar o acesso às fontes. Recalcular somente a pedido e salvar a atualização em nova versão, sem alterar os fatos observados.
+
+A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos independentes e usa uma estrutura comum para planos, itens e atribuições por valor. Cada fato entra uma vez no consolidado autorizado. O vínculo opcional da meta com um projeto preserva as permissões e não duplica reservas.
 
 ### intelligence
 
