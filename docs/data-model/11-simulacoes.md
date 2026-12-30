@@ -1,6 +1,6 @@
 # MD-11 — Histórico de simulações salvas
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -15,11 +15,11 @@ O que o usuário encontra ao reabrir uma simulação depois de uma mudança nos 
 | A · Salvar as hipóteses | Guardar os parâmetros e recalcular com os dados atuais na reabertura. | Reduz o armazenamento. O usuário pode perder o resultado que motivou sua decisão. |
 | B · Salvar hipóteses e resultados por versão | Reabrir o resultado salvo com sua data de referência. Permitir atualizar e salvar outra versão para comparação. | Preserva a comparação histórica. Exige mais armazenamento e controle de acesso aos resultados derivados. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Identificar o resultado original pela data de referência e pelo instante em que os dados eram conhecidos. Separar a base observada das hipóteses. Recalcular somente a pedido e preservar a versão anterior ao salvar a atualização. Não executar a operação simulada.
+**Opção B.** Salvar hipóteses, fontes e resultados por versão. Ao reabrir, apresentar o resultado salvo com sua data, respeitando as permissões atuais. Identificar o resultado original pela data de referência e pelo instante em que os dados eram conhecidos. Separar a base observada das hipóteses. Recalcular somente a pedido e preservar a versão anterior ao salvar a atualização. Não executar a operação simulada.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 Planning mantém no schema planning os registros abaixo. Aplicar [chaves por workspace](01-chaves.md), [precisão decimal](06-precisao.md) e permissões vigentes. Cada entidade possui id UUID e workspace_id UUID obrigatórios.
 
@@ -33,6 +33,8 @@ Planning mantém no schema planning os registros abaixo. Aplicar [chaves por wor
 
 Gravar a versão e seus componentes atomicamente. Aplicar [REV-03, REV-04, REV-07 e REV-08](../architecture/REVIEW.md). Revalidar as permissões ao salvar, reabrir e comparar. Se uma fonte perder autorização, bloquear a exibição dos resultados que dependem dela, inclusive totais e explicações. Preservar as políticas de retenção e exclusão. Sinalizar alterações de método ou cobertura que impeçam uma comparação direta.
 
-### Verificação prevista
+### Verificações previstas
 
 Uma simulação parte de R$ 3.000 e projeta uma compra de R$ 800. O saldo simulado salvo é R$ 2.200. Após uma despesa real de R$ 200, a reabertura mantém o resultado original identificado pela data. Ao recalcular com a nova base de R$ 2.800, o resultado passa a R$ 2.000. Salvar essa atualização preserva as duas versões. O saldo real continua em R$ 2.800.
+
+Se uma cotação mudar, conservar a versão utilizada no cenário original. Uma nova simulação pode usar a cotação atual. Se o acesso a uma conta for revogado, impedir que a comparação, os totais ou as explicações revelem dados dessa conta. Conferir que o recálculo da saúde financeira simulada e do impacto nas metas não modifica o histórico observado nem as reservas.

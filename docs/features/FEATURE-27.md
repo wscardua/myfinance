@@ -1,6 +1,6 @@
 # FEATURE 27 — INDICADOR DE SAÚDE FINANCEIRA
 
-**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -27,5 +27,7 @@ No [resumo periódico](FEATURE-24.md), apresentar a variação do índice apenas
 **[RN-03.01 aprovada · 30/12/2026](../business-rules/03-inteligencia-artificial.md).** Calcular a média ponderada das notas válidas com pelo menos 80% do peso total. Exigir equilíbrio, comprometimento da renda e regularidade dos pagamentos. Exibir a cobertura e limitar comparações a períodos equivalentes com a mesma versão, composição e escopo autorizado. [Versionar o método e respeitar permissões](../architecture/REVIEW.md) conforme REV-03, REV-04 e REV-07.
 
 **[RN-03.02 aprovada · 30/12/2026](../business-rules/03-inteligencia-artificial.md).** Atualizar mensalmente as seis dimensões usando os três últimos meses completos do workspace. Limitar cada nota válida a 0–100 antes da ponderação. Sem obrigações com vencimento na janela, a regularidade e a nota geral ficam indisponíveis. Preservar os demais indicadores válidos.
+
+A [MD-11](../data-model/11-simulacoes.md) preserva o resultado simulado por versão. Sinalizar diferenças de método ou cobertura que impeçam comparar as notas.
 
 [Catálogo](INDEX.md)

@@ -1,0 +1,43 @@
+# MD-12 — Orçamentos, projetos e metas
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+
+## Base aprovada
+
+O [ADR-045](../adr/ADR-045.md) permite atribuir valores de um fato financeiro a vários itens de um plano e vincular vários fatos ao mesmo item. Comparar despesas por competência. O mesmo gasto pode aparecer no orçamento mensal e no projeto, mas entra uma única vez no consolidado. Financial fornece os fatos e as [reservas](../adr/ADR-040.md) pelos contratos autorizados. Planning mantém planos, metas e projeções.
+
+## Decisão estrutural
+
+Como representar os itens planejados e seus vínculos com as despesas realizadas?
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A · Estruturas independentes | Manter itens e atribuições separados para orçamentos e projetos. | Facilita regras específicas, mas duplica as verificações de alocação e as consultas de comparação. |
+| B · Estrutura comum de itens e atribuições | Manter cadastros distintos de orçamentos e projetos e compartilhar a estrutura de planos, itens e vínculos por valor. | Centraliza as regras de comparação. Exige garantir a origem de cada plano e respeitar as permissões específicas de cada recurso. |
+
+## Recomendação para validação
+
+**Opção B.** Cada orçamento ou projeto conserva sua identidade, período e controle de acesso. Reutilizar a estrutura de itens e atribuições. Manter as metas independentes, com vínculo opcional ao projeto. Não compartilhar automaticamente informações entre os participantes de cada plano.
+
+### Recorte físico proposto
+
+Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplicar as [chaves compostas](01-chaves.md) aos vínculos do espaço. Entidades com identidade própria têm id UUID como chave primária. Usar [precisão decimal](06-precisao.md) e preservar a moeda de cada valor.
+
+| Tabelas | Dados e integridade |
+|---|---|
+| budgets, budget_periods | Guardar regras de recorrência e períodos com início e fim em DATE. Exigir fim igual ou posterior ao início. Indexar por workspace, orçamento e período. |
+| projects, milestones | Preservar titularidade, [visibilidade](02-acesso.md), marcos e prazos. Revalidar a [permissão de edição](../adr/ADR-188.md) antes de salvar. |
+| plans | budget_period_id UUID ou project_id UUID. Exigir exatamente uma referência válida no mesmo workspace. |
+| plan_items | plan_id UUID, description TEXT, base_amount NUMERIC, currency_code TEXT. Indexar por workspace e plano. Nos orçamentos recorrentes, separar o limite base da margem positiva trazida por categoria conforme a [FEATURE 12](../features/FEATURE-12.md). |
+| fact_allocations | plan_id UUID, item_id UUID, fact_id UUID, amount NUMERIC e currency_code TEXT. Garantir que o item pertença ao plano. Indexar por workspace, plano e fato para conferir os valores atribuídos. |
+| goals, goal_reservations, goal_projects | Preservar o alvo, a moeda e o prazo da [meta](../features/FEATURE-14.md). Vincular reservas autorizadas e projetos sem copiar saldos ou gerar lançamentos. Impedir repetição do mesmo vínculo. |
+
+- Validar o fato no contrato de Financial. Controlar a soma atribuída por fato dentro de cada plano na moeda de origem, inclusive em gravações concorrentes. A atribuição pode superar o orçamento de um item, evidenciando o excesso, sem ultrapassar o valor do fato no plano.
+- Reavaliar vínculos após correção, reversão ou cancelamento. Para o consolidado, usar a identidade do fato e o valor autorizado, evitando somar as duas visões. Não expor vínculos privados em totais derivados conforme [REV-03 e REV-04](../architecture/REVIEW.md).
+- Separar a evolução da meta da cobertura do [projeto](../features/FEATURE-15.md). Comparar na mesma moeda e data de referência. Uma [simulação](11-simulacoes.md) não altera os planos efetivos.
+
+### Verificações previstas
+
+Uma hospedagem de R$ 600 aparece no orçamento mensal e no projeto de viagem. O consolidado registra R$ 600. Dentro do projeto, atribuições de R$ 400 e R$ 200 esgotam o valor. Rejeitar nova atribuição de R$ 1 ao mesmo fato nesse plano.
+
+Uma reserva autorizada de R$ 18.000 atende a 90% de uma meta de R$ 20.000 e cobre 60% de um projeto de R$ 30.000. Restam R$ 12.000 sem cobertura no projeto. Vincular novamente a meta não altera esses resultados.

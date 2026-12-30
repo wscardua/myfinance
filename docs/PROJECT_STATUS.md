@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.420 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.421 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-11 · Histórico de simulações salvas](data-model/11-simulacoes.md).
+**Próxima validação** — [MD-12 · Orçamentos, projetos e metas](data-model/12-planejamento.md).
 
-**Última aprovação** — A [MD-10](data-model/10-faturas.md) definiu versões completas e imutáveis da composição das faturas, preservando parcelas e pagamentos. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-11](data-model/11-simulacoes.md) definiu o histórico de hipóteses e resultados das simulações salvas, com revalidação das permissões. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -489,3 +489,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-08 aprovada com a opção B. Manter versões e prioridade das referências manuais elegíveis. Provedores e licenças ainda em avaliação. MD-09 em análise.
 - 30/12/2026 — MD-09 aprovada com a opção B. Exigir compatibilidade de workspace e direção nas alocações. MD-10 em análise.
 - 30/12/2026 — MD-10 aprovada com a opção B. Manter uma versão vigente por fatura e impedir duplicação de parcelas entre ciclos. MD-11 em análise.
+- 30/12/2026 — MD-11 aprovada com a opção B. Preservar versões anteriores ao salvar um recálculo. MD-12 em análise.

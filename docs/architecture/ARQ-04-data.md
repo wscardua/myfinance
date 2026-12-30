@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -78,7 +78,13 @@ A [MD-10](../data-model/10-faturas.md) mantém uma fatura por conta de crédito 
 - projects
 - milestones
 - simulations
+- simulation_versions
+- simulation_inputs
+- simulation_sources
+- simulation_results
 - forecasts
+
+A [MD-11](../data-model/11-simulacoes.md) preserva hipóteses, fontes, datas, métodos e resultados de cada versão salva. Reabrir exige revalidar o acesso às fontes. Recalcular somente a pedido e salvar a atualização em nova versão, sem alterar os fatos observados.
 
 ### intelligence
 
