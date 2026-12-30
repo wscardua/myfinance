@@ -1,6 +1,6 @@
 # FEATURE 27 — INDICADOR DE SAÚDE FINANCEIRA
 
-**V1.0 · escopo preliminar** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.3 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -21,6 +21,8 @@ Exibir no [dashboard](FEATURE-01.md) um índice informativo de 0 a 100 junto aos
 O motor financeiro calcula a pontuação por regras determinísticas. Analytics fornece os indicadores e a série histórica. Revalidar no servidor o acesso ao workspace, às fontes e aos resultados derivados. Quando os dados autorizados forem insuficientes, explicar a limitação e apresentar somente os indicadores válidos. Ausência de dados não equivale a nota zero.
 
 O [assistente](FEATURE-22.md) explica resultados e oferece recomendações personalizadas, sem atribuir notas. Manter o índice acessível sem IA externa. Permitir [simular melhorias](FEATURE-16.md) sem alterar fatos financeiros ou substituir a série observada.
+
+No [resumo periódico](FEATURE-24.md), apresentar a variação do índice apenas quando houver dados autorizados suficientes e resultados comparáveis.
 
 **Pendente para a etapa 6.** Definir fórmula, pesos e cobertura mínima. [Versionar o método e respeitar permissões](../architecture/REVIEW.md) conforme REV-03, REV-04 e REV-07.
 

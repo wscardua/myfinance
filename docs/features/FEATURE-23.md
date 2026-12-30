@@ -1,6 +1,6 @@
 # FEATURE 23 — ANÁLISE COMPORTAMENTAL
 
-**V1.0 · escopo preliminar** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -21,6 +21,6 @@ Apresentar a [cobertura das médias pessoais](../adr/ADR-112.md) com contagens e
 
 Ao [comparar médias pessoais entre períodos](../adr/ADR-113.md), validar a composição das compras e o impacto dos dados ausentes. Se a comparação for inconclusiva, apresentar os resultados autorizados separadamente e explicar a limitação.
 
-**Em análise · Questão 15.** [Resumo periódico de comportamento e alertas](PENDING.md).
+**[Questão 15 aprovada · 30/12/2026](PENDING.md).** No resumo semanal ou mensal, apresentar mudanças relevantes com base de comparação identificada. Respeitar as exclusões de aprendizado e omitir tendências sem evidência suficiente. Identificar possíveis assinaturas sobrepostas como hipótese.
 
 [Catálogo](INDEX.md)

@@ -1,6 +1,6 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo preliminar** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -19,6 +19,8 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Feedback sobre relevância.
 - Após a reativação do workspace, [retomar alertas agendados mediante confirmação](../adr/ADR-213.md), sem enviar alertas acumulados automaticamente. Revalidar permissões e destinatários antes do envio.
 
-**Em análise · Questão 15.** [Resumo periódico de comportamento e alertas](PENDING.md).
+**[Questão 15 aprovada · 30/12/2026](PENDING.md).** Permitir ativar ou desativar o resumo semanal ou mensal por usuário e espaço no aplicativo. Agrupar tendências, desvios e vencimentos sem repetir avisos sem novidade. Alertas urgentes seguem independentes. Revalidar permissões antes de gerar, entregar e exibir o resumo.
+
+**Em análise · Questão 16.** [Alertas de preço de criptoativos](PENDING.md).
 
 [Catálogo](INDEX.md)

@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo preliminar** · v1.15 · 27/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo preliminar** · v1.16 · 30/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
@@ -74,3 +74,5 @@ Sincronização de corretoras ou endereços públicos, rentabilidade, staking e 
 ## Ampliação aprovada · 27/12/2026
 
 [ADR-087](../adr/ADR-087.md) · ARQ-06.32 — incluir coleta diária configurável de preços de referência na V1.0. Priorizar preços manuais válidos do workspace. Usar preços automáticos elegíveis para ativos identificados quando faltar referência manual aplicável. Preservar histórico, autoria e liquidações anteriores.
+
+**Em análise · Questão 16.** [Alertas de preço com as cotações de referência disponíveis](PENDING.md).

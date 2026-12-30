@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 5 de 11 · refinamento funcional individual** · v1.396 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 5 de 11 · refinamento funcional individual** · v1.397 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [FEATURE 23 e FEATURE 24 · Resumo periódico de comportamento e alertas](features/PENDING.md).
+**Próxima validação** — [FEATURE 24 e FEATURE 32 · Alertas de preço de criptoativos](features/PENDING.md).
 
-**Última aprovação** — A [questão 14 de FEATURE 27](features/PENDING.md) aprovou o índice informativo de saúde financeira de 0 a 100 na V1.0. Fórmula, pesos e cobertura mínima ficam para a etapa 6. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [questão 15 de FEATURE 23 e FEATURE 24](features/PENDING.md) aprovou o resumo opcional semanal ou mensal no aplicativo, por usuário e espaço, com alertas urgentes independentes. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -466,3 +466,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — FEATURE 19 e FEATURE 21, questão 12 aprovada com a opção B. Conferir a divisão por categoria, permitir categoria única e reaproveitar a movimentação existente. Aberta a questão 13 sobre vários lançamentos em uma mensagem.
 - 30/12/2026 — FEATURE 20 e FEATURE 22, questão 13 aprovada com a opção B. Limitar a confirmação às operações e versões selecionadas. Excluir ambiguidades e evitar duplicidades. Aberta a questão 14 sobre o índice de saúde financeira.
 - 30/12/2026 — FEATURE 27, questão 14 aprovada com a opção B. Indicadores individuais, índice explicável, histórico, recomendações e simulações. Aberta a questão 15 sobre resumo periódico de comportamento e alertas.
+- 30/12/2026 — FEATURE 23 e FEATURE 24, questão 15 aprovada com a opção B. Reunir tendências e pendências autorizadas em resumo periódico configurável. Aberta a questão 16 sobre alertas de preço de criptoativos.

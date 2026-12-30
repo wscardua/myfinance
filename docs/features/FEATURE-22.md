@@ -1,6 +1,6 @@
 # FEATURE 22 — ASSISTENTE FINANCEIRO PESSOAL
 
-**V1.0 · escopo preliminar** · v1.58 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.59 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -34,6 +34,7 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - [Guardrails comuns](../adr/ADR-089.md) para proteger dados, restringir o uso de ferramentas e verificar as respostas.
 - [Escolha guiada com texto livre](../adr/ADR-066.md) para esclarecer dados ausentes ou ambíguos. Quando o cartão for omitido, [destacar o preferido sem pré-seleção](../adr/ADR-078.md) entre as opções autorizadas. Preservar campos válidos e permitir correção ou cancelamento antes da confirmação.
 - Auxílio ao planejamento.
+- Interpretar os indicadores do [resumo periódico](FEATURE-24.md) e sugerir ações com base em dados autorizados. Manter os cálculos no servidor e preservar o resumo determinístico sem IA externa.
 - Explicação de indicadores. Na [saúde financeira](FEATURE-27.md), explicar os fatores que influenciaram a nota e sugerir melhorias com base nos dados autorizados. O assistente não atribui pontuações.
 - [Total parcial da carteira de criptoativos](../adr/ADR-230.md). Enviar à IA externa apenas os tipos de pendência, sem repetições ou referências por ativo. Exibir os motivos diretamente se a geração estiver indisponível.
 - [Variações de gastos por categoria](../adr/ADR-229.md). Enviar à IA externa apenas direção, ordem de contribuição e referências temporárias. Apresentar no servidor nomes autorizados e valores calculados pelo motor financeiro. Preservar a comparação calculada se a geração falhar.

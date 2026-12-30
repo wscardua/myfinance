@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 14 aprovadas** · v1.14 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 15 aprovadas** · v1.15 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -243,11 +243,32 @@ O motor financeiro calcula a pontuação. Analytics apresenta o histórico, os c
 
 ## FEATURE 23 e FEATURE 24 — Resumo periódico de comportamento e alertas
 
-15. **Pendente de aprovação.** Além dos [alertas pontuais](FEATURE-24.md), oferecer um resumo periódico das [mudanças de comportamento](FEATURE-23.md) e pendências financeiras?
+15. **Opção B aprovada em 30/12/2026.** Além dos [alertas pontuais](FEATURE-24.md), oferecer um resumo periódico das [mudanças de comportamento](FEATURE-23.md) e pendências financeiras?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Consulta sob demanda | Manter os alertas pontuais e permitir consultar análises quando o usuário quiser. | Evita novos avisos, mas depende da iniciativa do usuário para acompanhar tendências. |
 | B · Resumo opcional | Permitir ativar um resumo semanal ou mensal no aplicativo, por usuário e espaço. | Reúne tendências e pendências, mas pode repetir alertas ou gerar ruído. |
 
-**Recomendação em análise · B.** Agrupar mudanças relevantes de gastos, desvios de orçamento e próximos vencimentos. Evitar repetir avisos sem novidade. Preservar os alertas urgentes, as preferências de privacidade e os limites do aprendizado pessoal. Comparar somente períodos com dados suficientes e autorizados.
+**Decisão.** Permitir que cada usuário ative, altere a frequência ou desative o resumo automático no aplicativo para cada espaço. Oferecer periodicidade semanal ou mensal. Agrupar mudanças relevantes de gastos, desvios de orçamento e próximos vencimentos. Evitar repetir avisos sem novidade. Preservar os alertas urgentes, as preferências de privacidade e os limites do aprendizado pessoal. Comparar somente períodos com dados suficientes e autorizados.
+
+Quando houver evidência suficiente, incluir evolução de metas, possíveis assinaturas sobrepostas e variação do [índice de saúde financeira](FEATURE-27.md). Identificar o período e a base de comparação. Uma possível sobreposição deve ser apresentada como hipótese a conferir. O motor financeiro calcula os valores. Analytics fornece os indicadores. A [IA](FEATURE-22.md) interpreta resultados e sugere ações, sem executar mudanças. Manter os dados determinísticos disponíveis quando a IA externa estiver indisponível.
+
+Automation agenda o resumo e evita duplicidade por ocorrência conforme o [ADR-163](../adr/ADR-163.md). Revalidar no servidor a configuração, o destinatário e as permissões de cada recurso na geração e na entrega. Revalidar o acesso ao abrir o resumo. Respeitar a [retomada de automações](../adr/ADR-213.md) após reativação do espaço. Um alerta urgente segue sua regra própria, sem aguardar o próximo resumo.
+
+### Exemplos de verificação propostos
+
+- Ativar o resumo semanal no espaço pessoal e o mensal em outro espaço. Desativar apenas o semanal. Conferir que a configuração mensal e os alertas urgentes permanecem ativos.
+- Reprocessar a mesma ocorrência e verificar que não há segundo envio. Revogar o acesso a uma conta antes da entrega e conferir que valores, totais e recomendações não revelam a conta.
+- Com períodos incomparáveis, omitir a variação percentual e indicar a limitação. Sem IA externa, preservar os vencimentos e indicadores autorizados disponíveis.
+
+## FEATURE 24 e FEATURE 32 — Alertas de preço de criptoativos
+
+16. **Pendente de aprovação.** Permitir que o usuário defina alertas de preço para ativos da [carteira de criptoativos](FEATURE-32.md)?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Consulta na carteira | Mostrar as referências de preço na carteira sem avisos por limite. | Mantém o fluxo simples, mas exige consulta manual. |
+| B · Alertas opcionais | Permitir escolher ativo, moeda e limite superior ou inferior. Avaliar a regra a cada nova cotação válida. | Facilita o acompanhamento, mas oscilações entre duas coletas podem passar despercebidas. |
+
+**Recomendação em análise · B.** Usar as [cotações já previstas](../adr/ADR-087.md), inicialmente diárias. Informar fonte e horário no aplicativo. Ignorar referências ausentes ou defasadas e evitar repetir o aviso enquanto a condição persistir. Manter o alerta informativo, sem negociação automática ou promessa de acompanhamento em tempo real.
