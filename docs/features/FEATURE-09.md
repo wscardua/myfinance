@@ -1,6 +1,6 @@
 # FEATURE 09 — CARTÕES DE CRÉDITO
 
-**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Cartões físicos e virtuais.
 - Limites individuais e compartilhados.
@@ -17,6 +17,8 @@
 
 O pagamento de uma fatura não pode duplicar as despesas
 já reconhecidas nas compras.
+
+A [PB-12](../contracts/12-antecipacao.md) permite usar a seleção de parcelas e o desconto simulado como rascunho. Preservar o registro manual independente. Exigir nova conferência das condições do emissor e confirmação explícita antes de alterar o cronograma.
 
 **[Questão 8 aprovada · 30/12/2026](PENDING.md).** Permitir [simular antecipações totais ou parciais](FEATURE-16.md) com desconto informado pelo emissor. Registrar a antecipação apenas após confirmação do usuário, preservando o histórico. A cobrança antecipada não comprova pagamento nem gera outra despesa.
 

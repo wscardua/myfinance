@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.442 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.443 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-12 · Antecipação de parcelas do cartão](contracts/12-antecipacao.md).
+**Próxima validação** — [PB-13 · Fluxo de caixa e comparação de cenários](contracts/13-projecoes.md).
 
-**Última aprovação** — A [PB-11](contracts/11-movimentacoes.md) definiu o registro incremental de liquidações, créditos, taxas e restituições de criptoativos na operação original. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-12](contracts/12-antecipacao.md) permite usar a simulação de antecipação como rascunho e exige conferir as condições efetivas do emissor antes do registro. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -511,3 +511,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-09 aprovada com a opção B. Conferir versões vigentes antes da baixa e exigir prévia em operações compostas. PB-10 em análise.
 - 30/12/2026 — PB-10 aprovada com a opção B. Preservar as referências da avaliação entre páginas e revalidar o acesso ao conjunto completo. PB-11 em análise.
 - 30/12/2026 — PB-11 aprovada com a opção B. Registrar cada confirmação posterior sem repetir efeitos anteriores. PB-12 em análise.
+- 30/12/2026 — PB-12 aprovada com a opção B. Preservar a simulação original e distinguir antecipação de pagamento. PB-13 em análise.

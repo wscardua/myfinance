@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.23 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.24 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -61,6 +61,7 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - credit_limit_accounts
 - installment_plans
 - installments
+- installment_advance_previews
 - statements
 - statement_versions
 - statement_items
@@ -83,6 +84,8 @@ A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior
 A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
 
 A [PB-09](../contracts/09-liquidacoes.md) mantém prévias temporárias em financial.settlement_previews. Preservar o recibo confirmado independentemente do descarte da prévia.
+
+A [PB-12](../contracts/12-antecipacao.md) separa a prévia temporária de antecipação em financial.installment_advance_previews da simulação de Planning e das versões efetivas das faturas.
 
 A [MD-09](../data-model/09-compromissos.md) reúne contas a pagar e a receber em financial.commitments. Cada pagamento ou recebimento permanece em financial.settlements. As alocações em financial.settlement_allocations exigem o mesmo workspace e a mesma direção nas duas referências.
 

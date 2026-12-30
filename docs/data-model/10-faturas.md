@@ -1,6 +1,6 @@
 # MD-10 — Cartões, parcelas e revisões de faturas
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -37,6 +37,8 @@ No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão de
 - Projetar somente o residual da fatura e as parcelas futuras ainda não incorporadas. Exibir créditos e saldos transportados com origem rastreável. Conciliar itens e pagamentos separadamente.
 
 A [PB-09](../contracts/09-liquidacoes.md) exige a revisão vigente da fatura e a versão do compromisso ao registrar um pagamento. Se alguma mudar, interromper a gravação e solicitar nova conferência. Preservar pagamentos anteriores e evitar repetir a despesa das compras.
+
+A [PB-12](../contracts/12-antecipacao.md) permite usar a seleção de parcelas e o desconto simulado como rascunho. Preservar o registro manual independente. Exigir nova conferência das condições do emissor e confirmação explícita antes de alterar o cronograma.
 
 ### Verificações previstas
 

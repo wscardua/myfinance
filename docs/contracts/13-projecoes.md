@@ -1,0 +1,44 @@
+# PB-13 — Fluxo de caixa e comparação de cenários
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+
+## Base aprovada
+
+A [FEATURE 13](../features/FEATURE-13.md) abre o fluxo com o realizado e o cenário provável. O usuário pode acrescentar o otimista e o pessimista conforme o [ADR-242](../adr/ADR-242.md). Planning calcula projeções e indicadores no servidor com os fatos fornecidos por Financial. A decisão trata de quando calcular e transmitir os cenários opcionais.
+
+| Opção | Entrega | Consequência |
+|---|---|---|
+| A · Três cenários na abertura | Calcular e entregar provável, otimista e pessimista juntos. | A comparação aparece sem outra chamada. Mesmo quem usa apenas o provável recebe as três séries. |
+| B · Cenários sob demanda | Entregar o provável com o realizado e consultar os demais quando selecionados, mantendo a mesma base. | Reduz o trabalho inicial quando só o provável é usado. A primeira inclusão de um cenário exige outra consulta e controle das versões. |
+
+## Recomendação para validação
+
+**Opção B.** Fixar na primeira consulta o período, a moeda, os filtros, o [corte de conhecimento](../adr/ADR-019.md), as fontes autorizadas e a versão do método. Ao acrescentar um cenário, manter os mesmos fatos de partida. Se a base ficar indisponível, solicitar a atualização conjunta dos cenários selecionados antes de comparar.
+
+### Contratos propostos
+
+Chamadas unárias de Planning. Usar os [tipos comuns](04-compatibilidade.md) e revalidar sessão, workspace e recursos a cada leitura. Campos obrigatórios salvo indicação contrária.
+
+| RPC ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| GetCashFlow | 1 · workspace_id string UUID, 2 · start e 3 · end CivilDate, 4 · currency string, 5 · account_ids repeated string UUID, 6 · scenarios repeated enum | Período inclusivo no fuso financeiro do workspace. Exigir contas autorizadas e cenários distintos. Incluir o provável na abertura. |
+| CashFlowResult | 1 · projection_id string UUID, 2 · known_at Timestamp, 3 · actual repeated BalancePoint, 4 · forecasts repeated ScenarioSeries | Identificar uma base comum. Entregar o histórico realizado uma única vez. |
+| GetAdditionalScenario | 1 · workspace_id e 2 · projection_id strings UUID, 3 · scenario enum | Retornar ScenarioSeries para a mesma base. Ignorar respostas de seleções anteriores. |
+| ScenarioSeries | 1 · scenario enum, 2 · points repeated BalancePoint, 3 · first_deficit CivilDate opcional, 4 · minimum BalancePoint opcional, 5 · coverage enum | Distinguir provável, otimista e pessimista. Identificar indisponibilidade. Calcular indicadores por cenário no período completo. |
+| BalancePoint | 1 · date CivilDate, 2 · balance Money opcional, 3 · unavailable_reason string condicional | Saldo zero é válido. Se faltar valor, indicar o motivo. |
+| GetBalanceComposition | 1 · workspace_id e 2 · projection_id strings UUID, 3 · scenario enum, 4 · date CivilDate | Consultar a [composição](../adr/ADR-244.md) de um ponto projetado da mesma base. |
+| BalanceComposition | 1 · opening Money, 2 · inflows Money, 3 · outflows Money, 4 · projected Money, 5 · components repeated ProjectionComponent | Usar totais calculados por Planning. Não somar cenários nem reconstruir saldos no cliente. |
+| ProjectionComponent | 1 · kind enum, 2 · direction enum, 3 · amount Money, 4 · effective_date CivilDate opcional, 5 · included bool | Separar compromisso, estimativa e residual vencido. Identificar itens exibidos fora do saldo. |
+
+- Aplicar [RN-02.01 e RN-02.02](../business-rules/02-planejamento.md). Em cada cenário, substituir a estimativa coberta pelo compromisso e projetar somente o residual. Preservar a separação entre fatos, previsões e hipóteses.
+- Fornecer a série completa para a tabela acessível. A [redução visual](../adr/ADR-359.md) afeta apenas o desenho. Ampliar um trecho preserva os [indicadores de déficit](../adr/ADR-243.md). Aplicar um novo período ou mudar filtros inicia outra consulta com os cenários selecionados.
+- Em falha transitória ao adicionar um cenário, manter as séries ainda válidas e permitir nova consulta. Se a referência expirar, devolver FAILED_PRECONDITION com PROJECTION_EXPIRED. Em revogação, retirar os resultados afetados imediatamente, inclusive totais e composições.
+- Para [simulações salvas](../data-model/11-simulacoes.md), consultar a revisão escolhida com autorização atual. Recalcular somente a pedido e preservar a versão anterior. Não incorporar silenciosamente hipóteses ao fluxo principal. Uma [antecipação simulada](12-antecipacao.md) só altera o cronograma financeiro após confirmação própria.
+
+### Correspondência física proposta
+
+Manter em Planning uma referência temporária à base consultada com id UUID primário, workspace_id e author_id UUID, período DATE, moeda TEXT, known_at e expires_at TIMESTAMPTZ e versão do método TEXT obrigatórios. Garantir unicidade de (workspace_id, id). Vincular filtros e identificadores das versões das fontes autorizadas. Indexar o vencimento para descarte. Não duplicar lançamentos nem criar uma simulação salva ao abrir o gráfico. Medir tempo de abertura, tempo para acrescentar cenários e custo de manter a referência conforme [L13](../architecture/GAPS.md).
+
+### Verificações previstas
+
+Com despesas comparáveis de R$ 180, R$ 210 e R$ 270, conferir a estimativa provável de R$ 220. Registrar uma cobrança de R$ 230 após a consulta. Ao adicionar otimista e pessimista na base anterior, conferir R$ 180 e R$ 270 e identificar o instante de referência. Ao atualizar, substituir as três estimativas por R$ 230. Após uma baixa de R$ 80, verificar o residual de R$ 150 nos três cenários atualizados e a saída realizada de R$ 80 uma única vez.

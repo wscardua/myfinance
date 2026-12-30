@@ -1,6 +1,6 @@
 # FEATURE 13 — FLUXO DE CAIXA E PROJEÇÕES
 
-**V1.0 · escopo funcional aprovado** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Fluxo realizado.
 - Fluxo previsto.
@@ -14,6 +14,7 @@
 - Recorrências.
 - Compromissos futuros.
 - Parcelamentos. Na [simulação de antecipação](FEATURE-16.md), deslocar apenas as parcelas selecionadas para a fatura de destino do cenário e aplicar o desconto informado uma vez. Preservar a projeção original até o registro confirmado e evitar somar parcelas já incluídas em faturas.
+- A [PB-12](../contracts/12-antecipacao.md) preserva a projeção original até a confirmação da antecipação. Abrir ou descartar o rascunho não altera o fluxo de caixa.
 - Estimativas de despesas variáveis.
 - [Cenários provável, otimista e pessimista](../adr/ADR-242.md). Mostrar juntos os saldos selecionados para a mesma data no gráfico e em colunas distintas na tabela acessível. Manter a mesma moeda e escala, sem somar cenários.
 - [Identificação de déficits](../adr/ADR-243.md). Planning fornece a primeira data com saldo abaixo de zero e o menor saldo projetado com sua data por cenário e período autorizados. Distinguir saldo zero de projeção indisponível.
