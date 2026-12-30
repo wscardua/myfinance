@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.418 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.419 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-09 · Contas a pagar e a receber](data-model/09-compromissos.md).
+**Próxima validação** — [MD-10 · Cartões, parcelas e revisões de faturas](data-model/10-faturas.md).
 
-**Última aprovação** — A [MD-08](data-model/08-cotacoes.md) separou o histórico público compartilhável das cotações privadas de cada workspace. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-09](data-model/09-compromissos.md) unificou contas a pagar e a receber, preservando liquidações e alocações independentes. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -487,3 +487,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-06 aprovada com a opção B. Preservar valores históricos e rejeitar arredondamento implícito. Dimensionar os limites antes das migrações. MD-07 em análise.
 - 30/12/2026 — MD-07 aprovada com a opção B. Preservar as partidas de quantidade como fonte oficial e separar trânsito, taxas e avaliação. MD-08 em análise.
 - 30/12/2026 — MD-08 aprovada com a opção B. Manter versões e prioridade das referências manuais elegíveis. Provedores e licenças ainda em avaliação. MD-09 em análise.
+- 30/12/2026 — MD-09 aprovada com a opção B. Exigir compatibilidade de workspace e direção nas alocações. MD-10 em análise.

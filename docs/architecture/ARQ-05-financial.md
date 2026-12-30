@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.63 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.64 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -430,7 +430,9 @@ O usuário confirma que um débito de R$ 750 paga R$ 500 da obrigação A e R$ 2
 - Usar a destinação comprovada ou confirmada pelo usuário. Em uma fatura de cartão, alocar à fatura sem presumir a ordem de quitação de cada compra.
 - Para um pagamento real de R$ 520 diante de R$ 500 devidos, preservar a saída integral. Tratar os R$ 20 como crédito quando comprovado ou como diferença a esclarecer. Não quitar outro compromisso automaticamente.
 - Validar alocações atomicamente e impedir duplicidade e sobrealocação concorrente. Corrigir a destinação sem repetir o movimento de caixa. Se o próprio pagamento for revertido, reavaliar alocações e conciliações conforme o [ADR-024](../adr/ADR-024.md).
-- Aplicar a mesma estrutura aos recebimentos. As regras cambiais e de encargos permanecem nas questões 05.17 e 05.19.
+- Aplicar a mesma estrutura aos recebimentos. Consultar as regras cambiais e de encargos nas questões 05.17 e 05.19.
+
+A [MD-09](../data-model/09-compromissos.md) reúne contas a pagar e a receber em financial.commitments. Cada pagamento ou recebimento permanece em financial.settlements. As alocações em financial.settlement_allocations exigem o mesmo workspace e a mesma direção nas duas referências.
 
 ## ARQ-05.17 — Arquitetura financeira multimoedas
 

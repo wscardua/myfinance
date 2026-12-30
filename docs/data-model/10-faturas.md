@@ -1,0 +1,41 @@
+# MD-10 — Cartões, parcelas e revisões de faturas
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+
+## Base aprovada
+
+O [ADR-028](../adr/ADR-028.md) distingue conta de crédito, cartões, limites e faturas. Preservar o histórico ao substituir um cartão. O [ADR-027](../adr/ADR-027.md) exige registrar todas as parcelas de um plano confirmado com total e quantidade conhecidos. A [FEATURE 09](../features/FEATURE-09.md) separa simulação, antecipação confirmada e pagamento.
+
+## Decisão estrutural
+
+Como preservar a composição de uma fatura quando o emissor corrige uma cobrança ou a transfere para outro ciclo?
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A · Estado atual e histórico de alterações | Manter a composição vigente e registrar cada alteração com os valores anteriores. | Evita repetir itens inalterados, mas exige reconstruir a composição de cada revisão para comparação. |
+| B · Versões da composição | Manter uma fatura por ciclo e registrar versões imutáveis da composição recebida ou confirmada, com uma única versão vigente. | Facilita comparar revisões e explicar divergências. Exige mais armazenamento e controle de concorrência na troca de versão. |
+
+## Recomendação para validação
+
+**Opção B.** Versionar a composição quando houver mudança comprovada. Reimportar os mesmos dados não cria outra versão. Uma alteração de estimativa ou uma simulação não substitui a versão confirmada. Pagamentos e baixas seguem a [MD-09](09-compromissos.md), ligados ao compromisso da fatura, sem duplicá-lo a cada revisão.
+
+### Recorte físico proposto
+
+No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão decimal](06-precisao.md) e permissões por recurso. Entidades têm id UUID e workspace_id UUID obrigatórios. A tabela resume os campos principais.
+
+| Tabelas | Estrutura e integridade |
+|---|---|
+| credit_accounts, cards | Vincular cada cartão à conta de crédito. Preservar a identidade do instrumento em compras históricas. A conta de pagamento é independente. |
+| credit_limits, credit_limit_accounts | Vincular contas ao limite individual ou compartilhado. Contar cada limite comum uma vez e distinguir tetos por cartão. Crédito disponível não integra recursos próprios. |
+| installment_plans, installments | Vincular o plano à operação original e exigir número de parcela único por plano. Preservar cronograma original, ajustes confirmados e identidade de cada parcela. |
+| statements | Identificar a fatura pela conta de crédito e ciclo estável. Manter referência opcional ao compromisso a pagar e à versão vigente. Uma fatura projetada pode existir antes da confirmação. |
+| statement_versions | Registrar statement_id UUID, revision BIGINT, recorded_at TIMESTAMPTZ, due_date DATE, currency_code TEXT, total NUMERIC e origem. Exigir revisão única por workspace e fatura. A referência vigente deve apontar para uma versão da própria fatura. |
+| statement_items | Vincular cada item à versão e à origem aplicável, como compra, parcela, encargo ou crédito. Preservar valores e moedas de origem e faturamento. Indexar por workspace e versão para comparar composições. |
+
+- Publicar a nova composição e atualizar a referência vigente atomicamente, com [controle de concorrência](../adr/ADR-044.md). Preservar a versão anterior e a evidência de origem. Se uma parcela mudar de ciclo, impedir que permaneça ativa em duas faturas.
+- Revalidar o acesso a cada recurso. Alterações com efeito financeiro exigem confirmação. Aplicar [reversões vinculadas](../adr/ADR-024.md) e respeitar [períodos fechados](../adr/ADR-042.md). Não alterar pagamentos liquidados nem presumir a destinação de diferenças.
+- Projetar somente o residual da fatura e as parcelas futuras ainda não incorporadas. Exibir créditos e saldos transportados com origem rastreável. Conciliar itens e pagamentos separadamente.
+
+### Verificação prevista
+
+Uma fatura confirmada de R$ 700 recebeu R$ 500. O emissor corrige uma cobrança de R$ 100 para R$ 80. Após validação e confirmação, a versão vigente totaliza R$ 680 e restam R$ 180 em aberto. Preservar a versão de R$ 700 e o único pagamento de R$ 500. Reimportar a correção não cria nova cobrança nem versão adicional.
