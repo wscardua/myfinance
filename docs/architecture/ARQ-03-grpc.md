@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -169,6 +169,8 @@ Listagens com paginação por cursor quando apropriado.
 - Uploads e downloads: configuráveis.
 
 **Idempotência**
+
+A [PB-01](../contracts/01-gravacoes.md) define uma consulta de leitura por domínio com mensagens comuns. Revalidar o acesso e consultar a intenção original sem repetir a gravação. A ausência de resultado conclusivo mantém a situação desconhecida.
 
 - Chaves únicas por operação.
 - Escopo por usuário, workspace e operação.

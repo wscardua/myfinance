@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.431 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.432 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-01 · Consulta de gravações após perda de conexão](contracts/01-gravacoes.md).
+**Próxima validação** — [PB-02 · Conflitos de edição e releitura](contracts/02-conflitos.md).
 
-**Última aprovação** — O proprietário aprovou o [encerramento da etapa 7](data-model/REVIEW.md) com as 20 decisões e o detalhamento dos campos restantes junto aos [contratos da etapa 8](contracts/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-01](contracts/01-gravacoes.md) definiu a consulta de gravações por domínio com mensagens comuns após perda de conexão. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -500,3 +500,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-19 aprovada com a opção B. Centralizar a auditoria em Administration e verificar o descarte sem prolongar a guarda do conteúdo de origem. MD-20 em análise.
 - 30/12/2026 — MD-20 aprovada com a opção B. Preservar consumo e reservas nas mudanças de política. [Revisão dos oito domínios](data-model/REVIEW.md) apresentada para validação antes da etapa 8.
 - 30/12/2026 — Encerramento da etapa 7 aprovado com a opção B. Etapa 8 aberta com a [PB-01](contracts/01-gravacoes.md) em análise.
+- 30/12/2026 — PB-01 aprovada com a opção B. Consultar o resultado sem reenviar a gravação. PB-02 em análise.

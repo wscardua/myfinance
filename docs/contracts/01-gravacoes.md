@@ -1,6 +1,6 @@
 # PB-01 — Consulta de gravações após perda de conexão
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ O [ADR-251](../adr/ADR-251.md) exige consultar o resultado sem reenviar a grava�
 | A · Serviço central | Uma consulta encaminha a solicitação ao domínio responsável. | Simplifica a chamada no cliente. Concentra o roteamento e exige manter um catálogo central de operações. |
 | B · Consulta por domínio com mensagens comuns | Cada serviço que aceita gravações recuperáveis expõe a mesma consulta de leitura. | O domínio verifica o recurso e interpreta seu próprio resultado. Exige manter os estados e erros consistentes entre serviços. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Começar pelo salvamento de uma despesa. O desktop identifica o serviço pela operação original. A consulta usa uma chamada unária e não exige armazenar o formulário para reenvio.
 
-### Mensagens propostas para o primeiro caso
+### Mensagens para o primeiro caso
 
 Exemplo de RPC em TransactionsService, com nome provisório GetWriteOutcome. Tipos comuns em finance.common.v1. Os números são locais a cada mensagem.
 
@@ -33,7 +33,7 @@ Exemplo de RPC em TransactionsService, com nome provisório GetWriteOutcome. Tip
 - Devolver FAILED apenas com evidência definitiva da rejeição. Sem evidência conclusiva, inclusive após expiração do registro, devolver UNKNOWN. Uma indisponibilidade da consulta produz UNAVAILABLE e mantém a incerteza. Limitar novas consultas conforme o ADR-251.
 - O resultado resume o envio original. A consulta do lançamento atual exige autorização própria. Não devolver valores, descrições, credenciais ou cópia do pedido.
 
-### Complemento físico proposto para Financial
+### Complemento físico para Financial
 
 Detalhar o registro de idempotência previsto no ADR-044 em `financial.write_outcomes`. A resposta da consulta deriva desse registro. Não manter uma segunda cópia do resultado em um serviço central.
 
@@ -51,4 +51,4 @@ Resolver o lançamento por meio da operação confirmada. Manter o vínculo mín
 
 1. A despesa foi confirmada e a resposta se perdeu. Duas consultas retornam o mesmo sucesso, com um único lançamento e um único efeito no saldo.
 2. A primeira consulta ocorre antes da confirmação. Exibir a pendência e consultar novamente sem gravar. A ausência de registro não autoriza uma nova despesa automática.
-3. Revogar acesso antes da consulta ou entrar com outra conta. Impedir a exposição do resultado. Ao sair, limpar as referências conforme o [ADR-253](../adr/ADR-253.md).
+3. Revogar acesso antes da consulta ou entrar com outra conta. Impedir a exposição do resultado. A revogação não comprova falha da gravação. [Remover apenas as referências afetadas](../adr/ADR-256.md). Ao sair, limpar as referências conforme o [ADR-253](../adr/ADR-253.md).
