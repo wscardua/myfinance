@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.74 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.75 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -731,6 +731,8 @@ O [ADR-023](../adr/ADR-023.md) permite fatos retroativos em períodos autorizado
 ### Decisão aprovada · [ADR-042](../adr/ADR-042.md)
 
 **Opção B.** Manter períodos abertos por padrão. Permitir fechamento por conta até uma data inclusiva, mantendo as consultas autorizadas. Aplicar a mesma validação no servidor para operações manuais, importações, automações e workers. Verificar a data de efeito em todas as contas afetadas, inclusive a data original de uma correção. Se uma delas estiver bloqueada, impedir a operação inteira e indicar a pendência ao usuário autorizado.
+
+A [PB-29](../contracts/29-fechamento.md) exige revalidar o impacto das pendências antes de avançar o corte. Impedir o fechamento se houver impacto possível no saldo ou incerteza. Manter os avisos sem impacto financeiro visíveis até a resolução.
 
 Uma tarifa de janeiro importada em fevereiro após o fechamento de janeiro fica pendente. Para registrá-la em janeiro, um usuário autorizado deve reabrir o período com justificativa. Registrar autor, data e motivo, preservar a visão anterior e recalcular os saldos afetados antes de nova conferência. Manter a data original da tarifa.
 

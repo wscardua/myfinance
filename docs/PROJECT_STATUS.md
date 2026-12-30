@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.459 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.460 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-29 · Fechamento de conta com pendências](contracts/29-fechamento.md).
+**Próxima validação** — [PB-30 · Projeção de parcelamentos importados em andamento](contracts/30-parcelamentos.md).
 
-**Última aprovação** — A [PB-28](contracts/28-transferencias.md) mantém o crédito importado pendente até confirmar a saída entre contas próprias. O usuário pode confirmar manualmente antes de receber o extrato da origem. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-29](contracts/29-fechamento.md) bloqueia o fechamento por conta quando o impacto financeiro de uma pendência for possível ou incerto. Pendências apenas documentais geram avisos. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -528,3 +528,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-26 aprovada com a opção B. Preservar as pendências e gravar em uma transação os itens explicitamente confirmados. PB-27 em análise.
 - 30/12/2026 — PB-27 aprovada com a opção B. Limitar a alteração à posição anterior à próxima versão da série, inclusive nas projeções. PB-28 em análise.
 - 30/12/2026 — PB-28 aprovada com a opção B. Exibir a divergência sem alterar saldos. Conciliar o extrato posterior sem repetir a transferência. PB-29 em análise.
+- 30/12/2026 — PB-29 aprovada com a opção B. Revalidar pendências no fechamento e manter avisos documentais até a resolução. PB-30 em análise.

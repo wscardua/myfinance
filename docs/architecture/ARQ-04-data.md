@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.37 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.38 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -43,6 +43,8 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 ### financial
 
 - accounts
+- account_closure_history
+- account_closure_previews
 - transactions
 - transfers
 - classification_previews
@@ -95,6 +97,8 @@ A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-
 A [PB-27](../contracts/27-recorrencias.md) vincula as versões de valor fixo à série em recurring_rules pelo workspace e identificador. Buscar o próximo início vigente pela posição lógica, mesmo fora da janela de geração. O descarte da prévia preserva as versões confirmadas.
 
 A [PB-28](../contracts/28-transferencias.md) vincula os lançamentos da transferência a financial.transfers. Derivar a pendência do residual da evidência de crédito. Preservar a linha original e evitar a duplicação de valores na importação da outra ponta.
+
+A [PB-29](../contracts/29-fechamento.md) mantém o corte vigente em financial.accounts.closed_through. Registrar cada mudança no histórico da conta na mesma transação. O descarte das prévias não afeta o histórico.
 
 A [PB-23](../contracts/23-cadastros.md) exige versão por cadastro e atualização atômica dos campos selecionados. Em financial.suppliers, restringir a categoria padrão opcional ao mesmo workspace. Remover o vínculo preserva as classificações históricas.
 

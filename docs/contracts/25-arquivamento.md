@@ -1,6 +1,6 @@
 # PB-25 — Arquivamento com pendências
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -29,6 +29,10 @@ Chamadas unárias de Financial para o desktop autenticado. Aplicar os [tipos com
 - CheckArchive recebe 1 · workspace_id string UUID, 2 · kind enum e 3 · resource_id string UUID obrigatórios. Aceitar ACCOUNT, CATEGORY, CARD ou WALLET. Rejeitar tipo ausente ou desconhecido. Retornar 1 · version int64 positiva, 2 · allowed bool e 3 · reasons lista de códigos de bloqueio ou aviso. Exibir apenas informações autorizadas. Se a verificação for inconclusiva, impedir a confirmação.
 - ArchiveAccount, ArchiveCategory, ArchiveCard e ArchiveWallet recebem 1 · context [WriteContext](06-operacoes.md), 2 · resource_id string UUID e 3 · precondition [EditPrecondition](02-conflitos.md) obrigatórios. Revalidar acesso, versão e dependências na gravação, inclusive contra criação concorrente de vínculos. Recusar impedimentos com FAILED_PRECONDITION. Preservar a autorização de leitura por recurso e impedir novos usos também por workers.
 - Retornar 1 · resource_id string UUID e 2 · version int64 positiva. Em resposta perdida, recuperar o resultado pela [PB-01](01-gravacoes.md). A reativação de conta prevista na [FEATURE 02](../features/FEATURE-02.md) exige ação separada e autorizada.
+
+### Detalhamento da reativação de conta · 30/12/2026
+
+ReactivateAccount recebe 1 · context WriteContext, 2 · resource_id string UUID e 3 · precondition EditPrecondition. Exigir conta arquivada, autorização específica e versão vigente. Limpar archived_at e avançar a versão na mesma transação, preservando histórico, saldo e [corte de fechamento](29-fechamento.md). Retornar 1 · resource_id string UUID e 2 · version int64 positiva. Aplicar a PB-01 em caso de resposta perdida. Conferir que repetir a intenção não avança a versão novamente.
 
 ### Persistência e verificações previstas
 

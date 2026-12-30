@@ -1,6 +1,6 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Impedir o arquivamento com saldo positivo ou negativo, subconta ativa, transferência em trânsito ou operação futura dependente. A reativação exige autorização própria.
 
@@ -30,6 +30,7 @@
 - Conciliação de saldo.
 - Ajustes rastreáveis.
 - Arquivamento e reativação.
+- Fechamento opcional por conta conforme a [PB-29](../contracts/29-fechamento.md). Mostrar bloqueios financeiros e avisos documentais antes de confirmar o corte.
 - Inclusão ou exclusão da consolidação.
 - Vinculação de documentos.
 - Personalização de nome, ícone e cor.
