@@ -1,6 +1,6 @@
 # PB-20 — Protocolos de suporte e sugestões
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [Central de Ajuda e Sugestões](../adr/ADR-235.md) reúne os envios do própri
 | A · Registros independentes | Cada tipo mantém seus protocolos. O servidor combina as duas consultas antes de paginar. | Isola os registros por tipo. Exige combinar pesquisa, ordenação e contagens em cada consulta. |
 | B · Dados comuns do protocolo | Compartilhar protocolo, autoria, tipo e datas. Manter os detalhes e ações próprios de cada canal. | Simplifica a consulta do autor. Exige impedir que um protocolo de um tipo seja usado nas ações do outro. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Manter uma lista pessoal e duas filas administrativas. No suporte, o administrador geral abre o chamado e responde diretamente. Na fila de sugestões, registra a avaliação e comunica a evolução ao autor. Nenhum dos canais concede acesso ao workspace ou ao painel de feedback.
+**Opção B.** Compartilhar protocolo, autoria, tipo e datas. Manter uma lista pessoal e duas filas administrativas. No suporte, o administrador geral abre o chamado e responde diretamente. Na fila de sugestões, registra a avaliação e comunica a evolução ao autor. Nenhum dos canais concede acesso ao workspace ou ao painel de feedback.
 
-### Contratos propostos
+### Contratos aprovados
 
 Chamadas unárias em Administration. Derivar o usuário da sessão. Permitir suporte sem workspace ativo. Não anexar automaticamente documentos, conversas, avaliações ou dados financeiros. Campos obrigatórios salvo indicação contrária.
 
@@ -30,17 +30,17 @@ Chamadas unárias em Administration. Derivar o usuário da sessão. Permitir sup
 | MarkResponseRead | 1 · protocol string, 2 · message_id string UUID | Registrar apenas a resposta visualizada pelo autor. A [recuperação de avisos](19-reconexao.md) mantém intacta a leitura. |
 
 - Validar tipo, autoria e permissão em cada detalhe, mensagem, contagem ou ação. Um protocolo conhecido não concede acesso. Aplicar os estados de [chamados](../adr/ADR-326.md) e [sugestões](../adr/ADR-310.md) separadamente.
-- Restringir notas internas ao administrador geral e tratar conteúdo sensível no próprio chamado. Preservar [encerramento](../adr/ADR-327.md) e [reabertura](../adr/ADR-329.md) no protocolo original. Não criar etapa de aprovação.
+- Restringir notas internas ao administrador geral e tratar conteúdo sensível no próprio chamado. Preservar [encerramento](../adr/ADR-327.md) e [reabertura](../adr/ADR-329.md) no protocolo original. Não criar etapa de aprovação, atribuição, transferência ou revisão por terceiro.
 - Manter votos, trechos compartilhados e indicadores de qualidade em contratos próprios. O acesso administrativo ao feedback exige a verificação específica do [ADR-234](../adr/ADR-234.md). Não converter votos em chamados ou sugestões.
 
-### Correspondência física proposta
+### Correspondência física aprovada
 
 No schema administration, identificar solicitações pelo autor autenticado, sem exigir vínculo a um workspace. Campos obrigatórios salvo indicação contrária.
 
 | Tabela | Integridade e consulta |
 |---|---|
 | requests | id UUID primário, protocol TEXT único, author_id UUID, kind e intent_key TEXT, opened_at e last_visible_at TIMESTAMPTZ. Unicidade por autor, tipo e intenção e por (id, kind). Indexar por autor, última atualização visível e id. |
-| support_tickets e suggestions | request_id UUID primário e kind TEXT fixo por tabela, com referência composta ao protocolo. Estado e campos próprios do canal. Criar o protocolo e o respectivo detalhe na mesma transação. |
+| support_tickets e suggestions | request_id UUID primário e kind TEXT fixo por tabela, com referência composta ao protocolo. Estado e campos próprios do canal. Criar o protocolo e o respectivo detalhe na mesma transação. A referência composta (request_id, kind) aponta para requests (id, kind) e impede misturar tipos. |
 | request_messages | id UUID primário, request_id e sender_id UUID, intent_key e body TEXT, sent_at TIMESTAMPTZ. Unicidade por protocolo, remetente e intenção. Validar o sentido da mensagem conforme o canal. |
 | request_reads | Chave por autor e mensagem, com instante de leitura TIMESTAMPTZ. Contar cada protocolo com novidades uma única vez por canal. |
 | support_notes | Referenciar exclusivamente support_tickets. Separar notas administrativas da conversa, da pesquisa do autor e das notificações. |
@@ -48,3 +48,5 @@ No schema administration, identificar solicitações pelo autor autenticado, sem
 ### Verificações previstas
 
 Abrir um chamado e enviar uma sugestão sem avaliar a IA. Repetir o pedido de abertura depois de perder a resposta e conferir que existem apenas dois protocolos. Impedir o acesso de outro membro do mesmo workspace. Responder como administrador geral sem atribuir o chamado. Registrar nota interna e confirmar que a lista do autor não muda. Consultar a lista sem marcar a resposta como lida e verificar que nenhum dado de feedback aparece.
+
+Usar o protocolo de uma sugestão em ReplyToTicket e recusar a operação sem gravar mensagem. Confirmar que um administrador comum não pode consultar notas internas nem responder ao chamado. Verificar que a ausência de workspace ativo não impede o autor de acompanhar o próprio atendimento.

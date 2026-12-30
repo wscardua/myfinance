@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.100 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.101 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - [Separar o estado da interface das consultas do portal](../adr/ADR-355.md). Usar uma instância própria do [TanStack Query](../adr/ADR-356.md) para as consultas. Preservar edições durante atualizações autorizadas e invalidar dados e indicadores restritos ao perder acesso.
@@ -31,6 +31,7 @@
 - [Classificar os chamados por prioridade](../adr/ADR-333.md) em Baixa, Normal, Alta ou Crítica. Avaliar impacto, alcance, alternativas, gravidade e urgência. Manter a situação do atendimento independente da prioridade e sem promessa de prazo.
 - [Destacar chamados críticos](../adr/ADR-334.md) na lista e alertar somente o administrador geral após confirmação da prioridade. Registrar data e hora, evitar duplicação e revalidar o acesso no envio e na abertura.
 - [Exibir o tempo desde a abertura e a prioridade](../adr/ADR-335.md) dos chamados que aguardam a primeira resposta. O administrador geral avalia quando intervir, sem metas ou alertas de vencimento para essa etapa.
+- A [PB-20](../contracts/20-solicitacoes.md) compartilha protocolo, autoria, tipo e datas na lista pessoal. Manter detalhes, permissões e filas administrativas separados por canal. O feedback da IA permanece fora dos dois canais.
 - [Atendimento direto pelo administrador geral](../adr/ADR-345.md). Abrir o chamado na lista de suporte e responder, solicitar informações ou resolver no próprio protocolo. Sem atribuição, transferência, devolução, revisores ou fila paralela. Bloquear o acesso revogado sem alterar o histórico.
 - Permitir ao administrador geral registrar [notas privadas opcionais](../adr/ADR-339.md) e [correções vinculadas](../adr/ADR-340.md) no chamado. Excluir notas e metadados das consultas e notificações do usuário.
 - No próprio chamado, [sinalizar](../adr/ADR-343.md) e ocultar imediatamente o registro, conferir correções e [remover conteúdo sensível](../adr/ADR-341.md) ou [justificar a liberação](../adr/ADR-344.md). Manter outras pendências ocultas e auditar responsável, data, hora e motivo sem copiar o conteúdo.

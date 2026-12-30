@@ -1,6 +1,6 @@
 # Etapa 8 — Contratos Protobuf e gRPC
 
-**PB-01 a PB-19 aprovadas · PB-20 em análise** · v1.19 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**PB-01 a PB-20 aprovadas · PB-21 em análise** · v1.20 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model/REVIEW.md) com a opção B. Completar os campos físicos pendentes junto a cada operação. Manter os oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md), os contratos da [ARQ-03](../architecture/ARQ-03-grpc.md) e a [revisão aprovada](../architecture/REVIEW.md).
 
@@ -13,7 +13,7 @@ Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model
 | Financial e Planning | [PB-06 · Operações financeiras de escrita](06-operacoes.md) aprovada. [PB-07 · Confirmação de importações por lote](07-importacoes.md) aprovada. [PB-08 · Conciliação de múltiplos movimentos](08-conciliacao.md) aprovada. [PB-09 · Prévia de pagamentos, recebimentos e faturas](09-liquidacoes.md) aprovada. [PB-10 · Avaliação da carteira de criptoativos](10-carteira.md) aprovada. [PB-11 · Movimentações de criptoativos em etapas](11-movimentacoes.md) aprovada. [PB-12 · Antecipação de parcelas do cartão](12-antecipacao.md) aprovada. [PB-13 · Fluxo de caixa e comparação de cenários](13-projecoes.md) aprovada. |
 | Documents e Intelligence | [PB-14 · Retomada do envio de documentos](14-envios.md) aprovada. [PB-15 · Busca, trechos e abertura de documentos](15-consulta-documental.md) aprovada. [PB-16 · Entrega de respostas do assistente](16-respostas.md) aprovada. [PB-17 · Revisão da configuração inicial](17-configuracao.md) aprovada. Fontes autorizadas, propostas confirmadas, guardrails e cotas. |
 | Analytics e Automation | [PB-19 · Recuperação de tarefas e notificações](19-reconexao.md) aprovada. Indicadores e entregas. |
-| Administration | [PB-18 · Ferramentas MCP do usuário e da administração](18-ferramentas.md) aprovada. [PB-20 · Protocolos de suporte e sugestões](20-solicitacoes.md) em análise. Configurações, auditoria e feedback restrito. |
+| Administration | [PB-18 · Ferramentas MCP do usuário e da administração](18-ferramentas.md) aprovada. [PB-20 · Protocolos de suporte e sugestões](20-solicitacoes.md) aprovada. [PB-21 · Indicadores e privacidade do feedback de IA](21-feedback.md) em análise. Configurações e auditoria. |
 | Revisão | Conferir cobertura do [catálogo](../features/INDEX.md), compatibilidade entre clientes e correspondência com o [modelo físico](../data-model/INDEX.md). |
 
 ## Critérios por operação

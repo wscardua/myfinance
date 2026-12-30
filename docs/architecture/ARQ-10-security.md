@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.66 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.67 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -898,6 +898,8 @@ O usuário quer sugerir um novo filtro e pedir ajuda com uma importação que fa
 | B · Central de ajuda | Oferecer “Sugerir melhoria”, “Solicitar suporte” e “Minhas solicitações”, com protocolo, histórico e andamento. | Filas e permissões separadas. Permite responder no aplicativo, mas exige controlar o acesso e o histórico de cada solicitação. |
 
 ### Decisão aprovada · [ADR-235](../adr/ADR-235.md)
+
+A [PB-20](../contracts/20-solicitacoes.md) compartilha protocolo, autoria, tipo e datas na lista pessoal. Manter detalhes, permissões e filas administrativas separados por canal. O feedback da IA permanece fora dos dois canais.
 
 **Opção B.** Incluir a Central de Ajuda e Sugestões integrada ao aplicativo na V1.0. Em “Minhas solicitações”, mostrar protocolo, histórico e andamento dos próprios envios. Encaminhar sugestões com título e descrição ao administrador geral para avaliação no planejamento do produto e chamados ao [mesmo administrador geral para atendimento direto](../adr/ADR-345.md), em filas separadas. Mostrar ao autor o andamento de cada sugestão e permitir trocar mensagens no chamado. Validar autoria ou permissão de atendimento no servidor a cada consulta ou resposta. Não anexar automaticamente documentos, conversas, avaliações ou dados do workspace. Um protocolo por si só não autoriza leitura.
 
