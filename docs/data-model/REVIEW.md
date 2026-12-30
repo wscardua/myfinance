@@ -1,6 +1,6 @@
 # Etapa 7 — Revisão transversal da modelagem física
 
-**20 decisões aprovadas · encerramento pendente** · v1.0 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**20 decisões aprovadas · encerramento aprovado** · v1.1 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [sequência da etapa](INDEX.md) cobre os oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md). A matriz distingue quem mantém os dados de quem os consulta pelos contratos públicos. Aplicam-se as [REV-03, REV-04, REV-07 e REV-08](../architecture/REVIEW.md) e as [regras de negócio](../business-rules/REVIEW.md).
 
@@ -21,10 +21,10 @@ A [sequência da etapa](INDEX.md) cobre os oito domínios da [ARQ-02](../archite
 2. Revogar o acesso a um documento durante uma análise. Impedir a publicação de conteúdo derivado, suspender o uso da fonte em memórias e conciliar eventual custo sem registrar o trecho na auditoria.
 3. Efetivar uma baixa parcial e interromper o recálculo do painel após a notificação. Retomar somente a entrega pendente, conferir o residual projetado e preservar a baixa sem repetir o aviso.
 
-## Limites da revisão e proposta de encerramento
+## Limites da revisão e encerramento aprovado
 
 O [inventário da ARQ-04](../architecture/ARQ-04-data.md) contém tabelas candidatas. As decisões estruturais ainda não constituem um dicionário completo de colunas, nulabilidade, índices e restrições. Antes das migrações, completar esses detalhes por operação e conferir em especial as linhas de importação, as notificações e os registros de suporte e sugestões. Preservar o [atendimento direto pelo administrador geral](../adr/ADR-345.md) e a [separação do feedback de IA](../adr/ADR-234.md).
 
 Permanecem em aberto os prazos por categoria do [ADR-216](../adr/ADR-216.md), os valores das cotas e as medições de carga [L13 e L15](../architecture/GAPS.md). Os cenários acima são critérios futuros. A revisão documental não mede desempenho nem executa migrações.
 
-**Proposta para validação.** Encerrar a etapa 7 com as 20 decisões estruturais e detalhar os campos restantes junto aos contratos Protobuf da etapa 8. Se um campo alterar autorização, retenção, custo ou integridade financeira, submeter a mudança ao proprietário antes de incorporá-la. A alternativa é completar o dicionário integral antes de abrir a etapa 8, com risco de retrabalho quando as operações forem especificadas.
+**Opção B aprovada em 30/12/2026.** Encerrar a etapa 7 com as 20 decisões estruturais e detalhar os campos restantes junto aos [contratos Protobuf da etapa 8](../contracts/INDEX.md). Se um campo alterar autorização, retenção, custo ou integridade financeira, submeter a mudança ao proprietário antes de incorporá-la. A opção A previa completar o dicionário integral antes de abrir a etapa 8, com risco de retrabalho quando as operações forem especificadas.

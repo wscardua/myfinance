@@ -1,0 +1,26 @@
+# Etapa 8 — Contratos Protobuf e gRPC
+
+**PB-01 em análise** · v1.0 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+
+Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model/REVIEW.md) com a opção B. Completar os campos físicos pendentes junto a cada operação. Manter os oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md), os contratos da [ARQ-03](../architecture/ARQ-03-grpc.md) e a [revisão aprovada](../architecture/REVIEW.md).
+
+## Sequência proposta
+
+| Bloco | Especificação e dependências |
+|---|---|
+| Convenções comuns | [PB-01 · Consulta de gravações após perda de conexão](01-gravacoes.md). Tipos, erros, concorrência, cursores e compatibilidade. |
+| Identity | Sessões, papéis, workspaces e revogação de acesso durante chamadas e fluxos. |
+| Financial e Planning | Lançamentos, importação por linha, conciliação, cartões, criptoativos, cotações, compromissos, projeções e simulações. |
+| Documents e Intelligence | Transferência e busca por perfil, fontes autorizadas, assistente inicial, propostas confirmadas, guardrails e cotas. |
+| Analytics e Automation | Indicadores, execução de tarefas, notificações, recuperação e entregas. |
+| Administration | Configurações, MCPs segregados, auditoria, feedback restrito e registros de sugestões e suporte direto conforme o [ADR-345](../adr/ADR-345.md). |
+| Revisão | Conferir cobertura do [catálogo](../features/INDEX.md), compatibilidade entre clientes e correspondência com o [modelo físico](../data-model/INDEX.md). |
+
+## Critérios por operação
+
+- Identificar domínio, RPC, modalidade, cliente autorizado e finalidade. Especificar campos numerados, tipos, presença, limites, validações, erros seguros e exemplos de resultado. Preservar nomes e números removidos como reservados.
+- Documentar autenticação, escopo por recurso, concorrência, repetição, cancelamento e comportamento após reconexão. Distinguir confirmação de recebimento de conclusão do efeito.
+- Mapear o dado persistido à tabela responsável, tipo, nulabilidade, chave, restrição, índice e ciclo de vida. Distinguir campos transitórios. Registrar verificações de sucesso, conflito, acesso revogado e recuperação.
+- Agrupar decisões que afetem os contratos, a autorização, a retenção, os custos ou a integridade financeira. Registrar os detalhes reversíveis diretamente na especificação.
+
+Esta etapa é documental. Geração de clientes, execução de migrações e testes da aplicação ficam para o desenvolvimento.

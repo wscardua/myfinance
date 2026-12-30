@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.8 · 28/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.9 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -61,6 +61,8 @@ Evitar exposição direta de APIs privilegiadas do Electron.
   streaming bidirecional em navegadores.
 
 ## 8.2. Organização dos contratos
+
+A [etapa 8](../contracts/INDEX.md) detalha as operações e os campos por domínio. A estrutura abaixo permanece como referência até a validação dos contratos.
 
 ```text
 contracts/
