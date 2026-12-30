@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.21 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.22 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -53,6 +53,7 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - commitments
 - settlements
 - settlement_allocations
+- settlement_previews
 - credit_accounts
 - cards
 - credit_limits
@@ -77,6 +78,8 @@ A [PB-08](../contracts/08-conciliacao.md) confirma em uma única transação as 
 A [PB-07](../contracts/07-importacoes.md) vincula a confirmação ao lote, à versão da prévia, ao escopo e à quantidade revisada. Exigir nova revisão se a composição mudar, mesmo com quantidade idêntica. Registrar a aceitação da tarefa separadamente dos efeitos financeiros por linha.
 
 A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
+
+A [PB-09](../contracts/09-liquidacoes.md) mantém prévias temporárias em financial.settlement_previews. Preservar o recibo confirmado independentemente do descarte da prévia.
 
 A [MD-09](../data-model/09-compromissos.md) reúne contas a pagar e a receber em financial.commitments. Cada pagamento ou recebimento permanece em financial.settlements. As alocações em financial.settlement_allocations exigem o mesmo workspace e a mesma direção nas duas referências.
 

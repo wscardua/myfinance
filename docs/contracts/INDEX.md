@@ -1,6 +1,6 @@
 # Etapa 8 — Contratos Protobuf e gRPC
 
-**PB-01 a PB-08 aprovadas · PB-09 em análise** · v1.8 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**PB-01 a PB-09 aprovadas · PB-10 em análise** · v1.9 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model/REVIEW.md) com a opção B. Completar os campos físicos pendentes junto a cada operação. Manter os oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md), os contratos da [ARQ-03](../architecture/ARQ-03-grpc.md) e a [revisão aprovada](../architecture/REVIEW.md).
 
@@ -10,7 +10,7 @@ Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model
 |---|---|
 | Convenções comuns | [PB-01 · Consulta de gravações após perda de conexão](01-gravacoes.md) aprovada. [PB-02 · Conflitos de edição e releitura](02-conflitos.md) aprovada. [PB-03 · Paginação e estabilidade das listas](03-paginacao.md) aprovada. [PB-04 · Compatibilidade dos clientes e tipos comuns](04-compatibilidade.md) aprovada. |
 | Identity | [PB-05 · Sessões e abertura do workspace](05-sessoes.md) aprovada. Papéis e revogação de acesso durante chamadas e fluxos. |
-| Financial e Planning | [PB-06 · Operações financeiras de escrita](06-operacoes.md) aprovada. [PB-07 · Confirmação de importações por lote](07-importacoes.md) aprovada. [PB-08 · Conciliação de múltiplos movimentos](08-conciliacao.md) aprovada. [PB-09 · Prévia de pagamentos, recebimentos e faturas](09-liquidacoes.md) em análise. Cartões, criptoativos, cotações, projeções e simulações. |
+| Financial e Planning | [PB-06 · Operações financeiras de escrita](06-operacoes.md) aprovada. [PB-07 · Confirmação de importações por lote](07-importacoes.md) aprovada. [PB-08 · Conciliação de múltiplos movimentos](08-conciliacao.md) aprovada. [PB-09 · Prévia de pagamentos, recebimentos e faturas](09-liquidacoes.md) aprovada. [PB-10 · Avaliação da carteira de criptoativos](10-carteira.md) em análise. Cartões, movimentações de criptoativos, projeções e simulações. |
 | Documents e Intelligence | Transferência e busca por perfil, fontes autorizadas, assistente inicial, propostas confirmadas, guardrails e cotas. |
 | Analytics e Automation | Indicadores, execução de tarefas, notificações, recuperação e entregas. |
 | Administration | Configurações, MCPs segregados, auditoria, feedback restrito e registros de sugestões e suporte direto conforme o [ADR-345](../adr/ADR-345.md). |

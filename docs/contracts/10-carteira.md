@@ -1,0 +1,42 @@
+# PB-10 — Avaliação da carteira de criptoativos
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+
+## Base aprovada
+
+A [FEATURE 32](../features/FEATURE-32.md) oferece controle patrimonial sem custódia. Financial calcula as [posições autorizadas](../data-model/07-criptoativos.md) e seleciona [preços e taxas de câmbio](../data-model/08-cotacoes.md) conforme a [RN-01.03](../business-rules/01-nucleo-financeiro.md). A decisão trata de como manter a correspondência entre o total exibido e as posições quando uma cotação muda durante a consulta.
+
+| Opção | Contrato | Consequência |
+|---|---|---|
+| A · Resposta completa | Enviar o resumo e todas as posições em uma chamada. | Simplifica a leitura de carteiras pequenas. O volume da resposta aumenta com o número de ativos e carteiras. |
+| B · Resumo e detalhes por avaliação | Enviar o resumo e a primeira página juntos. Usar a mesma referência de avaliação nas páginas seguintes. | Evita carregar a lista inteira no cliente. Exige preservar as referências usadas e revalidar o acesso em cada página. |
+
+## Recomendação para validação
+
+**Opção B.** Fixar a data de avaliação, o [corte de conhecimento](../adr/ADR-019.md), o conjunto autorizado de carteiras e as versões de posições, mapeamentos, preços e câmbio. Uma atualização explícita inicia outra avaliação. Uma coleta diária não altera o total de uma consulta já aberta.
+
+### Contrato proposto
+
+Consulta unária GetPortfolioValuation no domínio Financial. Usar os [tipos comuns](04-compatibilidade.md) e a [paginação estável](03-paginacao.md). Campos obrigatórios salvo indicação contrária.
+
+| Mensagem | Campos numerados | Regra |
+|---|---|---|
+| PortfolioRequest | 1 · workspace_id string UUID, 2 · wallet_ids repeated string UUID, 3 · as_of Timestamp opcional, 4 · page PageRequest opcional, 5 · valuation_id string UUID condicional | Exigir seleção explícita de uma ou mais carteiras autorizadas. Na continuação, exigir a referência e o cursor da mesma avaliação. |
+| PortfolioValuation | 1 · valuation_id string UUID, 2 · as_of e 3 · known_at Timestamp, 4 · coverage enum, 5 · valued_amount Money opcional, 6 · positions repeated PositionValue, 7 · page PageInfo | Usar o mesmo resumo do conjunto completo em todas as páginas. Apresentar a moeda do workspace. |
+| PositionValue | 1 · asset_id string UUID, 2 · quantity e 3 · in_transit AssetQuantity, 4 · native_value e 5 · converted_value Money opcionais, 6 · price e 7 · exchange QuoteReference opcionais, 8 · reasons repeated string | Consolidar por ativo. O total de quantidade inclui o principal em trânsito uma vez. Mostrar o trânsito separado do disponível. |
+| QuoteReference | 1 · source string, 2 · reference_at Timestamp, 3 · revision string, 4 · stale bool, 5 · value string decimal, 6 · currency string | Identificar fonte, instante, revisão, defasagem e valor. No câmbio, converter da moeda de preço para a do workspace. |
+
+- Classificar a cobertura em UNSPECIFIED = 0 inválido, COMPLETE = 1, PARTIAL = 2 ou UNAVAILABLE = 3. Para cobertura parcial, retornar o subtotal avaliado de todas as páginas. Se nenhuma posição puder ser avaliada, omitir o valor. Diferenciar carteira vazia de posição sem preço.
+- Priorizar a cotação manual válida e autorizada antes da [automática](../adr/ADR-087.md). Validar preço e câmbio separadamente. Preservar a quantidade sem preço e o valor nativo sem câmbio. Aplicar a tolerância somente à avaliação patrimonial. Manter os detalhes privados fora da [explicação externa por IA](../adr/ADR-230.md).
+- Revalidar o escopo completo antes de cada resposta. Ao perder acesso a uma fonte ou carteira, retirar o resumo e as páginas afetadas, impedir a reutilização da referência e solicitar nova avaliação autorizada. Se a referência expirar, devolver FAILED_PRECONDITION com VALUATION_EXPIRED e descartar as páginas anteriores antes de reiniciar.
+- A consulta não altera quantidades, liquidações, custo ou caixa. A interface não soma páginas nem substitui dados ausentes por zero.
+
+### Correspondência física proposta
+
+Reaproveitar a seleção temporária da PB-03 no PostgreSQL de Financial. Vincular seu id ao usuário, workspace, instantes as_of e known_at em TIMESTAMPTZ e versões das fontes. Referenciar os registros históricos da MD-07 e MD-08 sem duplicar o livro financeiro. Conservar somente as referências necessárias durante a validade da seleção. Medir o tempo de cálculo do conjunto e o custo de retenção conforme [L13](../architecture/GAPS.md).
+
+### Verificações previstas
+
+1. Exibir a primeira página e receber uma correção de preço antes da segunda. Conferir a segunda página contra o total original. Atualizar e verificar que a nova avaliação considera a revisão elegível.
+2. Com dois ativos, um avaliado em R$ 500 e outro sem preço, retornar subtotal parcial de R$ 500. Se o único preço elegível expirar, preservar ambas as quantidades e indicar total indisponível na próxima avaliação.
+3. Revogar acesso a uma carteira já incluída no total antes da próxima página. Impedir a exibição do total anterior e de qualquer detalhe que dependa dela.

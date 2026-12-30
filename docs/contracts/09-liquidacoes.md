@@ -1,6 +1,6 @@
 # PB-09 — Prévia de pagamentos, recebimentos e faturas
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,13 +11,13 @@ A [MD-09](../data-model/09-compromissos.md) separa compromissos, liquidações e
 | A · Prévia em toda baixa | Solicitar a prévia ao servidor antes de cada confirmação. | Uniformiza a revisão. Acrescenta uma chamada mesmo para quitar um único valor já conhecido. |
 | B · Prévia seletiva | Permitir confirmação direta de baixas simples e exigir prévia para operações com composição ou efeitos adicionais. | Simplifica o caso comum. Exige que o servidor classifique a operação e bloqueie confirmações diretas indevidas. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Em ambos os fluxos, exigir revisão e confirmação explícita do usuário. Uma baixa manual simples pode ser total ou parcial. Deve envolver uma conta, um compromisso confirmado e uma moeda, com o mesmo valor positivo no caixa e na baixa, sem encargos, descontos, excedentes ou efeitos adicionais. A fatura deve estar confirmada e vinculada ao compromisso na versão exibida. O servidor revalida todas as condições.
+**Opção B.** Permitir confirmação direta apenas para baixas manuais simples. Em ambos os fluxos, exigir revisão e confirmação explícita do usuário. Uma baixa manual simples pode ser total ou parcial. Deve envolver uma conta, um compromisso confirmado e uma moeda, com o mesmo valor positivo no caixa e na baixa, sem encargos, descontos, excedentes ou efeitos adicionais. Em pagamentos de cartão, a fatura deve estar confirmada e vinculada ao compromisso na versão exibida. O servidor revalida todas as condições.
 
 Exigir prévia para grupos, [conversão](../adr/ADR-032.md), [componentes adicionais](../adr/ADR-038.md), diferenças sem destinação e realocações. Preservar a [prévia versionada obrigatória da IA](../adr/ADR-046.md) e o [fluxo de importação](07-importacoes.md). A prévia informa os efeitos no MyFinance e não movimenta dinheiro em instituições externas.
 
-### Contratos propostos
+### Contratos aprovados
 
 Usar chamadas unárias de Financial com [tipos comuns](04-compatibilidade.md). Os números são locais a cada mensagem. Campos obrigatórios salvo indicação contrária.
 
@@ -32,10 +32,10 @@ Usar chamadas unárias de Financial com [tipos comuns](04-compatibilidade.md). O
 | ConfirmSettlement | 1 · context WriteContext, 2 · preview_id string UUID, 3 · version int64 positivo | Aplicar somente a prévia autorizada e confirmada. Devolver o recibo da operação. |
 
 - Rejeitar a chamada direta fora do caso simples com FAILED_PRECONDITION e PREVIEW_REQUIRED. Se um compromisso ou a fatura mudar, devolver ABORTED e exigir [releitura](02-conflitos.md). Nunca ajustar o valor confirmado silenciosamente.
-- Validar permissões, direção, moeda, saldo em aberto e [fechamento](../adr/ADR-042.md) dentro da transação. Verificar a [intenção original](01-gravacoes.md) em repetições. Não manter bloqueios durante a revisão.
+- Validar permissões, direção, moeda, saldo em aberto e [fechamento](../adr/ADR-042.md) dentro da transação. Verificar a [intenção original](01-gravacoes.md) em repetições. Não manter bloqueios durante a revisão. Para nova intenção, rejeitar prévia vencida ou substituída e exigir nova revisão. Repetir uma intenção já efetivada recupera o recibo após revalidar o acesso, mesmo se a prévia tiver expirado.
 - Registrar um único efeito de caixa por movimento. O pagamento de fatura reduz a obrigação sem repetir as despesas das compras. A [conciliação](08-conciliacao.md) posterior vincula evidências. Uma realocação de pagamento existente deve referenciar a liquidação original e preservar o caixa.
 
-### Correspondência física proposta
+### Correspondência física aprovada
 
 Reutilizar commitments, settlements e settlement_allocations da MD-09. Para faturas, conferir a referência à versão vigente da MD-10. Manter prévias em financial.settlement_previews com chave primária id UUID, workspace_id UUID obrigatório, unicidade de (workspace_id, id), versão BIGINT positiva, autor UUID e vencimento TIMESTAMPTZ obrigatórios. Vincular a composição revisada, as versões de origem e as referências de conversão à prévia. Indexar o vencimento para descarte. Impedir uma segunda efetivação da mesma versão, preservando o recibo mesmo após o descarte da prévia.
 
@@ -44,3 +44,4 @@ Reutilizar commitments, settlements e settlement_allocations da MD-09. Para fatu
 1. Registrar R$ 400 sobre uma fatura de R$ 700 sem encargos. Restam R$ 300. Repetir a intenção e conferir que há uma única saída. Se a revisão vigente mudou antes da baixa, rejeitar o pedido.
 2. Revisar um pagamento de R$ 400 distribuído entre compromissos de R$ 300 e R$ 200. Aplicar R$ 300 e R$ 100, deixando R$ 100 em aberto no segundo. Uma alteração concorrente impede toda a confirmação.
 3. Para US$ 40 a R$ 5,20 por dólar e tarifa de R$ 2, mostrar R$ 210 de saída. A tarifa não reduz o principal. Os valores são ilustrativos.
+4. Alterar a composição da fatura mantendo o mesmo total. Recusar a revisão anterior mesmo com o valor inalterado. Repetir a confirmação de uma baixa já efetivada após expirar a prévia e verificar que o recibo original foi preservado sem nova saída.

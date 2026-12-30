@@ -1,6 +1,6 @@
 # FEATURE 09 — CARTÕES DE CRÉDITO
 
-**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Cartões físicos e virtuais.
 - Limites individuais e compartilhados.
@@ -19,6 +19,8 @@ O pagamento de uma fatura não pode duplicar as despesas
 já reconhecidas nas compras.
 
 **[Questão 8 aprovada · 30/12/2026](PENDING.md).** Permitir [simular antecipações totais ou parciais](FEATURE-16.md) com desconto informado pelo emissor. Registrar a antecipação apenas após confirmação do usuário, preservando o histórico. A cobrança antecipada não comprova pagamento nem gera outra despesa.
+
+A [PB-09](../contracts/09-liquidacoes.md) exige a revisão vigente da fatura e a versão do compromisso ao registrar um pagamento. Se alguma mudar, interromper a gravação e solicitar nova conferência. Preservar pagamentos anteriores e evitar repetir a despesa das compras.
 
 A [MD-10](../data-model/10-faturas.md) mantém uma fatura por conta de crédito e ciclo, com versões completas e imutáveis da composição. Somente uma versão pode estar vigente. As revisões preservam o compromisso e os pagamentos já registrados. Reimportar a mesma composição não cria outra revisão.
 

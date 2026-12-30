@@ -1,6 +1,6 @@
 # FEATURE 08 — CONTAS A PAGAR E RECEBER
 
-**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Gestão de compromissos futuros.
 - Calendário de vencimentos. Aplicar a [RN-01.01](../business-rules/01-nucleo-financeiro.md) somente às previsões recorrentes. Respeitar exceções manuais e priorizar o vencimento confirmado pelo emissor sem gerar nova ocorrência, baixa ou alteração automática de competência.
@@ -11,6 +11,8 @@
 - Lembretes.
 - Renegociação de datas e valores.
 - Impacto no fluxo de caixa.
+
+A [PB-09](../contracts/09-liquidacoes.md) permite confirmação direta de baixas manuais simples. Exigir prévia do servidor para grupos, conversões, componentes adicionais, diferenças sem destinação, realocações e propostas da IA. Ambos os fluxos exigem confirmação explícita.
 
 A [MD-09](../data-model/09-compromissos.md) reúne contas a pagar e a receber em financial.commitments. Cada pagamento ou recebimento permanece em financial.settlements. As alocações em financial.settlement_allocations exigem o mesmo workspace e a mesma direção nas duas referências. Uma realocação preserva o movimento de caixa.
 

@@ -1,6 +1,6 @@
 # MD-10 — Cartões, parcelas e revisões de faturas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -35,6 +35,8 @@ No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão de
 - Publicar a nova composição e atualizar a referência vigente atomicamente, com [controle de concorrência](../adr/ADR-044.md). Preservar a versão anterior e a evidência de origem. Se uma parcela mudar de ciclo, atualizar as duas composições vigentes na mesma transação. A parcela conserva sua identidade e só pode entrar em uma fatura vigente. O histórico permanece consultável.
 - Revalidar o acesso a cada recurso. Alterações com efeito financeiro exigem confirmação. Aplicar [reversões vinculadas](../adr/ADR-024.md) e respeitar [períodos fechados](../adr/ADR-042.md). Não alterar pagamentos liquidados nem presumir a destinação de diferenças.
 - Projetar somente o residual da fatura e as parcelas futuras ainda não incorporadas. Exibir créditos e saldos transportados com origem rastreável. Conciliar itens e pagamentos separadamente.
+
+A [PB-09](../contracts/09-liquidacoes.md) exige a revisão vigente da fatura e a versão do compromisso ao registrar um pagamento. Se alguma mudar, interromper a gravação e solicitar nova conferência. Preservar pagamentos anteriores e evitar repetir a despesa das compras.
 
 ### Verificações previstas
 

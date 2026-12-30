@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.439 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.440 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-09 · Prévia de pagamentos, recebimentos e faturas](contracts/09-liquidacoes.md).
+**Próxima validação** — [PB-10 · Avaliação da carteira de criptoativos](contracts/10-carteira.md).
 
-**Última aprovação** — A [PB-08](contracts/08-conciliacao.md) definiu confirmação atômica por grupo de conciliação e liberação individual dos vínculos. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-09](contracts/09-liquidacoes.md) definiu prévia seletiva para pagamentos, recebimentos e faturas, com confirmação explícita nos dois fluxos. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -508,3 +508,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-06 aprovada com a opção B. Preservar a versão do recibo original e a atomicidade dos efeitos de cada operação. PB-07 em análise.
 - 30/12/2026 — PB-07 aprovada com a opção B. Preservar a composição da prévia e recuperar a mesma tarefa após perda da resposta. PB-08 em análise.
 - 30/12/2026 — PB-08 aprovada com a opção B. Preservar alocações parciais intencionais e impedir gravação incompleta de um grupo em conflito. PB-09 em análise.
+- 30/12/2026 — PB-09 aprovada com a opção B. Conferir versões vigentes antes da baixa e exigir prévia em operações compostas. PB-10 em análise.
