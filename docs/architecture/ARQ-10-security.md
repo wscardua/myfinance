@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.64 · 28/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.65 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -22,6 +22,8 @@ Em um espaço familiar com três participantes, uma pessoa quer compartilhar um 
 ### Decisão aprovada · [ADR-174](../adr/ADR-174.md)
 
 **Opção B.** Oferecer a seleção individual para contas, [carteiras de criptoativos](../features/FEATURE-32.md), [documentos](../features/FEATURE-28.md) e projetos. Exigir vínculo ativo com o workspace, permissão de consulta pelo papel e acesso ao recurso. A seleção apenas restringe o público elegível. A consulta por si só não concede edição ou compartilhamento.
+
+A [MD-02](../data-model/02-acesso.md) registra as seleções individuais de consulta em quatro tabelas, uma por tipo de recurso. Cada seleção referencia o vínculo do membro e o recurso no mesmo workspace. Um novo vínculo não herda seleções anteriores.
 
 No exemplo, testar que o terceiro participante não encontra o extrato pelo nome, por busca semântica ou por uma resposta da IA. Após revogar o acesso do segundo, repetir essas consultas e verificar indicadores derivados conforme a [L03](GAPS.md). A visibilidade de um documento e a de uma conta vinculada devem ser avaliadas separadamente.
 

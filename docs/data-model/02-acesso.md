@@ -1,6 +1,6 @@
 # MD-02 — Vínculos e acesso a recursos restritos
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Regras já aprovadas
 
@@ -8,9 +8,9 @@ A [FEATURE 30](../features/FEATURE-30.md) distingue a pessoa do vínculo com o w
 
 A [visibilidade](../adr/ADR-174.md) pode ser privada, compartilhada ou restrita. O acesso a um recurso exige autorização própria. Consultar uma conta não libera seus documentos. A titularidade não é uma seleção individual de terceiro.
 
-## Modelo parcial de identidade proposto
+## Modelo parcial de identidade
 
-Aplicar a [MD-01](01-chaves.md). Identity responde pelos registros abaixo. Os campos listados são obrigatórios, exceto os marcados como opcionais. Este recorte cobre referências e ciclo de vida dos vínculos. Credenciais, convites, sessões e composição dos papéis serão detalhados separadamente.
+Aplicar a [MD-01](01-chaves.md). Identity responde pelos registros abaixo. Os campos listados são obrigatórios, exceto os marcados como opcionais. Este recorte cobre referências e ciclo de vida dos vínculos. A [MD-03](03-papeis-sessoes.md) propõe a composição dos papéis e o registro de sessões. Credenciais e convites serão detalhados separadamente.
 
 | Tabela | Colunas do recorte | Integridade |
 |---|---|---|
@@ -22,7 +22,7 @@ Aplicar a [MD-01](01-chaves.md). Identity responde pelos registros abaixo. Os ca
 - Exigir version positiva e datas de suspensão e saída iguais ou posteriores à entrada. Um vínculo encerrado é terminal. Registrar transições em auditoria. Ao reativar uma participação suspensa, limpar suspended_at sem apagar as evidências anteriores.
 - Reservar a escrita ao domínio responsável. Revalidar a identidade e o contexto de acesso no servidor e aplicar RLS por transação conforme o [ADR-004](../adr/ADR-004.md).
 
-## Decisão estrutural pendente
+## Alternativas avaliadas
 
 Como registrar os membros selecionados individualmente para consultar contas, carteiras de criptoativos, projetos e documentos restritos?
 
@@ -31,21 +31,21 @@ Como registrar os membros selecionados individualmente para consultar contas, ca
 | A · Tabela genérica | Uma tabela com tipo e UUID do recurso. | Facilita consultas centralizadas, mas uma chave estrangeira comum não consegue validar o destino entre quatro tabelas. Exige controle adicional para evitar referências inválidas. |
 | B · Tabela por tipo | Cada domínio mantém as seleções de seus recursos, com referências compostas para o recurso e o vínculo. | Permite validar diretamente os dois destinos no banco. Exige manter quatro tabelas e coordenar as migrações. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Usar as quatro tabelas candidatas abaixo apenas para consulta restrita. Identity mantém o vínculo. Cada domínio mantém a relação com seu recurso. A referência entre schemas não autoriza escrita em outro domínio. Coordenar encerramentos pelos [contratos públicos](../architecture/ARQ-02-backend.md).
+**Opção B.** Usar as quatro tabelas abaixo apenas para consulta restrita. Identity mantém o vínculo. Cada domínio mantém a relação com seu recurso. A referência entre schemas não autoriza escrita em outro domínio. Coordenar encerramentos pelos [contratos públicos](../architecture/ARQ-02-backend.md).
 
-| Tabela candidata | Coluna do recurso | Destino no mesmo workspace |
+| Tabela de consulta | Coluna do recurso | Destino no mesmo workspace |
 |---|---|---|
 | financial.account_readers | account_id | financial.accounts |
 | financial.crypto_wallet_readers | wallet_id | financial.crypto_wallets |
 | planning.project_readers | project_id | planning.projects |
 | documents.document_readers | document_id | documents.documents |
 
-Cada tabela teria id UUID como chave primária, workspace_id UUID, membership_id UUID, a coluna UUID do recurso e granted_at TIMESTAMPTZ obrigatórios. Apenas revoked_at TIMESTAMPTZ seria opcional e não poderia anteceder granted_at.
+Cada tabela tem id UUID como chave primária, workspace_id UUID, membership_id UUID, a coluna UUID do recurso e granted_at TIMESTAMPTZ obrigatórios. Apenas revoked_at TIMESTAMPTZ é opcional e não pode anteceder granted_at.
 
 - Referenciar (workspace_id, membership_id) em identity.memberships (workspace_id, id) e o par (workspace_id, coluna do recurso) em (workspace_id, id) do destino. Não permitir que uma seleção mude de espaço, recurso ou vínculo.
-- Usar índice único parcial por workspace, recurso e vínculo onde revoked_at IS NULL. Indexar (workspace_id, membership_id) no mesmo subconjunto para consultar e encerrar as seleções do membro. Uma nova concessão cria outra linha.
+- Usar índice único parcial por workspace, recurso e vínculo onde revoked_at IS NULL. Indexar (workspace_id, membership_id) no mesmo subconjunto para consultar e encerrar as seleções do membro. Uma nova concessão cria outra linha. Ao encerrar o vínculo, preencher revoked_at nas seleções ainda vigentes desse vínculo. Uma suspensão temporária por si só não preenche revoked_at.
 - Autorizar consulta de terceiros a recurso restrito somente com vínculo ativo, papel elegível e seleção vigente. Revalidar na leitura e na gravação, inclusive em workers e dados derivados conforme [REV-04](../architecture/REVIEW.md). A saída bloqueia imediatamente o acesso mesmo durante o processamento da revogação. Preservar o histórico conforme a [retenção](../adr/ADR-216.md).
 - Manter independentes a [edição](../adr/ADR-188.md), a [exportação](../adr/ADR-203.md) e a [gestão de participantes](../adr/ADR-176.md). A opção B não concede nenhuma dessas ações.
 

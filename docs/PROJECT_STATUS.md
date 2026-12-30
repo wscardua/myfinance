@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.411 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.412 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-02 · Vínculos e acesso a recursos restritos](data-model/02-acesso.md).
+**Próxima validação** — [MD-03 · Papéis por escopo e sessões](data-model/03-papeis-sessoes.md).
 
-**Última aprovação** — A [MD-01](data-model/01-chaves.md) definiu UUID individual e referências compostas por workspace. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-02](data-model/02-acesso.md) definiu quatro tabelas para a consulta a recursos restritos, com referências ao vínculo e ao recurso no mesmo workspace. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -480,3 +480,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — RN-05.01 aprovada com a opção B. Renovar as cotas em UTC, sem acumular sobras. Valores e faixas dependem de L15. Revisão da etapa 6 pronta para validação do proprietário.
 - 30/12/2026 — Encerramento da etapa 6 e abertura da etapa 7 aprovados pelo proprietário. MD-01 em análise.
 - 30/12/2026 — MD-01 aprovada com a opção B. Aplicar unicidade do par apenas onde exigida pela referência composta. MD-02 em análise.
+- 30/12/2026 — MD-02 aprovada com a opção B. Preservar histórico de seleções por vínculo e distinguir saída de suspensão. MD-03 em análise.

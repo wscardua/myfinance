@@ -1,15 +1,15 @@
 # Etapa 7 — Modelagem física dos dados
 
-**MD-01 aprovada · MD-02 em análise** · v1.1 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**MD-01 e MD-02 aprovadas · MD-03 em análise** · v1.2 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
-Em 30/12/2026, o proprietário aprovou a [revisão da etapa 6](../business-rules/REVIEW.md). A etapa 7 transforma as regras em especificações físicas do PostgreSQL. A [ARQ-04](../architecture/ARQ-04-data.md) e a [revisão de arquitetura](../architecture/REVIEW.md) permanecem vigentes. Os exemplos de tabelas ainda são candidatos.
+Em 30/12/2026, o proprietário aprovou a [revisão da etapa 6](../business-rules/REVIEW.md). A etapa 7 transforma as regras em especificações físicas do PostgreSQL. A [ARQ-04](../architecture/ARQ-04-data.md) e a [revisão de arquitetura](../architecture/REVIEW.md) permanecem vigentes. Exemplos e propostas permanecem preliminares até a aprovação da decisão correspondente.
 
 ## Sequência de trabalho proposta
 
 | Frente | Cobertura | Estado |
 |---|---|---|
 | Convenções comuns | [MD-01 · Chaves e integridade por workspace](01-chaves.md), tipos, escopos, versionamento e isolamento | MD-01 aprovada |
-| Identidade e acesso | [MD-02 · Vínculos e acesso a recursos restritos](02-acesso.md). Papéis e sessões a detalhar | MD-02 pendente |
+| Identidade e acesso | [MD-02 · Vínculos e acesso a recursos restritos](02-acesso.md). [MD-03 · Papéis por escopo e sessões](03-papeis-sessoes.md) | MD-02 aprovada · MD-03 pendente |
 | Núcleo financeiro e planejamento | financial e planning, lançamentos, moedas, conciliação, compromissos e cenários | A detalhar |
 | Documentos e inteligência | documents e intelligence, versões, perfis, recuperação, memórias e consumo | A detalhar |
 | Análises e execução | analytics e automation, agregações, filas, notificações e outbox | A detalhar |
