@@ -1,6 +1,6 @@
 # FEATURE 09 — CARTÕES DE CRÉDITO
 
-**V1.0 · escopo preliminar** · v1.0 · 26/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Cartões físicos e virtuais.
 - Limites individuais e compartilhados.
@@ -17,5 +17,7 @@
 
 O pagamento de uma fatura não pode duplicar as despesas
 já reconhecidas nas compras.
+
+**Em análise · Questão 8.** [Simulação de antecipação de parcelas do cartão](PENDING.md).
 
 [Catálogo](INDEX.md)

@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 6 aprovadas** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 7 aprovadas** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -83,11 +83,30 @@ A [classificação inteligente](FEATURE-21.md) pode sugerir fornecedores existen
 
 ## FEATURE 07, 08 e 13 — Recorrências de valor variável
 
-7. **Pendente de aprovação.** Como estimar no [fluxo de caixa](FEATURE-13.md) uma [despesa recorrente](FEATURE-07.md) como a conta de energia, antes de conhecer o [valor da fatura](FEATURE-08.md)?
+7. **Opção B aprovada em 30/12/2026.** Como estimar no [fluxo de caixa](FEATURE-13.md) uma [despesa recorrente](FEATURE-07.md) como a conta de energia, antes de conhecer o [valor da fatura](FEATURE-08.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Estimativa manual | Repetir o valor informado pelo usuário até que ele o ajuste. | É previsível, mas exige manutenção quando o consumo muda. |
 | B · Estimativa manual ou histórica | Permitir escolher por série entre o valor manual e a média das três últimas ocorrências liquidadas comparáveis. | Reduz ajustes frequentes, mas a média pode refletir meses atípicos. |
 
-**Recomendação em análise · B.** Permitir ajustar uma ocorrência sem alterar a série. Para a média, exigir três ocorrências completas da mesma série e moeda, com acesso autorizado. Se faltar histórico, solicitar uma estimativa manual. O motor financeiro calcula os valores. Quando a fatura chegar, substituir a estimativa pelo compromisso correspondente e projetar apenas o saldo em aberto, conforme [ADR-026](../adr/ADR-026.md) e [ADR-045](../adr/ADR-045.md). A estimativa não gera baixa nem altera o saldo efetivo.
+**Decisão.** Escolher por série entre estimativa manual e média aritmética das três últimas ocorrências comparáveis integralmente liquidadas. Atualizar automaticamente as estimativas históricas quando a base mudar. Permitir ajustar uma ocorrência sem alterar a série nem perder o ajuste em recálculos posteriores. Para a média, exigir três ocorrências completas da mesma série e moeda, com acesso autorizado. Se faltar histórico, solicitar uma estimativa manual. O motor financeiro calcula os valores. Quando a fatura chegar, substituir a estimativa pelo compromisso correspondente e projetar apenas o saldo em aberto, conforme [ADR-026](../adr/ADR-026.md) e [ADR-045](../adr/ADR-045.md). A estimativa não gera baixa nem altera o saldo efetivo.
+
+Contar cada ocorrência uma vez, mesmo que ela tenha sido paga em várias baixas. Preservar a [precisão monetária](../adr/ADR-037.md), o histórico liquidado, os compromissos confirmados e as permissões por recurso. Revalidar o acesso também em atualizações em segundo plano. Um valor confirmado para a ocorrência prevalece sobre qualquer estimativa, inclusive manual.
+
+### Exemplos de verificação propostos
+
+- Com três despesas liquidadas de R$ 280, R$ 320 e R$ 300, projetar R$ 300. Ao receber uma fatura de R$ 330 para a próxima ocorrência, substituir integralmente a previsão de R$ 300. Após pagar R$ 100, registrar R$ 100 realizados e projetar R$ 230 em aberto.
+- Após a quitação dos R$ 230, usar R$ 320, R$ 300 e R$ 330 para projetar R$ 316,67 na ocorrência seguinte. Preservar uma exceção manual de R$ 350 se já tiver sido informada para essa ocorrência.
+- Com apenas duas ocorrências comparáveis autorizadas, solicitar estimativa manual. Não preencher o histórico com zero, projeções ou dados de outra moeda.
+
+## FEATURE 09 e FEATURE 16 — Antecipação de parcelas do cartão
+
+8. **Pendente de aprovação.** Além de registrar a [antecipação de parcelas](FEATURE-09.md), permitir [simular](FEATURE-16.md) seu efeito antes de alterar o cronograma?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Somente registro | Registrar antecipações totais ou parciais já confirmadas pelo emissor. | Simplifica a V1.0, mas exige comparar as alternativas fora do aplicativo. |
+| B · Simulação e registro separados | Comparar o cronograma atual com a antecipação das parcelas selecionadas, considerando o desconto informado e os efeitos nas faturas e no fluxo de caixa. | Ajuda a avaliar a concentração dos pagamentos, mas depende das condições informadas pelo emissor. |
+
+**Recomendação em análise · B.** Usar o motor financeiro para comparar os cenários. Manter a simulação separada do registro efetivo. Somente registrar a antecipação após confirmação do usuário com base nas condições do emissor. Antecipar a cobrança não comprova pagamento, conforme [ADR-027](../adr/ADR-027.md) e [ADR-028](../adr/ADR-028.md).

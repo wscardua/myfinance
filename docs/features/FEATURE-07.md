@@ -1,6 +1,6 @@
 # FEATURE 07 — RECORRÊNCIAS
 
-**V1.0 · escopo preliminar** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Receitas e despesas recorrentes.
 - Frequências configuráveis.
@@ -14,4 +14,4 @@
 
 [Catálogo](INDEX.md)
 
-**Em análise · Questão 7.** [Estimativa de despesas recorrentes de valor variável](PENDING.md).
+**[Questão 7 aprovada · 30/12/2026](PENDING.md).** Escolher por série o valor manual ou a média das três últimas ocorrências comparáveis integralmente liquidadas na mesma moeda. Contar cada ocorrência uma vez. Atualizar automaticamente quando o histórico autorizado mudar e preservar ajustes individuais. Solicitar estimativa manual quando faltarem dados.

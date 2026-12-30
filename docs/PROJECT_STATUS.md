@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 5 de 11 · refinamento funcional individual** · v1.388 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 5 de 11 · refinamento funcional individual** · v1.389 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [FEATURE 07, 08 e 13 · Estimativa de recorrências variáveis](features/PENDING.md).
+**Próxima validação** — [FEATURE 09 e FEATURE 16 · Simulação de antecipação de parcelas](features/PENDING.md).
 
-**Última aprovação** — A [questão 6 de FEATURE 03 e FEATURE 06](features/PENDING.md) aprovou o vínculo opcional de fornecedores, sugestões de correspondência e mesclagem confirmada no workspace. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [questão 7 de FEATURE 07, 08 e 13](features/PENDING.md) aprovou a escolha por série entre estimativa manual e média das três últimas ocorrências liquidadas comparáveis. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -458,3 +458,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 29/12/2026 — FEATURE 02 e FEATURE 29, questões 1 e 4 aprovadas com a opção B. A conta principal apenas consolida as subcontas autorizadas. Instituições privadas coexistem com o catálogo global. Aberta a questão 5 de FEATURE 03 e FEATURE 05.
 - 29/12/2026 — FEATURE 03 e FEATURE 05, questão 5 aprovada com a opção B. Registrar receitas e despesas sem categoria, preservar os totais e permitir sugestões de IA mediante confirmação. Aberta a questão 6 sobre fornecedores.
 - 30/12/2026 — FEATURE 03 e FEATURE 06, questão 6 aprovada com a opção B. Permitir despesas sem fornecedor, com nome livre ou cadastro vinculado. Preservar o histórico e a privacidade nas associações e mesclagens. Aberta a questão 7 sobre estimativas de recorrências variáveis.
+- 30/12/2026 — FEATURE 07, 08 e 13, questão 7 aprovada com a opção B. Atualizar estimativas de despesas variáveis sem sobrescrever exceções individuais ou valores confirmados. Aberta a questão 8 sobre simulação de antecipação de parcelas.

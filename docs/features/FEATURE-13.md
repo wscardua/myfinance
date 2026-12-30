@@ -1,6 +1,6 @@
 # FEATURE 13 — FLUXO DE CAIXA E PROJEÇÕES
 
-**V1.0 · escopo preliminar** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Fluxo realizado.
 - Fluxo previsto.
@@ -23,4 +23,4 @@
 
 [Integração com o motor financeiro · ADR-045](../adr/ADR-045.md) · [Catálogo](INDEX.md)
 
-**Em análise · Questão 7.** [Estimativa de despesas recorrentes de valor variável](PENDING.md).
+**[Questão 7 aprovada · 30/12/2026](PENDING.md).** Usar a estimativa vigente da série ou o ajuste individual até conhecer o compromisso. Substituir a previsão da ocorrência pelo valor confirmado e, após cada baixa, projetar apenas o residual. Preservar o histórico liquidado e separar valores previstos e realizados.

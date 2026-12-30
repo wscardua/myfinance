@@ -1,6 +1,6 @@
 # FEATURE 08 — CONTAS A PAGAR E RECEBER
 
-**V1.0 · escopo preliminar** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Gestão de compromissos futuros.
 - Calendário de vencimentos.
@@ -14,4 +14,4 @@
 
 [Catálogo](INDEX.md)
 
-**Em análise · Questão 7.** [Estimativa de despesas recorrentes de valor variável](PENDING.md).
+**[Questão 7 aprovada · 30/12/2026](PENDING.md).** O compromisso confirmado substitui a estimativa da ocorrência. Após cada baixa parcial, projetar apenas o saldo em aberto. O vencimento, por si só, não comprova pagamento.

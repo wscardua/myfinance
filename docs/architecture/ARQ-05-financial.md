@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.47 · 29/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.48 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -346,6 +346,7 @@ Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro te
 - Oferecer edição individual ou desta ocorrência em diante. Preservar fatos contabilizados e vínculos. Sinalizar conflitos com exceções, pagamentos parciais ou mudanças de frequência para revisão.
 - Suspender a geração no intervalo indicado ou encerrar a série a partir do corte escolhido. Excluir da projeção as previsões simples atingidas, preservando o histórico e submetendo compromissos já assumidos a revisão.
 - Para cada posição, priorizar a ocorrência existente sobre a projeção virtual. Considerar apenas o residual previsto após uma baixa parcial. Aplicar a [conciliação aprovada](../adr/ADR-025.md) para evitar registrar novamente pagamentos importados.
+- Para despesas variáveis, aplicar o [método escolhido por série](../features/PENDING.md). No modo histórico, recalcular a média com as três últimas ocorrências autorizadas, comparáveis e integralmente liquidadas na mesma moeda. Preservar ajustes individuais e fatos confirmados.
 - Usar padrões históricos para sugerir assinaturas e recorrências. Solicitar confirmação antes de ativar a série. Vencimento e geração de previsões não comprovam pagamento.
 
 ## ARQ-05.14 — Como representar um parcelamento?
