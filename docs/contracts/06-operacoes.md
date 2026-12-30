@@ -1,6 +1,6 @@
 # PB-06 — Operações financeiras de escrita
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -29,6 +29,12 @@ O recorte cobre [receitas e despesas](../features/FEATURE-03.md) manuais simples
 - Aplicar os [tipos exatos da PB-04](04-compatibilidade.md). Recusar valor inválido com INVALID_ARGUMENT. Impedir a escrita sem acesso a qualquer conta envolvida. Não aceitar partidas, saldos calculados pelo cliente ou uma previsão como comprovação de liquidação.
 - Gravar a operação, os lançamentos, as partidas, os [saldos](../data-model/05-contas.md), a intenção e o evento na mesma transação. Usar a chave da [PB-01](01-gravacoes.md) com o método como identificador estável da ação. Mesma intenção e conteúdo devolvem o recibo original após revalidação. Rejeitar divergência de conteúdo sob a mesma chave.
 - Para correções, exigir a [versão esperada](02-conflitos.md) e vincular a [reversão e eventual substituição](../adr/ADR-024.md) ao original. Alterações propostas pela IA seguem a [prévia versionada e confirmação explícita](../adr/ADR-046.md). Não expor os métodos de escrita diretamente ao modelo.
+
+### Complemento de especificação · UX-01 · 30/12/2026
+
+Na [despesa manual](../ux/01-area-de-trabalho.md), detalhar a [questão 6 aprovada](../features/PENDING.md). Acrescentar a RecordExpense uma escolha opcional entre 7 · supplier_id string UUID e 8 · supplier_name string de texto livre. Admitir ambos ausentes. Recusar nome em branco e referência inválida ou fora do workspace. Não criar fornecedor a partir do texto. Preservar a descrição e incluir a escolha na comparação da intenção.
+
+Em financial.operations, prever supplier_id UUID e supplier_name TEXT anuláveis, com no máximo um preenchido. Referenciar financial.suppliers por (workspace_id, supplier_id) e indexar o vínculo preenchido. Gravar junto com os efeitos da operação. Verificar ausência de fornecedor, texto livre e recusa de vínculo entre espaços. Numeração e limites seguem para validação técnica antes da publicação.
 
 ### Detalhamento dos métodos de correção e estorno
 

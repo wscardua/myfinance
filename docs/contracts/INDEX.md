@@ -1,6 +1,6 @@
 # Etapa 8 — Contratos Protobuf e gRPC
 
-**PB-01 a PB-39 aprovadas · encerramento em análise** · v1.39 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**PB-01 a PB-39 aprovadas · encerramento aprovado** · v1.40 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model/REVIEW.md) com a opção B. Completar os campos físicos pendentes junto a cada operação. Manter os oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md), os contratos da [ARQ-03](../architecture/ARQ-03-grpc.md) e a [revisão aprovada](../architecture/REVIEW.md).
 
@@ -14,7 +14,7 @@ Em 30/12/2026, o proprietário aprovou o [encerramento da etapa 7](../data-model
 | Documents e Intelligence | [PB-14 · Retomada do envio de documentos](14-envios.md) aprovada. [PB-15 · Busca, trechos e abertura de documentos](15-consulta-documental.md) aprovada. [PB-16 · Entrega de respostas do assistente](16-respostas.md) aprovada. [PB-17 · Revisão da configuração inicial](17-configuracao.md) aprovada. [PB-34 · Revisão conjunta de campos documentais](34-revisao-documental.md) aprovada. [PB-35 · Gravação de operações financeiras selecionadas no assistente](35-propostas.md) aprovada. [PB-36 · Exclusão de compras do aprendizado em lote](36-aprendizado.md) aprovada. Fontes autorizadas, propostas confirmadas, guardrails e cotas. |
 | Analytics e Automation | [PB-19 · Recuperação de tarefas e notificações](19-reconexao.md) aprovada. [PB-22 · Disponibilidade dos indicadores do dashboard](22-dashboard.md) aprovada. [PB-37 · Leitura de alertas financeiros em vários dispositivos](37-alertas.md) aprovada. |
 | Administration | [PB-39 · Ativação conjunta de rotas de IA e cotas](39-ativacao.md) aprovada. [PB-18 · Ferramentas MCP do usuário e da administração](18-ferramentas.md) aprovada. [PB-20 · Protocolos de suporte e sugestões](20-solicitacoes.md) aprovada. [PB-21 · Indicadores e privacidade do feedback de IA](21-feedback.md) aprovada. Configurações e auditoria. |
-| Revisão | [Cobertura do catálogo](COVERAGE.md) e [revisão transversal](REVIEW.md). Conferir cobertura do [catálogo](../features/INDEX.md), compatibilidade entre clientes e correspondência com o [modelo físico](../data-model/INDEX.md). |
+| Revisão | [Cobertura do catálogo](COVERAGE.md) e [revisão transversal aprovada](REVIEW.md). Na [etapa 9](../ux/INDEX.md), conferir cobertura do [catálogo](../features/INDEX.md), compatibilidade entre clientes e correspondência com o [modelo físico](../data-model/INDEX.md). |
 
 ## Critérios por operação
 

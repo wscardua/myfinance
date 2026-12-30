@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Contratos Protobuf em revisão de encerramento** · v1.93 · 30/12/2026 · [Índice](INDEX.md)
+**Experiência do usuário e design system em andamento** · v1.94 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -89,7 +89,12 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [PB-38 · Histórico anterior ao saldo inicial de criptoativos](contracts/38-abertura-cripto.md)
 - [PB-39 · Ativação conjunta de rotas de IA e cotas](contracts/39-ativacao.md)
 - [Etapa 8 · Cobertura do catálogo](contracts/COVERAGE.md)
-- [Etapa 8 · Revisão transversal e proposta de encerramento](contracts/REVIEW.md)
+- [Etapa 8 · Revisão transversal aprovada](contracts/REVIEW.md)
+
+## Experiência do usuário e design system
+
+- [Etapa 9 · Fluxos e critérios de revisão](ux/INDEX.md)
+- [UX-01 · Área de trabalho para ações frequentes](ux/01-area-de-trabalho.md)
 
 ## Arquitetura
 

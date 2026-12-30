@@ -1,6 +1,6 @@
 # Etapa 8 — Revisão transversal dos contratos Protobuf e gRPC
 
-**39 decisões aprovadas · encerramento pendente de validação** · v1.0 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**39 decisões aprovadas · encerramento aprovado** · v1.1 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 As [39 decisões](INDEX.md) estabelecem contratos comuns e fluxos específicos nos oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md). O [mapa de cobertura](COVERAGE.md) relaciona os 29 recursos da V1.0 e as três funcionalidades adiadas. Apenas as decisões registradas estão aprovadas. A especificação de todas as operações, mensagens e tabelas ainda está incompleta.
 
@@ -11,7 +11,7 @@ As [39 decisões](INDEX.md) estabelecem contratos comuns e fluxos específicos n
 | A · Completar a especificação agora | Manter a etapa 8 aberta até detalhar todos os métodos, campos e vínculos físicos da V1.0. | Antecipa a conferência técnica. Mudanças durante o desenho dos fluxos podem exigir revisão de mensagens e consultas. |
 | B · Completar por fluxo na etapa 9 | Encerrar a etapa 8 com as 39 decisões e completar as pendências junto à especificação de cada fluxo de experiência e design system. | Reduz rodadas isoladas de validação. Exige rastrear pendências para que telas e contratos permaneçam compatíveis. |
 
-**Recomendação para validação · opção B.** Vincular cada fluxo a uma funcionalidade, a seus contratos e aos registros físicos que utiliza. Antes de encerrar a etapa 9, conferir as pendências do mapa e documentar a cobertura de cada operação da V1.0. Detalhes técnicos reversíveis seguem diretamente para a especificação. Submeter ao proprietário mudanças de escopo, autorização, integridade, retenção, disponibilidade ou custo. A etapa 9 ainda não foi aberta.
+**Opção B aprovada em 30/12/2026.** Vincular cada fluxo a uma funcionalidade, a seus contratos e aos registros físicos que utiliza. Antes de encerrar a etapa 9, conferir as pendências do mapa e documentar a cobertura de cada operação da V1.0. Detalhes técnicos reversíveis seguem diretamente para a especificação. Submeter ao proprietário mudanças de escopo, autorização, integridade, retenção, disponibilidade ou custo. A [etapa 9](../ux/INDEX.md) foi aberta com a UX-01.
 
 ## Matriz dos oito domínios
 

@@ -1,8 +1,8 @@
-# Etapa 8 — Cobertura preliminar dos contratos
+# Etapa 8 — Cobertura dos contratos por fluxo
 
-**Revisão em andamento** · v1.18 · 30/12/2026 · [Índice da etapa](INDEX.md)
+**Acompanhamento na etapa 9** · v1.19 · 30/12/2026 · [Índice da etapa](INDEX.md)
 
-A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-39 estão aprovadas. A [revisão transversal](REVIEW.md) apresenta a proposta de encerramento e os critérios para completar as operações pendentes.
+A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-39 estão aprovadas. A [revisão transversal](REVIEW.md) registra a aprovação da opção B. Completar as operações pendentes nos [fluxos da etapa 9](../ux/INDEX.md).
 
 | Funcionalidades | Base existente | Detalhamento restante |
 |---|---|---|
@@ -16,5 +16,7 @@ A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) 
 | 30 e 31 · Identidade e administração | PB-04, PB-05, PB-17 a PB-21, PB-31 e PB-39 | Ciclo da conta, acesso aos recursos, consulta de versões e auditoria. |
 | 32 · Criptoativos | PB-10, PB-11, PB-23, PB-25, PB-31 e PB-38 | Cadastro de carteiras e ativos e mapeamento de cotações. |
 | 10, 11 e 25 · Adiadas | Fora da V1.0 | Preservar o adiamento de dívidas e financiamentos, investimentos e relatórios avançados. |
+
+A [UX-01](../ux/01-area-de-trabalho.md) inicia o detalhamento da despesa manual (03) e da resposta administrativa (31). Os demais fluxos dessas funcionalidades continuam pendentes.
 
 Consolidar os detalhes por domínio conforme os [critérios da etapa](INDEX.md) e o [modelo físico](../data-model/INDEX.md). Levar ao proprietário apenas mudanças de escopo, autorização, risco, custos, disponibilidade ou contratos relevantes. A validação documental não substitui a futura verificação Protobuf com Buf e os testes entre clientes e servidor.

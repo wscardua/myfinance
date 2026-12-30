@@ -1,6 +1,6 @@
 # PB-20 — Protocolos de suporte e sugestões
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -32,6 +32,14 @@ Chamadas unárias em Administration. Derivar o usuário da sessão. Permitir sup
 - Validar tipo, autoria e permissão em cada detalhe, mensagem, contagem ou ação. Um protocolo conhecido não concede acesso. Aplicar os estados de [chamados](../adr/ADR-326.md) e [sugestões](../adr/ADR-310.md) separadamente.
 - Restringir notas internas ao administrador geral e tratar conteúdo sensível no próprio chamado. Preservar [encerramento](../adr/ADR-327.md) e [reabertura](../adr/ADR-329.md) no protocolo original. Não criar etapa de aprovação, atribuição, transferência ou revisão por terceiro.
 - Manter votos, trechos compartilhados e indicadores de qualidade em contratos próprios. O acesso administrativo ao feedback exige a verificação específica do [ADR-234](../adr/ADR-234.md). Não converter votos em chamados ou sugestões.
+
+### Complemento de especificação · UX-01 · 30/12/2026
+
+Para a [resposta no portal](../ux/01-area-de-trabalho.md), especificar GetSupportTicket com 1 · protocol string obrigatório e 2 · page PageRequest opcional. Retornar 1 · state enum, 2 · messages lista de TicketMessage, 3 · page PageInfo e 4 · can_reply bool. TicketMessage contém 1 · message_id string UUID, 2 · sender_role enum, 3 · text string e 4 · sent_at Timestamp. Restringir esta consulta administrativa ao administrador geral. Revalidar o acesso a cada página. Não incluir notas internas. Ordenar as mensagens por sent_at e id dentro do protocolo.
+
+ReplyToTicket recusa texto vazio ou composto apenas por espaços. Retornar 1 · message_id string UUID e 2 · sent_at Timestamp após gravação. GetReplyOutcome retorna 1 · outcome enum da [PB-01](01-gravacoes.md), 2 · message_id string UUID somente em sucesso autorizado e 3 · reason_code string opcional para rejeição definitiva. Consultar a intenção pelo remetente autenticado e protocolo. A ausência de confirmação não autoriza reenvio automático.
+
+Indexar administration.request_messages por (request_id, sent_at, id). Aplicar a unicidade da intenção já definida. Uma nota interna usa suporte de armazenamento separado e não entra na resposta pública, mesmo após reconexão.
 
 ### Correspondência física aprovada
 

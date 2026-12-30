@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.470 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.471 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [Etapa 8 · Revisão transversal e proposta de encerramento](contracts/REVIEW.md).
+**Próxima validação** — [UX-01 · Área de trabalho para ações frequentes](ux/01-area-de-trabalho.md).
 
-**Última aprovação** — A [PB-39](contracts/39-ativacao.md) permite ativar rotas de IA e cotas interdependentes em uma transação, com prévia, revalidação e auditoria. O encerramento da etapa 8 aguarda validação. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — O proprietário aprovou o [encerramento da etapa 8 pela opção B](contracts/REVIEW.md). As 39 decisões permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -60,7 +60,7 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 6. [Regras de negócio](business-rules/INDEX.md).
 7. [Modelagem física](data-model/INDEX.md).
 8. [Contratos Protobuf detalhados](contracts/INDEX.md).
-9. Experiência e design system.
+9. [Experiência do usuário e design system](ux/INDEX.md).
 10. Roadmap, backlog e critérios de aceite.
 11. Desenvolvimento e testes.
 
@@ -539,3 +539,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-37 aprovada com a opção B. Suprimir avisos pendentes da revisão lida e preservar novos agravamentos. PB-38 em análise.
 - 30/12/2026 — PB-38 aprovada com a opção B. Deduzir da abertura somente a quantidade líquida já incluída e preservar o histórico sem duplicar posições. PB-39 em análise.
 - 30/12/2026 — PB-39 aprovada com a opção B. Preservar consumo e reservas e manter suspensão emergencial independente. [Revisão dos oito domínios](contracts/REVIEW.md) apresentada para validação antes da etapa 9.
+- 30/12/2026 — Encerramento da etapa 8 aprovado com a opção B. Etapa 9 aberta com a [UX-01 · Área de trabalho para ações frequentes](ux/01-area-de-trabalho.md) em análise.
