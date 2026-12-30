@@ -1,6 +1,6 @@
 # MD-09 — Contas a pagar e a receber
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -29,7 +29,7 @@ Financial mantém as tabelas no schema financial. Cada linha tem id UUID como ch
 
 - Restringir direction aos mesmos dois valores nas três tabelas. Para pagamentos, exigir a direção a pagar. Para recebimentos, exigir a direção a receber. Uma realocação auditável preserva o movimento bancário original.
 - Validar o saldo disponível nos dois lados na mesma transação, com [controle de concorrência e idempotência](../adr/ADR-044.md). Manter resíduos sem destinação identificados. Preservar a [conversão por alocação](../adr/ADR-032.md) e discriminar [encargos e descontos](../adr/ADR-038.md).
-- Conservar a identidade das [parcelas](../adr/ADR-027.md) e das [faturas](../adr/ADR-028.md). Uma parcela incorporada à fatura não gera uma segunda saída prevista. Projetar apenas o residual em aberto conforme a [RN-02.01](../business-rules/02-planejamento.md).
+- Conservar a identidade das [parcelas](../adr/ADR-027.md) e das [faturas](../adr/ADR-028.md). Uma parcela incorporada à fatura não gera uma segunda saída prevista. As [revisões da composição](10-faturas.md) preservam o vínculo com o compromisso da fatura. Projetar apenas o residual em aberto conforme a [RN-02.01](../business-rules/02-planejamento.md).
 - Aplicar [reversões vinculadas](../adr/ADR-024.md) e revalidar permissões de cada recurso antes de gravar ou apresentar totais. Não inferir autorização a partir de um pagamento agrupado.
 
 ### Verificações previstas

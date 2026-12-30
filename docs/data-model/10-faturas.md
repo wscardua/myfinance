@@ -1,6 +1,6 @@
 # MD-10 — Cartões, parcelas e revisões de faturas
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -15,11 +15,11 @@ Como preservar a composição de uma fatura quando o emissor corrige uma cobran�
 | A · Estado atual e histórico de alterações | Manter a composição vigente e registrar cada alteração com os valores anteriores. | Evita repetir itens inalterados, mas exige reconstruir a composição de cada revisão para comparação. |
 | B · Versões da composição | Manter uma fatura por ciclo e registrar versões imutáveis da composição recebida ou confirmada, com uma única versão vigente. | Facilita comparar revisões e explicar divergências. Exige mais armazenamento e controle de concorrência na troca de versão. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Versionar a composição quando houver mudança comprovada. Reimportar os mesmos dados não cria outra versão. Uma alteração de estimativa ou uma simulação não substitui a versão confirmada. Pagamentos e baixas seguem a [MD-09](09-compromissos.md), ligados ao compromisso da fatura, sem duplicá-lo a cada revisão.
+**Opção B.** Manter uma fatura por conta de crédito e ciclo. A cada mudança comprovada, registrar a composição completa em uma versão imutável, preservando as anteriores. Apenas uma versão pode estar vigente. Reimportar os mesmos dados não cria outra versão. Uma alteração de estimativa ou uma simulação não substitui a versão confirmada. Pagamentos e baixas seguem a [MD-09](09-compromissos.md), ligados ao compromisso da fatura, sem duplicá-lo a cada revisão.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão decimal](06-precisao.md) e permissões por recurso. Entidades têm id UUID e workspace_id UUID obrigatórios. A tabela resume os campos principais.
 
@@ -32,10 +32,12 @@ No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão de
 | statement_versions | Registrar statement_id UUID, revision BIGINT, recorded_at TIMESTAMPTZ, due_date DATE, currency_code TEXT, total NUMERIC e origem. Exigir revisão única por workspace e fatura. A referência vigente deve apontar para uma versão da própria fatura. |
 | statement_items | Vincular cada item à versão e à origem aplicável, como compra, parcela, encargo ou crédito. Preservar valores e moedas de origem e faturamento. Indexar por workspace e versão para comparar composições. |
 
-- Publicar a nova composição e atualizar a referência vigente atomicamente, com [controle de concorrência](../adr/ADR-044.md). Preservar a versão anterior e a evidência de origem. Se uma parcela mudar de ciclo, impedir que permaneça ativa em duas faturas.
+- Publicar a nova composição e atualizar a referência vigente atomicamente, com [controle de concorrência](../adr/ADR-044.md). Preservar a versão anterior e a evidência de origem. Se uma parcela mudar de ciclo, atualizar as duas composições vigentes na mesma transação. A parcela conserva sua identidade e só pode entrar em uma fatura vigente. O histórico permanece consultável.
 - Revalidar o acesso a cada recurso. Alterações com efeito financeiro exigem confirmação. Aplicar [reversões vinculadas](../adr/ADR-024.md) e respeitar [períodos fechados](../adr/ADR-042.md). Não alterar pagamentos liquidados nem presumir a destinação de diferenças.
 - Projetar somente o residual da fatura e as parcelas futuras ainda não incorporadas. Exibir créditos e saldos transportados com origem rastreável. Conciliar itens e pagamentos separadamente.
 
-### Verificação prevista
+### Verificações previstas
 
 Uma fatura confirmada de R$ 700 recebeu R$ 500. O emissor corrige uma cobrança de R$ 100 para R$ 80. Após validação e confirmação, a versão vigente totaliza R$ 680 e restam R$ 180 em aberto. Preservar a versão de R$ 700 e o único pagamento de R$ 500. Reimportar a correção não cria nova cobrança nem versão adicional.
+
+Se o emissor transferir uma parcela de R$ 120 de abril para maio, faturas de R$ 500 e R$ 300 passam a R$ 380 e R$ 420. O total de R$ 800 permanece. Em caso de falha na atualização de um dos ciclos, preservar ambas as versões vigentes anteriores. Uma antecipação apenas simulada não altera nenhuma delas.

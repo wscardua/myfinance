@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.64 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.65 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -408,7 +408,7 @@ Um pagamento parcial de R$ 500 reduz a obrigação total para R$ 1.000. Restam R
 - Distinguir total fechado, pagamentos, créditos aplicados, saldo em aberto e parcelas futuras. Evitar duplicação na projeção de caixa. Preservar a evidência de estornos e a destinação dos créditos.
 - Em compras internacionais, preservar valor e moeda originais, valor faturado, taxa e encargos quando conhecidos. Identificar estimativas até a confirmação do emissor.
 
-A alocação de pagamentos parciais, o câmbio e os encargos seguem para 05.16, 05.17 e 05.19. As regras específicas por emissor serão refinadas na FEATURE 09.
+A [MD-10](../data-model/10-faturas.md) mantém uma fatura por conta de crédito e ciclo, com versões completas e imutáveis da composição. Somente uma versão pode estar vigente. As revisões preservam o compromisso e os pagamentos já registrados. Consultar as seções 05.16, 05.17 e 05.19 para pagamentos parciais, câmbio e encargos.
 
 ## ARQ-05.16 — Como alocar pagamentos e recebimentos parciais?
 

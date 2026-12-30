@@ -1,0 +1,38 @@
+# MD-11 — Histórico de simulações salvas
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+
+## Base aprovada
+
+A [FEATURE 16](../features/FEATURE-16.md) permite salvar simulações e comparar cenários. Conforme o [ADR-045](../adr/ADR-045.md), Financial fornece os dados autorizados e calcula os efeitos financeiros. Planning projeta os cenários. Uma simulação não altera lançamentos, [faturas](10-faturas.md), saldos nem a série observada do [índice de saúde financeira](../features/FEATURE-27.md).
+
+## Decisão estrutural
+
+O que o usuário encontra ao reabrir uma simulação depois de uma mudança nos saldos, nas cotações ou nas regras?
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A · Salvar as hipóteses | Guardar os parâmetros e recalcular com os dados atuais na reabertura. | Reduz o armazenamento. O usuário pode perder o resultado que motivou sua decisão. |
+| B · Salvar hipóteses e resultados por versão | Reabrir o resultado salvo com sua data de referência. Permitir atualizar e salvar outra versão para comparação. | Preserva a comparação histórica. Exige mais armazenamento e controle de acesso aos resultados derivados. |
+
+## Recomendação para validação
+
+**Opção B.** Identificar o resultado original pela data de referência e pelo instante em que os dados eram conhecidos. Separar a base observada das hipóteses. Recalcular somente a pedido e preservar a versão anterior ao salvar a atualização. Não executar a operação simulada.
+
+### Recorte físico proposto
+
+Planning mantém no schema planning os registros abaixo. Aplicar [chaves por workspace](01-chaves.md), [precisão decimal](06-precisao.md) e permissões vigentes. Cada entidade possui id UUID e workspace_id UUID obrigatórios.
+
+| Tabela | Campos principais | Integridade e consulta |
+|---|---|---|
+| simulations | owner_user_id UUID, name TEXT, created_at TIMESTAMPTZ | Identidade estável da simulação. Indexar por workspace, proprietário e criação. |
+| simulation_versions | simulation_id UUID, revision BIGINT, reference_date DATE, known_at TIMESTAMPTZ, saved_at TIMESTAMPTZ, method_version TEXT | Revisão única por workspace e simulação. Preservar os [cortes temporais](../adr/ADR-019.md) e as versões das regras. |
+| simulation_inputs | version_id UUID, scenario TEXT, kind TEXT, parameters JSONB | Validar hipóteses específicas por esquema versionado. Usar valores decimais exatos e identificar unidades. Não copiar extratos ou documentos completos. |
+| simulation_sources | version_id UUID, source_domain TEXT, resource_kind TEXT, resource_id UUID, source_version TEXT | Registrar dependências, inclusive [cotações](08-cotacoes.md) usadas. Revalidar o acesso pelo contrato do domínio responsável. |
+| simulation_results | version_id UUID, scenario TEXT, metric TEXT, reference_date DATE, value NUMERIC, unit TEXT | Distinguir base e cenários. Indexar por workspace, versão, cenário, métrica e data. Não substituir resultados indisponíveis por zero. |
+
+Gravar a versão e seus componentes atomicamente. Aplicar [REV-03, REV-04, REV-07 e REV-08](../architecture/REVIEW.md). Revalidar as permissões ao salvar, reabrir e comparar. Se uma fonte perder autorização, bloquear a exibição dos resultados que dependem dela, inclusive totais e explicações. Preservar as políticas de retenção e exclusão. Sinalizar alterações de método ou cobertura que impeçam uma comparação direta.
+
+### Verificação prevista
+
+Uma simulação parte de R$ 3.000 e projeta uma compra de R$ 800. O saldo simulado salvo é R$ 2.200. Após uma despesa real de R$ 200, a reabertura mantém o resultado original identificado pela data. Ao recalcular com a nova base de R$ 2.800, o resultado passa a R$ 2.000. Salvar essa atualização preserva as duas versões. O saldo real continua em R$ 2.800.
