@@ -1,6 +1,6 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo preliminar** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Lançamentos manuais.
 - [Validar com teclado e leitor de tela](../adr/ADR-350.md) o cadastro, a correção de erros, a conferência e a confirmação de um lançamento manual. Respeitar a ocultação de dados também nos anúncios acessíveis.
@@ -16,7 +16,7 @@
 - Lançamentos previstos e realizados.
 - Categorias e subcategorias.
 - Fornecedores.
-- Divisão de uma transação entre categorias.
+- Divisão de uma transação entre categorias. Na [leitura de comprovantes](FEATURE-19.md), preservar uma única movimentação e conferir a soma das categorias com o total da compra antes de aplicar a divisão.
 - Tags.
 - Observações.
 - Anexação de documentos.

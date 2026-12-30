@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 11 aprovadas** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 12 aprovadas** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -182,11 +182,32 @@ Registrar lote, linhas, autor, motivo, instante e resultado de cada reversão. A
 
 ## FEATURE 19 e FEATURE 21 — Classificação por item do comprovante
 
-12. **Pendente de aprovação.** Ao ler um [comprovante](FEATURE-19.md) com produtos de categorias diferentes, como oferecer a [classificação inteligente](FEATURE-21.md)?
+12. **Opção B aprovada em 30/12/2026.** Ao ler um [comprovante](FEATURE-19.md) com produtos de categorias diferentes, como oferecer a [classificação inteligente](FEATURE-21.md)?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Uma sugestão por compra | Sugerir uma categoria para o total e permitir divisão manual. | Exige menos revisão, mas o usuário precisa separar compras mistas. |
 | B · Sugestões por item | Sugerir categorias para os itens identificados e agrupá-los em uma única compra com divisão por categoria. | Detalha os gastos, mas exige conferir itens, descontos e divergências. |
 
-**Recomendação em análise · B.** Permitir corrigir as sugestões ou usar uma categoria única. O motor financeiro verifica se a soma da divisão coincide com o total após descontos e acréscimos. Resolver [leituras incertas](../adr/ADR-123.md) que afetem a divisão antes de aplicá-la. Exigir confirmação e preservar uma única [movimentação](FEATURE-03.md), inclusive quando já existir um lançamento correspondente.
+**Decisão.** Sugerir uma categoria para cada item identificado e agrupar os itens por categoria na prévia da compra. Permitir corrigir as sugestões ou usar uma categoria única. O motor financeiro verifica se a soma da divisão coincide com o total após descontos e acréscimos. Resolver [leituras incertas](../adr/ADR-123.md) que afetem a divisão antes de aplicá-la. Exigir confirmação e preservar uma única [movimentação](FEATURE-03.md), inclusive quando já existir um lançamento correspondente.
+
+Revalidar no servidor o acesso ao workspace, ao comprovante, aos dados derivados e ao lançamento. Preservar a leitura original e as correções. Se o total divergir, mostrar a diferença e aguardar revisão antes de aplicar a divisão. O motor financeiro usa [precisão decimal e a moeda da compra](../adr/ADR-037.md). A [confirmação da proposta financeira](../adr/ADR-046.md) é independente da revisão do OCR.
+
+Quando houver uma compra correspondente, associar o comprovante ao registro confirmado pelo usuário e preservar os valores liquidados. Resolver correspondências ambíguas antes de registrar. Usar apenas correções autorizadas no [aprendizado pessoal](../adr/ADR-108.md), respeitando as [restrições de compras compartilhadas](../adr/ADR-110.md). Corrigir um item não cria automaticamente uma regra permanente.
+
+### Exemplos de verificação propostos
+
+- Agrupar arroz de R$ 30 e carne de R$ 80 em Alimentação. Somar Limpeza de R$ 10, Higiene pessoal de R$ 25 e Animais de estimação de R$ 55. Conferir quatro categorias e uma movimentação de R$ 200.
+- Aplicar desconto de R$ 5 identificado na carne e acréscimo de R$ 2 identificado no detergente. Conferir Alimentação de R$ 105, Limpeza de R$ 12 e total de R$ 197. Se o comprovante indicar R$ 198, revisar a divergência de R$ 1 antes de aplicar a divisão.
+- Vincular a nota a um lançamento existente e repetir a confirmação. Conferir que o saldo não sofre novo débito. Escolher categoria única e verificar que a divisão sugerida não é somada ao total.
+
+## FEATURE 20 e FEATURE 22 — Vários lançamentos em uma mensagem
+
+13. **Pendente de aprovação.** Quando o [assistente](FEATURE-22.md) identificar várias operações em uma [mensagem](FEATURE-20.md), como o usuário deverá confirmá-las?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Confirmação individual | Revisar e confirmar cada operação separadamente. | Facilita a conferência isolada, mas repete etapas em mensagens longas. |
+| B · Seleção na prévia | Exibir uma prévia por operação e permitir confirmar juntas as operações independentes selecionadas. | Reduz etapas, mas exige identificar claramente o que será registrado e o que ainda depende de esclarecimento. |
+
+**Recomendação em análise · B.** Permitir editar e desmarcar itens. Manter operações ambíguas fora da confirmação até esclarecer os dados. Preservar as duas pontas de uma transferência como uma única operação. Exigir [confirmação explícita das versões selecionadas](../adr/ADR-046.md), revalidar cada recurso no servidor e [evitar duplicidades](../adr/ADR-044.md) em reenvios.

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 5 de 11 · refinamento funcional individual** · v1.393 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 5 de 11 · refinamento funcional individual** · v1.394 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [FEATURE 19 e FEATURE 21 · Classificação por item do comprovante](features/PENDING.md).
+**Próxima validação** — [FEATURE 20 e FEATURE 22 · Confirmação de vários lançamentos em uma mensagem](features/PENDING.md).
 
-**Última aprovação** — A [questão 11 de FEATURE 17 e FEATURE 18](features/PENDING.md) aprovou a reversão integral ou seletiva de importações, com prévia e confirmação explícita. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [questão 12 de FEATURE 19 e FEATURE 21](features/PENDING.md) aprovou sugestões de categoria por item do comprovante, agrupadas em uma única compra. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -463,3 +463,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — FEATURE 12, questão 9 aprovada com a opção B. Separar limite base e margem acumulada sem alterar caixa ou reservas. Aberta a questão 10 sobre vínculo entre metas e projetos.
 - 30/12/2026 — FEATURE 14 e FEATURE 15, questão 10 aprovada com a opção B. Comparar reservas vinculadas e orçamento sem duplicar recursos nem ampliar permissões. Aberta a questão 11 sobre reversão de lotes importados.
 - 30/12/2026 — FEATURE 17 e FEATURE 18, questão 11 aprovada com a opção B. Preservar lançamentos preexistentes, revisar dependências e atualizar saldos e indicadores após reversões vinculadas. Aberta a questão 12 sobre classificação por item do comprovante.
+- 30/12/2026 — FEATURE 19 e FEATURE 21, questão 12 aprovada com a opção B. Conferir a divisão por categoria, permitir categoria única e reaproveitar a movimentação existente. Aberta a questão 13 sobre vários lançamentos em uma mensagem.

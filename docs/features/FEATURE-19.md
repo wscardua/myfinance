@@ -1,6 +1,6 @@
 # FEATURE 19 — LEITURA INTELIGENTE DE COMPROVANTES
 
-**V1.0 · escopo preliminar** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -14,6 +14,6 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Confirmação antes de registrar.
 - Integração com gestão documental.
 
-**Em análise · Questão 12.** [Sugestões de categoria por item do comprovante](PENDING.md).
+**[Questão 12 aprovada · 30/12/2026](PENDING.md).** Identificar os itens conforme o [perfil documental](../ai/PROFILES.md) e oferecer [classificação por item](FEATURE-21.md). Resolver leituras incertas relevantes e conferir o total com descontos e acréscimos no motor financeiro. Após confirmação, associar o comprovante ao lançamento existente ou registrar uma única compra.
 
 [Catálogo](INDEX.md)
