@@ -1,6 +1,6 @@
 # PB-26 — Classificação em lote com pendências
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [FEATURE 05](../features/FEATURE-05.md) permite classificar e reclassificar la
 | A · Exigir o lote completo | Aguardar a resolução de todos os impedimentos da seleção original. | Uma decisão para o lote inteiro. Um único conflito pode atrasar os demais. |
 | B · Confirmar os aptos | Apresentar os itens aptos e pedir confirmação explícita desse conjunto. | Permite avançar com parte do lote. Exige distinguir claramente o que mudou e o que ficou pendente. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Se 18 de 20 despesas puderem receber a categoria escolhida, oferecer “Classificar 18 despesas” ou voltar à seleção. Manter as outras duas inalteradas. Se uma das 18 mudar antes da gravação, interromper a operação inteira e renovar a revisão. Nunca reduzir o conjunto silenciosamente.
 
-### Contrato proposto
+### Contrato aprovado
 
 Chamadas unárias de Financial para o desktop autenticado. Aplicar os [tipos comuns](04-compatibilidade.md) e a [validação de propostas da IA](../adr/ADR-046.md). Campos obrigatórios salvo indicação contrária.
 
@@ -24,8 +24,8 @@ Chamadas unárias de Financial para o desktop autenticado. Aplicar os [tipos com
 - ConfirmClassification recebe 1 · context [WriteContext](06-operacoes.md) e 2 · preview_id string UUID. Vincular a prévia ao usuário, workspace, itens aptos, versões, categorias e propostas exatas. Exigir ao menos um item apto. Mudança de seleção exige outra prévia. Revalidar o conjunto confirmado na gravação. Se expirar ou mudar, recusar a operação e renovar a revisão. Em perda de acesso, retirar conteúdo protegido.
 - Aplicar o conjunto confirmado em uma transação. Preservar valores liquidados, moedas, datas, natureza e separação entre previsto e realizado. Excluir do fluxo descritivo qualquer correção que altere partidas, conforme o [ADR-024](../adr/ADR-024.md). Reprocessar indicadores afetados segundo o [ADR-023](../adr/ADR-023.md). Retornar 1 · batch_id string UUID e 2 · applied_count uint32. Recuperar o recibo conforme a [PB-01](01-gravacoes.md) após perda de resposta.
 
-### Persistência proposta e verificações previstas
+### Persistência e verificações previstas
 
-Em financial.classification_previews, usar id UUID primário, workspace_id e user_id UUID obrigatórios, expires_at TIMESTAMPTZ obrigatório indexado para descarte e unicidade por espaço e id. Em classification_preview_items, usar chave composta por espaço, prévia e lançamento, com versão BIGINT positiva, categoria UUID e proposta UUID opcional. Preservar o histórico de categoria anterior e nova, autoria, data e lote após descarte da prévia.
+Em financial.classification_previews, usar id UUID primário, workspace_id e user_id UUID obrigatórios, expires_at TIMESTAMPTZ obrigatório indexado para descarte e unicidade por espaço e id. Em classification_preview_items, persistir apenas os itens aptos. Usar chave composta por espaço, prévia e lançamento, com versão BIGINT positiva, categoria UUID e proposta UUID opcional. Preservar o histórico de categoria anterior e nova, autoria, data e lote após descarte da prévia.
 
-Verificar uma seleção parcialmente apta, uma seleção sem itens aptos, uma categoria arquivada após a prévia, uma sugestão recusada e uma revogação antes da gravação. Confirmar que repetir a intenção após desconexão não duplica alterações nem cria movimentações.
+Alterar um dos 18 itens aptos antes da confirmação e conferir que nenhum deles foi gravado. Tornar apto um item antes impedido e verificar que ele continua fora do conjunto confirmado. Verificar uma seleção parcialmente apta, uma seleção sem itens aptos, uma categoria arquivada após a prévia, uma sugestão recusada e uma revogação antes da gravação. Confirmar que repetir a intenção após desconexão não duplica alterações nem cria movimentações.

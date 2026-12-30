@@ -1,6 +1,6 @@
 # FEATURE 05 — CATEGORIAS E SUBCATEGORIAS
 
-**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Impedir o arquivamento com subcategoria ativa, regra, orçamento ou padrão vigente dependente. Manter as classificações históricas.
 
@@ -12,7 +12,7 @@
 - Separação de receitas e despesas.
 - Ícones e cores.
 - Mesclagem de categorias.
-- Reclassificação em lote.
+- Reclassificação em lote conforme a [PB-26](../contracts/26-classificacao.md). Confirmar somente os itens aptos e manter os demais inalterados. Se um item confirmado mudar antes da gravação, interromper o lote inteiro e solicitar nova revisão.
 - Arquivamento.
 - Sugestão de novas categorias pela IA.
 

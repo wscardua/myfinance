@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.456 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.457 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-26 · Classificação em lote com pendências](contracts/26-classificacao.md).
+**Próxima validação** — [PB-27 · Alterações programadas em recorrências](contracts/27-recorrencias.md).
 
-**Última aprovação** — A [PB-25](contracts/25-arquivamento.md) definiu os impedimentos ao arquivamento de contas, categorias, cartões e carteiras. Parcelas já constituídas podem continuar pela conta de crédito ativa. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-26](contracts/26-classificacao.md) permite confirmar apenas os itens aptos da classificação manual ou sugerida pela IA. Se o conjunto confirmado mudar antes da gravação, renovar a revisão. A [revisão de cobertura](contracts/COVERAGE.md) registra as pendências da etapa. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -525,3 +525,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-23 aprovada com a opção B. Preservar campos fora da seleção e exigir revisão de conflitos. PB-24 em análise.
 - 30/12/2026 — PB-24 aprovada com a opção B. Revalidar a prévia e preservar vínculos históricos e permissões na consolidação. PB-25 em análise.
 - 30/12/2026 — PB-25 aprovada com a opção B. Bloquear saldos, posições e dependências que exijam o cadastro ativo. Preservar histórico e obrigações. PB-26 em análise.
+- 30/12/2026 — PB-26 aprovada com a opção B. Preservar as pendências e gravar em uma transação os itens explicitamente confirmados. PB-27 em análise.
