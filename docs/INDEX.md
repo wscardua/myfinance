@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Regras de negócio em andamento** · v1.31 · 30/12/2026 · [Índice](INDEX.md)
+**Regras de negócio em revisão de encerramento** · v1.32 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -14,6 +14,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 ## Regras de negócio
 
 - [Etapa 6 · Cinco blocos](business-rules/INDEX.md)
+- [Revisão de encerramento da etapa 6](business-rules/REVIEW.md)
 - [Bloco 1 · Núcleo financeiro](business-rules/01-nucleo-financeiro.md)
 - [Bloco 2 · Planejamento](business-rules/02-planejamento.md)
 - [Bloco 3 · Inteligência artificial](business-rules/03-inteligencia-artificial.md)

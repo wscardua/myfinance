@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.48 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.49 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -134,7 +134,7 @@ Identificar cada tentativa. Registrar seu consumo uma única vez, liberar a sobr
 
 Com 10 unidades de orçamento restantes, dois pedidos simultâneos estimados em 7 unidades cada passariam na opção A se ambos consultassem o saldo antes da primeira resposta. Na opção B, o primeiro reserva 7 e restam 3. Se o consumo confirmado for 3, a liberação de 4 deixa 7 disponíveis para uma nova verificação do segundo pedido.
 
-A reserva controla a admissão de chamadas com base em estimativas. A cobrança final pode divergir. Valores, períodos de renovação e tratamento de pendências prolongadas continuam em aberto.
+A reserva controla a admissão de chamadas com base em estimativas. A cobrança final pode divergir. A [RN-05.01](../business-rules/05-administracao-governanca.md) exige margem simultânea nas cotas diárias e mensais de IA por usuário, finalidade e workspace. Renovar pelos dias e meses civis em UTC, sem acumular sobras. Valores permanecem em aberto. Aplicar a [conciliação de pendências](../adr/ADR-062.md) nos períodos de origem.
 
 ## ARQ-06.07 — Como conciliar tentativas cujo consumo permanece desconhecido?
 

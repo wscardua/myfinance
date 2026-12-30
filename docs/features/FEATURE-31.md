@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.95 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.96 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Validar as permissões específicas de cada ação administrativa.
 - [Separar o estado da interface das consultas do portal](../adr/ADR-355.md). Usar uma instância própria do [TanStack Query](../adr/ADR-356.md) para as consultas. Preservar edições durante atualizações autorizadas e invalidar dados e indicadores restritos ao perder acesso.
@@ -56,7 +56,7 @@
 - [Avaliação por tarefa](../adr/ADR-058.md) com casos versionados, bloqueios por falhas críticas e orçamento próprio para benchmarks. Incluir [pares de cenários por perfil documental](../adr/ADR-139.md) no mesmo conjunto de avaliação. Exibir [resultados individuais e taxa de acerto por par](../adr/ADR-140.md) por perfil e configuração, com totais previstos, conclusivos, aprovados e inconclusivos. Sem pares conclusivos, indicar taxa indisponível. Acrescentar a [comparação nos pares conclusivos comuns](../adr/ADR-141.md), com cobertura individual e totais de pares comuns e excluídos. Sem pares comuns, preservar os resultados individuais e indicar comparação indisponível.
 - Versionamento de prompts.
 - Configuração versionada do [roteamento de LLMs por tarefa](../adr/ADR-057.md), com prioridades, alternativas autorizadas e limites.
-- [Governança de custos](../adr/ADR-388.md) com projeções por serviço, alertas progressivos ao administrador geral e aprovação antes de ampliar capacidade. Controlar cotas de IA por usuário e finalidade.
+- [Governança de custos](../adr/ADR-388.md) com projeções por serviço, alertas progressivos ao administrador geral e aprovação antes de ampliar capacidade. A [RN-05.01](../business-rules/05-administracao-governanca.md) exige margem simultânea nas cotas diárias e mensais de IA por usuário, finalidade e workspace. Renovar pelos dias e meses civis em UTC, sem acumular sobras. Informar o motivo do bloqueio e a próxima renovação aplicável, mantendo as alternativas manuais.
 - Consumo e custo de IA, distinguindo [reservas por tentativa](../adr/ADR-061.md), consumo contabilizado e orçamento disponível.
 - [Conciliação de consumo de IA](../adr/ADR-062.md) com quantidade e valor das pendências, tempo de espera, provedor, modelo, histórico, evidências, notificações e resolução manual autorizada e auditável.
 - Quotas.

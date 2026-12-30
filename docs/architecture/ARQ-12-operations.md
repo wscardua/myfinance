@@ -1,6 +1,6 @@
 # ARQ-12 — Infraestrutura e operações
 
-**Aprovada conceitualmente · 3 de 3** · v1.3 · 29/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Aprovada conceitualmente · 3 de 3** · v1.4 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 O proprietário aprovou o [encerramento da ARQ-11](ARQ-11-review.md) e a abertura desta arquitetura em 29/12/2026. A validação prioriza decisões que alterem custos, disponibilidade, proteção de dados ou contratos. Detalhes reversíveis de operação seguem para a especificação.
 
@@ -58,7 +58,7 @@ Como controlar despesas e decidir quando ampliar a infraestrutura?
 
 ### Decisão aprovada · [ADR-388](../adr/ADR-388.md)
 
-**Opção B.** Monitorar continuamente consumo e projeções por serviço, com alertas progressivos ao administrador geral. Exigir evidência de gargalo e aprovação explícita para ampliar a capacidade contratada. Incluir infraestrutura, IA, CI/CD, tráfego e armazenamento no orçamento. Aplicar automaticamente as cotas de IA por usuário e finalidade e reduzir tarefas opcionais sob pressão, preservando operações financeiras essenciais e backups. Rever capacidade com base em latência, memória e filas persistentes após otimização. Fixar valores após estimativas de volume e testes, antes da contratação.
+**Opção B.** Monitorar continuamente consumo e projeções por serviço, com alertas progressivos ao administrador geral. Exigir evidência de gargalo e aprovação explícita para ampliar a capacidade contratada. Incluir infraestrutura, IA, CI/CD, tráfego e armazenamento no orçamento. A [RN-05.01](../business-rules/05-administracao-governanca.md) exige margem simultânea nas cotas diárias e mensais de IA por usuário, finalidade e workspace. Renovar pelos dias e meses civis em UTC, sem acumular sobras. Reduzir tarefas opcionais sob pressão, preservando operações financeiras essenciais e backups. Rever capacidade com base em latência, memória e filas persistentes após otimização. Fixar valores após estimativas de volume e testes, antes da contratação.
 
 ## Evidências pendentes
 
