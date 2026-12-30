@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.19 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.20 · 30/12/2026 · [Catálogo](INDEX.md)
 
 ## Objetivo confirmado
 
@@ -63,6 +63,7 @@ Aceitar [preços manuais em moedas fiduciárias](../adr/ADR-054.md), com histór
 
 ## Integração aprovada · ARQ-05.36
 
+- A [MD-07](../data-model/07-criptoativos.md) mantém a quantidade atual por workspace, carteira e ativo em financial.crypto_positions, atualizada na mesma transação das partidas auxiliares. As partidas são a fonte oficial para reconstrução e consultas históricas. Uma nova cotação altera apenas a avaliação.
 - Vincular [partidas auxiliares de quantidade](../adr/ADR-055.md) aos efeitos monetários da operação. Balancear por ativo e por moeda separadamente. Consolidar uma única avaliação por posição sem somar seu custo novamente.
 - Preservar os contratos de Financial, a rastreabilidade e os vínculos do [ADR-047](../adr/ADR-047.md). Aplicar [permissões de workspace e carteira](../adr/ADR-174.md) aos registros e totais. Manter cálculos no motor e exigir validação do servidor e confirmação de propostas da IA.
 - No desktop, se o usuário perder acesso à carteira aberta, [voltar à lista autorizada](../adr/ADR-258.md) sem abrir outro item automaticamente.

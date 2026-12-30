@@ -1,6 +1,6 @@
 # MD-07 — Posições de criptoativos por carteira
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -15,11 +15,11 @@ O [ADR-055](../adr/ADR-055.md) mantém partidas auxiliares de quantidade vincula
 | A · Sob demanda | Somar as partidas válidas da carteira e do ativo a cada consulta. | Simplifica a gravação. O trabalho de leitura cresce com o histórico. |
 | B · Posição atualizada na gravação | Manter uma posição por workspace, carteira e ativo na mesma transação das partidas. | Evita percorrer o histórico em toda consulta atual. Exige controlar concorrência, reprocessamento e reconstrução. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Seguir o padrão dos [saldos monetários](05-contas.md) com estruturas próprias para quantidades. Consultar o histórico pelas partidas até o corte solicitado. Preservar a identidade e a escala da operação original. Conferir posições reconstruídas e materializadas sob o mesmo corte conforme a [revisão da ARQ-05](../architecture/ARQ-05-review.md).
+**Opção B.** Atualizar a quantidade atual por workspace, carteira e ativo na mesma transação das partidas auxiliares. Seguir o padrão dos [saldos monetários](05-contas.md) com estruturas próprias para quantidades. Consultar o histórico pelas partidas até o corte solicitado. Preservar a identidade e a escala da operação original. Conferir posições reconstruídas e materializadas sob o mesmo corte conforme a [revisão da ARQ-05](../architecture/ARQ-05-review.md).
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 Financial mantém as tabelas no schema financial. Todas exigem workspace_id UUID e seguem a [MD-01](01-chaves.md). Entidades com identidade própria têm id UUID como chave primária. Referências incluem o workspace. Aplicar a [MD-06](06-precisao.md) a quantidades e taxas.
 
@@ -37,6 +37,6 @@ Financial mantém as tabelas no schema financial. Todas exigem workspace_id UUID
 
 ### Verificações previstas
 
-Com 0,0500 BTC na origem e zero no destino, debitar 0,0200 BTC incluindo 0,0001 BTC de taxa. Antes do crédito, há 0,0300 BTC na origem e 0,0199 BTC em trânsito. Após o crédito, a posição conjunta é 0,0499 BTC e o trânsito zera. Reprocessar o crédito não altera o resultado.
+Com 0,0500 BTC na origem e zero no destino, debitar 0,0200 BTC incluindo 0,0001 BTC de taxa. Antes do crédito, há 0,0300 BTC na origem e 0,0199 BTC em trânsito. Após o crédito, a posição conjunta é 0,0499 BTC e o trânsito zera. A soma da origem com o trânsito antes do crédito também é 0,0499 BTC. Reprocessar o crédito não altera o resultado.
 
-Conferir também reversões, eventos retroativos, gravações concorrentes e transferência com taxa paga em outro ativo. Medir leituras e escritas conforme [L13](../architecture/GAPS.md) antes de concluir sobre desempenho.
+Em uma correção retroativa, preservar o original, registrar a [reversão vinculada](../adr/ADR-024.md) e comparar a posição atual com a reconstrução no mesmo corte. Conferir gravações concorrentes. Se a taxa for paga em outro ativo, descontá-la apenas da posição desse ativo na carteira pagadora. Medir leituras e escritas conforme [L13](../architecture/GAPS.md) antes de concluir sobre desempenho.

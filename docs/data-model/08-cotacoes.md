@@ -1,0 +1,39 @@
+# MD-08 — Cotações públicas e privadas
+
+**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+
+## Base aprovada
+
+O [ADR-031](../adr/ADR-031.md) permite compartilhar referências públicas quando a licença autoriza e exige isolar entradas privadas. O [ADR-087](../adr/ADR-087.md) atribui a configuração à administração, o agendamento diário configurável a Automation e a validação a Financial. A coleta consulta APIs autorizadas sem transmitir posições, saldos ou identificadores privados de carteiras. O agente administrativo pode supervisionar a rotina, sem publicar preços por conta própria.
+
+## Decisão estrutural
+
+| Opção | Organização | Consequência |
+|---|---|---|
+| A · Histórico por workspace | Registrar cada cotação utilizada no espaço correspondente, inclusive cópias de referências públicas permitidas. | Simplifica a consulta local, mas multiplica armazenamento e processamento de correções. |
+| B · Histórico público compartilhado e histórico privado separado | Registrar uma vez cada versão pública permitida e manter as referências privadas em tabela com workspace obrigatório. | Evita copiar o histórico público. Exige mapear os ativos com precisão e combinar as fontes na consulta autorizada. |
+
+## Recomendação para validação
+
+**Opção B.** Separar pelo direito de compartilhamento, independentemente do método de coleta. Uma referência automática de uso exclusivo fica no workspace autorizado. Uma entrada manual local nunca substitui a observação pública nem altera outro espaço.
+
+### Recorte físico proposto
+
+Financial mantém as tabelas abaixo. Usar id UUID como chave primária, [referências compostas](01-chaves.md) no espaço e [precisão decimal](06-precisao.md) para preços e taxas. Os nomes são propostas para a especificação.
+
+| Tabela | Conteúdo | Integridade e consulta |
+|---|---|---|
+| financial.public_quotes | Observações públicas por fonte, identificador público do instrumento, moeda de cotação e versão | Sem dados privados. Identificar a direção do par cambial ou o ativo e a rede. Restringir escrita à coleta autorizada. |
+| financial.workspace_quotes | Observações manuais e automáticas privadas, com workspace_id UUID obrigatório | Aplicar RLS e permissões no servidor. Registrar autoria nas entradas manuais. Referenciar o ativo local no mesmo workspace ou identificar o par cambial. |
+| financial.crypto_quote_mappings | workspace_id UUID, asset_id UUID, fonte, identificador público, versão e vigência | Mapear o [ativo local confirmado](../adr/ADR-049.md) pelo identificador inequívoco da fonte e pela rede aplicável. Impedir mapeamentos simultâneos conflitantes e preservar o histórico. |
+
+Em cada histórico, registrar valor NUMERIC finito positivo, unidade, finalidade, origem, vigência, instantes de referência, coleta quando aplicável e conhecimento em TIMESTAMPTZ. Identificar unicamente cada revisão da observação dentro do escopo e da fonte. Repetir uma coleta não duplica a mesma revisão. Uma correção acrescenta versão. Indexar pelo escopo aplicável, instrumento, moeda, fonte e instantes de referência e conhecimento para reconstruir avaliações.
+
+### Seleção e verificações previstas
+
+- Priorizar a referência manual válida e autorizada conforme [ADR-036](../adr/ADR-036.md) e [ADR-054](../adr/ADR-054.md). Preservar as versões de preço, mapeamento e câmbio usadas. Excluir referências posteriores ao corte de conhecimento. Manter taxas simuladas e de liquidação fora dos históricos de referência.
+- Aplicar a [RN-01.03](../business-rules/01-nucleo-financeiro.md) para avaliação patrimonial. Dados defasados não disparam alertas. Uma nova avaliação não altera as [quantidades](07-criptoativos.md).
+- Com taxa pública de R$ 5,20 por dólar e taxa manual elegível de R$ 5,15 apenas no espaço A, US$ 100 valem R$ 515 em A e R$ 520 em B. Uma correção posterior preserva a versão usada em cada avaliação anterior.
+- Não associar automaticamente dois tokens com o mesmo símbolo em redes diferentes. Não presumir paridade de stablecoins. Uma referência privada sem permissão não pode influenciar resultados de outro usuário.
+
+A decisão não seleciona provedores nem autoriza contratação. Verificar licenças, cobertura, calendários e custos antes de habilitar cada fonte.

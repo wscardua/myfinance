@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.61 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.62 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -958,6 +958,8 @@ As duas alternativas preservam o [livro lógico por workspace](../adr/ADR-014.md
 **Opção B.** Dentro do mesmo livro lógico, reconstruir a posição de cada carteira pelas partidas de quantidade válidas. Balancear por identidade de ativo com contrapartidas identificadas. Manter os saldos bancários nas partidas monetárias. Registrar atomicamente os efeitos de cada fato confirmado com [idempotência](../adr/ADR-044.md), preservando datas distintas de liquidação. Vincular movimentos importados sem repetir seus efeitos.
 
 Na consolidação autorizada, somar os ativos e passivos monetários elegíveis pelos respectivos sinais e incorporar a [avaliação das posições](../adr/ADR-054.md) uma vez. Excluir contrapartidas técnicas e evitar somar custo de aquisição e valor de mercado da mesma posição. Incluir o [trânsito](../adr/ADR-053.md) uma vez. Evidenciar avaliações incompletas. Uma troca direta entre ativos não cria caixa fictício, e uma atualização de cotação não cria partidas.
+
+A [MD-07](../data-model/07-criptoativos.md) mantém a quantidade atual por workspace, carteira e ativo em financial.crypto_positions, atualizada na mesma transação das partidas auxiliares. As partidas são a fonte oficial para reconstrução e consultas históricas. Uma nova cotação altera apenas a avaliação.
 
 ### Exemplo hipotético · Compra sem taxas
 

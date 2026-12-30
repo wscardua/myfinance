@@ -1,6 +1,6 @@
 # Etapa 7 — Modelagem física dos dados
 
-**MD-01 a MD-06 aprovadas · MD-07 em análise** · v1.6 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**MD-01 a MD-07 aprovadas · MD-08 em análise** · v1.7 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 Em 30/12/2026, o proprietário aprovou a [revisão da etapa 6](../business-rules/REVIEW.md). A etapa 7 transforma as regras em especificações físicas do PostgreSQL. A [ARQ-04](../architecture/ARQ-04-data.md) e a [revisão de arquitetura](../architecture/REVIEW.md) permanecem vigentes. Exemplos e propostas permanecem preliminares até a aprovação da decisão correspondente.
 
@@ -10,7 +10,7 @@ Em 30/12/2026, o proprietário aprovou a [revisão da etapa 6](../business-rules
 |---|---|---|
 | Convenções comuns | [MD-01 · Chaves e integridade por workspace](01-chaves.md), [MD-06 · Precisão decimal na persistência](06-precisao.md) | MD-01 e MD-06 aprovadas |
 | Identidade e acesso | [MD-02 · Vínculos e acesso a recursos restritos](02-acesso.md). [MD-03 · Papéis por escopo e sessões](03-papeis-sessoes.md) | MD-02 e MD-03 aprovadas |
-| Núcleo financeiro e planejamento | [MD-04 · Integridade dos lançamentos financeiros](04-lancamentos.md). [MD-05 · Contas financeiras, contas contábeis e saldos](05-contas.md). [MD-07 · Posições de criptoativos por carteira](07-criptoativos.md) | MD-04 e MD-05 aprovadas · MD-07 pendente |
+| Núcleo financeiro e planejamento | [MD-04 · Integridade dos lançamentos financeiros](04-lancamentos.md). [MD-05 · Contas financeiras, contas contábeis e saldos](05-contas.md). [MD-07 · Posições de criptoativos por carteira](07-criptoativos.md). [MD-08 · Cotações públicas e privadas](08-cotacoes.md) | MD-04, MD-05 e MD-07 aprovadas · MD-08 pendente |
 | Documentos e inteligência | documents e intelligence, versões, perfis, recuperação, memórias e consumo | A detalhar |
 | Análises e execução | analytics e automation, agregações, filas, notificações e outbox | A detalhar |
 | Administração e revisão transversal | administration, configurações, cotas, auditoria, retenção e dependências dos oito domínios | A detalhar |
