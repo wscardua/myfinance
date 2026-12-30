@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.169 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.170 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -33,7 +33,7 @@
   - [Navegar entre chamados vinculados](../adr/ADR-330.md) nos dois sentidos. Validar a autoria de ambos no servidor antes de mostrar o vínculo e ao abrir o destino. Preservar os históricos sem copiar mensagens.
   - **Minhas solicitações** reúne protocolo, histórico e andamento apenas dos próprios envios. Separar os indicadores de [respostas do suporte não lidas](../adr/ADR-308.md) e [novidades nas sugestões](../adr/ADR-315.md). Somar os protocolos destacados na Central, contando cada um apenas uma vez. Registrar a leitura ao visualizar a novidade. Manter as mensagens privadas. Excluir [notas internas de suporte](../adr/ADR-339.md) e [correções vinculadas](../adr/ADR-340.md) da visão do usuário e impedir que notas internas ou mudanças de grupo gerem avisos. Validar a autoria no servidor a cada consulta, resposta ou registro de leitura.
   - [Pesquisar por protocolo, título ou assunto](../adr/ADR-319.md) e combinar filtros por tipo, situação, período e novidades não lidas. Filtrar o período pela [última atualização visível ao autor ou pela data de abertura](../adr/ADR-320.md). Usar a última atualização visível como padrão do filtro e sempre para a ordenação decrescente. Ignorar notas internas e mudanças de grupo. Permitir limpar os filtros. Restringir resultados e totais ao autor sem alterar a leitura.
-  - [Carregar mais solicitações](../adr/ADR-321.md) por botão acessível com paginação por cursor. Preservar filtros, ordenação, posição e foco. Anunciar quantidades e fim da lista. Permitir nova tentativa sem duplicar protocolos.
+  - [Carregar mais solicitações](../adr/ADR-321.md) por botão acessível com [paginação por cursor e sequência estável](../contracts/03-paginacao.md). Preservar filtros, ordenação, posição e foco. Anunciar quantidades e fim da lista. Permitir nova tentativa sem duplicar protocolos.
   - [Avisar sobre novidades durante a consulta](../adr/ADR-322.md) e atualizar os indicadores imediatamente. Reordenar a lista ao acionar “Ver atualizações”, preservando filtros e estado de leitura. Aplicar revogações de acesso imediatamente.
   - [Abrir detalhes em painel lateral expansível](../adr/ADR-323.md) ou automaticamente em tela inteira em janelas estreitas. Permitir navegar entre protocolos com teclado e leitor de tela. Revalidar a autoria antes de exibir os detalhes e oferecer resposta somente quando autorizada. Preservar filtros, posição e retorno do foco ao fechar.
   - [Preservar rascunhos de respostas do autor](../adr/ADR-324.md) apenas em memória por usuário, sessão e protocolo. Restaurar após revalidar o acesso, sem envio automático. Limpar após envio confirmado, descarte manual, revogação, fim da sessão ou encerramento do aplicativo. Avisar sobre a perda ao encerrar.

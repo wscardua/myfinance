@@ -1,6 +1,6 @@
 # ARQ-03 — Comunicação e contratos gRPC
 
-**Aprovada conceitualmente** · v1.11 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -136,7 +136,7 @@ Não utilizar float ou double para valores financeiros.
 
 UUIDs como identificadores.
 Datas civis separadas de timestamps.
-Listagens com paginação por cursor quando apropriado.
+Listagens com paginação por cursor quando apropriado. Em históricos de ordenação imutável, continuar pela última chave com desempate por UUID. A [PB-03](../contracts/03-paginacao.md) preserva temporariamente a sequência de identificadores em “Minhas solicitações”. A cada página, revalidar a autoria dos itens e recalcular o total autorizado.
 
 ## 8.5. Segurança e resiliência
 
