@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.426 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.427 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-17 · Indicadores e agregações do dashboard](data-model/17-indicadores.md).
+**Próxima validação** — [MD-18 · Filas e histórico de execução](data-model/18-filas.md).
 
-**Última aprovação** — A [MD-16](data-model/16-consumo-ia.md) definiu totais de consumo e reservas por cota e período, reconstruíveis pelo histórico de tentativas. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-17](data-model/17-indicadores.md) definiu resumos seletivos para o dashboard e consultas diretas quando não houver cobertura válida. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -495,3 +495,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-14 aprovada com a opção B. Preservar referências e revalidar compatibilidade e acesso ao restaurar gerações. MD-15 em análise.
 - 30/12/2026 — MD-15 aprovada com a opção B. Manter vínculos por versão, rastrear evidências indiretas e impedir uso de fontes revogadas. MD-16 em análise.
 - 30/12/2026 — MD-16 aprovada com a opção B. Conciliar cada tentativa nos períodos de origem sem duplicar custos. MD-17 em análise.
+- 30/12/2026 — MD-17 aprovada com a opção B. Recalcular grupos afetados e revalidar permissões antes de exibir indicadores. MD-18 em análise.

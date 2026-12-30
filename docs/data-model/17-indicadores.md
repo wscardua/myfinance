@@ -1,6 +1,6 @@
 # MD-17 — Indicadores e agregações do dashboard
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -13,11 +13,11 @@ A [ARQ-04](../architecture/ARQ-04-data.md) prevê consultas diretas e agregaçõ
 | A · Consulta direta | Calcular os totais de receitas e despesas a partir dos fatos autorizados em cada consulta. | Simplifica a consistência. Consultas repetidas sobre períodos longos podem percorrer muitos fatos. |
 | B · Agregações seletivas | Manter resumos diários reconstruíveis para consultas recorrentes de receitas e despesas. Usar consultas diretas para detalhes e casos sem cobertura válida. | Pode reduzir o trabalho de leitura. Exige controle de atualização, permissões e custo de armazenamento. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Começar com totais aditivos por dia, moeda e categoria, separados por recurso e por regime de caixa ou competência. Incluir despesas sem categoria em grupo próprio. Usar resumos apenas quando a composição puder ser autorizada integralmente e cada fato entrar uma única vez. Se houver permissões diferentes dentro de um grupo, consultar os fatos autorizados pelo contrato de Financial.
+**Opção B.** Persistir resumos diários reconstruíveis de receitas e despesas. Consultar diretamente a origem para detalhes e períodos sem cobertura válida. Começar com totais aditivos por dia, moeda e categoria, separados por recurso e por regime de caixa ou competência. Incluir despesas sem categoria em grupo próprio. Usar resumos apenas quando a composição puder ser autorizada integralmente e cada fato entrar uma única vez. Se houver permissões diferentes dentro de um grupo, consultar os fatos autorizados pelo contrato de Financial.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 Analytics mantém as tabelas no schema analytics. Aplicar as [chaves por workspace](01-chaves.md), a [precisão decimal](06-precisao.md) e as [REV-03, REV-04, REV-07 e REV-08](../architecture/REVIEW.md). Financial continua responsável pelos cálculos financeiros e Planning pelas projeções.
 
@@ -35,3 +35,5 @@ Analytics mantém as tabelas no schema analytics. Aplicar as [chaves por workspa
 ### Verificações previstas
 
 Uma despesa de R$ 120, inicialmente em alimentação, passa para transporte. Se os totais anteriores eram R$ 500 e R$ 200, os novos totais são R$ 380 e R$ 320. O gasto consolidado permanece R$ 700, mesmo após repetir o processamento. Se o acesso à conta for revogado antes do recálculo, o resumo anterior não pode revelar seu valor.
+
+Se uma correção mudar também a data, recalcular os dias de origem e destino. Até a atualização, sinalizar a pendência nos dois períodos. Ao comparar períodos, manter a mesma base de caixa ou competência e evitar sobreposição entre resumos e fatos consultados diretamente.
