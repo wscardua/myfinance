@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.447 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 8 de 11 · contratos Protobuf detalhados** · v1.448 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [PB-17 · Revisão da configuração inicial](contracts/17-configuracao.md).
+**Próxima validação** — [PB-18 · Ferramentas MCP do usuário e da administração](contracts/18-ferramentas.md).
 
-**Última aprovação** — A [PB-16](contracts/16-respostas.md) definiu entrega progressiva de blocos independentes validados pelo servidor, com conferência conjunta de conteúdo interdependente. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [PB-17](contracts/17-configuracao.md) definiu a revisão por dependência na configuração inicial, com revisão completa das pendências quando o impacto for incerto. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -516,3 +516,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — PB-14 aprovada com a opção B. Preservar blocos confirmados e distinguir retomada de novo envio intencional. PB-15 em análise.
 - 30/12/2026 — PB-15 aprovada com a opção B. Revalidar acesso e geração antes de entregar trechos. PB-16 em análise.
 - 30/12/2026 — PB-16 aprovada com a opção B. Bloquear conteúdo sem suporte e descartar respostas tardias após transição manual. PB-17 em análise.
+- 30/12/2026 — PB-17 aprovada com a opção B. Preservar escolhas independentes e exigir confirmação explícita das versões vigentes. PB-18 em análise.

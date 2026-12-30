@@ -1,6 +1,6 @@
 # PB-17 — Revisão da configuração inicial
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ O [ADR-088](../adr/ADR-088.md) prevê configuração opcional do espaço pessoal
 | A · Revisão completa | Refazer a revisão de todas as propostas pendentes após qualquer alteração. | Simplifica o controle de versões. Repete a conferência de itens independentes. |
 | B · Revisão por dependência | Reabrir a revisão das propostas alteradas e daquelas que dependem delas. Preservar escolhas ainda válidas. | Evita repetir etapas independentes. Exige rastrear dependências e ampliar a revisão quando houver incerteza. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
-**Opção B.** Preservar escolhas de revisão somente quando os dados, efeitos, permissões e dependências permanecerem válidos. Se o servidor não puder delimitar o impacto, exigir revisão completa das pendências. Toda aplicação exige confirmação explícita das versões atuais. Nenhuma escolha anterior autoriza uma gravação automática.
+**Opção B.** Rever a proposta alterada e todas as dependências afetadas, inclusive indiretas. Preservar escolhas de revisão somente quando os dados, efeitos, permissões e dependências permanecerem válidos. Se o servidor não puder delimitar o impacto, exigir revisão completa das pendências. Toda aplicação exige confirmação explícita das versões atuais. Nenhuma escolha anterior autoriza uma gravação automática.
 
-### Contratos propostos
+### Contratos aprovados
 
 Usar as mesmas chamadas unárias no assistente e no formulário. O servidor deriva o titular da sessão e revalida o workspace e os recursos. Campos obrigatórios salvo indicação contrária.
 
@@ -27,11 +27,11 @@ Usar as mesmas chamadas unárias no assistente e no formulário. O servidor deri
 | ConfirmSetupReview | 1 · workspace_id string UUID, 2 · revision int64 positiva, 3 · selected repeated ProposalRef, 4 · intent_key string | Conferir a seleção, as versões e os efeitos exibidos. Excluir itens já aplicados, etapas puladas e convites. Retornar o estado atualizado da revisão. |
 | GetSetupOutcome | 1 · workspace_id string UUID, 2 · intent_key string | Recuperar o resultado autorizado da intenção sem executar novamente. Mostrar a [conclusão](../adr/ADR-385.md) apenas quando confirmada pelo servidor. |
 
-- Ao detectar revisão desatualizada, aplicar a [PB-02](02-conflitos.md) antes de executar a seleção. Recarregar a revisão, destacar os itens afetados e exigir nova confirmação. A perda de acesso remove da resposta os dados e totais dependentes.
+- Após perda de resposta, consultar primeiro o resultado da intenção original. Para nova confirmação, ao detectar revisão desatualizada, aplicar a [PB-02](02-conflitos.md) antes de executar a seleção. Recarregar a revisão, destacar os itens afetados e exigir nova confirmação. A perda de acesso remove da resposta os dados e totais dependentes.
 - Revalidar no domínio responsável cada [prévia financeira](../adr/ADR-046.md). Financial calcula os saldos iniciais. Preservar a identidade das operações e consultar o estado de cada item após falha. Convites exigem ação separada. A IA não confirma mudanças.
 - Ao migrar para o formulário, descartar respostas tardias conforme o [ADR-070](../adr/ADR-070.md). Limitar a explicação externa da próxima etapa ao [contexto mínimo](../adr/ADR-228.md). Não solicitar credenciais bancárias ou chaves privadas.
 
-### Correspondência física proposta
+### Correspondência física aprovada
 
 Manter rascunhos privados por usuário, workspace e etapa, com uma única versão ativa, número BIGINT positivo e instante de salvamento TIMESTAMPTZ. Vincular cada proposta à versão revisada e às versões das fontes e propostas de que depende. Indexar os vínculos também pela dependência para localizar itens afetados. Consultar os resultados pelos contratos dos domínios, sem duplicar contas, saldos ou conteúdos da conversa. Preservar o controle de versão no [descarte de rascunhos](../adr/ADR-378.md).
 
@@ -40,3 +40,4 @@ Manter rascunhos privados por usuário, workspace e etapa, com uma única versã
 1. Alterar a conta escolhida para receber o saldo inicial. Rever a conta e o saldo dependente, preservando a escolha de uma categoria independente. Confirmar que a versão anterior não pode ser aplicada.
 2. Alterar a moeda de referência e, se o impacto não puder ser delimitado, renovar a revisão completa das propostas pendentes. Preservar os registros já aplicados.
 3. Perder a resposta da confirmação e retomar pelo formulário em outro dispositivo autorizado. Consultar os resultados sem duplicar conta ou saldo, enviar convite ou aplicar etapas puladas.
+4. Alterar um item em outro dispositivo durante a revisão. Recusar a versão superada, atualizar a comparação e manter fora da execução as propostas já aplicadas, os rascunhos de etapas puladas e os convites.

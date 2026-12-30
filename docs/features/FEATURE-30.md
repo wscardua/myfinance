@@ -1,6 +1,6 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.172 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.173 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.
@@ -100,6 +100,7 @@
 - [Ao renovar a comparação](../adr/ADR-264.md), destacar escolhas ainda válidas, reabrir conflitos novos ou afetados sem seleção, atualizar o progresso e exigir nova ação para salvar.
 - A [PB-05](../contracts/05-sessoes.md) reúne vínculo, seções autorizadas e capacidades em GetWorkspaceContext. Consultar os dados de cada recurso pelo serviço responsável e revalidar o acesso em cada chamada.
 - [Ao trocar de workspace](../adr/ADR-249.md), abrir a mesma seção se autorizada ou a visão inicial permitida. Limpar dados, filtros e seleções anteriores, ignorar respostas atrasadas e atualizar o cabeçalho e o menu conforme as permissões do destino.
+- A [PB-17](../contracts/17-configuracao.md) exige nova revisão da proposta alterada e das que dependem dela. Preservar escolhas independentes ainda válidas. Se o impacto for incerto, revisar todas as pendências. Aplicar somente as versões atuais confirmadas explicitamente.
 - Espaço pessoal criado no onboarding. A [configuração inicial adaptativa](../adr/ADR-088.md) reutiliza esse espaço e permite retomar o progresso privado em outro dispositivo autenticado, inclusive por formulário manual. O servidor escolhe a próxima etapa e restringe a [explicação externa](../adr/ADR-228.md) a categorias predefinidas de objetivo e progresso, sem enviar o rascunho privado.
 - [Retomar a configuração inicial](../adr/ADR-371.md). Manter “Continuar configuração” nas configurações do espaço pessoal após a dispensa do lembrete. Preservar o progresso privado e revalidar o acesso ao retomar.
 - [Exibir o progresso ao retomar a configuração](../adr/ADR-373.md) na própria etapa. Mostrar etapas concluídas, em andamento e pendentes. Permitir continuar ou revisar escolhas sem confirmação intermediária. Preservar a revisão final.

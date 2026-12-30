@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.53 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.54 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -587,6 +587,8 @@ A [FEATURE 30](../features/FEATURE-30.md) já prevê a criação do espaço pess
 | B | Assistente opcional com perguntas adaptativas e formulário manual equivalente. | Personaliza o percurso. Exige preservar o progresso e validar cada proposta. |
 
 ### Decisão aprovada · [ADR-088](../adr/ADR-088.md)
+
+A [PB-17](../contracts/17-configuracao.md) exige nova revisão da proposta alterada e das que dependem dela. Preservar escolhas independentes ainda válidas. Se o impacto for incerto, revisar todas as pendências. Aplicar somente as versões atuais confirmadas explicitamente.
 
 **Opção B.** Oferecer orientação adaptativa opcional e formulário manual equivalente no espaço pessoal já criado. Perguntar primeiro o que o usuário deseja organizar. Para quem quer controlar gastos, sugerir moeda de referência, fuso, contas, cartões e categorias. Para quem só deseja acompanhar criptoativos, oferecer a configuração da carteira sem custódia. Metas, recorrências, orçamento e importação são etapas opcionais.
 
