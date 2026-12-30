@@ -1,6 +1,6 @@
 # Bloco 3 — Inteligência artificial
 
-**Em análise · RN-03.01 pendente** · v1.0 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Em análise · RN-03.01 aprovada · RN-03.02 pendente** · v1.1 · 30/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -10,16 +10,16 @@
 
 ## RN-03.01 — Índice de saúde financeira
 
-**Pendente de aprovação.** Definir como combinar os indicadores e quando há dados suficientes para mostrar a nota geral.
+A regra define quando exibir a nota geral e como combinar as dimensões disponíveis.
 
 | Opção | Método | Consequência |
 |---|---|---|
 | A · Cobertura integral | Média simples das seis notas, exigindo todas. | Facilita a comparação, mas uma única lacuna impede a nota geral. |
 | B · Cobertura mínima | Média ponderada com pelo menos 80% do peso e as três dimensões obrigatórias. | Admite lacunas limitadas. A composição pode mudar e restringir comparações. |
 
-### Recomendação para validação
+### Decisão aprovada · 30/12/2026
 
-**Opção B.** Proposta de pesos para a primeira versão do método, sujeitos a validação pelo proprietário.
+**Opção B.** Exigir simultaneamente pelo menos 80% do peso total e as três dimensões obrigatórias. Aplicar os pesos abaixo na primeira versão do método.
 
 | Dimensão | Peso | Obrigatória |
 |---|---:|---|
@@ -32,6 +32,34 @@
 
 Somar os produtos de cada nota válida de 0 a 100 pelo respectivo peso e dividir pela soma dos pesos válidos. Calcular com precisão decimal e arredondar apenas a apresentação conforme o [ADR-037](../adr/ADR-037.md). Mostrar cobertura, período, versão, contribuições e limitações. Com cobertura insuficiente ou dimensão obrigatória ausente, mostrar apenas os indicadores válidos. Distinguir ausência de dados de valor zero comprovado.
 
-Revalidar as permissões das fontes e dos derivados conforme [REV-03, REV-04 e REV-07](../architecture/REVIEW.md). Comparar períodos equivalentes apenas com a mesma versão, composição e escopo autorizado. Os critérios de conversão dos indicadores em notas individuais ainda exigem definição. Os pesos são uma proposta de produto sem validação empírica.
+Revalidar as permissões das fontes e dos derivados conforme [REV-03, REV-04 e REV-07](../architecture/REVIEW.md). Comparar períodos equivalentes apenas com a mesma versão, composição e escopo autorizado. Os critérios de conversão dos indicadores em notas individuais ainda exigem definição. Os pesos aprovados são parâmetros do produto sem validação empírica. O assistente pode explicar a nota e sugerir melhorias, sem alterar a pontuação.
 
-**Exemplo proposto.** Sem endividamento informado, a cobertura é de 90% se as outras cinco dimensões forem válidas. Com notas de 80, 70, 100, 60 e 80 na ordem da tabela, a média é 7.000 ÷ 90, aproximadamente 77,78. Se faltar apenas regularidade, a cobertura de 85% não basta porque essa dimensão é obrigatória.
+**Exemplo de verificação.** Sem endividamento informado, a cobertura é de 90% se as outras cinco dimensões forem válidas. Com notas de 80, 70, 100, 60 e 80 na ordem da tabela, a média é 7.000 ÷ 90, aproximadamente 77,78. Se faltar apenas regularidade, a cobertura de 85% não basta porque essa dimensão é obrigatória.
+
+Se faltarem apenas reservas e endividamento, as três dimensões obrigatórias estarão presentes, mas a cobertura de 75% impede a nota geral. Se a nota de uma dimensão válida for zero, manter seu peso no denominador.
+
+## RN-03.02 — Cálculo das seis notas individuais
+
+**Pendente de aprovação.** Escolher a janela e as escalas da primeira versão. Os valores abaixo são hipóteses para o produto, sem validação empírica ou finalidade de aconselhamento financeiro.
+
+| Opção | Método | Consequência |
+|---|---|---|
+| A · Último mês completo | Usar os dados de um mês, com equilíbrio binário e demais escalas abaixo. | Antecipa a primeira nota, mas amplia o efeito de eventos pontuais. |
+| B · Três meses completos | Atualizar mensalmente com os três últimos meses completos do workspace. | Reduz o efeito de um mês atípico, mas exige mais histórico. |
+
+### Recomendação para validação
+
+**Opção B.** Usar dados observados e autorizados. Para equilíbrio e poupança, usar receitas e despesas por [competência](../adr/ADR-020.md). Para as demais razões de renda, usar as receitas reconhecidas na janela. Excluir transferências próprias, entradas de empréstimos, previsões e simulações. Contar cada obrigação uma vez, inclusive quando agrupada em fatura.
+
+| Dimensão | Cálculo proposto de 0 a 100 |
+|---|---|
+| Equilíbrio | Percentual dos meses em que as receitas cobriram as despesas. |
+| Comprometimento | 100 × (1 − valor dos compromissos a pagar com vencimento na janela ÷ receita da janela). Incluir os já pagos. |
+| Regularidade | Percentual das obrigações vencidas na janela integralmente pagas até o vencimento. Pagamento parcial no prazo não conta como quitação. |
+| Reservas | 100 × saldo de [reservas](../adr/ADR-040.md) no corte dividido por três vezes a despesa média mensal. |
+| Poupança | 100 × (receita − despesa) da janela dividido por 20% da receita da janela. |
+| Endividamento | 100 × (1 − principal de dívidas em aberto no corte ÷ doze vezes a receita média mensal). |
+
+Limitar cada resultado ao intervalo de 0 a 100 antes da ponderação. Usar a mesma moeda de avaliação e os [critérios de consolidação](../adr/ADR-035.md). Se a base necessária estiver incompleta, faltar conversão ou o denominador não for positivo, indicar a dimensão como indisponível. Sem obrigações vencendo na janela, a regularidade fica indisponível e a RN-03.01 impede o índice geral. Distinguir dívida comprovadamente inexistente de saldo desconhecido.
+
+**Exemplo proposto.** Com dois meses sem déficit em três e nove obrigações pagas em dia entre dez, equilíbrio e regularidade recebem respectivamente 66,67 e 90 na apresentação. Se as receitas somarem R$ 15.000 e as despesas R$ 13.500, a margem de 10% gera 50 pontos em poupança.

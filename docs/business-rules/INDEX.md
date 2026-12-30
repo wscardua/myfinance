@@ -1,6 +1,6 @@
 # Etapa 6 — Regras de negócio
 
-**Organização aprovada · bloco 3 em análise** · v1.5 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Organização aprovada · bloco 3 em análise** · v1.6 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 O proprietário aprovou o [encerramento da etapa 5](../features/REVIEW.md) e a organização abaixo. As 29 funcionalidades da V1.0 mantêm o [escopo aprovado](../features/INDEX.md). Cada bloco consolida regras vigentes e destaca apenas as decisões de negócio ainda abertas. Os exemplos servem para conferir a especificação.
 
@@ -8,7 +8,7 @@ O proprietário aprovou o [encerramento da etapa 5](../features/REVIEW.md) e a o
 |---|---|---|
 | 1 · [Núcleo financeiro](01-nucleo-financeiro.md) | Contas, lançamentos, saldos, transferências, compromissos, recorrências, cartões, moedas e criptoativos | RN-01.01 a RN-01.03 aprovadas |
 | 2 · [Planejamento](02-planejamento.md) | Orçamentos, fluxo projetado, metas, projetos e simulações | RN-02.01 e RN-02.02 aprovadas |
-| 3 · [Inteligência artificial](03-inteligencia-artificial.md) | Classificação, assistente, memória, comportamento e fórmula do índice de saúde financeira | RN-03.01 pendente |
+| 3 · [Inteligência artificial](03-inteligencia-artificial.md) | Classificação, assistente, memória, comportamento e fórmula do índice de saúde financeira | RN-03.01 aprovada · RN-03.02 pendente |
 | 4 · Documentos e automações | Importação, conciliação, OCR, busca documental, cotações e alertas | A detalhar |
 | 5 · Administração e governança | Acesso, suporte, ferramentas administrativas, custos e limites operacionais | A detalhar |
 

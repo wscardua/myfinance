@@ -1,6 +1,6 @@
 # Etapa 5 — Revisão do escopo funcional da V1.0
 
-**Encerramento aprovado** · v1.1 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Encerramento aprovado** · v1.2 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 As [17 questões registradas](PENDING.md) foram aprovadas. Esta revisão reúne as 29 funcionalidades selecionadas no [catálogo](INDEX.md) e preserva as decisões anteriores. Em 30/12/2026, o proprietário aprovou o encerramento da etapa 5 e autorizou a [etapa 6 em cinco blocos](../business-rules/INDEX.md). Os detalhes de cada ficha permanecem vigentes.
 
@@ -42,6 +42,6 @@ As [17 questões registradas](PENDING.md) foram aprovadas. Esta revisão reúne 
 
 Continuam adiadas [dívidas e financiamentos](FEATURE-10.md), [investimentos](FEATURE-11.md) e [relatórios inteligentes avançados](FEATURE-25.md). Preservar o [adiamento do MFA](../adr/ADR-192.md), o [atendimento sem revisor](../adr/ADR-345.md) e o [acesso exclusivo do administrador geral à análise de feedback](../adr/ADR-234.md).
 
-A aprovação do escopo não fixa parâmetros ainda abertos. A etapa 6 deverá detalhar as regras e exceções por domínio, incluindo calendários de recorrência, critérios de comparação, limites de defasagem e fórmula, pesos e cobertura mínima do índice de saúde financeira. Os prazos apresentados nos exemplos de lembretes não constituem padrões obrigatórios.
+A aprovação do escopo não fixa parâmetros ainda abertos. A etapa 6 deverá detalhar as regras e exceções por domínio, incluindo calendários de recorrência, critérios de comparação, limites de defasagem e fórmula, pesos e cobertura mínima do índice de saúde financeira. Em 30/12/2026, a [RN-03.01](../business-rules/03-inteligencia-artificial.md) definiu a agregação das notas, os pesos e a cobertura do índice. Os prazos apresentados nos exemplos de lembretes não constituem padrões obrigatórios.
 
 As [15 lacunas técnicas](../architecture/GAPS.md) dependem de evidências próprias. As esteiras continuam locais. O desenvolvimento da aplicação aguarda a conclusão da especificação.
