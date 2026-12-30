@@ -1,6 +1,6 @@
 # MD-19 — Auditoria e retenção
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -11,11 +11,11 @@ A [ARQ-04](../architecture/ARQ-04-data.md) separa auditoria, histórico financei
 | A · Por domínio | Cada domínio mantém sua tabela de auditoria e executa o descarte. | Facilita ajustes locais. Investigar uma ação entre domínios exige combinar registros e conferir várias rotinas de retenção. |
 | B · Compartilhada | Administration mantém uma tabela comum com escopo e política por registro. | Facilita rastrear uma operação e verificar o descarte. Concentra dados e exige restringir consultas por finalidade e escopo. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Cada domínio identifica os fatos auditáveis pelo contrato público de Administration, conforme a [REV-03](../architecture/REVIEW.md). Registrar alterações locais críticas na mesma transação do fato. Distinguir tentativas negadas de operações efetivadas. Preservar a [fila de entregas](18-filas.md) separada da trilha de auditoria.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 Em `administration.audit_events`, exigir os campos abaixo, salvo as exceções indicadas.
 

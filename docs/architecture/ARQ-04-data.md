@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.17 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.18 · 30/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -166,13 +166,15 @@ A [MD-18](../data-model/18-filas.md) consolidou as filas lógicas em `automation
 - feature_flags
 - audit_events
 
+A [MD-19](../data-model/19-auditoria.md) centraliza a auditoria em `administration.audit_events`. Restringir consultas por finalidade, escopo e recurso. Aplicar retenção por registro sem copiar conteúdo privado ou credenciais.
+
 Essas entidades são conceituais e preliminares.
 
 A [etapa 7](../data-model/INDEX.md) detalha a modelagem física. As propostas aguardam validação antes de se tornarem definitivas.
 Não criar tabelas desnecessárias apenas porque foram citadas.
 
 A propriedade definitiva de entidades transversais, como
-prompts, auditoria e configurações, deverá ser consolidada
+prompts e configurações, deverá ser consolidada
 sem duplicação entre schemas.
 
 ## 9.2. Multitenancy
