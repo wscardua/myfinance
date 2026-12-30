@@ -1,6 +1,6 @@
 # FEATURE 13 — FLUXO DE CAIXA E PROJEÇÕES
 
-**V1.0 · escopo funcional aprovado** · v1.15 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.16 · 30/12/2026 · [Índice](../INDEX.md)
 
 - Fluxo realizado.
 - Fluxo previsto.
@@ -24,3 +24,7 @@
 [Integração com o motor financeiro · ADR-045](../adr/ADR-045.md) · [Catálogo](INDEX.md)
 
 **[Questão 7 aprovada · 30/12/2026](PENDING.md).** Usar a estimativa vigente da série ou o ajuste individual até conhecer o compromisso. Substituir a previsão da ocorrência pelo valor confirmado e, após cada baixa, projetar apenas o residual. Preservar o histórico liquidado e separar valores previstos e realizados.
+
+## Decisão aprovada · 30/12/2026
+
+No cenário provável, a [RN-02.01](../business-rules/02-planejamento.md) parte do caixa realizado. Sem nova data prevista, incluir o residual a pagar vencido uma única vez no primeiro dia projetado e listar o residual a receber vencido fora do saldo. Usar a nova data prevista quando informada, preservando o vencimento original. Identificar a hipótese na composição do saldo. A projeção não gera baixas.

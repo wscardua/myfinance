@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.56 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.57 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -768,6 +768,8 @@ Conforme as [REV-03 e REV-04](REVIEW.md), Financial fornece fatos, saldos e baix
 **Opção B.** Permitir vínculos N:M por valor entre itens planejados e fatos financeiros, inclusive parciais. Usar a competência para comparar despesas com o [orçamento](../features/FEATURE-12.md) e os custos do [projeto](../features/FEATURE-15.md). No [fluxo de caixa](../features/FEATURE-13.md), separar pagamentos realizados, obrigações abertas e estimativas ainda aplicáveis. Substituir apenas a parcela prevista já coberta por um compromisso. Manter as [metas](../features/FEATURE-14.md) vinculadas às [reservas](../adr/ADR-040.md) sem tratá-las como despesas. No [vínculo opcional com um projeto](../features/PENDING.md), distinguir o progresso da meta da cobertura do orçamento e contar cada alocação uma única vez.
 
 Limitar atribuições dentro de cada plano ao valor do fato. Um mesmo fato pode aparecer em visões diferentes e entra uma única vez no consolidado. Respeitar permissões de conta e projeto também nos totais derivados. Reavaliar os vínculos após cancelamentos e reversões, sinalizando recálculos pendentes conforme o [ADR-023](../adr/ADR-023.md).
+
+No cenário provável, a [RN-02.01](../business-rules/02-planejamento.md) parte do caixa realizado. Sem nova data prevista, incluir o residual a pagar vencido uma única vez no primeiro dia projetado e listar o residual a receber vencido fora do saldo. Usar a nova data prevista quando informada, preservando o vencimento original.
 
 ### Exemplo · Hospedagem de uma viagem
 
