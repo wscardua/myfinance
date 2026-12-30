@@ -1,6 +1,6 @@
 # MD-04 — Integridade dos lançamentos financeiros
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -27,7 +27,7 @@ No schema financial, cada tabela possui id UUID como chave primária e workspace
 | journal_entries | operation_id UUID, effective_date DATE, recorded_at TIMESTAMPTZ, reversal_of_id UUID opcional | Referenciar a operação e o lançamento original de eventual [reversão](../adr/ADR-024.md). Unicidade de (workspace_id, id). Indexar por workspace e operação para reconstruir o histórico. |
 | postings | entry_id UUID, ledger_account_id UUID, currency_code TEXT, side TEXT, amount NUMERIC | Referenciar o lançamento e a conta contábil na moeda correspondente. Aceitar débito ou crédito e valor finito positivo. Indexar (workspace_id, entry_id, currency_code) para conferir as partidas. |
 
-As contas contábeis incluem contrapartidas técnicas. A [MD-05](05-contas.md) propõe o cadastro das contas. A representação física das partidas auxiliares de criptoativos será detalhada separadamente. Preservar [precisão decimal](../adr/ADR-037.md), datas de efeito e valores liquidados. Previsões e simulações não criam partidas efetivas.
+As contas contábeis incluem contrapartidas técnicas. Conforme a [MD-05](05-contas.md), (workspace_id, ledger_account_id, currency_code) referencia financial.ledger_accounts (workspace_id, id, currency_code). A representação física das partidas auxiliares de criptoativos será detalhada separadamente. Preservar [precisão decimal](../adr/ADR-037.md), datas de efeito e valores liquidados. Previsões e simulações não criam partidas efetivas.
 
 ### Como verificar na implementação
 

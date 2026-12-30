@@ -1,6 +1,6 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
 
 - [Instituições globais e privadas do workspace](PENDING.md). Permitir cadastrar uma instituição ausente do catálogo global e distinguir sua origem. Manter o cadastro privado restrito ao espaço e aos usuários autorizados, sem publicação automática.
 - Cadastro e alteração de contas.
@@ -20,7 +20,7 @@
 - [Subcontas aprovadas](PENDING.md) com moeda, saldo e extrato próprios. A conta principal funciona como agrupador, sem saldo próprio nem lançamentos diretos. Registrar saldos iniciais e movimentações nas contas independentes ou nas subcontas.
 - O motor financeiro consolida uma única vez cada conta autorizada e incluída. Agrupar contas não concede acesso às subcontas. Respeitar a [gestão multimoedas](FEATURE-29.md) e separar reservas virtuais dos saldos patrimoniais.
 - Registro de saldo inicial.
-- Saldo atualizado.
+- Saldo atualizado. A [MD-05](../data-model/05-contas.md) separa contas financeiras (financial.accounts), contas contábeis (financial.ledger_accounts) e saldos atuais (financial.current_balances). Cada conta independente ou subconta tem uma conta contábil de saldo por moeda habilitada. Agrupadoras não recebem partidas nem têm saldo próprio.
 - Saldo histórico.
 - Extrato individual.
 - Conciliação de saldo.

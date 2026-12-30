@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 7 de 11 · modelagem física dos dados** · v1.414 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 7 de 11 · modelagem física dos dados** · v1.415 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [MD-05 · Contas financeiras, contas contábeis e saldos](data-model/05-contas.md).
+**Próxima validação** — [MD-06 · Precisão decimal na persistência](data-model/06-precisao.md).
 
-**Última aprovação** — A [MD-04](data-model/04-lancamentos.md) definiu a validação do equilíbrio por lançamento e moeda no motor financeiro e no PostgreSQL. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [MD-05](data-model/05-contas.md) separou contas financeiras, contas contábeis e saldos atuais por moeda. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -483,3 +483,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — MD-02 aprovada com a opção B. Preservar histórico de seleções por vínculo e distinguir saída de suspensão. MD-03 em análise.
 - 30/12/2026 — MD-03 aprovada com a opção B. Revalidar permissões sem depender do papel vigente na abertura da sessão. MD-04 em análise.
 - 30/12/2026 — MD-04 aprovada com a opção B. Rejeitar a transação inteira em caso de desequilíbrio. Medição em lote pendente na L13. MD-05 em análise.
+- 30/12/2026 — MD-05 aprovada com a opção B. Agrupadoras apenas consolidam subcontas autorizadas. Atualizar saldos e partidas na mesma transação. MD-06 em análise.

@@ -1,6 +1,6 @@
 # MD-05 — Contas financeiras, contas contábeis e saldos
 
-**Pendente de aprovação** · v1.0 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -13,11 +13,11 @@ A [FEATURE 02](../features/FEATURE-02.md) permite contas independentes e subcont
 | A · Cadastro único | Reunir contas do usuário, agrupadoras e contas internas em uma tabela, distinguindo seus tipos. | Reduz vínculos, mas exige restrições por tipo e filtros para evitar expor contrapartidas técnicas ou movimentar agrupadoras. |
 | B · Cadastros separados | Manter as contas visíveis em accounts e os destinos das partidas em ledger_accounts. | Separa as regras de apresentação das regras contábeis. Exige manter o vínculo e validar sua moeda. |
 
-## Recomendação para validação
+## Decisão aprovada · 30/12/2026
 
 **Opção B.** Cada conta independente ou subconta tem uma conta contábil de saldo para cada moeda habilitada. Agrupadoras não têm conta contábil própria. Contas técnicas não aparecem na lista de contas nem entram no patrimônio como recursos próprios. A separação preserva um único livro por workspace.
 
-### Recorte físico proposto
+### Recorte físico aprovado
 
 Financial mantém as três tabelas no schema financial. Aplicar a [MD-01](01-chaves.md) e exigir workspace_id UUID em todas as linhas. Campos obrigatórios exceto quando indicado.
 
@@ -30,7 +30,11 @@ Financial mantém as três tabelas no schema financial. Aplicar a [MD-01](01-cha
 - Exigir que apenas subcontas tenham pai e que o pai seja agrupador. Validar o tipo do destino ao criar ou alterar vínculos e impedir reclassificação que invalide partidas anteriores. Usar a mesma referência tripla nas partidas monetárias.
 - A [seleção de consulta](02-acesso.md) incide sobre accounts. O agrupador não concede acesso às filhas. Não revelar detalhes de contrapartidas privadas. As [reservas virtuais](../adr/ADR-040.md) não duplicam o saldo.
 - Gravar o [saldo atual](../adr/ADR-017.md) na mesma transação das partidas, com [controle de concorrência](../adr/ADR-044.md). Manter o [livro como fonte oficial](../adr/ADR-016.md) e calcular o [histórico sob demanda](../adr/ADR-018.md). Preservar o [custo por conta e moeda](../business-rules/01-nucleo-financeiro.md).
+- Consolidar por moeda antes de aplicar as [regras de conversão](../adr/ADR-035.md). A atualização de todas as contas afetadas é atômica. Uma falha reverte as partidas e os saldos. A repetição da mesma intenção não reaplica a variação.
+- Preservar os cortes de efeito e de conhecimento nas [consultas históricas](../adr/ADR-019.md). A reconstrução deve coincidir com o saldo atual quando considerar os mesmos fatos e o mesmo corte.
 
 ### Verificações previstas
 
 Duas subcontas em BRL com R$ 800 e R$ 200 somam R$ 1.000 para quem pode consultar ambas. Quem só pode consultar a primeira vê R$ 800 no consolidado autorizado. Uma transferência de R$ 100 entre elas sem tarifa produz saldos de R$ 700 e R$ 300. O total de ambas permanece R$ 1.000. Rejeitar lançamento direto na agrupadora ou partida em USD contra uma conta contábil em BRL.
+
+Uma conta com R$ 800 e US$ 200 mantém dois saldos independentes. Sem cotação elegível, exibir os valores nativos e marcar a consolidação em reais como parcial. Reprocessar a transferência do exemplo anterior deve manter R$ 700 e R$ 300.

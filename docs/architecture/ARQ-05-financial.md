@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.59 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.60 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -145,6 +145,8 @@ O [ADR-016](../adr/ADR-016.md) define a autoridade das partidas. Esta questão d
 ### Decisão aprovada · [ADR-017](../adr/ADR-017.md)
 
 **Opção B desde a V1.0.** Atualizar os saldos atuais afetados na mesma transação PostgreSQL das partidas. Aguardar o commit para confirmar a operação. Se uma atualização falhar, reverter o conjunto. O ledger continua sendo a fonte oficial para conferência e reconstrução.
+
+A [MD-05](../data-model/05-contas.md) separa contas financeiras (financial.accounts), contas contábeis (financial.ledger_accounts) e saldos atuais (financial.current_balances). Cada conta independente ou subconta tem uma conta contábil de saldo por moeda habilitada. Agrupadoras não recebem partidas nem têm saldo próprio.
 
 ### Critérios propostos
 
