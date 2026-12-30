@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.80 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.81 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -120,6 +120,8 @@ A decisão define qual registro interno prevalece diante de uma divergência par
 | B · Partidas do ledger | O saldo resulta das partidas dos lançamentos válidos para o corte, incluindo a abertura. | Cada variação pode ser explicada pelo histórico. Qualquer saldo armazenado para leitura deve ser reconstruível e ter seu corte identificado. |
 
 ### Exemplo · Divergência interna e conciliação externa
+
+A [UX-05](../ux/05-saldo-inicial.md) mostra na mesma tela o saldo antes da primeira movimentação da data escolhida. A abertura compõe o saldo sem gerar receita ou despesa. Ao mudar a data, solicitar o valor correspondente e renovar a prévia. Adiar mantém a abertura pendente. Aplicar o corte por data civil da conta, sem excluir movimentos do próprio dia. Ver [MD-05](../data-model/05-contas.md).
 
 Uma conta bancária de ativo em BRL tem abertura de R$ 1.000, entrada de R$ 500 e saída de R$ 120. Na opção B, os débitos aumentam esse ativo e os créditos o reduzem. O saldo registrado é R$ 1.380. A abertura participa do saldo sem gerar receita.
 

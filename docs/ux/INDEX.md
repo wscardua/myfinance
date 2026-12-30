@@ -1,6 +1,6 @@
 # Etapa 9 — Experiência do usuário e design system
 
-**UX-01 a UX-04 aprovadas · UX-05 em análise** · v1.4 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**UX-01 a UX-05 aprovadas · UX-06 em análise** · v1.5 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [revisão aprovada da etapa 8](../contracts/REVIEW.md) vinculou o detalhamento dos contratos e do modelo físico aos fluxos de uso. A [ARQ-11](../architecture/ARQ-11-clients.md) já define as decisões de arquitetura dos clientes. Esta etapa especifica o comportamento e a apresentação. O desenvolvimento permanece na etapa 11.
 
@@ -17,9 +17,9 @@ A [revisão aprovada da etapa 8](../contracts/REVIEW.md) vinculou o detalhamento
 |---|---|---|
 | Ações frequentes e componentes compartilhados | 03 e 31 | [UX-01 aprovada](01-area-de-trabalho.md) para despesa manual e resposta a chamado. [UX-02 aprovada](02-densidade.md) para listas e formulários. Completar depois receitas, suporte, sugestões, auditoria e gestão de configurações. |
 | Acesso e orientação | 01, 24, 27 e 30 | [UX-03 aprovada](03-dashboard.md) para o dashboard. [UX-04 aprovada](04-objetivos.md) para a configuração inicial. Entrada, espaços, alertas e detalhes da saúde financeira. |
-| Contas e movimentações | 02, 04, 05, 06, 07, 08, 09, 29 e 32 | [UX-05 em análise](05-saldo-inicial.md) para a primeira conta. Cadastros, transferências, recorrências, compromissos, faturas, moedas e carteiras. |
+| Contas e movimentações | 02, 04, 05, 06, 07, 08, 09, 29 e 32 | [UX-05 aprovada](05-saldo-inicial.md) para a primeira conta. Cadastros, transferências, recorrências, compromissos, faturas, moedas e carteiras. |
 | Planejamento | 12, 13, 14, 15 e 16 | Orçamentos, projeções, reservas, metas, projetos e simulações salvas. |
-| Documentos | 17, 18, 19 e 28 | Importação, conciliação, evidências, revisão e histórico por perfil documental. |
+| Documentos | 17, 18, 19 e 28 | [UX-06 em análise](06-revisao-importacao.md) para importações com pendências. Conciliação, evidências, revisão e histórico por perfil documental. |
 | Assistente e personalização | 20, 21, 22, 23 e 26 | Propostas, classificação, análises, memórias, padrões e controles pessoais. |
 | Adiadas | 10, 11 e 25 | Preservar fora da V1.0 dívidas e financiamentos, investimentos e relatórios avançados. |
 
@@ -27,4 +27,4 @@ A [revisão aprovada da etapa 8](../contracts/REVIEW.md) vinculou o detalhamento
 
 Vincular estados de tela, campos, ações e recuperação aos métodos, validações e registros persistidos. Distinguir proposta visual, regra aprovada, exemplo e pendência. Registrar no [mapa de cobertura](../contracts/COVERAGE.md) a evidência por operação, incluindo as lacunas. Antes de encerrar a etapa, verificar as 29 funcionalidades da V1.0 e os oito domínios. Agrupar as decisões de impacto para o proprietário. Incorporar diretamente os detalhes reversíveis na especificação.
 
-**Histórico · 30/12/2026.** Etapa aberta após a aprovação da opção B na revisão dos contratos. A UX-01 aprovou o painel lateral adaptável nos dois fluxos de acessibilidade do ADR-350. A UX-02 aprovou o espaçamento por tarefa. A UX-03 aprovou o saldo livre em primeiro lugar na disposição padrão. A UX-04 aprovou a lista de objetivos com ajuda opcional. A UX-05 trata do saldo inicial.
+**Histórico · 30/12/2026.** Etapa aberta após a aprovação da opção B na revisão dos contratos. A UX-01 aprovou o painel lateral adaptável nos dois fluxos de acessibilidade do ADR-350. A UX-02 aprovou o espaçamento por tarefa. A UX-03 aprovou o saldo livre em primeiro lugar na disposição padrão. A UX-04 aprovou a lista de objetivos com ajuda opcional. A UX-05 aprovou a prévia do saldo inicial na mesma tela. A UX-06 trata da revisão de importações.

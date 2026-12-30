@@ -1,6 +1,6 @@
 # PB-17 — Revisão da configuração inicial
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -30,6 +30,7 @@ Usar as mesmas chamadas unárias no assistente e no formulário. O servidor deri
 | GetSetupReview | 1 · workspace_id string UUID | Retornar 1 · revision int64 positiva, 2 · items repeated SetupItem, 3 · next_step_id string opcional, 4 · objectives SetupObjectives opcional. Consultar os domínios para identificar mudanças já aplicadas. |
 | SetupItem | 1 · step_id string, 2 · state enum, 3 · proposal ProposalRef opcional da [PB-16](16-respostas.md), 4 · needs_review bool, 5 · changed_fields repeated string | Separar progresso de preenchimento e situação da proposta. Comparar somente os campos alterados com a [versão imediatamente anterior](../adr/ADR-384.md). |
 | SetupObjectives | 1 · objectives repeated enum | Para step_id objectives, exigir uma ou mais escolhas distintas do catálogo vigente. Recusar valores desconhecidos. |
+| SetupOpening | 1 · account_id string UUID, 2 · opening_date CivilDate, 3 · balance Money, 4 · account_version int64 positiva | Rascunho para conta já criada na [UX-05](../ux/05-saldo-inicial.md). Usar [PB-04](04-compatibilidade.md). Aceitar saldo com sinal, inclusive zero explícito. |
 | SaveSetupDraft | 1 · workspace_id string UUID, 2 · step_id string, 3 · expected_version int64 opcional na criação, 4 · draft mensagem tipada por etapa, 5 · intent_key string | Retornar versão e instante de salvamento confirmados. Substituir rascunho existente somente após a [escolha explícita](../adr/ADR-377.md) do titular. Salvar não aplica propostas. |
 | ConfirmSetupReview | 1 · workspace_id string UUID, 2 · revision int64 positiva, 3 · selected repeated ProposalRef, 4 · intent_key string | Conferir a seleção, as versões e os efeitos exibidos. Excluir itens já aplicados, etapas puladas e convites. Retornar o estado atualizado da revisão. |
 | GetSetupOutcome | 1 · workspace_id string UUID, 2 · intent_key string | Recuperar o resultado autorizado da intenção sem executar novamente. Mostrar a [conclusão](../adr/ADR-385.md) apenas quando confirmada pelo servidor. |
@@ -41,6 +42,10 @@ Usar as mesmas chamadas unárias no assistente e no formulário. O servidor deri
 ### Correspondência física aprovada
 
 Manter rascunhos privados por usuário, workspace e etapa, com uma única versão ativa, número BIGINT positivo e instante de salvamento TIMESTAMPTZ. Vincular cada proposta à versão revisada e às versões das fontes e propostas de que depende. Indexar os vínculos também pela dependência para localizar itens afetados. Consultar os resultados pelos contratos dos domínios, sem duplicar contas, saldos ou conteúdos da conversa. Preservar o controle de versão no [descarte de rascunhos](../adr/ADR-378.md).
+
+### Abertura da conta · UX-05
+
+Antes de confirmar a abertura, revalidar titular, conta de saldo, moeda, versão, data e [fechamento](29-fechamento.md). Alterar conta, data ou valor invalida a proposta anterior. A prévia calculada pelo motor distingue a abertura dos movimentos do próprio dia. Confirmar uma única vez conforme a [MD-05](../data-model/05-contas.md).
 
 ### Verificações previstas
 

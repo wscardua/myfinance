@@ -1,6 +1,6 @@
 # MD-05 — Contas financeiras, contas contábeis e saldos
 
-**Opção B aprovada** · v1.4 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.5 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -25,9 +25,11 @@ Financial mantém as três tabelas no schema financial. Aplicar a [MD-01](01-cha
 |---|---|---|
 | accounts | id UUID, name TEXT, kind TEXT, parent_id UUID opcional, visibility TEXT, version BIGINT, archived_at TIMESTAMPTZ opcional, closed_through DATE opcional | Chave primária id. Unicidade de (workspace_id, id). Referenciar o agrupador no mesmo espaço. Indexar (workspace_id, parent_id) para listar subcontas. |
 | ledger_accounts | id UUID, account_id UUID opcional, currency_code TEXT, purpose TEXT | Chave primária id. Unicidade de (workspace_id, id, currency_code) para partidas e saldos. Para contas de saldo, exigir a referência composta a accounts e unicidade de (workspace_id, account_id, currency_code). Para contas internas, deixar account_id nulo. |
+| account_openings | ledger_account_id UUID, currency_code TEXT, opening_date DATE, operation_id UUID | Uma abertura vigente por (workspace_id, ledger_account_id, currency_code). Referenciar ledger_accounts por essa chave e operations por (workspace_id, operation_id). |
 | current_balances | ledger_account_id UUID, currency_code TEXT, amount NUMERIC, version BIGINT | Chave composta (workspace_id, ledger_account_id, currency_code) que também referencia ledger_accounts. Valor finito com sinal, derivado das partidas válidas conforme a [MD-06](06-precisao.md). |
 
 - Exigir que apenas subcontas tenham pai e que o pai seja agrupador. Validar o tipo do destino ao criar ou alterar vínculos e impedir reclassificação que invalide partidas anteriores. Usar a mesma referência tripla nas partidas monetárias.
+- Na [UX-05](../ux/05-saldo-inicial.md), registrar a abertura confirmada na mesma transação da [operação](04-lancamentos.md). Para saldo diferente de zero, derivar o saldo das partidas da conta e da contrapartida interna de abertura, com sinal conforme o valor informado. Para zero explícito, registrar a operação sem partidas. Adiar não cria registro. Preservar o histórico de correções e impedir duas aberturas vigentes mesmo com intenções distintas.
 - A [seleção de consulta](02-acesso.md) incide sobre accounts. O agrupador não concede acesso às filhas. Não revelar detalhes de contrapartidas privadas. As [reservas virtuais](../adr/ADR-040.md) não duplicam o saldo.
 - Gravar o [saldo atual](../adr/ADR-017.md) na mesma transação das partidas, com [controle de concorrência](../adr/ADR-044.md). Manter o [livro como fonte oficial](../adr/ADR-016.md) e calcular o [histórico sob demanda](../adr/ADR-018.md). Preservar o [custo por conta e moeda](../business-rules/01-nucleo-financeiro.md).
 - Consolidar por moeda antes de aplicar as [regras de conversão](../adr/ADR-035.md). A atualização de todas as contas afetadas é atômica. Uma falha reverte as partidas e os saldos. A repetição da mesma intenção não reaplica a variação.

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.475 · 30/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.476 · 30/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-05 · Saldo inicial da primeira conta](ux/05-saldo-inicial.md).
+**Próxima validação** — [UX-06 · Revisão de importações com pendências](ux/06-revisao-importacao.md).
 
-**Última aprovação** — A [UX-04](ux/04-objetivos.md) abre a configuração com seleção de objetivos e ajuda opcional da IA. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-05](ux/05-saldo-inicial.md) mostra a prévia da abertura na mesma tela e sinaliza movimentos anteriores ao início do controle. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -544,3 +544,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — UX-02 aprovada com a opção B. Ajustar espaçamento pela tarefa e manter legibilidade e zoom. [UX-03 · Prioridade dos indicadores no dashboard](ux/03-dashboard.md) em análise.
 - 30/12/2026 — UX-03 aprovada com a opção B. Exibir o corte do saldo livre e separar o resultado realizado. [UX-04 · Escolha de objetivos na configuração inicial](ux/04-objetivos.md) em análise.
 - 30/12/2026 — UX-04 aprovada com a opção B. Roteiro sem etapas repetidas e retomada manual. [UX-05 · Saldo inicial da primeira conta](ux/05-saldo-inicial.md) em análise.
+- 30/12/2026 — UX-05 aprovada com a opção B. Separar a abertura das receitas e revisar o histórico anterior ao corte. [UX-06 · Revisão de importações com pendências](ux/06-revisao-importacao.md) em análise.

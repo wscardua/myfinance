@@ -1,6 +1,6 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.12 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Impedir o arquivamento com saldo positivo ou negativo, subconta ativa, transferência em trânsito ou operação futura dependente. A reativação exige autorização própria.
 
@@ -23,7 +23,7 @@
 - Contas em moedas diferentes.
 - [Subcontas aprovadas](PENDING.md) com moeda, saldo e extrato próprios. A conta principal funciona como agrupador, sem saldo próprio nem lançamentos diretos. Registrar saldos iniciais e movimentações nas contas independentes ou nas subcontas.
 - O motor financeiro consolida uma única vez cada conta autorizada e incluída. Agrupar contas não concede acesso às subcontas. Respeitar a [gestão multimoedas](FEATURE-29.md) e separar reservas virtuais dos saldos patrimoniais.
-- Registro de saldo inicial.
+- Registro de saldo inicial. A [UX-05](../ux/05-saldo-inicial.md) mostra na mesma tela o saldo antes da primeira movimentação da data escolhida. A abertura compõe o saldo sem gerar receita ou despesa. Ao mudar a data, solicitar o valor correspondente e renovar a prévia. Adiar mantém a abertura pendente.
 - Saldo atualizado. A [MD-05](../data-model/05-contas.md) separa contas financeiras (financial.accounts), contas contábeis (financial.ledger_accounts) e saldos atuais (financial.current_balances). Cada conta independente ou subconta tem uma conta contábil de saldo por moeda habilitada. Agrupadoras não recebem partidas nem têm saldo próprio.
 - Saldo histórico.
 - Extrato individual.

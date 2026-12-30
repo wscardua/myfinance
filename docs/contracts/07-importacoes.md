@@ -1,6 +1,6 @@
 # PB-07 — Confirmação de importações por lote
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -27,6 +27,7 @@ Chamadas unárias de ImportsService. O servidor deriva o usuário da sessão e r
 | ConfirmImport | 1 · context WriteContext da [PB-06](06-operacoes.md), 2 · batch_id string UUID, 3 · preview_version int64 positivo, 4 · scope enum, 5 · confirmed_count int64 positivo | Retornar ImportAcceptance. Escopos UNSPECIFIED = 0 inválido, ALL = 1 para todos os pendentes aptos sem bloqueios, ELIGIBLE_ONLY = 2 para apenas os aptos independentes. |
 | ImportAcceptance | 1 · batch_id e 2 · job_id strings UUID, 3 · preview_version int64 positivo | Confirmar aceitação para processamento. Acompanhar a [tarefa](../data-model/18-filas.md) e consultar o lote para verificar efeitos. |
 
+- Na [UX-05](../ux/05-saldo-inicial.md), incluir a abertura da conta entre as dependências da prévia. Para data anterior ao início do controle, informar BEFORE_OPENING em reasons e manter a linha inconsistente até revisão. Bloquear dependências incertas. A data da própria abertura não dispara esse motivo. Alterar a abertura invalida a prévia afetada. Revalidar no worker e preservar os [períodos fechados](29-fechamento.md).
 - Verificar a intenção original antes de validar uma nova confirmação. Uma repetição autorizada do mesmo pedido retorna a aceitação original. Se a resposta se perder, consultar o resultado no domínio conforme a [PB-01](01-gravacoes.md). Para ConfirmImport, SUCCEEDED confirma a aceitação e resource_id identifica a tarefa autorizada. Consultar o lote para saber quais linhas foram efetivadas.
 - Recusar prévia alterada com ABORTED e PREVIEW_CHANGED. Bloquear quantidade divergente, nenhum apto ou dependência incerta no escopo selecionado. Oferecer correção ou cancelamento antes de efetivar. Não acrescentar linhas que se tornem aptas depois da confirmação.
 - Revalidar o escopo no worker. Suspender o grupo afetado por mudanças e preservar efeitos já confirmados. Respeitar a [atomicidade de cada grupo indivisível](../adr/ADR-160.md). Retomar apenas pendências e exigir nova confirmação das [correções](../adr/ADR-290.md).

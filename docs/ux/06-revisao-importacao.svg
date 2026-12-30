@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Revisão da importação</title>
+<desc id="desc">À esquerda, linhas em ordem de arquivo. À direita, pendências agrupadas por motivo.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<path d="M23 42V24L32 35L42 21V42" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">MyFinance</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">EXTRATO.CSV  ·  100 REGISTROS</text>
+<text x="28" y="147" class="h">92 aptos para importar</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Cancelar importação</text>
+</g>
+<g id="base">
+<use href="#shell"/>
+<text x="28" y="181" class="muted">6 inconsistentes · 2 bloqueados por dependência</text>
+<path d="M28 257H526M28 316H526M28 375H526M28 434H526" stroke="#dbe4ee"/>
+<text x="28" y="477" class="blue">Corrigir pendências</text>
+<rect x="283" y="532" width="243" height="48" rx="8" fill="#164cb1"/>
+<text x="405" y="563" class="white" text-anchor="middle">Revisar os 92 aptos</text>
+</g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Ordem do arquivo</text>
+<text x="616" y="47" class="h">B　Pendências por motivo</text>
+<g transform="translate(30 75)">
+<use href="#base"/>
+<text x="28" y="235" class="label">LINHA</text><text x="131" y="235" class="label">SITUAÇÃO</text>
+<text x="28" y="294">2</text><text x="131" y="294">Apto</text>
+<text x="28" y="353">3</text><text x="131" y="353" class="bold">Data anterior à abertura</text>
+<text x="28" y="412">4</text><text x="131" y="412">Apto</text>
+<text x="526" y="477" text-anchor="end" class="blue">Próximas linhas ›</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#base"/>
+<text x="28" y="235" class="label">MOTIVO</text><text x="526" y="235" text-anchor="end" class="label">REGISTROS</text>
+<text x="28" y="294">Data anterior à abertura</text><text x="526" y="294" text-anchor="end" class="blue">4 ›</text>
+<text x="28" y="353">Valor inválido</text><text x="526" y="353" text-anchor="end" class="blue">2 ›</text>
+<text x="28" y="412">Dependência pendente</text><text x="526" y="412" text-anchor="end" class="blue">2 ›</text>
+<text x="526" y="477" text-anchor="end" class="blue">Ver todas as linhas</text>
+</g>
+<text x="30" y="720" class="muted">Exemplo fictício. Revisar os 92 aptos abre a confirmação. Os outros 8 continuam pendentes.</text>
+</svg>
