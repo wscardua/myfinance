@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.48 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.49 · 30/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -373,7 +373,7 @@ Suponha um serviço integralmente consumido em janeiro, com faturas pagas de fev
 **Opção B.** Preservar o cronograma confirmado pelo fornecedor ou emissor. Na ausência de valores individuais, distribuir as unidades monetárias mínimas restantes pelas primeiras parcelas, uma por parcela, e identificar os valores como previstos. Conferir se a soma corresponde ao total parcelado na mesma moeda. Tratar divergências explicitamente.
 
 - Manter identidade estável por parcela. Reimportar uma parcela já vinculada deve preservar o registro existente. A inclusão na fatura não cria nova despesa. Na projeção de caixa, contar uma única vez as parcelas já incluídas em faturas.
-- Distinguir antecipação de vencimento de pagamento efetivo. Registrar descontos separadamente e preservar o cronograma anterior e as liquidações realizadas.
+- Manter a [simulação de antecipação total ou parcial](../features/FEATURE-16.md) fora dos registros efetivos. Distinguir antecipação de vencimento de pagamento efetivo. Registrar descontos separadamente e preservar o cronograma anterior e as liquidações realizadas.
 - Vincular estornos à compra e alocar créditos conforme a evidência do emissor. Não presumir que um crédito de fatura cancela as parcelas futuras. Aplicar o [ADR-024](../adr/ADR-024.md).
 - O período de consumo determina a competência. Serviços prestados ao longo de vários meses podem ter reconhecimento distribuído independentemente do cronograma de cobrança.
 

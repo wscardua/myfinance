@@ -1,6 +1,6 @@
 # Refinamento funcional — Decisões e pendências
 
-**1 pendente · 7 aprovadas** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+**1 pendente · 8 aprovadas** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
 
 A [REV-10](../architecture/REVIEW.md) aprova a separação dos escopos de cadastro. A política cambial foi definida na ARQ-05.17.2.
 
@@ -102,11 +102,30 @@ Contar cada ocorrência uma vez, mesmo que ela tenha sido paga em várias baixas
 
 ## FEATURE 09 e FEATURE 16 — Antecipação de parcelas do cartão
 
-8. **Pendente de aprovação.** Além de registrar a [antecipação de parcelas](FEATURE-09.md), permitir [simular](FEATURE-16.md) seu efeito antes de alterar o cronograma?
+8. **Opção B aprovada em 30/12/2026.** Além de registrar a [antecipação de parcelas](FEATURE-09.md), permitir [simular](FEATURE-16.md) seu efeito antes de alterar o cronograma?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
 | A · Somente registro | Registrar antecipações totais ou parciais já confirmadas pelo emissor. | Simplifica a V1.0, mas exige comparar as alternativas fora do aplicativo. |
 | B · Simulação e registro separados | Comparar o cronograma atual com a antecipação das parcelas selecionadas, considerando o desconto informado e os efeitos nas faturas e no fluxo de caixa. | Ajuda a avaliar a concentração dos pagamentos, mas depende das condições informadas pelo emissor. |
 
-**Recomendação em análise · B.** Usar o motor financeiro para comparar os cenários. Manter a simulação separada do registro efetivo. Somente registrar a antecipação após confirmação do usuário com base nas condições do emissor. Antecipar a cobrança não comprova pagamento, conforme [ADR-027](../adr/ADR-027.md) e [ADR-028](../adr/ADR-028.md).
+**Decisão.** Permitir selecionar parcelas e informar o desconto oferecido pelo emissor para cada cenário. Comparar o cronograma vigente com a antecipação total ou parcial. Mostrar o total original das parcelas selecionadas, o desconto, o valor após desconto, a economia nominal em valor e percentual e os impactos na fatura atual, nas futuras e no [fluxo de caixa](FEATURE-13.md). Manter a simulação separada do registro efetivo. Somente registrar a antecipação após confirmação do usuário com base nas condições do emissor. Antecipar a cobrança não comprova pagamento, conforme [ADR-027](../adr/ADR-027.md) e [ADR-028](../adr/ADR-028.md).
+
+O servidor valida o acesso ao espaço, à conta de crédito e às parcelas. O motor financeiro calcula os valores com [precisão decimal](../adr/ADR-037.md) e preserva a moeda. O simulador não executa operações bancárias. Ao registrar a antecipação confirmada, revalidar as parcelas e as condições, discriminar o desconto e preservar o cronograma anterior e as liquidações. Uma parcela incluída na fatura entra uma única vez na projeção.
+
+### Exemplos de verificação propostos
+
+- Oito parcelas futuras de R$ 500 totalizam R$ 4.000. Com desconto informado de R$ 180 e sem outros encargos, a antecipação total para a fatura atual acrescentaria R$ 3.820 a essa fatura. A economia nominal seria de 4,5%. As oito cobranças futuras sairiam apenas do cenário simulado.
+- Selecionar três dessas parcelas e informar desconto específico de R$ 45. O cenário antecipa R$ 1.455 e mantém as outras cinco nas datas originais. Não reaproveitar o desconto da antecipação total.
+- Fechar a simulação e verificar que as faturas reais permanecem intactas. Após registro confirmado, verificar que o novo cronograma não duplica a despesa original nem gera baixa automática.
+
+## FEATURE 12 — Orçamentos recorrentes
+
+9. **Pendente de aprovação.** No [orçamento recorrente](FEATURE-12.md), permitir que a parte não utilizada do limite de uma categoria aumente o limite do período seguinte?
+
+| Opção | Comportamento | Consequência |
+|---|---|---|
+| A · Renovar o limite | Iniciar cada período com o limite base. | Facilita comparar os períodos, mas exige ajuste manual para acumular uma margem. |
+| B · Permitir acúmulo por categoria | Renovar o limite por padrão e permitir que o usuário ative o acúmulo da margem positiva nas categorias que escolher. | Acomoda gastos irregulares, mas exige distinguir a margem acumulada do limite base. |
+
+**Recomendação em análise · B.** Apurar a margem pelas despesas reconhecidas por competência. Mostrar separadamente limite base, margem trazida e limite disponível. Manter excessos visíveis no período de origem. O acúmulo altera apenas o planejamento, sem criar saldo, reserva ou entrada de caixa, conforme o [ADR-045](../adr/ADR-045.md).

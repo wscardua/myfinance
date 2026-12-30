@@ -1,6 +1,6 @@
 # FEATURE 16 — SIMULADOR DE DECISÕES
 
-**V1.0 · escopo preliminar** · v1.1 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo preliminar** · v1.2 · 30/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -16,6 +16,6 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 
 Nenhuma simulação deverá alterar os registros financeiros reais.
 
-**Em análise · Questão 8.** [Simulação de antecipação de parcelas do cartão](PENDING.md).
+**[Questão 8 aprovada · 30/12/2026](PENDING.md).** Comparar o cronograma original das [parcelas do cartão](FEATURE-09.md) com antecipações totais ou parciais. Exibir valor das parcelas selecionadas, desconto informado, valor líquido, economia nominal em valor e percentual e impacto nas faturas atual e futuras e no [fluxo de caixa](FEATURE-13.md). A simulação não executa operações bancárias.
 
 [Catálogo](INDEX.md)
