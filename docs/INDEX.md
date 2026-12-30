@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Contratos Protobuf detalhados em andamento** · v1.91 · 30/12/2026 · [Índice](INDEX.md)
+**Contratos Protobuf detalhados em andamento** · v1.92 · 30/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -87,6 +87,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [PB-36 · Exclusão de compras do aprendizado em lote](contracts/36-aprendizado.md)
 - [PB-37 · Leitura de alertas financeiros em vários dispositivos](contracts/37-alertas.md)
 - [PB-38 · Histórico anterior ao saldo inicial de criptoativos](contracts/38-abertura-cripto.md)
+- [PB-39 · Ativação conjunta de rotas de IA e cotas](contracts/39-ativacao.md)
 - [Etapa 8 · Cobertura do catálogo](contracts/COVERAGE.md)
 
 ## Arquitetura

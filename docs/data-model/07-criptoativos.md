@@ -1,6 +1,6 @@
 # MD-07 — Posições de criptoativos por carteira
 
-**Opção B aprovada** · v1.5 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.6 · 30/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -39,6 +39,8 @@ Financial mantém as tabelas no schema financial. Todas exigem workspace_id UUID
 A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página juntos. Manter o mesmo corte e as mesmas versões de posições, preços e câmbio nas páginas seguintes. Revalidar todo o escopo autorizado a cada consulta. Atualizar a carteira inicia outra avaliação.
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Bloquear o arquivamento se houver quantidade diferente de zero em qualquer ativo, mesmo sem cotação, ou movimentação pendente, inclusive em trânsito.
+
+A [PB-38](../contracts/38-abertura-cripto.md) acrescenta crypto_openings com id UUID primário, referências no mesmo workspace à carteira, ao ativo e à operação, data DATE e versão BIGINT positiva. Garantir unicidade por workspace, carteira e ativo para a abertura vigente. Em crypto_opening_previews, associar a escolha e as versões ao usuário e ao workspace, com expiração TIMESTAMPTZ indexada. As quantidades permanecem nas partidas. Um residual zero encerra a abertura anterior sem criar uma partida zerada.
 
 ### Verificações previstas
 

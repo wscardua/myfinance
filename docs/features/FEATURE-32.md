@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.26 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.27 · 30/12/2026 · [Catálogo](INDEX.md)
 
 **Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** Exigir o mesmo ativo, rede aplicável e moeda na validação independente. Sem referência elegível, preservar as quantidades e indicar avaliação parcial.
 
@@ -24,6 +24,7 @@ Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, 
 ## Escopo funcional da V1.0
 
 - Cadastrar locais de guarda, como uma corretora e uma carteira pessoal. Registrar saldo inicial por ativo sem criar receita. Permitir custo de aquisição desconhecido e indicá-lo como tal.
+- Conforme a [PB-38](../contracts/38-abertura-cripto.md), ao registrar uma compra anterior, perguntar se ela já estava incluída na abertura. Mostrar a quantidade inicial ajustada e a posição resultante. Aguardar confirmação e manter o histórico se houver correção.
 - Registrar manualmente compras, vendas, trocas entre ativos, entradas, saídas e transferências próprias. Distinguir quantidade, preço, moeda de liquidação e taxa, inclusive quando paga em outro ativo.
 - Consultar extrato, quantidade por carteira e posição consolidada por ativo. Aceitar preços manuais e automáticos com fonte, moeda e instante de referência. Exibir valor estimado na moeda do workspace e destacar preços ausentes ou defasados. Não tratar posição sem preço como patrimônio zero.
 - Na [explicação do total parcial](../adr/ADR-230.md), limitar o envio à IA externa aos motivos predefinidos, sem contagens, ativos, quantidades ou valores. O servidor apresenta os detalhes autorizados e preserva o valor original quando faltar câmbio.

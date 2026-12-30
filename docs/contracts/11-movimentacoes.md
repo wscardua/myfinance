@@ -1,6 +1,6 @@
 # PB-11 — Movimentações de criptoativos em etapas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -42,6 +42,8 @@ Usar chamadas unárias de Financial com [WriteContext e OperationReceipt](06-ope
 ### Correspondência física aprovada
 
 Reutilizar financial.operations, write_outcomes e as [partidas auxiliares da MD-07](../data-model/07-criptoativos.md). Em financial.crypto_facts, usar id UUID primário, workspace_id e operation_id UUID obrigatórios, versão BIGINT positiva, tipo TEXT e instante de registro TIMESTAMPTZ obrigatórios. Garantir unicidade por workspace, operação e versão confirmada. Associar os lançamentos e evidências do fato no mesmo workspace. Atualizar partidas, posições, versão e recibo na mesma transação. Preservar a data efetiva de cada efeito e o histórico de correções.
+
+Se a compra anteceder a abertura registrada, aplicar a [PB-38](38-abertura-cripto.md) antes de gravar. Impedir que a chamada comum ignore a verificação de sobreposição. Revalidar também a data da entrada do ativo quando essa ponta for confirmada posteriormente.
 
 ### Verificações previstas
 
