@@ -1,6 +1,6 @@
 # PB-13 — Fluxo de caixa e comparação de cenários
 
-**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.7 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -45,6 +45,22 @@ Chamadas unárias de Planning. Usar os [tipos comuns](04-compatibilidade.md) e r
 | PurchaseOutcome | 1 · total_cost Money, 2 · monthly repeated BalancePoint, 3 · daily ScenarioSeries, 4 · outside_count int32, 5 · outside_amount Money | Informar custo completo e parcela do custo fora do período. Usar custo zero para a base sem compra. Identificar a data efetiva de cada fechamento, inclusive em mês parcial. |
 
 Planning aplica as saídas cumulativas de cada hipótese separadamente à série de referência no horizonte projetado. Exigir que a compra comece no intervalo projetado. Não alterar o realizado. Parcelas posteriores entram apenas no custo completo e nos indicadores fora do período. Apurar primeiro déficit e mínimo sobre todos os dias disponíveis de cada alternativa. Sinalizar cobertura incompleta e evitar concluir que não houve déficit quando faltarem dados. Se a referência expirar, renovar as três alternativas em conjunto. A consulta não cria movimentos, faturas ou versões salvas.
+
+### Nova simulação com hipóteses autorizadas · [UX-42](../ux/42-simulacoes-salvas.md) aprovada em 31/12/2026
+
+Planning deriva a identidade da sessão e verifica a autorização atual sobre espaço, simulação, revisão e fontes pelos contratos dos domínios responsáveis. Aplicar a [MD-11](../data-model/11-simulacoes.md). As chamadas abaixo não alteram a revisão original.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| PreviewSimulationReuse | 1 · workspace_id e 2 · simulation_id strings UUID, 3 · revision int64 positiva | Retornar 1 · preview_id string UUID, 2 · expires_at Timestamp e 3 · inputs lista de ReusableInput. Não retornar fontes antigas, contagens ocultas, nomes, saldos ou diferenças. |
+| ReusableInput | 1 · kind enum, 2 · field_code string, 3 · value string, 4 · unit string opcional | Somente campos previstos no esquema da hipótese. Validar tipo, unidade, origem e dependências de cada valor. Decimais exatos em formato canônico. |
+| CalculateReusedSimulation | 1 · workspace_id e 2 · preview_id strings UUID, 3 · projection_id string UUID, 4 · inputs lista de ReusableInput | Exigir pedido explícito e nova base de fontes selecionadas. Retornar 1 · calculation_id string UUID, 2 · reference_date CivilDate, 3 · coverage enum, 4 · inputs lista validada e 5 · scenarios lista de ScenarioSeries autorizadas. |
+| SaveReusedSimulation | 1 · context [WriteContext](06-operacoes.md), 2 · calculation_id string UUID, 3 · name string | Exigir ação separada, nome novo informado e cálculo válido do solicitante. Retornar 1 · simulation_id string UUID e 2 · revision int64 positiva da nova simulação. |
+
+- Projetar a resposta no servidor antes de transmitir. Verificar cada hipótese e seu contexto. Se uma parte necessária estiver restrita, omitir o conjunto dependente. Não revelar existência, identificadores ou motivos específicos de fontes ocultas. Oferecer criação em branco quando faltar hipótese segura. Se o próprio recurso estiver bloqueado, não devolver prévia nem indicar sua existência.
+- Vincular prévia e cálculo ao usuário, espaço, revisão, esquema, permissões e prazo. Não reutilizar a referência de projeção antiga. Revalidar também antes de exibir, calcular ou salvar, inclusive após reconexão. Recusar referências expiradas ou alteradas e pedir nova revisão autorizada. Descartar respostas tardias. Não interpretar dados indisponíveis como zero.
+- Calcular somente a nova projeção. Não comparar com o resultado restrito, nem em gráficos, explicações, totais ou exportações. Ao salvar, gravar a nova simulação e os componentes da revisão inicial atomicamente com o recibo da [PB-01](01-gravacoes.md). Repetir a intenção não duplica a simulação. Não criar movimentações ou compromissos.
+- Conferir compra hipotética independente de R$ 800, valor calculado como fração de saldo restrito, campo sem origem, perda de acesso à própria simulação, revogação após prévia e repetição após desconexão. Só o valor independente e ainda autorizado pode ser reaproveitado.
 
 ### Correspondência física aprovada
 

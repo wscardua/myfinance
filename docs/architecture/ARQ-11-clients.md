@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.163 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.164 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -339,6 +339,8 @@ O usuário consulta uma conta bancária familiar e perde a permissão de vê-la,
 ### Decisão aprovada · [ADR-258](../adr/ADR-258.md)
 
 **Opção B.** Manter o workspace ativo e revalidar a seção e os recursos no servidor conforme a [REV-04](REVIEW.md). Voltar à lista autorizada de contas, carteiras de criptoativos, documentos ou projetos, sem selecionar outro item. Atualizar filtros e totais afetados. Se a seção ficar indisponível, abrir a visão inicial permitida. Se o acesso ao workspace inteiro também for revogado, aplicar a [escolha explícita de espaço](../adr/ADR-257.md).
+
+Na [UX-42](../ux/42-simulacoes-salvas.md), se o espaço e a simulação continuarem acessíveis, permitir iniciar outra simulação com hipóteses ainda autorizadas e comprovadamente independentes das fontes restritas. Solicitar nova seleção de fontes. Omitir campos de origem incerta e impedir comparações que revelem dados revogados. Limpar dados afetados da tela e da memória local, descartar respostas tardias e manter a alternativa em branco. Se o acesso à própria simulação for revogado, aplicar o ADR-258.
 
 ## ARQ-11.24 — Como atualizar uma tela de consulta após reconectar ao servidor?
 

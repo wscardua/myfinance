@@ -1,6 +1,6 @@
 # FEATURE 16 — SIMULADOR DE DECISÕES
 
-**V1.0 · escopo funcional aprovado** · v1.7 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.8 · 31/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -13,6 +13,8 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Impacto nos objetivos.
 - Explicações personalizadas.
 - Salvamento de simulações. A [MD-11](../data-model/11-simulacoes.md) preserva hipóteses, fontes, datas, métodos e resultados de cada versão salva. Reabrir exige revalidar o acesso às fontes. Recalcular somente a pedido e salvar a atualização em nova versão, sem alterar os fatos observados.
+
+Na [UX-42](../ux/42-simulacoes-salvas.md), se o espaço e a simulação continuarem acessíveis, permitir iniciar outra simulação com hipóteses ainda autorizadas e comprovadamente independentes das fontes restritas. Solicitar nova seleção de fontes. Omitir campos de origem incerta e impedir comparações que revelem dados revogados. Recalcular e salvar somente a pedido, com identidade própria conforme a [PB-13](../contracts/13-projecoes.md).
 
 Nenhuma simulação deverá alterar os registros financeiros reais.
 

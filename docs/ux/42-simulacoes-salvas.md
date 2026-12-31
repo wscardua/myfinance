@@ -1,6 +1,6 @@
 # UX-42 — Simulações salvas após perda de acesso
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de privacidade e continuidade
 
@@ -11,14 +11,16 @@ Uma [simulação salva](../features/FEATURE-16.md) usava duas contas e o usuári
 | A · Começar novamente | Informar que parte do resultado está indisponível e oferecer uma simulação em branco. | Simplifica o isolamento. Exige digitar novamente as hipóteses ainda permitidas. |
 | B · Reaproveitar hipóteses autorizadas | Oferecer “Criar nova simulação” com as hipóteses independentes que continuam autorizadas. O usuário revisa as fontes e solicita o cálculo. | Reduz retrabalho. Exige verificar a origem de cada campo para impedir divulgação indireta. |
 
-**Recomendação para validação · opção B.** Exigir que a simulação e o espaço ainda estejam acessíveis. Se não for possível comprovar a independência de uma hipótese, omiti-la. Manter a criação em branco disponível.
+**Opção B aprovada em 31/12/2026.** Exigir que a simulação e o espaço ainda estejam acessíveis. Se não for possível comprovar a independência de uma hipótese, omiti-la. Manter a criação em branco disponível.
 
-## Fluxo proposto
+## Fluxo aprovado
 
 - Revalidar permissões no servidor ao abrir, copiar, calcular e salvar. Remover dados restritos da tela e da memória local. Se o acesso à própria simulação tiver sido revogado, não oferecer cópia nem revelar sua existência.
 - Preservar apenas hipóteses autorizadas que não dependam da fonte removida. Não transportar saldos antigos, nomes de recursos restritos ou resultados derivados. Solicitar nova seleção de fontes entre as disponíveis.
 - Recalcular somente após ação explícita. Mostrar data, cobertura e hipóteses do novo cálculo. Impedir comparações ou diferenças que permitam reconstruir informações restritas. Não preencher lacunas com zero.
 - Salvar como simulação independente somente a pedido. Preservar as versões anteriores sob as políticas de acesso e retenção. Não criar compromissos nem alterar o saldo real.
+
+A [PB-13](../contracts/13-projecoes.md) detalha a retomada por campo. Se o próprio recurso ficar inacessível, aplicar o [ADR-258](../adr/ADR-258.md).
 
 ## Exemplo fictício
 

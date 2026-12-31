@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.76 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.77 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -182,11 +182,14 @@ A [MD-10](../data-model/10-faturas.md) mantém uma fatura por conta de crédito 
 - simulation_versions
 - simulation_inputs
 - simulation_sources
+- simulation_input_sources
 - simulation_results
 - forecasts
 - projection_contexts
 
 A [PB-13](../contracts/13-projecoes.md) mantém em planning.projection_contexts a referência temporária usada para comparar cenários. Expirar a referência não remove simulações salvas.
+
+A [UX-42](../ux/42-simulacoes-salvas.md) exige rastrear fontes por campo em planning.simulation_input_sources. Na ausência de prova de independência, não copiar a hipótese. Não inferir autorização pela existência de uma versão salva.
 
 A [MD-11](../data-model/11-simulacoes.md) preserva hipóteses, fontes, datas, métodos e resultados de cada versão salva. Reabrir exige revalidar o acesso às fontes. Recalcular somente a pedido e salvar a atualização em nova versão, sem alterar os fatos observados.
 

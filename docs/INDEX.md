@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Experiência do usuário e design system em andamento** · v1.135 · 31/12/2026 · [Índice](INDEX.md)
+**Experiência do usuário e design system em andamento** · v1.136 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -136,6 +136,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [UX-40 · Exclusão de memórias pessoais em lote](ux/40-memorias.md)
 - [UX-41 · Alertas de gastos incomuns](ux/41-gastos-incomuns.md)
 - [UX-42 · Simulações salvas após perda de acesso](ux/42-simulacoes-salvas.md)
+- [UX-43 · Encerramento de projetos com pendências](ux/43-encerramento-projetos.md)
 
 ## Arquitetura
 
