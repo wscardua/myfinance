@@ -1,6 +1,8 @@
 # FEATURE 23 — ANÁLISE COMPORTAMENTAL
 
-**V1.0 · escopo funcional aprovado** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.11 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-41](../ux/41-gastos-incomuns.md) combina um limite manual por categoria e moeda com comparação histórica opcional, desligada por padrão. Emitir um aviso por compra com os motivos válidos. Sem base comparável, preservar a avaliação manual. Não repetir por parcela ou pagamento de fatura. Usar a [PB-37](../contracts/37-alertas.md) e revalidar permissões antes de exibir qualquer motivo.
 
 **Aprendizado pessoal · [PB-36](../contracts/36-aprendizado.md).** Desconsiderar as compras selecionadas e seus efeitos indiretos nas inferências pessoais. Preservar relatórios e análises solicitadas. Revalidar resultados preparados antes da exclusão.
 

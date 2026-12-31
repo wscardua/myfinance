@@ -1,6 +1,8 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo funcional aprovado** · v1.17 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.18 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-41](../ux/41-gastos-incomuns.md) combina um limite manual por categoria e moeda com comparação histórica opcional, desligada por padrão. Emitir um aviso por compra com os motivos válidos. Sem base comparável, preservar a avaliação manual. Não repetir por parcela ou pagamento de fatura. Usar a [PB-37](../contracts/37-alertas.md) e revalidar permissões antes de exibir qualquer motivo.
 
 A [UX-32](../ux/32-alertas-planejamento.md) permite ativar separadamente avisos preventivos de orçamento, metas e projetos por usuário e espaço. Todos começam desligados. O desvio confirmado independe da preferência preventiva e atualiza a mesma ocorrência com nova revisão, mesmo se a previsão já tiver sido lida. Manter o pré-alerta de saldo negativo independente.
 

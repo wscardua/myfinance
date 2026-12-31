@@ -1,6 +1,6 @@
 # Bloco 4 — Documentos e automações
 
-**Documentos e automações · RN-04.01 aprovada** · v1.3 · 31/12/2026 · [Etapa 6](INDEX.md)
+**Documentos e automações · RN-04.01 aprovada** · v1.4 · 31/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -12,6 +12,8 @@
 A [UX-31](../ux/31-alertas-cripto.md) avalia a última referência válida ao ativar ou alterar a condição de preço, sem nova consulta externa. Incluir igualdade no limite superior ou inferior. Emitir uma vez e só rearmar após referência válida fora da condição. Dados ausentes, pendentes ou defasados não disparam nem rearmam o alerta.
 
 A [UX-32](../ux/32-alertas-planejamento.md) permite ativar separadamente avisos preventivos de orçamento, metas e projetos por usuário e espaço. Todos começam desligados. O desvio confirmado independe da preferência preventiva e atualiza a mesma ocorrência com nova revisão, mesmo se a previsão já tiver sido lida. Aplicar a [PB-37](../contracts/37-alertas.md) sem alterar a RN-04.01.
+
+A [UX-41](../ux/41-gastos-incomuns.md) combina um limite manual por categoria e moeda com comparação histórica opcional, desligada por padrão. Emitir um aviso por compra com os motivos válidos. Sem base comparável, preservar a avaliação manual. Não repetir por parcela ou pagamento de fatura. Analytics seleciona compras comparáveis pelas regras pessoais. Financial calcula a mediana e as diferenças com precisão decimal. Automation aplica os critérios configurados conforme a [PB-37](../contracts/37-alertas.md). A calibração da janela, do mínimo de observações e dos limites absoluto e proporcional permanece pendente.
 
 ## RN-04.01 — Alertas de saldo projetado negativo
 

@@ -1,6 +1,6 @@
 # PB-37 — Leitura de alertas financeiros em vários dispositivos
 
-**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -113,3 +113,22 @@ Automation deriva o usuário da sessão e restringe cada operação ao espaço, 
 - Antes da confirmação, mostrar o resultado no fuso do espaço. Se a antecedência já passou, exigir escolha explícita de entrega ainda válida ou cancelamento. Não disparar aviso atrasado automaticamente. Revalidar versão e evidência no comando. Se mudarem, manter a suspensão e renovar a revisão. Confirmar decisão, nova versão, intenção e atualização das tarefas atomicamente. Não executar pagamentos ou renovações.
 - Em automation.document_reminders, manter id, workspace_id, user_id, document_id e event_id UUID, data confirmada DATE, antecedência INTEGER não negativa, fuso TEXT, versão BIGINT positiva, estado e próxima entrega TIMESTAMPTZ opcional. Em automation.reminder_reviews, registrar espaço, destinatário e lembrete UUID, revisão da evidência e versão do lembrete BIGINT positivas, abertura e encerramento opcional TIMESTAMPTZ e decisão opcional. Garantir unicidade por espaço, destinatário, lembrete e revisão da evidência. Indexar entregas ativas e restringir a uma revisão aberta por lembrete. Manter apenas referências às fontes, com descarte por finalidade.
 - Testar aditivo com renovação em 15 de junho, antecedência de dez dias e reajuste independente em setembro. Repetir o evento, entregar tarefa antiga, revogar acesso e simular mudança de evidência durante a confirmação. Verificar ausência de duplicação e preservação do reajuste.
+
+### Gastos incomuns · [UX-41](../ux/41-gastos-incomuns.md) aprovada em 31/12/2026
+
+Automation deriva o destinatário da sessão e valida o acesso ao espaço e à categoria. Os limites individuais comparam uma compra reconhecida. Não confundir com o total do período da UX-32.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| GetUnusualSpendRule | 1 · workspace_id e 2 · category_id strings UUID, 3 · currency string | Consultar a regra pessoal. Sem configuração, retornar versão zero, limite ausente e comparação desligada. |
+| UnusualSpendRule | 1 · version int64, 2 · manual_limit Money opcional, 3 · history_enabled bool, 4 · history_status enum | Identificar comparação desligada, indisponível, sem base ou disponível. Não revelar exclusões nem dados de terceiros. |
+| UpdateUnusualSpendRule | 1 · context WriteContext, 2 · category_id string UUID, 3 · currency string, 4 · expected_version int64, 5 · manual_limit Money ou 6 · clear_limit bool verdadeiro em seleção exclusiva opcional, 7 · history_enabled bool opcional | Exigir mudança explícita. Omissão preserva a escolha. Limite positivo na moeda indicada. Confirmar versão e intenção atomicamente conforme a [PB-01](01-gravacoes.md). Devolver UnusualSpendRule. |
+
+1. Financial identifica a compra pela operação de origem, sem duplicar importações ou parcelas. Excluir transferências próprias, previsões, simulações e pagamentos da fatura. O motivo manual exige valor estritamente superior ao limite configurado e acesso vigente à despesa. A ausência de histórico não impede esse teste.
+2. Para comparação habilitada, Analytics verifica a elegibilidade da compra avaliada e seleciona somente compras anteriores distintas do mesmo usuário, espaço, categoria, moeda e contexto. Excluir a própria compra, evidências retiradas ou suspensas e padrões descartados ou bloqueados conforme a [PB-36](36-aprendizado.md). Para compras compartilhadas exigir inclusão explícita e [parte individual confirmada](../adr/ADR-111.md). Não imputar valor zero. Revalidar também as dependências indiretas.
+3. Financial ordena os valores elegíveis e usa o central ou a média exata dos dois centrais. Para a comparação histórica, exigir mediana positiva, amostra suficiente e excesso relevante tanto em valor quanto em proporção, sem arredondar para exibição antes do teste. Sem parâmetros validados ou base confiável, omitir apenas esse motivo. Versionar janela, amostra mínima e limites antes da ativação. Não enviar dados financeiros a modelos externos.
+4. Consolidar os motivos por compra em uma ocorrência. Gravar a ocorrência e a saída atomicamente. Revalidar regra, leitura, autorização e relevância na entrega e na abertura. Se o histórico perder autorização, retirar sua justificativa e preservar somente o motivo manual ainda válido. Se não restar motivo autorizado, suprimir o aviso. Não gerar segundo aviso por reprocessamento. Mostrar apenas detalhes autorizados após revelação. Nenhuma alteração financeira é executada.
+
+Em automation.unusual_spend_rules, chave por workspace_id, user_id e category_id UUID e currency TEXT. Guardar manual_limit NUMERIC positivo opcional, history_enabled BOOLEAN inicialmente falso, version BIGINT positiva e updated_at TIMESTAMPTZ. Em automation.unusual_spend_alerts, garantir unicidade por espaço, destinatário e purchase_id UUID estável. Guardar alert_id UUID único, revisão e versão da regra BIGINT positivas, motivos codificados e referência versionada à avaliação histórica quando aplicável. Preservar a leitura da PB-37 e o descarte por finalidade.
+
+Verificar igualdade com o limite manual, critérios simultâneos, amostra insuficiente, retirada de uma fonte entre cálculo e entrega e reimportação da mesma compra. Conferir que um aviso nunca classifica a compra como fraude comprovada.

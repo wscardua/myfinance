@@ -1,6 +1,6 @@
 # UX-21 — Preferências de alertas e resumos
 
-**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -19,6 +19,7 @@ Como configurar os [alertas financeiros](../features/FEATURE-24.md) sem confundi
 
 - Para o espaço, consultar e gravar em Automation as preferências do usuário autenticado com versão esperada e chave de intenção. Oferecer resumo desativado, semanal ou mensal. Manter alertas urgentes independentes. Aplicar a [RN-04.01](../business-rules/04-documentos-automacoes.md) ao risco de saldo negativo, com pré-alerta opcional desativado inicialmente.
 - Em “Para mim neste espaço”, incluir três controles da [UX-32](32-alertas-planejamento.md) para avisos preventivos de orçamento, metas e projetos, inicialmente desligados. Nenhum altera o pré-alerta de saldo negativo ou suprime desvios confirmados.
+- Em “Para mim neste espaço”, configurar os critérios de [gastos incomuns](41-gastos-incomuns.md) separadamente por categoria e moeda. Indicar quando falta histórico para a comparação. Permitir desligar esse critério sem perder o limite manual.
 - Para o computador, manter o canal financeiro nativo desativado inicialmente por usuário e dispositivo. Exibir a permissão do sistema separadamente da escolha pessoal. Aplicar o [ADR-277](../adr/ADR-277.md) e preservar os canais de suporte, sugestões e segurança.
 - Salvar apenas os grupos alterados. Informar o resultado de cada grupo, preservar alterações confirmadas e permitir repetir apenas o que falhou. A troca de espaço exige nova consulta e descarte de respostas tardias.
 - Conferir dois computadores, usuários distintos, falha parcial, reconexão e [leitura sincronizada](../contracts/37-alertas.md). Desativar o canal local não marca alertas como lidos. Preservar privacidade e identificação dos controles por teclado e leitor de tela.

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.511 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.512 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-41 · Alertas de gastos incomuns](ux/41-gastos-incomuns.md).
+**Próxima validação** — [UX-42 · Simulações salvas após perda de acesso](ux/42-simulacoes-salvas.md).
 
-**Última aprovação** — A [UX-40](ux/40-memorias.md) permite excluir em lote padrões pessoais inferidos no espaço atual. Exigir revisão da seleção e escolha explícita para bloquear sugestões futuras. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-41](ux/41-gastos-incomuns.md) combina limite manual e comparação histórica opcional em um aviso por compra. A comparação inicia desligada e depende de calibração. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -580,3 +580,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-38 aprovada com a opção B. Separar permissões, gravações e recuperação de cada intenção. [UX-39 · Revisão de lembretes após mudança documental](ux/39-lembretes-documentais.md) em análise.
 - 31/12/2026 — UX-39 aprovada com a opção B. Manter os demais lembretes e revalidar acesso às fontes antes de entregar ou decidir. [UX-40 · Exclusão de memórias pessoais em lote](ux/40-memorias.md) em análise.
 - 31/12/2026 — UX-40 aprovada com a opção B. Revalidar o lote inteiro e impedir uso de padrões removidos em respostas pendentes. [UX-41 · Alertas de gastos incomuns](ux/41-gastos-incomuns.md) em análise.
+- 31/12/2026 — UX-41 aprovada com a opção B. Preservar o critério manual quando faltar histórico elegível. [UX-42 · Simulações salvas após perda de acesso](ux/42-simulacoes-salvas.md) em análise.

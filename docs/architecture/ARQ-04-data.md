@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.75 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.76 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -291,12 +291,16 @@ A [MD-14](../data-model/14-geracoes.md) permite que gerações da mesma versão 
 - document_reminders
 - reminder_reviews
 - financial_alert_preferences
+- unusual_spend_rules
+- unusual_spend_alerts
 
 Na [UX-39](../ux/39-lembretes-documentais.md), automation.document_reminders preserva a data confirmada. automation.reminder_reviews guarda referências versionadas ao conflito da [PB-34](../contracts/34-revisao-documental.md), sem duplicar trechos. A [PB-37](../contracts/37-alertas.md) detalha a entrega e a revisão.
 
 A [UX-26](../ux/26-consultas-cotacoes.md) vincula a política de fontes da [MD-20](../data-model/20-configuracoes.md) ao controle de consumo de Automation na [MD-18](../data-model/18-filas.md). Manter a identidade da cota entre versões e compartilhar o saldo entre rotinas do mesmo contrato.
 
 Na [UX-21](../ux/21-alertas.md), automation.financial_alert_preferences guarda a configuração pessoal do espaço. A preferência por avisos nativos permanece local por usuário e dispositivo.
+
+A [UX-41](../ux/41-gastos-incomuns.md) separa regras pessoais em automation.unusual_spend_rules e ocorrências por compra em automation.unusual_spend_alerts. A [PB-37](../contracts/37-alertas.md) mantém a referência à avaliação, sem copiar o histórico de compras para notificações.
 
 Na [UX-32](../ux/32-alertas-planejamento.md), guardar três preferências preventivas independentes em automation.financial_alert_preferences. Manter a ocorrência e sua revisão em automation.planning_alert_occurrences conforme a [PB-37](../contracts/37-alertas.md). Preservar a separação entre previsões e fatos.
 

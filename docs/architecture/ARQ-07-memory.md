@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Aprovada conceitualmente · 23 de 23 decisões** · v1.28 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 23 de 23 decisões** · v1.29 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -323,6 +323,8 @@ Um membro [incluiu explicitamente](../adr/ADR-110.md) no aprendizado uma compra 
 ### Decisão aprovada · [ADR-111](../adr/ADR-111.md)
 
 **Opção B.** Usar apenas a parte individual confirmada e autorizada. Se o motor financeiro informar uma parte individual confirmada de R$ 120, usar somente esse valor para os padrões monetários do membro. Sem essa informação, considerar apenas dados não monetários autorizados, sem presumir divisão igual ou atribuir o total. Reavaliar os padrões afetados por alterações na divisão. Preservar os R$ 300 no relatório do espaço. A decisão mantém os cálculos no [motor financeiro](ARQ-05-financial.md) e não cria um novo fluxo de rateio.
+
+A [UX-41](../ux/41-gastos-incomuns.md) combina um limite manual por categoria e moeda com comparação histórica opcional, desligada por padrão. Emitir um aviso por compra com os motivos válidos. Sem base comparável, preservar a avaliação manual. Não repetir por parcela ou pagamento de fatura. A comparação respeita a inclusão explícita das compras compartilhadas, a parte individual confirmada, as exclusões de aprendizado e os bloqueios pessoais.
 
 ## ARQ-07.22 — Como explicar que um padrão monetário abrange apenas parte das compras?
 
