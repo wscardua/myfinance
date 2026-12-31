@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.70 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.71 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -66,6 +66,8 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - public_quotes
 - public_quote_reviews
 - workspace_quotes
+- manual_quote_intervals
+- manual_quote_previews
 - crypto_quote_mappings
 - crypto_facts
 - crypto_transfer_previews
@@ -113,6 +115,8 @@ A [PB-38](../contracts/38-abertura-cripto.md) mantém uma abertura vigente por w
 A [UX-15](../ux/15-transferencia-cripto.md) usa financial.crypto_transfer_previews para revisar os efeitos sem criar partidas ou reservar ativos. O descarte da prévia preserva o histórico confirmado.
 
 A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior à operação original, com versão esperada e chave de intenção própria. Preservar os efeitos já registrados e acrescentar somente o novo fato comprovado.
+
+A [UX-36](../ux/36-cotacoes-manuais.md) separa a vigência de uso manual em financial.manual_quote_intervals da observação privada original. As prévias em financial.manual_quote_previews não participam da seleção de preços. Ver [MD-08](../data-model/08-cotacoes.md).
 
 A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
 

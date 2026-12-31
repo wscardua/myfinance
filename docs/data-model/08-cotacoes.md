@@ -1,6 +1,6 @@
 # MD-08 — Cotações públicas e privadas
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -30,6 +30,12 @@ Financial mantém as tabelas abaixo. Usar id UUID como chave primária, [referê
 Em cada histórico, registrar valor NUMERIC finito positivo, unidade, finalidade, origem, vigência, instantes de referência, coleta quando aplicável e conhecimento em TIMESTAMPTZ. Identificar unicamente cada revisão da observação dentro do escopo e da fonte. Repetir uma coleta não duplica a mesma revisão. Uma correção acrescenta versão. Indexar pelo escopo aplicável, instrumento, moeda, fonte e instantes de referência e conhecimento para reconstruir avaliações.
 
 A [PB-31](../contracts/31-cotacoes.md) acrescenta financial.public_quote_reviews. Preservar referências às observações originais, política, versão, estado, motivo, responsável e instante da decisão. Indexar pendências por estado e data. A elegibilidade começa na liberação, mantendo o instante original de referência para verificar defasagem. Nunca usar a aprovação para renovar a idade de um preço.
+
+### Vigências manuais · [UX-36](../ux/36-cotacoes-manuais.md) aprovada em 31/12/2026
+
+- Em financial.manual_quote_intervals, manter id, workspace_id e quote_id UUID, chave de escopo normalizada, início de vigência e de conhecimento TIMESTAMPTZ, fins exclusivos opcionais TIMESTAMPTZ, revisão BIGINT positiva e autor UUID. Referenciar a revisão manual de workspace_quotes no mesmo espaço. O escopo inclui instrumento inequívoco, rede aplicável, sentido, moeda, unidade e finalidade. Uma fonte diferente não elimina o conflito entre duas referências manuais para o mesmo uso.
+- Impedir intervalos vazios ou invertidos e sobreposição simultânea em vigência e conhecimento no mesmo espaço e escopo. Indexar por espaço, escopo e intervalos. Ao confirmar, encerrar o conhecimento dos segmentos afetados e publicar os novos segmentos no mesmo instante do servidor. Para as partes preservadas, reutilizar a observação original com a mesma fonte, autoria e instante de referência. Não copiar o preço como nova observação de mercado.
+- Em financial.manual_quote_previews, manter id, workspace_id e user_id UUID, escopo, proposta, limites, versões afetadas e expires_at TIMESTAMPTZ indexado. Aplicar isolamento por espaço e autorização por recurso às duas tabelas. Descartar prévias vencidas sem apagar revisões históricas.
 
 ### Seleção e verificações previstas
 

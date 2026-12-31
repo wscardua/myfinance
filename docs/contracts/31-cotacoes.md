@@ -1,10 +1,10 @@
 # PB-31 — Validação de cotações públicas atípicas
 
-**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
-O [ADR-087](../adr/ADR-087.md) atribui a coleta diária a Automation e a validação a Financial. O [MCP administrativo](../adr/ADR-086.md) pode solicitar nova coleta autorizada. O agente não publica preços. A [MD-08](../data-model/08-cotacoes.md) separa históricos públicos e privados. Esta decisão abrange apenas variações atípicas de referências públicas automáticas que passaram nas demais validações.
+O [ADR-087](../adr/ADR-087.md) atribui a coleta diária a Automation e a validação a Financial. O [MCP administrativo](../adr/ADR-086.md) pode solicitar nova coleta autorizada. O agente não publica preços. A [MD-08](../data-model/08-cotacoes.md) separa históricos públicos e privados. A decisão original abrange apenas variações atípicas de referências públicas automáticas que passaram nas demais validações.
 
 | Opção | Tratamento da variação | Consequência |
 |---|---|---|
@@ -47,3 +47,19 @@ Em financial.public_quote_reviews, manter id UUID primário, referências à obs
 Verificar que uma variação atípica captada por duas APIs do mesmo provedor original permanece pendente. Se a cota estiver esgotada e faltar comparação elegível já coletada, encaminhar à revisão sem consultar outra API. Recusar tentativas de aprovação pelo MCP administrativo.
 
 Verificar concordância independente, origem comum, ativo homônimo em outra rede, ausência de segunda fonte, cota esgotada e correção durante a revisão. Conferir que a repetição do pedido não duplica a publicação e que a consulta anterior à liberação mantém o resultado original.
+
+### Referências manuais privadas · [UX-36](../ux/36-cotacoes-manuais.md) aprovada em 31/12/2026
+
+Chamadas unárias de Financial para o usuário autorizado do espaço, separadas de CheckPublicQuote e ResolvePublicQuoteReview. Aplicar os [tipos comuns](04-compatibilidade.md). Campos obrigatórios salvo indicação contrária.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| PreviewManualQuote | 1 · workspace_id string UUID, 2 · base_currency string ou 3 · asset_id string UUID em seleção exclusiva, 4 · quote_currency string, 5 · unit string, 6 · purpose enum, 7 · rate string decimal, 8 · source string, 9 · reference_at Timestamp, 10 · valid_from Timestamp e 11 · valid_until Timestamp opcional | Validar valor positivo finito, precisão, unidade, sentido do par ou identidade e rede do ativo confirmado. Não aceitar taxas de liquidação neste método. |
+| ManualQuoteSegment | 1 · start Timestamp, 2 · end Timestamp opcional, 3 · rate string decimal, 4 · reference_at Timestamp, 5 · source string, 6 · quote_id string UUID e 7 · version int64 positiva opcionais em conjunto | Início inclusivo e fim exclusivo. Identificar cada referência existente. A proposta ainda não publicada não recebe identificador de observação. |
+| ManualQuotePreview | 1 · preview_id string UUID, 2 · expires_at Timestamp, 3 · before e 4 · after listas de ManualQuoteSegment, 5 · warnings lista de códigos e 6 · can_confirm bool | Comparar o intervalo proposto e os trechos preservados. Mostrar o impacto apenas em avaliações autorizadas. Não divulgar referências sem acesso. |
+| ConfirmManualQuote | 1 · context [WriteContext](06-operacoes.md), 2 · preview_id string UUID | Exigir confirmação da prévia do mesmo usuário e espaço. Retornar 1 · quote_id string UUID, 2 · version int64 positiva e 3 · known_at Timestamp. |
+
+- Consultar todos os segmentos manuais conflitantes da [MD-08](../data-model/08-cotacoes.md). Remover da prévia futura apenas a interseção com cada segmento e incluir a proposta uma vez. Intervalos adjacentes não conflitam. Não alterar referências automáticas, públicas ou de outro escopo.
+- Serializar por espaço e escopo. Revalidar acesso a todas as referências, prazo, versões e conjunto de conflitos, inclusive novas inserções. Em conflito concorrente, exigir nova revisão. Sem permissão, recusar sem expor os dados protegidos. Gravar observação, vigências, intenção, auditoria e evento na mesma transação. Repetir a intenção pela [PB-01](01-gravacoes.md) sem publicar outra versão.
+- Aplicar os cortes de efeito e conhecimento, a validade do preço e do câmbio e a prioridade de seleção no instante consultado. Não alterar caixa, posições ou liquidações. Não gerar alertas retroativos nem estender a validade de uma cotação antiga.
+- Verificar substituição parcial, integral, adjacente e sobre várias vigências, corte anterior e posterior, edição simultânea e perda de acesso. Com a proposta das 11h às 13h, conferir o novo preço às 11h e a referência anterior às 13h, se ainda elegível.

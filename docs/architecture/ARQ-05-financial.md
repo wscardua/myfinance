@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.94 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.95 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -501,6 +501,7 @@ A decisão resolve a [questão funcional 3](../features/PENDING.md) sobre atuali
 
 - Separar finalidade de origem. Uma taxa aplicada pode ser informada pelo usuário ou importada. Uma cotação de referência pode vir de coleta automática ou de entrada manual autorizada.
 - Para liquidações, preservar as evidências e a taxa aplicada quando conhecida. Se apenas os valores das pontas forem conhecidos, identificar a taxa calculada como implícita e registrar se incorpora encargos. Sinalizar divergências entre condições contratadas e liquidação observada.
+- A [UX-36](../ux/36-cotacoes-manuais.md) exige prévia e confirmação explícita para substituir a referência manual no intervalo escolhido. Preservar os trechos externos, a referência temporal original e as avaliações com corte de conhecimento anterior. Não alterar valores liquidados.
 - Para uma avaliação, priorizar a referência manual local explicitamente ativada para o par, finalidade e intervalo. Em seguida, usar a política automática vigente. Impedir sobreposição ambígua. Respeitar permissões e isolamento por workspace.
 - Preservar direção, valor, finalidade, fonte, escopo, instante de referência, instante de conhecimento, revisão e autoria quando aplicável. Identificar a versão usada em cada análise. Correções preservam o histórico conforme [ADR-019](../adr/ADR-019.md) e [REV-07](REVIEW.md).
 
@@ -985,6 +986,8 @@ A [FEATURE 32](../features/FEATURE-32.md) prevê entrada manual do preço de cad
 ### Decisão aprovada · [ADR-054](../adr/ADR-054.md)
 
 **Opção B.** Financial prioriza o preço manual direto válido do ativo confirmado. Na ausência dele, utiliza a referência manual em moeda estrangeira indicada para a avaliação e o [câmbio aplicável](../adr/ADR-036.md). Preservar versões, autoria, origem, instante de referência e de conhecimento. Não usar observações posteriores ao corte nem presumir paridade entre stablecoins e moedas fiduciárias.
+
+Para preços manuais, aplicar a [UX-36](../ux/36-cotacoes-manuais.md) por ativo confirmado, rede aplicável, unidade, moeda e finalidade. Uma alteração de vigência não torna atual um preço defasado.
 
 Somar as quantidades autorizadas do mesmo ativo, incluindo o [trânsito](../adr/ADR-053.md) uma só vez. Multiplicar pelo preço unitário e converter quando necessário com [precisão decimal](../adr/ADR-051.md). Identificar referências defasadas. Se faltar preço ou câmbio elegível, mostrar a quantidade e indicar o [subtotal parcial](../adr/ADR-035.md), sem atribuir zero à posição. A avaliação não altera caixa, saldo livre ou liquidações históricas. A [RN-01.03](../business-rules/01-nucleo-financeiro.md) limita a idade do preço de criptoativo a 24 horas na avaliação patrimonial. Validar o câmbio separadamente. Em 27/12/2026, o [ADR-087](../adr/ADR-087.md) substituiu a exclusão inicial da coleta automática na V1.0. Usar preços automáticos elegíveis na ausência de preço manual aplicável.
 
