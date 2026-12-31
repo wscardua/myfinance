@@ -1,6 +1,6 @@
 # PB-13 — Fluxo de caixa e comparação de cenários
 
-**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -49,6 +49,8 @@ Planning aplica as saídas cumulativas de cada hipótese separadamente à série
 ### Correspondência física aprovada
 
 Manter em planning.projection_contexts uma referência temporária à base consultada com id UUID primário, workspace_id e author_id UUID, período DATE, moeda TEXT, known_at e expires_at TIMESTAMPTZ e versão do método TEXT obrigatórios. Garantir unicidade de (workspace_id, id). Vincular filtros e identificadores das versões das fontes autorizadas. Indexar o vencimento para descarte. Não duplicar lançamentos nem criar uma simulação salva ao abrir o gráfico. Medir tempo de abertura, tempo para acrescentar cenários e custo de manter a referência conforme [L13](../architecture/GAPS.md).
+
+Na [UX-35](../ux/35-criacao-recorrencias.md), usar a faixa autorizada de Financial para despesas variáveis a partir da primeira previsão. Não projetar novamente os pagamentos usados no histórico. Se um vínculo for corrigido ou perder autorização, revalidar os dados derivados e invalidar previsões dependentes até o recálculo. Sem faixa válida, respeitar o valor manual ou sinalizar a pendência.
 
 Conforme a [PB-27](27-recorrencias.md), usar a próxima versão programada para delimitar cada valor fixo, mesmo além da janela materializada. Preservar exceções e a posição original quando o vencimento mudar.
 

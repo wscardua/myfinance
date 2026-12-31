@@ -1,6 +1,8 @@
 # FEATURE 07 — RECORRÊNCIAS
 
-**V1.0 · escopo funcional aprovado** · v1.7 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.8 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-35](../ux/35-criacao-recorrencias.md) permite criar a série com ou sem vínculos históricos. Mostrar candidatos autorizados sem seleção automática e exigir confirmação. Associar cada lançamento a uma única ocorrência. Preservar fatos e períodos fechados, sem gerar pendências retroativas para lacunas. A [PB-27](../contracts/27-recorrencias.md) permite corrigir o vínculo sem excluir o lançamento.
 
 - Receitas e despesas recorrentes.
 - Frequências configuráveis. Aplicar o [calendário aprovado na RN-01.01](../business-rules/01-nucleo-financeiro.md). Usar o último dia do mês quando faltar o dia escolhido e depois aplicar a preferência da série para fins de semana. Manter a data por padrão, com opções de antecipar para sexta ou adiar para segunda. Preservar o dia original da série. Feriados ficam fora do ajuste automático.

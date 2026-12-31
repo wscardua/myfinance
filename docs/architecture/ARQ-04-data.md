@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.69 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.70 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -93,6 +93,8 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - recurrence_rule_versions
 - recurrence_previews
 - recurrence_schedule_changes
+- recurrence_creation_previews
+- recurrence_history_links
 - import_batches
 - import_row_versions
 - import_preview_items
@@ -113,6 +115,8 @@ A [UX-15](../ux/15-transferencia-cripto.md) usa financial.crypto_transfer_previe
 A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior à operação original, com versão esperada e chave de intenção própria. Preservar os efeitos já registrados e acrescentar somente o novo fato comprovado.
 
 A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
+
+A [UX-35](../ux/35-criacao-recorrencias.md) separa a prévia de criação em financial.recurrence_creation_previews dos vínculos versionados em financial.recurrence_history_links. Associar operações anteriores sem criar lançamentos nem gerar ocorrências em aberto antes da primeira previsão.
 
 A [PB-27](../contracts/27-recorrencias.md) vincula as versões de valor fixo à série em recurring_rules pelo workspace e identificador. Buscar o próximo início vigente pela posição lógica, mesmo fora da janela de geração. O descarte da prévia preserva as versões confirmadas. Na [UX-10](../ux/10-recorrencias.md), consultar as pausas e o encerramento em financial.recurrence_schedule_changes pela posição original da série.
 

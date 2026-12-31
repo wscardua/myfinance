@@ -1,6 +1,6 @@
 # Bloco 2 — Planejamento
 
-**Planejamento · RN-02.01 e RN-02.02 aprovadas** · v1.2 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Planejamento · RN-02.01 e RN-02.02 aprovadas** · v1.3 · 31/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -40,6 +40,8 @@ A [FEATURE 07](../features/FEATURE-07.md) permite estimativa manual ou média da
 ### Decisão aprovada · 30/12/2026
 
 **Opção B.** Usar as três últimas ocorrências comparáveis, integralmente liquidadas e autorizadas da mesma série e moeda. Aplicar o mínimo no otimista, a média aritmética no provável e o máximo no pessimista. Identificar a faixa como histórico observado, sem atribuir probabilidades. O motor financeiro fornece os valores e Planning compõe cada cenário separadamente.
+
+Na [UX-35](../ux/35-criacao-recorrencias.md), incluir no histórico apenas vínculos confirmados. Ordenar pela posição original, contar cada ocorrência uma vez e revalidar a autorização ao recalcular. Com menos de três ocorrências elegíveis, solicitar valor manual sem revelar o motivo de exclusão de dados privados.
 
 Preservar estimativas manuais e ajustes individuais nos três cenários. Se faltarem dados para a média, solicitar valor manual. Ao confirmar o compromisso, substituir a estimativa correspondente em todos os cenários e projetar apenas o residual. Manter simulações e lançamentos efetivos separados.
 

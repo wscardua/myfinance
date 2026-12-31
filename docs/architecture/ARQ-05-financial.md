@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.93 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.94 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -356,6 +356,7 @@ Uma assinatura de R$ 100 por mês foi paga e conciliada em janeiro. Fevereiro te
 
 **Opção B.** O domínio Financial versiona a regra a partir da ocorrência escolhida. Automation agenda a reposição da janela. Planning usa a mesma regra e as exceções para projetar períodos além dela. A extensão da janela permanece configurável, sem prazo fixado nesta etapa.
 
+- A [UX-35](../ux/35-criacao-recorrencias.md) permite criar a série com ou sem vínculos históricos. Mostrar candidatos autorizados sem seleção automática e exigir confirmação. Associar cada lançamento a uma única ocorrência. Preservar fatos e períodos fechados, sem gerar pendências retroativas para lacunas.
 - Aplicar o [calendário da RN-01.01](../business-rules/01-nucleo-financeiro.md) às previsões, mantendo o dia original da série nos períodos seguintes.
 - Identificar cada ocorrência pela série e posição lógica original, preservando a identidade ao editar o vencimento. Reexecutar a geração deve manter uma única ocorrência por posição e respeitar cancelamentos individuais.
 - Oferecer edição individual ou desta ocorrência em diante. Preservar fatos contabilizados e vínculos. Sinalizar conflitos com exceções, pagamentos parciais ou mudanças de frequência para revisão.

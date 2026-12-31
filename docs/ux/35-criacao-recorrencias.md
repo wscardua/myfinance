@@ -1,6 +1,6 @@
 # UX-35 — Cadastro de recorrências já existentes
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão sobre o histórico
 
@@ -11,9 +11,9 @@ Ao cadastrar uma [receita ou despesa recorrente](../features/FEATURE-07.md) que 
 | A · Começar na próxima ocorrência | Criar a série a partir da data escolhida. Manter o histórico anterior separado. | Simplifica o cadastro. Uma despesa variável pode exigir estimativas manuais por mais tempo. |
 | B · Oferecer vínculo com o histórico | Permitir selecionar e confirmar lançamentos anteriores da mesma série. Manter disponível a criação sem vínculos. | Pode aproveitar o histórico na primeira estimativa. Uma associação errada pode distorcer previsões futuras. |
 
-**Recomendação para validação · opção B.** Mostrar correspondências possíveis sem seleção automática. Antes de salvar, exibir as datas, valores e o impacto dos vínculos na previsão. Não gerar pagamentos, recebimentos ou pendências retroativas a partir de lacunas no histórico.
+**Opção B aprovada em 31/12/2026.** Mostrar correspondências possíveis sem seleção automática. Antes de salvar, exibir as datas, valores e o impacto dos vínculos na previsão. Não gerar pagamentos, recebimentos ou pendências retroativas a partir de lacunas no histórico.
 
-## Fluxo proposto
+## Fluxo aprovado
 
 - Informar a primeira ocorrência a prever, a frequência, o término opcional, a moeda e a regra de valor. Mostrar as próximas datas segundo a [RN-01.01](../business-rules/01-nucleo-financeiro.md), incluindo ajustes de fim de semana e meses curtos.
 - Oferecer seleção manual de operações anteriores autorizadas. Conferir tipo, moeda, período e posição original. Não associar um lançamento a mais de uma ocorrência nem usar coincidência de valor como confirmação. Excluir vínculos incompatíveis e exigir revisão de ambiguidades.
