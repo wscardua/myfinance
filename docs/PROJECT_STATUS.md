@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.479 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.480 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-09 · Conferência de fatura revisada](ux/09-fatura.md).
+**Próxima validação** — [UX-10 · Pausa e encerramento de recorrências](ux/10-recorrencias.md).
 
-**Última aprovação** — A [UX-08](ux/08-diferenca.md) pede primeiro o valor pago ou recebido e exige esclarecer a diferença antes de confirmar. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-09](ux/09-fatura.md) destaca alterações da fatura antes da lista completa e preserva pagamentos já registrados. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -548,3 +548,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 30/12/2026 — UX-06 aprovada com a opção B. Contar cada linha uma vez e preservar o escopo de confirmação ao filtrar. [UX-07 · Conciliação de pagamentos agrupados](ux/07-conciliacao.md) em análise.
 - 31/12/2026 — UX-07 aprovada com a opção B. Explicar os vínculos sugeridos e comparar alternativas sem pré-seleção. [UX-08 · Pagamento ou recebimento abaixo do valor em aberto](ux/08-diferenca.md) em análise.
 - 31/12/2026 — UX-08 aprovada com a opção B. Separar valor em aberto, desconto e caixa. [UX-09 · Conferência de fatura revisada](ux/09-fatura.md) em análise.
+- 31/12/2026 — UX-09 aprovada com a opção B. Comparar revisões mesmo com total idêntico. [UX-10 · Pausa e encerramento de recorrências](ux/10-recorrencias.md) em análise.

@@ -1,6 +1,8 @@
 # FEATURE 09 — CARTÕES DE CRÉDITO
 
-**V1.0 · escopo funcional aprovado** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.9 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-09](../ux/09-fatura.md) destaca inclusões, remoções, alterações de itens e vencimento mesmo com total idêntico. Manter acesso à composição completa e distinguir total vigente, pagamentos e saldo restante. Se outra revisão surgir durante o registro, interromper a confirmação e pedir nova conferência.
 
 **Parcelamentos em andamento · [PB-30](../contracts/30-parcelamentos.md).** Quando o total for desconhecido, oferecer uma prévia das parcelas restantes. Preservar cobranças e pagamentos já registrados.
 

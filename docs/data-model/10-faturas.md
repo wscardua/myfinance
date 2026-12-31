@@ -1,6 +1,6 @@
 # MD-10 — Cartões, parcelas e revisões de faturas
 
-**Opção B aprovada** · v1.5 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -30,11 +30,13 @@ No schema financial, aplicar [chaves por workspace](01-chaves.md), [precisão de
 | installment_plans, installments | Vincular o plano à operação original e exigir número de parcela único por plano. Conforme a [PB-30](../contracts/30-parcelamentos.md), permitir total desconhecido em plano incompleto e vincular estado, origem e versão da evidência à estimativa. Preservar cronograma original, ajustes confirmados e identidade de cada parcela. |
 | statements | Identificar a fatura pela conta de crédito e ciclo estável. Manter referência opcional ao compromisso a pagar e à versão vigente. Uma fatura projetada pode existir antes da confirmação. |
 | statement_versions | Registrar statement_id UUID, revision BIGINT, recorded_at TIMESTAMPTZ, due_date DATE, currency_code TEXT, total NUMERIC e origem. Exigir revisão única por workspace e fatura. A referência vigente deve apontar para uma versão da própria fatura. |
-| statement_items | Vincular cada item à versão e à origem aplicável, como compra, parcela, encargo ou crédito. Preservar valores e moedas de origem e faturamento. Indexar por workspace e versão para comparar composições. |
+| statement_items | Vincular cada item à versão e à origem aplicável, como compra, parcela, encargo ou crédito. Preservar valores e moedas de origem e faturamento. Para a [UX-09](../ux/09-fatura.md), indexar por workspace_id, statement_version_id UUID, source_kind TEXT e source_id UUID. Referenciar a versão do mesmo espaço. Usar o tipo e a identidade estável da origem nas duas revisões. Se a origem for ambígua, sinalizar comparação indeterminada. Não associar itens por coincidência de data e valor. |
 
 - Publicar a nova composição e atualizar a referência vigente atomicamente, com [controle de concorrência](../adr/ADR-044.md). Preservar a versão anterior e a evidência de origem. Se uma parcela mudar de ciclo, atualizar as duas composições vigentes na mesma transação. A parcela conserva sua identidade e só pode entrar em uma fatura vigente. O histórico permanece consultável.
 - Revalidar o acesso a cada recurso. Alterações com efeito financeiro exigem confirmação. Aplicar [reversões vinculadas](../adr/ADR-024.md) e respeitar [períodos fechados](../adr/ADR-042.md). Não alterar pagamentos liquidados nem presumir a destinação de diferenças.
 - Projetar somente o residual da fatura e as parcelas futuras ainda não incorporadas. Exibir créditos e saldos transportados com origem rastreável. Conciliar itens e pagamentos separadamente.
+
+Comparar as versões imutáveis por origem e incluir o vencimento. Derivar pagamentos e saldo do compromisso vigente no motor financeiro. A consulta não cria uma nova versão nem duplica pagamentos.
 
 A [PB-09](../contracts/09-liquidacoes.md) exige a revisão vigente da fatura e a versão do compromisso ao registrar um pagamento. Se alguma mudar, interromper a gravação e solicitar nova conferência. Preservar pagamentos anteriores e evitar repetir a despesa das compras.
 
