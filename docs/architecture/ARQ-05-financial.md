@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.88 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.89 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -999,6 +999,8 @@ As duas alternativas preservam o [livro lógico por workspace](../adr/ADR-014.md
 **Opção B.** Dentro do mesmo livro lógico, reconstruir a posição de cada carteira pelas partidas de quantidade válidas. Balancear por identidade de ativo com contrapartidas identificadas. Manter os saldos bancários nas partidas monetárias. Registrar atomicamente os efeitos de cada fato confirmado com [idempotência](../adr/ADR-044.md), preservando datas distintas de liquidação. Vincular movimentos importados sem repetir seus efeitos.
 
 A [PB-38](../contracts/38-abertura-cripto.md) exige confirmar se a compra anterior já estava incluída na abertura. Nesse caso, deduzir da abertura a quantidade líquida uma única vez. Se omitida, preservar a abertura. Exibir os efeitos monetários e de posição e gravá-los atomicamente após confirmação.
+
+A [UX-14](../ux/14-criptoativos.md) abre a consulta por ativo confirmado, com expansão por carteira. Permitir alternar para a visão por local de guarda mantendo seleção, corte e versões da [PB-10](../contracts/10-carteira.md). Exibir o trânsito separado do disponível e incluí-lo uma única vez no consolidado autorizado.
 
 A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página juntos. Manter o mesmo corte e as mesmas versões de posições, preços e câmbio nas páginas seguintes. Revalidar todo o escopo autorizado a cada consulta. Atualizar a carteira inicia outra avaliação.
 

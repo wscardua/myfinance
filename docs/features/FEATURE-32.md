@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.27 · 30/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.28 · 31/12/2026 · [Catálogo](INDEX.md)
 
 **Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** Exigir o mesmo ativo, rede aplicável e moeda na validação independente. Sem referência elegível, preservar as quantidades e indicar avaliação parcial.
 
@@ -94,6 +94,8 @@ A [RN-01.03](../business-rules/01-nucleo-financeiro.md) limita a idade do preço
 A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações. A prioridade da referência manual válida vale somente no espaço autorizado.
 
 ## Consulta da carteira · 30/12/2026
+
+A [UX-14](../ux/14-criptoativos.md) abre a consulta por ativo confirmado, com expansão por carteira. Permitir alternar para a visão por local de guarda mantendo seleção, corte e versões da [PB-10](../contracts/10-carteira.md). Exibir o trânsito separado do disponível e incluí-lo uma única vez no consolidado autorizado.
 
 A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página juntos. Manter o mesmo corte e as mesmas versões de posições, preços e câmbio nas páginas seguintes. Revalidar todo o escopo autorizado a cada consulta. Atualizar a carteira inicia outra avaliação. Exibir o subtotal parcial quando houver posições sem avaliação e preservar as quantidades sem preço.
 

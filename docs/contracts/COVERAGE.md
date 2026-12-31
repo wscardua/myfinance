@@ -1,6 +1,6 @@
 # Etapa 8 — Cobertura dos contratos por fluxo
 
-**Acompanhamento na etapa 9** · v1.32 · 31/12/2026 · [Índice da etapa](INDEX.md)
+**Acompanhamento na etapa 9** · v1.33 · 31/12/2026 · [Índice da etapa](INDEX.md)
 
 A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-39 estão aprovadas. A [revisão transversal](REVIEW.md) registra a aprovação da opção B. Completar as operações pendentes nos [fluxos da etapa 9](../ux/INDEX.md).
 
@@ -14,7 +14,7 @@ A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) 
 | 20, 21, 22, 23 e 26 · Assistente e personalização | PB-16, PB-17, PB-18, PB-21, PB-26, PB-35 e PB-36 | [UX-04 aprovada](../ux/04-objetivos.md) para a escolha de objetivos. Consulta e revisão de memórias e padrões. |
 | 24 · Alertas | PB-19, PB-31 e PB-37 | Preferências e condições de disparo. |
 | 30 e 31 · Identidade e administração | PB-04, PB-05, PB-17 a PB-21, PB-31 e PB-39 | Ciclo da conta, acesso aos recursos, consulta de versões e auditoria. |
-| 32 · Criptoativos | PB-10, PB-11, PB-23, PB-25, PB-31 e PB-38 | [UX-14 em análise](../ux/14-criptoativos.md) para consulta de posições. Cadastro de carteiras e ativos e mapeamento de cotações. |
+| 32 · Criptoativos | PB-10, PB-11, PB-23, PB-25, PB-31 e PB-38 | [UX-14 aprovada](../ux/14-criptoativos.md) para consulta de posições. [UX-15 em análise](../ux/15-transferencia-cripto.md) para transferências. Cadastro de carteiras e ativos e mapeamento de cotações. |
 | 10, 11 e 25 · Adiadas | Fora da V1.0 | Preservar o adiamento de dívidas e financiamentos, investimentos e relatórios avançados. |
 
 A [UX-01 aprovada](../ux/01-area-de-trabalho.md) detalha a despesa manual (03) na [PB-06](06-operacoes.md) e a resposta administrativa (31) na [PB-20](20-solicitacoes.md). Os demais fluxos dessas funcionalidades continuam pendentes.

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.484 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.485 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-14 · Consulta de criptoativos em várias carteiras](ux/14-criptoativos.md).
+**Próxima validação** — [UX-15 · Registro de transferências entre carteiras](ux/15-transferencia-cripto.md).
 
-**Última aprovação** — A [UX-13](ux/13-meta-projeto.md) apresenta juntos o progresso da meta e a cobertura do projeto, sem duplicar reservas. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-14](ux/14-criptoativos.md) abre a consulta por ativo consolidado, com distribuição por carteira e alternância de visão. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -553,3 +553,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-11 aprovada com a opção B. Comparar custos integrais, saldos mensais e déficits diários sem criar lançamentos. [UX-12 · Replanejamento do orçamento por categoria](ux/12-orcamento.md) em análise.
 - 31/12/2026 — UX-12 aprovada com a opção B. Preservar orçamento total, limite recorrente e histórico dos ajustes. [UX-13 · Meta vinculada a um projeto](ux/13-meta-projeto.md) em análise.
 - 31/12/2026 — UX-13 aprovada com a opção B. Manter referências distintas e revalidar acesso às fontes. [UX-14 · Consulta de criptoativos em várias carteiras](ux/14-criptoativos.md) em análise.
+- 31/12/2026 — UX-14 aprovada com a opção B. Preservar a mesma avaliação nas duas visões. [UX-15 · Registro de transferências entre carteiras](ux/15-transferencia-cripto.md) em análise.

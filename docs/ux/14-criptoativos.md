@@ -1,6 +1,6 @@
 # UX-14 — Consulta de criptoativos em várias carteiras
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,11 +13,13 @@ Depois de selecionar as carteiras autorizadas na [FEATURE 32](../features/FEATUR
 
 ![Duas carteiras com bitcoin e ethereum, agrupadas por carteira ou por ativo](14-criptoativos.png)
 
-**Recomendação para validação · opção B.** No [exemplo fictício](14-criptoativos.svg), a posição de 0,0500 BTC reúne 0,0300 BTC na corretora e 0,0200 BTC na carteira pessoal. As linhas de detalhe explicam a posição e não entram novamente no total. O MyFinance acompanha o patrimônio sem custodiar ativos.
+**Opção B aprovada em 31/12/2026.** No [exemplo fictício](14-criptoativos.svg), a posição de 0,0500 BTC reúne 0,0300 BTC na corretora e 0,0200 BTC na carteira pessoal. As linhas de detalhe explicam a posição e não entram novamente no total. O MyFinance acompanha o patrimônio sem custodiar ativos.
 
-## Fluxo e contrato propostos
+## Fluxo e contrato aprovados
 
-- Usar a [PB-10](../contracts/10-carteira.md) para o resumo e as posições. Propor GetValuationBreakdown em Financial por espaço, avaliação, agrupamento, ativo ou carteira e página. Manter a seleção explícita e o mesmo corte ao alternar. Revalidar todo o escopo a cada consulta.
+- Usar a [PB-10](../contracts/10-carteira.md) para o resumo e as posições. Usar GetValuationBreakdown em Financial por espaço, avaliação, agrupamento, ativo ou carteira e página. Manter a seleção explícita e o mesmo corte ao alternar. Revalidar todo o escopo a cada consulta.
 - Consolidar apenas identidades confirmadas no [catálogo](../adr/ADR-049.md). Exibir a quantidade disponível e o trânsito separadamente, contando o principal uma única vez. Não agrupar ativos apenas pelo símbolo.
 - Indicar fontes, datas e cotações defasadas. Sem preço, preservar a quantidade e sinalizar a avaliação parcial ou indisponível. Manter a ocultação de valores nos detalhes e permitir expansão pelo teclado.
 - Conferir consistência entre abas e páginas, transferência em trânsito, símbolos iguais de ativos diferentes, perda de acesso e expiração da avaliação. Descartar dados afetados antes de consultar novamente.
+
+**Histórico · 31/12/2026.** Aprovada a opção B. A opção A continua disponível na mesma avaliação, sem nova seleção de carteiras.

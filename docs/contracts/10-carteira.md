@@ -1,6 +1,6 @@
 # PB-10 — Avaliação da carteira de criptoativos
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -31,6 +31,19 @@ Consulta unária GetPortfolioValuation no domínio Financial. Usar os [tipos com
 - Revalidar o escopo completo antes de cada resposta. Ao perder acesso a uma fonte ou carteira, retirar o resumo e as páginas afetadas, impedir a reutilização da referência e solicitar nova avaliação autorizada. Se uma versão necessária ficar indisponível, impedir a mistura de versões e solicitar outra avaliação. Se a referência expirar, devolver FAILED_PRECONDITION com VALUATION_EXPIRED e descartar as páginas anteriores antes de reiniciar.
 - A consulta não altera quantidades, liquidações, custo ou caixa. A interface não soma páginas nem substitui dados ausentes por zero.
 
+### Distribuição por carteira · [UX-14](../ux/14-criptoativos.md)
+
+A consulta inicial permanece GetPortfolioValuation por ativo. A expansão e a visão alternativa usam Financial sem criar outra avaliação.
+
+| Mensagem ou RPC | Campos numerados | Regra |
+|---|---|---|
+| GetValuationBreakdown | 1 · workspace_id e 2 · valuation_id strings UUID, 3 · grouping enum, 4 · asset_id ou 5 · wallet_id string UUID opcionais e mutuamente exclusivos, 6 · page PageRequest opcional | BY_ASSET exige o ativo a expandir. BY_WALLET lista carteiras ou detalha a carteira indicada. Exigir referências pertencentes à seleção autorizada. |
+| ValuationBreakdown | 1 · valuation_id string UUID, 2 · wallets repeated WalletSubtotal, 3 · positions repeated WalletPosition, 4 · page PageInfo | Retornar subtotais por carteira na lista ou posições no detalhe. Usar o resumo global da avaliação original. |
+| WalletSubtotal | 1 · wallet_id string UUID, 2 · coverage enum, 3 · valued_amount Money opcional | Aplicar as mesmas regras de cobertura às posições na carteira. Exibir trânsito à parte, sem atribuí-lo às duas pontas. |
+| WalletPosition | 1 · wallet_id string UUID, 2 · asset_id string UUID, 3 · available AssetQuantity, 4 · converted_value Money opcional, 5 · reasons repeated string | Quantidade disponível por identidade confirmada. Preservar referência às cotações da posição consolidada. |
+
+Usar PositionValue.in_transit do resumo por ativo para distinguir a parcela em trânsito. Na visão por carteira, oferecer o trânsito em seção separada por ativo. A soma de quantidades disponíveis e trânsito de cada ativo deve corresponder a PositionValue.quantity, sem somar detalhes ao consolidado. Calcular no servidor. Vincular cada cursor à avaliação, agrupamento e filtro. Reiniciar a paginação ao alternar, sem trocar a avaliação. Descartar respostas tardias. Revalidar o escopo completo também nas expansões e retirar as duas visões se o acesso for revogado.
+
 ### Correspondência física aprovada
 
 Reaproveitar a seleção temporária da PB-03 no PostgreSQL de Financial. Vincular seu id ao usuário, workspace, instantes as_of e known_at em TIMESTAMPTZ e versões das fontes. Referenciar os registros históricos da MD-07 e MD-08 sem duplicar o livro financeiro. Conservar somente as referências necessárias durante a validade da seleção. Medir o tempo de cálculo do conjunto e o custo de retenção conforme [L13](../architecture/GAPS.md).
@@ -41,3 +54,4 @@ Reaproveitar a seleção temporária da PB-03 no PostgreSQL de Financial. Vincul
 2. Com dois ativos, um avaliado em R$ 500 e outro sem preço, retornar subtotal parcial de R$ 500. Se o único preço elegível expirar, preservar ambas as quantidades e indicar total indisponível na próxima avaliação.
 3. Revogar acesso a uma carteira já incluída no total antes da próxima página. Impedir a exibição do total anterior e de qualquer detalhe que dependa dela.
 4. Conferir o limite da RN-01.03 em duas avaliações. Com preço elegível de exatamente 24 horas, mostrar a avaliação com a defasagem. Um segundo depois, sem nova referência elegível, manter a quantidade sem atribuir preço zero.
+5. Conferir 0,0300 BTC e 0,0200 BTC em carteiras distintas, total de 0,0500 BTC. Alternar durante uma atualização de preço e manter a avaliação original até atualização explícita. Repetir com principal em trânsito, ativo sem preço, símbolos iguais de identidades distintas e perda de acesso durante uma expansão.
