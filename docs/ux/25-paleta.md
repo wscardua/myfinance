@@ -1,6 +1,6 @@
 # UX-25 — Paleta compartilhada nos temas claro e escuro
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão visual
 
@@ -12,9 +12,9 @@ Que direção usar na [biblioteca compartilhada](../adr/ADR-237.md) do desktop e
 
 **B · Azul-marinho.** Os fundos levemente azulados dão continuidade às telas já avaliadas. O fundo escuro pode diminuir a distinção das ações azuis. Usar um azul mais claro nos controles desse tema, com texto escuro.
 
-**Recomendação para validação · opção B.** Adotar uma direção para os dois clientes. Manter os tons ajustáveis conforme os testes de legibilidade. [Fonte da comparação](25-paleta.svg).
+**Opção B aprovada em 31/12/2026.** Adotar a paleta azul-marinho para os dois clientes. Manter os tons ajustáveis conforme os testes de legibilidade. [Fonte da comparação](25-paleta.svg).
 
-## Referência proposta para B
+## Paleta de referência aprovada
 
 | Uso | Claro | Escuro |
 |---|---|---|

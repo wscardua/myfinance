@@ -1,6 +1,6 @@
 # Etapa 8 — Cobertura dos contratos por fluxo
 
-**Acompanhamento na etapa 9** · v1.43 · 31/12/2026 · [Índice da etapa](INDEX.md)
+**Acompanhamento na etapa 9** · v1.44 · 31/12/2026 · [Índice da etapa](INDEX.md)
 
 A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-39 estão aprovadas. A [revisão transversal](REVIEW.md) registra a aprovação da opção B. Completar as operações pendentes nos [fluxos da etapa 9](../ux/INDEX.md).
 
@@ -18,5 +18,7 @@ A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) 
 | 10, 11 e 25 · Adiadas | Fora da V1.0 | Preservar o adiamento de dívidas e financiamentos, investimentos e relatórios avançados. |
 
 A [UX-01 aprovada](../ux/01-area-de-trabalho.md) detalha a despesa manual (03) na [PB-06](06-operacoes.md) e a resposta administrativa (31) na [PB-20](20-solicitacoes.md). Os demais fluxos dessas funcionalidades continuam pendentes.
+
+A [UX-26 em análise](../ux/26-consultas-cotacoes.md) reúne as funcionalidades 29, 31 e 32. A [PB-31](31-cotacoes.md) já prevê conferência independente. Resta decidir como limitar consultas adicionais e detalhar a configuração e o registro de consumo.
 
 Consolidar os detalhes por domínio conforme os [critérios da etapa](INDEX.md) e o [modelo físico](../data-model/INDEX.md). Levar ao proprietário apenas mudanças de escopo, autorização, risco, custos, disponibilidade ou contratos relevantes. A validação documental não substitui a futura verificação Protobuf com Buf e os testes entre clientes e servidor.

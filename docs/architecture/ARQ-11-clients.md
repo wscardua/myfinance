@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.159 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.160 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -65,7 +65,7 @@ Uma pessoa usa o desktop à noite e prefere uma interface escura. Outra quer man
 
 **Opção B.** Oferecer Claro, Escuro e Sistema em cada aplicativo na V1.0, com Sistema como padrão. Usar as variáveis compartilhadas do [ADR-237](../adr/ADR-237.md). No modo sistema, acompanhar as mudanças do sistema operacional. Preservar o tema escolhido manualmente até que o usuário altere a preferência. Conferir contraste, foco e leitura de tabelas e gráficos em ambos os temas. Distinguir valores positivos e negativos também por sinais ou rótulos.
 
-A sincronização foi definida no [ADR-239](../adr/ADR-239.md). O [ADR-240](../adr/ADR-240.md) define as cores por finalidade. Os tons exatos continuam em análise.
+A sincronização foi definida no [ADR-239](../adr/ADR-239.md). O [ADR-240](../adr/ADR-240.md) define as cores por finalidade. A [UX-25](../ux/25-paleta.md) define os tons de referência.
 
 ## ARQ-11.04 — Como manter a preferência de aparência entre dispositivos?
 
@@ -91,7 +91,7 @@ Uma tela apresenta um saldo positivo e o botão “Registrar despesa”. Como di
 
 ### Decisão aprovada · [ADR-240](../adr/ADR-240.md)
 
-**Opção B.** Usar azul para a identidade principal, ações primárias, seleções e navegação ativa. Reservar verde para valores positivos e sucesso, vermelho para valores negativos, erros e ações destrutivas, e âmbar para avisos. Usar superfícies neutras e definir as cores por finalidade na [biblioteca compartilhada](../adr/ADR-237.md). Manter sinais e rótulos legíveis mesmo sem cor. Por exemplo, o botão “Registrar despesa” usa azul, enquanto o saldo positivo é apresentado com sinal de mais e verde. Os tons exatos e a paleta de séries dos gráficos ficam para validação visual.
+**Opção B.** Usar azul para a identidade principal, ações primárias, seleções e navegação ativa. Reservar verde para valores positivos e sucesso, vermelho para valores negativos, erros e ações destrutivas, e âmbar para avisos. Usar superfícies neutras e definir as cores por finalidade na [biblioteca compartilhada](../adr/ADR-237.md). Manter sinais e rótulos legíveis mesmo sem cor. Por exemplo, o botão “Registrar despesa” usa azul, enquanto o saldo positivo é apresentado com sinal de mais e verde. A [UX-25](../ux/25-paleta.md) aprovou em 31/12/2026 a paleta azul-marinho nos temas claro e escuro do desktop e do portal, incluindo as séries dos gráficos. Conferir a legibilidade dos componentes na implementação.
 
 ## ARQ-11.06 — Como apresentar o fluxo de caixa realizado e projetado no dashboard?
 
