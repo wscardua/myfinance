@@ -1,6 +1,6 @@
 # Etapa 8 — Revisão transversal dos contratos Protobuf e gRPC
 
-**39 decisões aprovadas · encerramento aprovado** · v1.1 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**39 decisões aprovadas · encerramento aprovado** · v1.2 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 As [39 decisões](INDEX.md) estabelecem contratos comuns e fluxos específicos nos oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md). O [mapa de cobertura](COVERAGE.md) relaciona os 29 recursos da V1.0 e as três funcionalidades adiadas. Apenas as decisões registradas estão aprovadas. A especificação de todas as operações, mensagens e tabelas ainda está incompleta.
 
@@ -44,4 +44,4 @@ Aplicar a [ARQ-03](../architecture/ARQ-03-grpc.md), a [revisão arquitetural](..
 
 ## Limites da revisão
 
-A revisão é documental. A validação com Buf, geração de clientes, migrações e testes de interoperabilidade seguem para desenvolvimento. Permanecem pendentes os prazos de retenção por categoria, os valores das cotas, os parâmetros das fontes de cotações e as medições de [L13 e L15](../architecture/GAPS.md). A aprovação desta revisão não autoriza publicação, contratação de serviços ou implementação antecipada.
+A revisão é documental. A validação com Buf, geração de clientes, migrações e testes de interoperabilidade seguem para desenvolvimento. A [UX-29](../ux/29-auditoria.md) definiu três prazos para a auditoria. Permanecem pendentes a validação antes da ativação, os prazos das categorias restantes, os valores das cotas, os parâmetros das fontes de cotações e as medições de [L13 e L15](../architecture/GAPS.md). A aprovação desta revisão não autoriza publicação, contratação de serviços ou implementação antecipada.

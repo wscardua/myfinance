@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.73 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.74 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -655,9 +655,11 @@ Um documento, seu índice de busca e o registro de auditoria da exclusão têm f
 
 **Opção B.** Remover os dados sem finalidade de retenção aprovada. Para cada categoria e finalidade, registrar a justificativa da retenção, o escopo mínimo, quem pode acessar, o prazo ou evento de término e o procedimento de eliminação definitiva. Ao término, verificar a remoção pelo fluxo do [ADR-215](../adr/ADR-215.md).
 
+A [UX-29](../ux/29-auditoria.md) define 90 dias para tentativas negadas e falhas de autorização, 180 dias para acessos sensíveis e exportações autorizados e 365 dias para alterações de permissões, configurações críticas, exclusões e restaurações efetivadas. Contar desde o evento, sem renovar na consulta, correção ou restauração.
+
 A [MD-19](../data-model/19-auditoria.md) centraliza a auditoria em `administration.audit_events`. Restringir consultas por finalidade, escopo e recurso. Aplicar retenção por registro sem copiar conteúdo privado ou credenciais.
 
-Por exemplo, preservar um registro de auditoria não justificaria por si só conservar o documento, seus trechos indexados ou memórias da IA. Os prazos específicos e as justificativas aplicáveis a cada categoria ficam para validação própria.
+Por exemplo, preservar um registro de auditoria não justificaria por si só conservar o documento, seus trechos indexados ou memórias da IA. Validar as finalidades e os requisitos aplicáveis antes de ativar a política. Definir separadamente as categorias ainda sem prazo.
 
 ## ARQ-10.44 — Como impedir que uma restauração de backup reative dados excluídos?
 

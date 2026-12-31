@@ -1,6 +1,6 @@
 # MD-19 — Auditoria e retenção
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -27,8 +27,16 @@ Em `administration.audit_events`, exigir os campos abaixo, salvo as exceções i
 | Retenção | Categoria, finalidade e versão da política aplicável. Registrar prazo em timestamptz ou condição de término identificável. Indexar vencimentos por categoria e condições por evento de término. |
 
 - Indexar por escopo, workspace, instante e id para consultas cronológicas e por operação para investigação autorizada. Revalidar finalidade, escopo e permissões por recurso em cada consulta conforme a [REV-04](../architecture/REVIEW.md). A referência histórica não concede acesso ao conteúdo.
-- Permitir apenas inclusão no fluxo operacional. Registrar correções como novos eventos vinculados. Restringir o descarte à rotina autorizada e verificar a remoção conforme o [ADR-215](../adr/ADR-215.md). Após exclusão, eliminar o que não tiver retenção justificada. Os prazos por categoria permanecem pendentes de validação.
+- Permitir apenas inclusão no fluxo operacional. Registrar correções como novos eventos vinculados. Restringir o descarte à rotina autorizada e verificar a remoção conforme o [ADR-215](../adr/ADR-215.md). Após exclusão, eliminar o que não tiver retenção justificada. Validar conformidade, volume e custo antes de ativar os prazos aprovados.
 - Excluir credenciais, documentos, mensagens e trechos de feedback da trilha. Preservar a revisão de feedback exclusiva do [administrador geral responsável](../adr/ADR-224.md). A auditoria não acrescenta revisor ao [atendimento](../features/FEATURE-31.md).
+
+### Retenção por evento · opção B aprovada em 31/12/2026
+
+A [UX-29](../ux/29-auditoria.md) define 90 dias para tentativas negadas e falhas de autorização, 180 dias para acessos sensíveis e exportações autorizados e 365 dias para alterações de permissões, configurações críticas, exclusões e restaurações efetivadas. Contar desde o evento, sem renovar na consulta, correção ou restauração.
+
+- Usar o instante original em UTC mais a quantidade de dias corridos de 24 horas para obter o vencimento. Exigir vencimento explícito para as três categorias. Uma alteração de acesso negada segue o prazo de 90 dias. Uma leitura autorizada de feedback segue o de 180 dias, sem reter o trecho. Definir finalidade e término próprios para eventos não classificados.
+- Interromper a consulta quando o instante do servidor atingir o vencimento ou a finalidade terminar, o que ocorrer primeiro. Aplicar a condição antes da paginação e dos totais, inclusive se a eliminação física estiver pendente. A rotina de descarte verifica o resultado e retoma falhas sem tornar o registro consultável.
+- Na exclusão de um espaço, exigir justificativa vigente para conservar os metadados mínimos. Na restauração, conferir a política e o vencimento original em isolamento. Uma correção vinculada não pode republicar conteúdo vencido. O [registro mínimo de exclusões](../adr/ADR-218.md) segue as dependências das cópias, independentemente da auditoria.
 
 ### Verificação prevista
 
