@@ -1,10 +1,10 @@
 # UX-04 — Escolha de objetivos na configuração inicial
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
-Ao entrar no espaço pessoal já criado, o usuário pode configurar o MyFinance ou deixar essa tarefa para depois. O [ADR-088](../adr/ADR-088.md) já garante orientação opcional da IA e formulário manual equivalente. A decisão define qual caminho aparece em primeiro plano.
+Ao entrar no espaço pessoal já criado, o usuário pode configurar o orgfin4u ou deixar essa tarefa para depois. O [ADR-088](../adr/ADR-088.md) já garante orientação opcional da IA e formulário manual equivalente. A decisão define qual caminho aparece em primeiro plano.
 
 | Opção | Entrada | Benefício e risco |
 |---|---|---|

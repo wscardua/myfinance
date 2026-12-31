@@ -1,6 +1,6 @@
 # UX-14 — Consulta de criptoativos em várias carteiras
 
-**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,7 +13,7 @@ Depois de selecionar as carteiras autorizadas na [FEATURE 32](../features/FEATUR
 
 ![Duas carteiras com bitcoin e ethereum, agrupadas por carteira ou por ativo](14-criptoativos.png)
 
-**Opção B aprovada em 31/12/2026.** No [exemplo fictício](14-criptoativos.svg), a posição de 0,0500 BTC reúne 0,0300 BTC na corretora e 0,0200 BTC na carteira pessoal. As linhas de detalhe explicam a posição e não entram novamente no total. O MyFinance acompanha o patrimônio sem custodiar ativos.
+**Opção B aprovada em 31/12/2026.** No [exemplo fictício](14-criptoativos.svg), a posição de 0,0500 BTC reúne 0,0300 BTC na corretora e 0,0200 BTC na carteira pessoal. As linhas de detalhe explicam a posição e não entram novamente no total. O orgfin4u acompanha o patrimônio sem custodiar ativos.
 
 ## Fluxo e contrato aprovados
 

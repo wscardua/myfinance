@@ -1,6 +1,6 @@
 # UX-10 — Pausa e encerramento de recorrências
 
-**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,7 +13,7 @@ O usuário quer retirar janeiro e fevereiro das previsões de uma mensalidade da
 
 ![Pausa da mensalidade de janeiro e fevereiro com retomada em março](10-recorrencias.png)
 
-**Opção B aprovada em 31/12/2026.** No [exemplo](10-recorrencias.svg), mostrar as duas previsões suspensas e a retomada em 10 de março. Se o usuário escolher “Encerrar série”, pedir a primeira ocorrência que deixará de ser prevista e informar que não haverá retomada automática. Pausar ou encerrar no MyFinance não cancela contratos ou cobranças externas.
+**Opção B aprovada em 31/12/2026.** No [exemplo](10-recorrencias.svg), mostrar as duas previsões suspensas e a retomada em 10 de março. Se o usuário escolher “Encerrar série”, pedir a primeira ocorrência que deixará de ser prevista e informar que não haverá retomada automática. Pausar ou encerrar no orgfin4u não cancela contratos ou cobranças externas.
 
 ## Fluxo e contrato aprovados
 

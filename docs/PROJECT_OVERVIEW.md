@@ -1,6 +1,6 @@
-# Visão do produto
+# orgfin4u — Organization Finace for you
 
-**Escopo inicial** · v1.0 · 26/12/2026 · [Índice](INDEX.md)
+**Escopo inicial** · v1.1 · 31/12/2026 · [Índice](INDEX.md)
 
 O projeto consiste em uma plataforma de gestão financeira pessoal
 inteligente, inicialmente destinada ao uso pessoal do proprietário

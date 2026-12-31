@@ -1,6 +1,6 @@
 # PB-09 — Prévia de pagamentos, recebimentos e faturas
 
-**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -15,7 +15,7 @@ A [MD-09](../data-model/09-compromissos.md) separa compromissos, liquidações e
 
 **Opção B.** Permitir confirmação direta apenas para baixas manuais simples. Em ambos os fluxos, exigir revisão e confirmação explícita do usuário. Uma baixa manual simples pode ser total ou parcial. Deve envolver uma conta, um compromisso confirmado e uma moeda, com o mesmo valor positivo no caixa e na baixa, sem encargos, descontos, excedentes ou efeitos adicionais. Em pagamentos de cartão, a fatura deve estar confirmada e vinculada ao compromisso na versão exibida. O servidor revalida todas as condições.
 
-Exigir prévia para grupos, [conversão](../adr/ADR-032.md), [componentes adicionais](../adr/ADR-038.md), diferenças sem destinação e realocações. Preservar a [prévia versionada obrigatória da IA](../adr/ADR-046.md) e o [fluxo de importação](07-importacoes.md). A prévia informa os efeitos no MyFinance e não movimenta dinheiro em instituições externas.
+Exigir prévia para grupos, [conversão](../adr/ADR-032.md), [componentes adicionais](../adr/ADR-038.md), diferenças sem destinação e realocações. Preservar a [prévia versionada obrigatória da IA](../adr/ADR-046.md) e o [fluxo de importação](07-importacoes.md). A prévia informa os efeitos no orgfin4u e não movimenta dinheiro em instituições externas.
 
 ### Contratos aprovados
 

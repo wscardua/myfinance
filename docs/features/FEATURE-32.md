@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.33 · 31/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.34 · 31/12/2026 · [Catálogo](INDEX.md)
 
 A [UX-26](../ux/26-consultas-cotacoes.md) reserva capacidade para a coleta programada e limita conferências adicionais dentro da cota geral. Sem teto configurado ou sem saldo, reutilizar apenas dados elegíveis já disponíveis e encaminhar casos inconclusivos ao administrador geral.
 
@@ -14,7 +14,7 @@ A [UX-36](../ux/36-cotacoes-manuais.md) exige prévia e confirmação explícita
 
 ## Objetivo confirmado
 
-Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. As questões ARQ-05.30 a ARQ-05.36 integram a [revisão do motor financeiro](../architecture/ARQ-05-review.md).
+Permitir que o usuário controle suas criptomoedas no orgfin4u. Em 26/12/2026, o proprietário aprovou a inclusão na V1.0, independente da FEATURE 11. As questões ARQ-05.30 a ARQ-05.36 integram a [revisão do motor financeiro](../architecture/ARQ-05-review.md).
 
 ## Alternativas
 
@@ -23,7 +23,7 @@ Permitir que o usuário controle suas criptomoedas no MyFinance. Em 26/12/2026, 
 | A · Junto com investimentos | Refinar o controle de criptoativos ao retomar a [FEATURE 11](FEATURE-11.md). | Permite desenhar as posições de diferentes ativos em conjunto, mas adia o controle de criptomoedas. |
 | B · Controle patrimonial na V1.0 | Oferecer acompanhamento manual independente, com fundamentos reutilizáveis pela FEATURE 11. | Antecipa o benefício e exige tratar precisão por ativo, transferências, taxas e avaliação patrimonial nesta versão. |
 
-**Decisão aprovada · opção B.** A carteira mantém registro manual das movimentações e funciona sem custódia. O usuário movimenta os ativos fora do MyFinance. Custódia, chaves privadas, frases de recuperação, assinatura de transações, execução de negociações e saques ficam fora do escopo.
+**Decisão aprovada · opção B.** A carteira mantém registro manual das movimentações e funciona sem custódia. O usuário movimenta os ativos fora do orgfin4u. Custódia, chaves privadas, frases de recuperação, assinatura de transações, execução de negociações e saques ficam fora do escopo.
 
 ## Escopo funcional da V1.0
 

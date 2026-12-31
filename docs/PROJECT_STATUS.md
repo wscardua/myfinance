@@ -1,6 +1,6 @@
-# Estado do projeto
+# Estado do projeto · orgfin4u
 
-**Etapa 11 de 11 · desenvolvimento e testes locais** · v1.519 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 11 de 11 · desenvolvimento e testes locais** · v1.520 · 31/12/2026 · [Índice](INDEX.md)
 
 **Próximo contexto** — [Etapa 11 · Retomada do desenvolvimento local da V0.1](development/INDEX.md). Começar pela fundação técnica. Aplicação ainda sem código e sem testes executados.
 
@@ -588,3 +588,4 @@ Etapas de especificação e execução, em ordem de trabalho.
 - 31/12/2026 — Encerramento conceitual da etapa 9 aprovado com a opção B. Preservar as lacunas por entrega. [Etapa 10 · Sequência de entregas e alcance da V0.1](roadmap/INDEX.md) em análise. Desenvolvimento ainda não autorizado.
 - 31/12/2026 — Opção B aprovada para a sequência da V0.1 à V1.0 e o primeiro saldo. [Revisão da etapa 10 · Passagem ao desenvolvimento local](roadmap/REVIEW.md) em análise.
 - 31/12/2026 — Aprovada a opção B da revisão da etapa 10. Etapa 11 aberta. Preparada a [retomada da V0.1](development/INDEX.md) a pedido do proprietário. Implementação e testes da aplicação reservados ao próximo contexto.
+- 31/12/2026 — Nome aprovado pelo proprietário **orgfin4u** (Organization Finace for you). Repositório [wscardua/orgfin4u](https://github.com/wscardua/orgfin4u). O planejamento e as esteiras continuam locais.

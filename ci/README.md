@@ -1,4 +1,4 @@
-# CI/CD do MyFinance
+# CI/CD do orgfin4u
 
 Os workflows estão em [.github/workflows](../.github/workflows). A configuração local não provisiona recursos. A publicação exige preparação explícita do ambiente.
 
@@ -16,8 +16,8 @@ Implementar `ci/application.mk` junto com a aplicação. Os alvos `test` e `test
 
 1. Proteger a branch main e o ambiente `production`, restringir à main e exigir aprovação do responsável. Manter `DEPLOY_ENABLED` desativado até testar as proteções e a recuperação. Limitar a confiança OIDC ao repositório e ambiente autorizados. Não adicionar chaves AWS permanentes.
 2. Configurar no ambiente as variáveis `AWS_REGION`, `DEPLOY_ROLE_ARN`, `RELEASE_BUCKET`, `EC2_INSTANCE_ID` e `DEPLOY_DOCUMENT`. Restringir a função de publicação à escrita no prefixo de versões, à execução do documento autorizado na instância prevista e à consulta do resultado. A instância lê os pacotes pelo perfil próprio. Manter os pacotes separados dos documentos financeiros.
-3. Preparar a EC2 com agente SSM, AWS CLI, Bash, flock e Python 3.11+. Instalar [release.sh](release.sh) em `/opt/myfinance/bin/release.sh`, gravar o nome do bucket em `/etc/myfinance/release-bucket` e cadastrar [o documento SSM](deploy-document.yml). Restringir a alteração desses arquivos e do documento a administradores de infraestrutura.
-4. Implementar `/opt/myfinance/bin/application` com a aplicação. O comando `preflight PACOTE` verifica compatibilidade, espaço, backup e ausência de operação inconclusiva. `stage PACOTE` prepara a versão isolada e guarda a referência anterior. `migrate` executa as migrações testadas. `activate` atualiza os processos. `health` verifica servidor, portal, filas e operações essenciais. `rollback-compatible` só retorna sucesso com compatibilidade comprovada. `rollback` recupera a aplicação anterior. `suspend` bloqueia as operações afetadas. Todos devem falhar com código diferente de zero em caso de erro. Não restaurar o banco automaticamente.
+3. Preparar a EC2 com agente SSM, AWS CLI, Bash, flock e Python 3.11+. Instalar [release.sh](release.sh) em `/opt/orgfin4u/bin/release.sh`, gravar o nome do bucket em `/etc/orgfin4u/release-bucket` e cadastrar [o documento SSM](deploy-document.yml). Restringir a alteração desses arquivos e do documento a administradores de infraestrutura.
+4. Implementar `/opt/orgfin4u/bin/application` com a aplicação. O comando `preflight PACOTE` verifica compatibilidade, espaço, backup e ausência de operação inconclusiva. `stage PACOTE` prepara a versão isolada e guarda a referência anterior. `migrate` executa as migrações testadas. `activate` atualiza os processos. `health` verifica servidor, portal, filas e operações essenciais. `rollback-compatible` só retorna sucesso com compatibilidade comprovada. `rollback` recupera a aplicação anterior. `suspend` bloqueia as operações afetadas. Todos devem falhar com código diferente de zero em caso de erro. Não restaurar o banco automaticamente.
 5. Validar primeiro fora de produção, inclusive falhas, indisponibilidade do monitor e recuperação. Configurar alertas externos ao administrador. Depois habilitar `DEPLOY_ENABLED=true` no ambiente protegido.
 
 ## Operação

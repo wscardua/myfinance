@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.164 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.165 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -42,7 +42,7 @@ Um diálogo de confirmação deve ter comportamento consistente no desktop e no 
 | Opção | Base visual | Consequência |
 |---|---|---|
 | A · React e CSS Modules | Implementar os componentes internamente e aplicar estilos locais com variáveis CSS compartilhadas. | Maior liberdade de implementação, mas exige construir e manter os comportamentos dos componentes interativos. |
-| B · Tailwind CSS e shadcn/ui | Incorporar seletivamente componentes à biblioteca interna e adaptá-los aos padrões visuais do MyFinance. | Permite partir de uma base comum, mas exige revisar dependências, atualizações e adaptações locais. |
+| B · Tailwind CSS e shadcn/ui | Incorporar seletivamente componentes à biblioteca interna e adaptá-los aos padrões visuais do orgfin4u. | Permite partir de uma base comum, mas exige revisar dependências, atualizações e adaptações locais. |
 
 ### Decisão aprovada · [ADR-237](../adr/ADR-237.md)
 
@@ -599,7 +599,7 @@ O usuário minimiza o aplicativo e recebe um alerta de vencimento. Além do [avi
 
 ### Decisão aprovada · [ADR-277](../adr/ADR-277.md)
 
-**Opção B.** Oferecer notificações nativas em Windows, macOS e Linux enquanto o aplicativo estiver em execução, inclusive minimizado. Começar com o canal desativado por usuário e dispositivo. Respeitar a permissão do sistema e as [preferências de alertas](../features/FEATURE-24.md). Usar “Você tem um novo alerta no MyFinance”, sem assunto, prioridade, valores, nomes ou workspace. Ao clicar, abrir o aplicativo e exigir sessão válida e autorização atual antes de consultar alertas. Manter os detalhes no aplicativo. Dispensar serviço adicional e interromper a entrega nativa quando o aplicativo for encerrado.
+**Opção B.** Oferecer notificações nativas em Windows, macOS e Linux enquanto o aplicativo estiver em execução, inclusive minimizado. Começar com o canal desativado por usuário e dispositivo. Respeitar a permissão do sistema e as [preferências de alertas](../features/FEATURE-24.md). Usar “Você tem um novo alerta no orgfin4u”, sem assunto, prioridade, valores, nomes ou workspace. Ao clicar, abrir o aplicativo e exigir sessão válida e autorização atual antes de consultar alertas. Manter os detalhes no aplicativo. Dispensar serviço adicional e interromper a entrega nativa quando o aplicativo for encerrado.
 
 A [UX-21](../ux/21-alertas.md) separa “Para mim neste espaço” de “Só neste computador”. Mostrar o estado da permissão do sistema junto à preferência local. Informar o resultado de cada grupo sem desfazer alterações confirmadas no outro. Preservar a leitura e os demais canais.
 
@@ -620,11 +620,11 @@ O usuário quer liberar espaço na tela e continuar recebendo [notificações na
 
 ### Decisão aprovada · [ADR-278](../adr/ADR-278.md)
 
-**Opção B.** Encerrar o aplicativo por padrão ao fechar a janela. Oferecer a preferência local “Continuar executando em segundo plano ao fechar a janela”, inicialmente desativada, somente onde houver um controle acessível na bandeja ou barra de menus para “Abrir MyFinance” e “Encerrar aplicativo”. Sem esse controle, manter o encerramento padrão. Explicar a diferença entre fechar a janela e encerrar o aplicativo. Respeitar a validade da sessão e as preferências de notificação. Ativar notificações não ativa a execução em segundo plano.
+**Opção B.** Encerrar o aplicativo por padrão ao fechar a janela. Oferecer a preferência local “Continuar executando em segundo plano ao fechar a janela”, inicialmente desativada, somente onde houver um controle acessível na bandeja ou barra de menus para “Abrir orgfin4u” e “Encerrar aplicativo”. Sem esse controle, manter o encerramento padrão. Explicar a diferença entre fechar a janela e encerrar o aplicativo. Respeitar a validade da sessão e as preferências de notificação. Ativar notificações não ativa a execução em segundo plano.
 
 ## ARQ-11.44 — Como proteger os valores ao reabrir a janela pelo ícone do aplicativo?
 
-O usuário deixou os saldos visíveis, fechou a janela e manteve o [desktop em segundo plano](../adr/ADR-278.md). Durante uma reunião, escolhe “Abrir MyFinance”. A sessão continua válida. Como apresentar as consultas financeiras?
+O usuário deixou os saldos visíveis, fechou a janela e manteve o [desktop em segundo plano](../adr/ADR-278.md). Durante uma reunião, escolhe “Abrir orgfin4u”. A sessão continua válida. Como apresentar as consultas financeiras?
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
@@ -637,7 +637,7 @@ O usuário deixou os saldos visíveis, fechou a janela e manteve o [desktop em s
 
 ## ARQ-11.45 — Como restaurar uma janela apenas minimizada?
 
-O usuário minimiza a janela para conferir uma planilha e volta ao MyFinance na mesma sessão. A janela permaneceu aberta, diferentemente da [reabertura pela bandeja após fechamento](../adr/ADR-279.md).
+O usuário minimiza a janela para conferir uma planilha e volta ao orgfin4u na mesma sessão. A janela permaneceu aberta, diferentemente da [reabertura pela bandeja após fechamento](../adr/ADR-279.md).
 
 | Opção | Comportamento | Consequência |
 |---|---|---|
@@ -663,7 +663,7 @@ A [L08](GAPS.md) trata de idioma e formatação regional. Para o desktop e o por
 
 ## ARQ-11.47 — Como escolher o formato regional na V1.0?
 
-Uma pessoa usa o MyFinance em português brasileiro e trabalha com planilhas no formato dos Estados Unidos. Como apresentar datas e números no desktop e no portal? Nas duas opções, o [idioma da interface](../adr/ADR-281.md) continua em português brasileiro.
+Uma pessoa usa o orgfin4u em português brasileiro e trabalha com planilhas no formato dos Estados Unidos. Como apresentar datas e números no desktop e no portal? Nas duas opções, o [idioma da interface](../adr/ADR-281.md) continua em português brasileiro.
 
 | Opção | Apresentação | Consequência |
 |---|---|---|
@@ -1029,7 +1029,7 @@ Além do [indicador na Central](../adr/ADR-308.md), devemos oferecer notificaç�
 
 ### Decisão aprovada · [ADR-309](../adr/ADR-309.md)
 
-**Opção B.** Oferecer ativação por usuário e dispositivo, independente dos alertas financeiros. Começar com o canal desativado e respeitar a permissão do sistema. Validar sessão e autoria antes do envio. Exibir “Você tem uma nova resposta no MyFinance.” sem assunto, protocolo ou conteúdo. Ao acionar o aviso, revalidar sessão e autoria no servidor antes de abrir o chamado. Registrar a leitura somente após visualizar a resposta.
+**Opção B.** Oferecer ativação por usuário e dispositivo, independente dos alertas financeiros. Começar com o canal desativado e respeitar a permissão do sistema. Validar sessão e autoria antes do envio. Exibir “Você tem uma nova resposta no orgfin4u.” sem assunto, protocolo ou conteúdo. Ao acionar o aviso, revalidar sessão e autoria no servidor antes de abrir o chamado. Registrar a leitura somente após visualizar a resposta.
 
 ## ARQ-11.75 — Como o usuário acompanha uma sugestão de melhoria?
 
@@ -1120,7 +1120,7 @@ Além dos [indicadores na Central](../adr/ADR-315.md), devemos oferecer avisos p
 
 ### Decisão aprovada · [ADR-316](../adr/ADR-316.md)
 
-**Opção B.** Oferecer uma preferência independente, desativada por padrão por usuário e dispositivo. Avisar sobre mudanças de situação e mensagens do administrador geral enquanto o aplicativo estiver em execução, inclusive minimizado ou em segundo plano. Respeitar a permissão do sistema e exibir apenas “Há novidades na sua sugestão no MyFinance.” Revalidar sessão e autoria antes de enviar o aviso e ao abrir a sugestão. Registrar a leitura somente após a visualização.
+**Opção B.** Oferecer uma preferência independente, desativada por padrão por usuário e dispositivo. Avisar sobre mudanças de situação e mensagens do administrador geral enquanto o aplicativo estiver em execução, inclusive minimizado ou em segundo plano. Respeitar a permissão do sistema e exibir apenas “Há novidades na sua sugestão no orgfin4u.” Revalidar sessão e autoria antes de enviar o aviso e ao abrir a sugestão. Registrar a leitura somente após a visualização.
 
 ## ARQ-11.82 — Como tratar avisos consecutivos da mesma solicitação?
 

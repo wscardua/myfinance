@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="768" height="560" viewBox="0 0 1200 875" role="img" aria-labelledby="title description">
-<title id="title">MyFinance — Prioridade do dashboard</title>
+<title id="title">orgfin4u — Prioridade do dashboard</title>
 <desc id="description">A mostra o resultado realizado do mês primeiro. B apresenta o saldo livre e os vencimentos antes do resultado. Os valores fictícios aparecem após revelação local.</desc>
 <style>
 text{font:17px Arial,sans-serif;fill:#192f46;font-variant-numeric:tabular-nums}
@@ -9,8 +9,8 @@ text{font:17px Arial,sans-serif;fill:#192f46;font-variant-numeric:tabular-nums}
 <g id="header">
 <rect width="554" height="720" rx="16" fill="#f6f8fc" stroke="#cfdceb"/>
 <path d="M16 0H538Q554 0 554 16V60H0V16Q0 0 16 0" fill="#122f50"/>
-<path d="M23 40V24L32 34L41 21V40" fill="none" stroke="#80bbff" stroke-width="4"/>
-<text x="54" y="37" class="white">MyFinance</text><text x="528" y="37" class="end white">Ocultar valores</text>
+<circle cx="32" cy="31" r="10" fill="none" stroke="#80bbff" stroke-width="4"/>
+<text x="54" y="37" class="white">orgfin4u</text><text x="528" y="37" class="end white">Ocultar valores</text>
 <text x="22" y="100" class="title">Dashboard</text><text x="530" y="99" class="blue end">Personalizar dashboard</text>
 <text x="22" y="131" class="muted">Pessoal　 /　 01 a 31 dez 2026　 /　 BRL</text>
 </g>

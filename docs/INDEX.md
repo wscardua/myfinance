@@ -1,6 +1,6 @@
-# MyFinance · Guia do projeto
+# orgfin4u · Guia do projeto
 
-**Etapa 11 aberta · desenvolvimento e testes locais** · v1.142 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 11 aberta · desenvolvimento e testes locais** · v1.143 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 

@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: myfinance-production
+  group: orgfin4u-production
   cancel-in-progress: false
 jobs:
   package:

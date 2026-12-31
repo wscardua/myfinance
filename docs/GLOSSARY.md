@@ -1,6 +1,6 @@
 # Glossário técnico e funcional
 
-**Referência conceitual** · v1.78 · 27/12/2026 · [Índice](INDEX.md)
+**Referência conceitual** · v1.79 · 31/12/2026 · [Índice](INDEX.md)
 
 | Termo | Significado no projeto |
 |---|---|
@@ -39,7 +39,7 @@
 | Parcela | Parte identificável do valor contratado, com vencimento e vínculos próprios. Sua cobrança e sua liquidação podem ocorrer em datas diferentes. |
 | Vencimento | Data limite prevista para cumprir a obrigação. |
 | [Identidade do criptoativo](adr/ADR-049.md) | Cadastro estável por workspace, reutilizado em várias carteiras. A identificação considera a rede e o identificador próprio do protocolo quando aplicável. O símbolo isolado não determina a identidade. |
-| [Carteira de criptoativos](features/FEATURE-32.md) | Cadastro por [local de guarda](adr/ADR-050.md) com extrato próprio e posições em múltiplos ativos e redes. O MyFinance acompanha quantidades e valores sem guardar chaves ou assinar transações. |
+| [Carteira de criptoativos](features/FEATURE-32.md) | Cadastro por [local de guarda](adr/ADR-050.md) com extrato próprio e posições em múltiplos ativos e redes. O orgfin4u acompanha quantidades e valores sem guardar chaves ou assinar transações. |
 | [Posição de investimento](adr/ADR-047.md) | Quantidade de um ativo mantida em determinada data. Sua avaliação monetária pode variar sem movimentação de caixa. O controle geral pertence à futura FEATURE 11. A FEATURE 32 cobre criptoativos na V1.0. |
 | Componente financeiro | Parcela identificável da composição econômica de uma operação, como principal, tarifa, imposto ou desconto. |
 | Componente incluído | Valor que já integra o total informado pela fonte. |
@@ -113,7 +113,7 @@
 | [Esclarecimento guiado](adr/ADR-066.md) | Interação que completa ou corrige um pedido por escolha entre opções autorizadas ou por texto livre. A confirmação financeira ocorre em uma etapa separada. |
 | [Matriz de privacidade](adr/ADR-067.md) | Política versionada que define quais dados podem ser usados, transformados ou bloqueados por tarefa, ferramenta e destino. |
 | [Referência temporária](adr/ADR-068.md) | Identificador de curta duração que o servidor associa a um recurso no escopo de um pedido, usuário, workspace, finalidade e provedor. Seu uso exige nova verificação de acesso. |
-| [MCP](adr/ADR-086.md) | Model Context Protocol. Protocolo para disponibilizar ferramentas e contexto a aplicações de IA. O MyFinance separa as interfaces administrativas e de usuário, com credenciais e permissões distintas. |
+| [MCP](adr/ADR-086.md) | Model Context Protocol. Protocolo para disponibilizar ferramentas e contexto a aplicações de IA. O orgfin4u separa as interfaces administrativas e de usuário, com credenciais e permissões distintas. |
 | [Minhas Memórias](adr/ADR-098.md) | Área para pesquisar, revisar, corrigir e excluir memórias autorizadas, distinguindo preferências pessoais globais das vinculadas ao espaço atual. Permite revisar [compras excluídas do aprendizado pessoal](adr/ADR-109.md). |
 | [Bloqueio pessoal de sugestões](adr/ADR-099.md) | Escolha reversível que impede sugestões automáticas para uma finalidade e um contexto específicos após excluir uma memória. |
 | [Padrão inferido](adr/ADR-091.md) | Regularidade identificada em evidências autorizadas que pode orientar uma sugestão de baixo impacto. Torná-la uma regra permanente exige autorização explícita. |

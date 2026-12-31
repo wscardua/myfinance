@@ -1,16 +1,16 @@
 # Etapa 11 — Retomada da V0.1
 
-**Desenvolvimento local autorizado · primeira tarefa pendente** · v1.0 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Desenvolvimento local autorizado · primeira tarefa pendente** · v1.1 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 ## Mensagem para iniciar o próximo contexto
 
-> Retome o MyFinance na etapa 11. Leia AGENTS.md, docs/PROJECT_STATUS.md, docs/INDEX.md e docs/development/INDEX.md. A opção B da revisão da etapa 10 está aprovada. Inicie agora a fundação técnica da V0.1 e execute os testes locais. Mantenha tudo local, use dados sintéticos e preserve os arquivos fora do escopo. Complete a especificação de cada operação antes de implementá-la. Registre as evidências, pendências e o próximo passo.
+> Retome o orgfin4u na etapa 11. Leia AGENTS.md, docs/PROJECT_STATUS.md, docs/INDEX.md e docs/development/INDEX.md. A opção B da revisão da etapa 10 está aprovada. Inicie agora a fundação técnica da V0.1 e execute os testes locais. Mantenha tudo local, use dados sintéticos e preserve os arquivos fora do escopo. Complete a especificação de cada operação antes de implementá-la. Registre as evidências, pendências e o próximo passo.
 
 ## Ponto de partida
 
 A [decisão de passagem](../roadmap/REVIEW.md) encerrou a etapa 10. O [roadmap](../roadmap/INDEX.md) e o [backlog](../roadmap/BACKLOG.md) estão aprovados. O proprietário reservou o início do código e dos testes da aplicação ao próximo contexto. Na preparação existiam documentação, workflows e scripts de CI/CD. A fundação, o banco de testes e os contratos executáveis ainda precisam ser criados.
 
-1. Trabalhar na cópia local existente. Conferir o estado com os comandos abaixo. Preservar alterações do usuário. Na preparação havia um diretório não rastreado fora do escopo. Selecionar explicitamente os arquivos de cada commit.
+1. Trabalhar na cópia local existente em ~/Documents/orgfin4u, com origin apontando para https://github.com/wscardua/orgfin4u.git. Conferir o estado com os comandos abaixo. Preservar alterações do usuário. Na preparação havia um diretório não rastreado fora do escopo. Selecionar explicitamente os arquivos de cada commit.
 2. Manter o histórico de planejamento local. Não publicar no GitHub, disparar deploy, provisionar recursos AWS, usar dados reais ou contratar serviços. Consultar a [ARQ-12](../architecture/ARQ-12-review.md).
 3. Ler a [revisão arquitetural](../architecture/REVIEW.md) junto das arquiteturas relevantes. Manter os IDs existentes e as [15 lacunas abertas](../architecture/GAPS.md). Resolver detalhes reversíveis na especificação. Levar ao proprietário mudanças fundamentais de escopo, autorização, integridade, disponibilidade ou custo.
 

@@ -1,4 +1,4 @@
-# Instruções para agentes do MyFinance
+# Instruções para agentes do orgfin4u
 
 Trabalhe em português brasileiro. Comece por [estado do projeto](docs/PROJECT_STATUS.md) e use o [índice](docs/INDEX.md) para selecionar os documentos da tarefa.
 

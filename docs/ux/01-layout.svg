@@ -8,7 +8,7 @@ text{font-family:Arial,sans-serif;fill:#162f4c;font-size:15px}.strong{font-weigh
 <g id="shell">
 <rect width="560" height="350" rx="10" fill="#fff" stroke="#c6d2e2"/>
 <path d="M10 0H550Q560 0 560 10V46H0V10Q0 0 10 0" class="nav"/>
-<text x="18" y="29" class="white">MyFinance</text><text x="122" y="29" fill="white" style="fill:#d3e3ff">/　Pessoal</text>
+<text x="18" y="29" class="white">orgfin4u</text><text x="122" y="29" fill="white" style="fill:#d3e3ff">/　Pessoal</text>
 <text x="418" y="29" class="white">Mostrar valores</text>
 </g>
 <g id="form">

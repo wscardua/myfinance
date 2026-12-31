@@ -1,4 +1,4 @@
-"""Validação do catálogo, dos ADRs e dos links locais do MyFinance."""
+"""Validação do catálogo, dos ADRs e dos links locais do orgfin4u."""
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit

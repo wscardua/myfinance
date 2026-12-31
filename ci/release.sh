@@ -3,7 +3,7 @@
 set -euo pipefail
 bundle=${1:?Informe o pacote}
 digest=${2:?Informe o SHA-256}
-driver=${3:-/opt/myfinance/bin/application}
+driver=${3:-/opt/orgfin4u/bin/application}
 [[ $digest =~ ^[a-f0-9]{64}$ && -x $driver && -f $bundle ]] || exit 2
 actual=$(python3 - "$bundle" <<'PY'
 import hashlib, sys

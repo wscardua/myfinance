@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.100 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.101 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -944,7 +944,7 @@ Por exemplo, para um ativo de oito casas, 0,00000003 menos uma taxa de 0,0000000
 
 ## ARQ-05.33 — Como registrar compras, vendas e trocas entre criptoativos?
 
-A [FEATURE 32](../features/FEATURE-32.md) registra manualmente operações realizadas fora do MyFinance. A escolha define como relacionar o que saiu, o que entrou e as taxas de uma negociação.
+A [FEATURE 32](../features/FEATURE-32.md) registra manualmente operações realizadas fora do orgfin4u. A escolha define como relacionar o que saiu, o que entrou e as taxas de uma negociação.
 
 | Opção | Representação | Consequência |
 |---|---|---|
