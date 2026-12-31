@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Registro de pagamento com diferença</title>
+<desc id="desc">Escolha antecipada do tipo de pagamento ou pergunta sobre a diferença depois de informar o valor.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<path d="M23 42V24L32 35L42 21V42" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">MyFinance</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">CONTAS A PAGAR  ·  OFICINA CENTRAL</text>
+<text x="28" y="147" class="h">Em aberto · R$ 1.000,00</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Cancelar</text>
+</g>
+<g id="value"><text x="28" y="0" class="bold">Quanto você pagou?</text><rect x="28" y="15" width="498" height="50" class="card" rx="8"/><text x="48" y="47">R$ 950,00</text></g>
+<g id="option"><rect width="498" height="56" rx="8" class="card"/><circle cx="26" cy="28" r="10" stroke="#506781" fill="white"/></g>
+<g id="next"><rect x="325" y="532" width="201" height="48" rx="8" fill="#164cb1"/><text x="425" y="563" class="white" text-anchor="middle">Revisar registro</text></g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Tipo de pagamento primeiro</text>
+<text x="616" y="47" class="h">B　Valor pago primeiro</text>
+<g transform="translate(30 75)">
+<use href="#shell"/><use href="#next"/>
+<text x="28" y="199" class="bold">Como você pagou?</text>
+<rect x="28" y="218" width="498" height="52" rx="8" class="selected"/>
+<text x="48" y="251" class="blue">Pagamento parcial</text><path d="M488 240l7 7 7-7" fill="none" stroke="#164cb1" stroke-width="2"/>
+<use href="#value" y="323"/>
+<text x="28" y="449" class="bold">Restarão R$ 50,00 a pagar.</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#shell"/><use href="#next"/>
+<use href="#value" y="199"/>
+<text x="28" y="306" class="bold">O que aconteceu com os R$ 50,00 restantes?</text>
+<rect x="28" y="324" width="498" height="56" rx="8" class="selected"/><circle cx="54" cy="352" r="10" fill="white" stroke="#164cb1" stroke-width="2"/><circle cx="54" cy="352" r="6" fill="#164cb1"/>
+<text x="78" y="358" class="blue">Ainda devo R$ 50,00</text>
+<use href="#option" x="28" y="390"/><text x="78" y="424">Recebi R$ 50,00 de desconto e quitei a conta</text>
+<text x="28" y="480" class="blue">Informar outra composição</text>
+</g>
+<text x="30" y="720" class="muted">Exemplo após a escolha de pagamento parcial. A confirmação registra o que já foi pago e não envia dinheiro.</text>
+</svg>
