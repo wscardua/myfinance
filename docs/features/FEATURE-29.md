@@ -1,6 +1,6 @@
 # FEATURE 29 — GESTÃO MULTIMOEDAS
 
-**V1.0 · escopo funcional aprovado** · v1.12 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.13 · 31/12/2026 · [Índice](../INDEX.md)
 
 A [UX-26](../ux/26-consultas-cotacoes.md) reserva capacidade para a coleta programada e limita conferências adicionais dentro da cota geral. Sem teto configurado ou sem saldo, reutilizar apenas dados elegíveis já disponíveis e encaminhar casos inconclusivos ao administrador geral.
 
@@ -12,7 +12,7 @@ Capacidade estrutural obrigatória desde a primeira versão.
 
 - Cadastro administrativo de moedas.
 - Códigos ISO 4217.
-- Moeda de referência por workspace.
+- Moeda de referência por workspace. Na [UX-45](../ux/45-moeda-referencia.md), permitir a troca após prévia e confirmação mesmo com cotações ausentes. Exibir subtotal parcial e posições sem conversão ou “Total indisponível” quando nenhuma puder ser avaliada. Preservar a consulta pessoal em outra moeda.
 - Contas independentes em diferentes moedas. A [MD-05](../data-model/05-contas.md) mantém saldos distintos por conta e moeda habilitada. Consolidar apenas posições autorizadas e preservar os valores nativos.
 - Contas na mesma instituição com moedas diferentes.
 - [Agrupamento de subcontas](FEATURE-02.md) na mesma moeda ou em moedas diferentes, em instituições globais ou privadas do workspace. Manter subtotais por moeda apenas para contas autorizadas e incluídas. Aplicar a [consolidação por indicador](../adr/ADR-035.md) e a [contingência cambial](../adr/ADR-036.md) ao exibir um total convertido. Preservar valores liquidados e evitar contar a conta principal novamente.

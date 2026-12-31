@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Experiência do usuário e design system em andamento** · v1.138 · 31/12/2026 · [Índice](INDEX.md)
+**Experiência do usuário e design system em andamento** · v1.139 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -139,6 +139,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [UX-43 · Encerramento de projetos com pendências](ux/43-encerramento-projetos.md)
 - [UX-44 · Alterações em orçamentos recorrentes](ux/44-orcamentos-recorrentes.md)
 - [UX-45 · Alteração da moeda de referência](ux/45-moeda-referencia.md)
+- [Revisão da etapa 9 · Cobertura e pendências](ux/REVIEW.md)
 
 ## Arquitetura
 

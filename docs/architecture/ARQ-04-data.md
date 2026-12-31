@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.79 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.80 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -68,6 +68,8 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - public_quotes
 - public_quote_reviews
 - workspace_quotes
+- reference_currency_versions
+- reference_currency_previews
 - manual_quote_intervals
 - manual_quote_previews
 - crypto_wallets
@@ -123,6 +125,8 @@ A [UX-15](../ux/15-transferencia-cripto.md) usa financial.crypto_transfer_previe
 A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior à operação original, com versão esperada e chave de intenção própria. Preservar os efeitos já registrados e acrescentar somente o novo fato comprovado.
 
 A [UX-36](../ux/36-cotacoes-manuais.md) separa a vigência de uso manual em financial.manual_quote_intervals da observação privada original. As prévias em financial.manual_quote_previews não participam da seleção de preços. Ver [MD-08](../data-model/08-cotacoes.md).
+
+A [UX-45](../ux/45-moeda-referencia.md) mantém no domínio Financial a versão da referência do espaço e as prévias privadas da [MD-08](../data-model/08-cotacoes.md). A troca não altera o catálogo global.
 
 A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
 

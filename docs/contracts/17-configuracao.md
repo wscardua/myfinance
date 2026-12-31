@@ -1,6 +1,6 @@
 # PB-17 — Revisão da configuração inicial
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -50,6 +50,6 @@ Antes de confirmar a abertura, revalidar titular, conta de saldo, moeda, versão
 ### Verificações previstas
 
 1. Alterar a conta escolhida para receber o saldo inicial. Rever a conta e o saldo dependente, preservando a escolha de uma categoria independente. Confirmar que a versão anterior não pode ser aplicada.
-2. Alterar a moeda de referência e, se o impacto não puder ser delimitado, renovar a revisão completa das propostas pendentes. Preservar os registros já aplicados.
+2. Alterar a moeda de referência pela [UX-45](../ux/45-moeda-referencia.md) na [PB-31](31-cotacoes.md) e, se o impacto não puder ser delimitado, renovar a revisão completa das propostas pendentes. Preservar os registros já aplicados.
 3. Perder a resposta da confirmação e retomar pelo formulário em outro dispositivo autorizado. Consultar os resultados sem duplicar conta ou saldo, enviar convite ou aplicar etapas puladas.
 4. Alterar um item em outro dispositivo durante a revisão. Recusar a versão superada, atualizar a comparação e manter fora da execução as propostas já aplicadas, os rascunhos de etapas puladas e os convites.

@@ -1,6 +1,6 @@
 # MD-08 — Cotações públicas e privadas
 
-**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -51,3 +51,10 @@ A [PB-10](../contracts/10-carteira.md) entrega o resumo e a primeira página jun
 - Não associar automaticamente dois tokens com o mesmo símbolo em redes diferentes. Não presumir paridade de stablecoins. Uma referência privada sem permissão não pode influenciar resultados de outro usuário.
 
 A decisão não seleciona provedores nem autoriza contratação. Verificar licenças, cobertura, calendários e custos antes de habilitar cada fonte.
+
+## Referência do espaço · [UX-45](../ux/45-moeda-referencia.md) · 31/12/2026
+
+- financial.reference_currency_versions guarda workspace_id UUID, version BIGINT positiva, currency_code TEXT do catálogo, author_id UUID e confirmed_at TIMESTAMPTZ. Chave composta por espaço e versão. Serializar a evolução por espaço. A maior versão confirmada é a vigente. Preservar versões usadas em análises.
+- financial.reference_currency_previews guarda id UUID, workspace_id e author_id UUID, versão de origem, moeda proposta, corte, referências versionadas das posições e taxas autorizadas, cobertura revisada e expires_at TIMESTAMPTZ indexado para descarte. Vincular a versão ao mesmo espaço. Restringir acesso ao autor ainda autorizado.
+
+Na [PB-31](../contracts/31-cotacoes.md), registrar nova versão, auditoria, recibo e evento na mesma transação. Impedir segunda aplicação da prévia. O recibo sobrevive ao descarte. A consulta pessoal dispensa gravação da referência.

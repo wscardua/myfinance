@@ -1,6 +1,6 @@
 # PB-31 — Validação de cotações públicas atípicas
 
-**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -63,3 +63,18 @@ Chamadas unárias de Financial para o usuário autorizado do espaço, separadas 
 - Serializar por espaço e escopo. Revalidar acesso a todas as referências, prazo, versões e conjunto de conflitos, inclusive novas inserções. Em conflito concorrente, exigir nova revisão. Sem permissão, recusar sem expor os dados protegidos. Gravar observação, vigências, intenção, auditoria e evento na mesma transação. Repetir a intenção pela [PB-01](01-gravacoes.md) sem publicar outra versão.
 - Aplicar os cortes de efeito e conhecimento, a validade do preço e do câmbio e a prioridade de seleção no instante consultado. Não alterar caixa, posições ou liquidações. Não gerar alertas retroativos nem estender a validade de uma cotação antiga.
 - Verificar substituição parcial, integral, adjacente e sobre várias vigências, corte anterior e posterior, edição simultânea e perda de acesso. Com a proposta das 11h às 13h, conferir o novo preço às 11h e a referência anterior às 13h, se ainda elegível.
+
+### Moeda de referência do espaço · [UX-45](../ux/45-moeda-referencia.md) aprovada em 31/12/2026
+
+Financial verifica a autorização de configuração do espaço e calcula a cobertura apenas das posições permitidas no corte. Não revelar quantidades, valores ou lacunas de recursos restritos.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| PreviewReferenceCurrencyChange | 1 · workspace_id string UUID, 2 · target_currency string, 3 · expected_version int64 positiva | Exigir moeda habilitada distinta da atual. Retornar ReferenceCurrencyPreview. |
+| ReferenceCurrencyPreview | 1 · preview_id string UUID, 2 · current_currency e 3 · target_currency strings, 4 · as_of Timestamp, 5 · coverage enum, 6 · subtotal Money opcional, 7 · unconverted repeated Money, 8 · stale bool, 9 · expires_at Timestamp, 10 · missing_positions repeated UnconvertedPosition | Cobertura 0 indefinida bloqueia. 1 completa, 2 parcial e 3 indisponível permitem confirmação explícita. Mostrar aviso de defasagem independentemente da cobertura. Agrupar valores sem taxa por moeda de origem e discriminar as posições na revisão pelo campo 10. |
+| UnconvertedPosition | 1 · position_id string UUID, 2 · native_amount Money | Incluir somente posições autorizadas sem conversão. Não somar novamente os agrupamentos. |
+| ConfirmReferenceCurrencyChange | 1 · context WriteContext da [PB-06](06-operacoes.md), 2 · preview_id string UUID | Revalidar autor, espaço, autorização, moeda habilitada, prazo, versão, posições e taxas. Se a composição mudou, exigir nova prévia. Retornar 1 · version int64 positiva. |
+
+O subtotal inclui somente posições avaliáveis na moeda de destino. Omiti-lo se nenhuma for avaliável. Uma posição já na moeda pretendida dispensa taxa. Seguir a [MD-08](../data-model/08-cotacoes.md) e a [PB-01](01-gravacoes.md) para gravação e repetição autorizada. Revalidar propostas pendentes na [PB-17](17-configuracao.md) pela versão vigente, mesmo antes da entrega do evento.
+
+**Verificações previstas.** Conferir cobertura completa, parcial, indisponível e taxa defasada. Testar nova cotação entre prévia e confirmação, revogação de acesso, repetição após desconexão e preservação das liquidações e análises históricas.

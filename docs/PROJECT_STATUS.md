@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.515 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.516 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-45 · Alteração da moeda de referência](ux/45-moeda-referencia.md).
+**Próxima validação** — [Revisão da etapa 9 · Cobertura e pendências](ux/REVIEW.md).
 
-**Última aprovação** — A [UX-44](ux/44-orcamentos-recorrentes.md) exige escolher o alcance da alteração do limite e preserva reajustes posteriores e exceções. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-45](ux/45-moeda-referencia.md) permite trocar a moeda de referência após revisão explícita mesmo com cotações ausentes. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -584,3 +584,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-42 aprovada com a opção B. Não transportar saldos, resultados ou diferenças que revelem fontes restritas. [UX-43 · Encerramento de projetos com pendências](ux/43-encerramento-projetos.md) em análise.
 - 31/12/2026 — UX-43 aprovada com a opção B. Separar conclusão de atividades da quitação financeira. [UX-44 · Alterações em orçamentos recorrentes](ux/44-orcamentos-recorrentes.md) em análise.
 - 31/12/2026 — UX-44 aprovada com a opção B. Distinguir exceção e mudança recorrente na revisão. [UX-45 · Alteração da moeda de referência](ux/45-moeda-referencia.md) em análise.
+- 31/12/2026 — UX-45 aprovada com a opção B. Sinalizar cobertura parcial ou total indisponível, preservando valores originais. [Revisão da etapa 9 · Cobertura e pendências](ux/REVIEW.md) em análise.

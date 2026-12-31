@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.99 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.100 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -585,6 +585,8 @@ A [FEATURE 29](../features/FEATURE-29.md) prevê uma referência por workspace. 
 A abertura de US$ 1.000 a R$ 5,00 equivale a R$ 5.000. Uma entrada externa de US$ 200, mantida em dólares, equivale a R$ 1.020 pela referência de R$ 5,10 do dia. Ao fim do período, US$ 1.200 a R$ 5,30 equivalem a R$ 6.360. Sem outras mudanças, o aumento de R$ 1.360 se decompõe em R$ 1.020 de fluxo e R$ 340 de efeito cambial. Na opção A, a entrada apareceria como R$ 1.060.
 
 #### Decisão aprovada · [ADR-035](../adr/ADR-035.md)
+
+A [UX-45](../ux/45-moeda-referencia.md) aplica a consolidação autorizada à prévia da troca. Permitir confirmação com lacunas sinalizadas. Recalcular por indicador nas novas consultas, preservando a referência das análises anteriores.
 
 **Opção B.** Separar posição de encerramento, fluxos históricos e efeito cambial. Quando houver liquidação comprovada na moeda de apresentação, usar o valor efetivo no fluxo de caixa. Para competência, respeitar a data de reconhecimento. Avaliar períodos históricos com o corte de conhecimento pertinente. Identificar escopo, moeda, fonte, data e versão das taxas.
 
