@@ -1,6 +1,6 @@
 # Bloco 4 — Documentos e automações
 
-**Documentos e automações · RN-04.01 aprovada** · v1.1 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Documentos e automações · RN-04.01 aprovada** · v1.2 · 31/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -8,6 +8,8 @@
 - Preservar o original e a página de origem no [OCR seletivo](../adr/ADR-122.md). Respeitar o perfil e a versão de referência de cada [documento](../features/FEATURE-28.md). Revalidar permissões do workspace, documento e trechos recuperados, inclusive em segundo plano.
 - A [RN-01.03](01-nucleo-financeiro.md) permite tolerância apenas para avaliação patrimonial. Cotações defasadas não disparam [alertas](../features/FEATURE-24.md). Uma data extraída por IA só gera lembrete após confirmação do usuário.
 - Aplicar [REV-03, REV-04 e REV-08](../architecture/REVIEW.md). Planning calcula as projeções autorizadas. Automation verifica destinatários, permissões, preferências e duplicidade antes da entrega. Alterar filtros no [dashboard](../adr/ADR-243.md) não altera alertas.
+
+A [UX-31](../ux/31-alertas-cripto.md) avalia a última referência válida ao ativar ou alterar a condição de preço, sem nova consulta externa. Incluir igualdade no limite superior ou inferior. Emitir uma vez e só rearmar após referência válida fora da condição. Dados ausentes, pendentes ou defasados não disparam nem rearmam o alerta.
 
 ## RN-04.01 — Alertas de saldo projetado negativo
 

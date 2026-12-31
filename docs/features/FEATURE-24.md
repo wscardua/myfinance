@@ -1,6 +1,6 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo funcional aprovado** · v1.14 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.15 · 31/12/2026 · [Índice](../INDEX.md)
 
 A [UX-21](../ux/21-alertas.md) separa “Para mim neste espaço” de “Só neste computador”. Mostrar o estado da permissão do sistema junto à preferência local. Informar o resultado de cada grupo sem desfazer alterações confirmadas no outro. Preservar a leitura e os demais canais.
 
@@ -26,6 +26,8 @@ DIFERENCIAL INTELIGENTE CONFIRMADO.
 - Após a reativação do workspace, [retomar alertas agendados mediante confirmação](../adr/ADR-213.md), sem enviar alertas acumulados automaticamente. Revalidar permissões e destinatários antes do envio.
 
 **[Questão 15 aprovada · 30/12/2026](PENDING.md).** Permitir ativar ou desativar o resumo semanal ou mensal por usuário e espaço no aplicativo. Agrupar tendências, desvios e vencimentos sem repetir avisos sem novidade. Alertas urgentes seguem independentes. Revalidar permissões antes de gerar, entregar e exibir o resumo.
+
+A [UX-31](../ux/31-alertas-cripto.md) avalia a última referência válida ao ativar ou alterar a condição de preço, sem nova consulta externa. Incluir igualdade no limite superior ou inferior. Emitir uma vez e só rearmar após referência válida fora da condição. Dados ausentes, pendentes ou defasados não disparam nem rearmam o alerta. Aplicar a [PB-37](../contracts/37-alertas.md) e revalidar o acesso à carteira.
 
 **[Questão 16 aprovada · 30/12/2026](PENDING.md).** Oferecer alertas opcionais por [criptoativo](FEATURE-32.md), moeda e limite superior ou inferior. Avaliar cada nova cotação válida, ignorar dados ausentes ou defasados e não repetir o aviso enquanto a condição persistir. Revalidar o acesso à carteira antes da entrega.
 

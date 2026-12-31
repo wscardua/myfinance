@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.30 · 31/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.31 · 31/12/2026 · [Catálogo](INDEX.md)
 
 A [UX-26](../ux/26-consultas-cotacoes.md) reserva capacidade para a coleta programada e limita conferências adicionais dentro da cota geral. Sem teto configurado ou sem saldo, reutilizar apenas dados elegíveis já disponíveis e encaminhar casos inconclusivos ao administrador geral.
 
@@ -84,6 +84,8 @@ Sincronização de corretoras ou endereços públicos, rentabilidade, staking e 
 ## Ampliação aprovada · 27/12/2026
 
 [ADR-087](../adr/ADR-087.md) · ARQ-06.32 — incluir coleta diária configurável de preços de referência na V1.0. Priorizar preços manuais válidos do workspace. Usar preços automáticos elegíveis para ativos identificados quando faltar referência manual aplicável. Preservar histórico, autoria e liquidações anteriores.
+
+A [UX-31](../ux/31-alertas-cripto.md) avalia a última referência válida ao ativar ou alterar a condição de preço, sem nova consulta externa. Incluir igualdade no limite superior ou inferior. Emitir uma vez e só rearmar após referência válida fora da condição. Dados ausentes, pendentes ou defasados não disparam nem rearmam o alerta. Aplicar a [PB-37](../contracts/37-alertas.md) e revalidar o acesso à carteira.
 
 **[Questão 16 aprovada · 30/12/2026](PENDING.md).** Permitir [alertas de preço](FEATURE-24.md) por ativo, moeda e limite. Exibir fonte e horário da referência no aplicativo. A coleta inicialmente diária pode deixar de captar oscilações entre consultas. Os alertas são informativos e não executam negociações.
 

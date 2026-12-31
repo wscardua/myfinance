@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.160 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.161 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -600,6 +600,8 @@ O usuário minimiza o aplicativo e recebe um alerta de vencimento. Além do [avi
 **Opção B.** Oferecer notificações nativas em Windows, macOS e Linux enquanto o aplicativo estiver em execução, inclusive minimizado. Começar com o canal desativado por usuário e dispositivo. Respeitar a permissão do sistema e as [preferências de alertas](../features/FEATURE-24.md). Usar “Você tem um novo alerta no MyFinance”, sem assunto, prioridade, valores, nomes ou workspace. Ao clicar, abrir o aplicativo e exigir sessão válida e autorização atual antes de consultar alertas. Manter os detalhes no aplicativo. Dispensar serviço adicional e interromper a entrega nativa quando o aplicativo for encerrado.
 
 A [UX-21](../ux/21-alertas.md) separa “Para mim neste espaço” de “Só neste computador”. Mostrar o estado da permissão do sistema junto à preferência local. Informar o resultado de cada grupo sem desfazer alterações confirmadas no outro. Preservar a leitura e os demais canais.
+
+Na [UX-31](../ux/31-alertas-cripto.md), informar se a referência já atinge o limite. Com privacidade ativa, usar aviso genérico até revelar os detalhes autorizados. Exibir fonte, moeda, preço e horário nos detalhes. Mostrar “Aguardando cotação válida” se faltar referência elegível.
 
 A [PB-37](../contracts/37-alertas.md) sincroniza a leitura quando o destinatário visualiza os detalhes autorizados. Antes de emitir o aviso nativo, descartar revisões já lidas. Uma leitura atrasada não elimina avisos de agravamento posteriores. Preservar preferências locais.
 

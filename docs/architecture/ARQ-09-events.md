@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.34 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.35 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -79,6 +79,8 @@ Um evento de estorno interessa a dois consumidores. O primeiro atualiza um indic
 ### Decisão aprovada · [ADR-147](../adr/ADR-147.md)
 
 **Opção B.** Manter uma identidade estável para cada combinação de evento e consumidor no escopo autorizado. Registrar as tentativas sem criar uma nova obrigação a cada reentrega. Preservar a [ordenação por recurso](../adr/ADR-144.md) e proteger as [pendências contra limpeza prematura](../adr/ADR-146.md). Uma falha no segundo consumidor mantém a entrega dele pendente sem reabrir a do primeiro.
+
+Na [UX-31](../ux/31-alertas-cripto.md), a ativação e a atualização de preço podem chegar como eventos distintos para a mesma condição. Serializar por regra e versão, atualizar o estado e registrar a ocorrência e a saída atomicamente conforme a [PB-37](../contracts/37-alertas.md).
 
 Reutilizar o PostgreSQL aprovado na [ARQ-04](ARQ-04-data.md). Avaliar volume de escrita e custo de armazenamento antes de definir a estrutura física. O registro de entrega por si só não impede efeitos duplicados se houver falha entre a execução e a confirmação. Aplicar a [REV-08](REVIEW.md), inclusive aos efeitos externos.
 
