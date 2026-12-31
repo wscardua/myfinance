@@ -1,6 +1,6 @@
 # UX-23 — Revisão de acesso a recursos compartilhados
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,11 +13,13 @@ Antes de confirmar uma alteração de acesso a uma conta, projeto, documento ou 
 
 ![Revisão de uma conta restrita com inclusão de Ana e retirada de Bruno](23-acesso.png)
 
-**Recomendação para validação · opção B.** No [exemplo fictício](23-acesso.svg), o titular inclui Ana e retira Bruno da consulta à conta. Os documentos vinculados preservam suas permissões independentes. Consultar o recurso não concede o direito de editar ou compartilhar.
+**Opção B aprovada em 31/12/2026.** No [exemplo fictício](23-acesso.svg), o titular inclui Ana e retira Bruno da consulta à conta. Os documentos vinculados preservam suas permissões independentes. Consultar o recurso não concede o direito de editar ou compartilhar.
 
-## Fluxo e contrato propostos
+## Fluxo e contrato aprovados
 
 - Cada domínio responsável oferece prévia e confirmação específicas para acesso, separadas da [edição cadastral](../contracts/23-cadastros.md). Informar espaço, recurso, versão esperada, modalidade e vínculos selecionados conforme a [MD-02](../data-model/02-acesso.md). Verificar a elegibilidade com Identity e apresentar os efeitos calculados pelo servidor.
 - Ao passar para compartilhado, esclarecer que membros elegíveis futuros também poderão consultar. Restringir a mudança de modalidade ao titular. O delegado só pode gerir outros participantes elegíveis de um recurso restrito, preservando o próprio acesso e o do titular.
 - Exigir confirmação da prévia vigente. Se o público ou a autoridade mudar, interromper a gravação e renovar a revisão autorizada. Auditar a mudança sem copiar conteúdo privado. Identificar inclusões e remoções em texto e permitir conferência por teclado.
 - Verificar mudança concorrente de papel, retirada de acesso durante a revisão, retorno de membro com novo vínculo e remoção de resultados derivados em buscas, memórias, IA e tarefas de segundo plano.
+
+**Histórico · 31/12/2026.** Aprovada a opção B. A lista final permanece disponível para consulta. Aplicar a mesma revisão nos quatro tipos de recurso.

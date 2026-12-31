@@ -1,8 +1,10 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.177 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.178 · 31/12/2026 · [Índice](../INDEX.md)
 
 A [UX-04](../ux/04-objetivos.md) inicia a configuração com uma lista sem opções marcadas. Permitir escolher vários objetivos e pedir ajuda sem perder as seleções. A retomada manual independe da IA.
+
+Na [UX-23](../ux/23-acesso.md), destacar quem ganha e perde acesso, identificar quem mantém a consulta e oferecer a lista final. Somente o titular altera a modalidade. O delegado pode gerir outros participantes elegíveis do recurso restrito, preservando o próprio acesso e o do titular. Revalidar a prévia conforme a [PB-23](../contracts/23-cadastros.md).
 
 - Autocadastro.
 - [Ajustar o zoom do desktop](../adr/ADR-352.md) pelo menu “Exibir” ou por atalhos. Mostrar “Ampliar”, “Reduzir”, “Restaurar zoom”, os atalhos e o percentual atual. Preservar o foco e os dados digitados.

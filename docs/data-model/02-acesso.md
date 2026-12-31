@@ -1,6 +1,6 @@
 # MD-02 — Vínculos e acesso a recursos restritos
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Regras já aprovadas
 
@@ -41,6 +41,8 @@ Como registrar os membros selecionados individualmente para consultar contas, ca
 | financial.crypto_wallet_readers | wallet_id | financial.crypto_wallets |
 | planning.project_readers | project_id | planning.projects |
 | documents.document_readers | document_id | documents.documents |
+
+Na [UX-23](../ux/23-acesso.md), cada domínio mantém uma prévia temporária por tipo de recurso. Registrar id, workspace_id, vínculo do autor e identificador do recurso em UUID, versão de acesso BIGINT positiva, modalidade, vínculos analisados, versões das permissões e expires_at TIMESTAMPTZ. Usar referências compostas no mesmo espaço e indexar vencimento para descarte. Não copiar conteúdo do recurso. Ao confirmar, atualizar a versão de acesso, encerrar seleções removidas, registrar novas concessões e consumir a prévia atomicamente com o recibo da intenção. Manter a auditoria independente do descarte.
 
 Cada tabela tem id UUID como chave primária, workspace_id UUID, membership_id UUID, a coluna UUID do recurso e granted_at TIMESTAMPTZ obrigatórios. Apenas revoked_at TIMESTAMPTZ é opcional e não pode anteceder granted_at.
 

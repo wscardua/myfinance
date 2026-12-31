@@ -1,6 +1,6 @@
 # PB-23 — Edição de cadastros por campo
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -49,3 +49,19 @@ Reutilizar as chaves da [MD-01](../data-model/01-chaves.md) e a versão BIGINT p
 1. Renomear um fornecedor em cliente que desconheça a categoria padrão. Verificar que o vínculo continua intacto. Limpar explicitamente o vínculo e preservar o histórico das despesas.
 2. Tentar alterar o nome e a visibilidade de uma carteira na mesma chamada. Recusar o pedido inteiro e manter a versão anterior.
 3. Alterar a cor de uma categoria em duas sessões. Recusar a segunda gravação desatualizada. Repetir a primeira intenção e conferir que a versão não avança novamente.
+
+## Revisão de acesso · [UX-23](../ux/23-acesso.md) · 31/12/2026
+
+Contratos independentes da edição de campos. Cada par de métodos é implementado no domínio proprietário, com identidade e elegibilidade validadas pelos contratos públicos de Identity.
+
+| Domínio | Recurso | Prévia | Confirmação |
+|---|---|---|---|
+| Financial | Conta | PreviewAccountAccess | ConfirmAccountAccess |
+| Financial | Carteira de criptoativos | PreviewWalletAccess | ConfirmWalletAccess |
+| Planning | Projeto | PreviewProjectAccess | ConfirmProjectAccess |
+| Documents | Documento | PreviewDocumentAccess | ConfirmDocumentAccess |
+
+- Prévia recebe 1 · workspace_id e 2 · resource_id strings UUID, 3 · expected_version int64 positiva, 4 · visibility enum e 5 · membership_ids repeated string UUID. Usar vínculos distintos do mesmo espaço, apenas para consulta restrita. Preservar titular e validar o [escopo da delegação](../adr/ADR-176.md). Mudanças de delegação exigem ação própria do titular.
+- Retornar 1 · preview_id string UUID, 2 · expires_at Timestamp, 3 · visibility enum e 4 · changes repeated AccessChange. Cada item identifica 1 · membership_id string UUID, 2 · label string autorizado e 3 · effect enum GAIN, KEEP ou LOSE. Mostrar GAIN e KEEP na lista final. Para compartilhamento geral, avisar que membros elegíveis futuros também poderão consultar. Documentos vinculados mantêm permissões independentes.
+- Confirmação recebe 1 · workspace_id e 2 · preview_id strings UUID e 3 · intent_key string. Revalidar sessão, vínculo, domínio, recurso, autoridade, prazo, versões e público efetivo antes da gravação. Em divergência, interromper e renovar a comparação apenas se autorizado. Retornar a versão de acesso confirmada. Recuperar repetições pela [PB-01](01-gravacoes.md) e aplicar a [MD-02](../data-model/02-acesso.md).
+- Verificar os quatro tipos com inclusão de Ana e remoção de Bruno. Recusar alteração do próprio acesso pelo delegado e prévia desatualizada após mudança de papel. Conferir que um novo vínculo não recupera seleções antigas. Bloquear imediatamente resultados derivados sem autorização, inclusive buscas, memórias e tarefas em andamento.

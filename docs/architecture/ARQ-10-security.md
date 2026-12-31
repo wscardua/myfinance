@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.69 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.70 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -56,6 +56,8 @@ A titular de um projeto familiar quer que outro membro possa incluir ou remover 
 **Opção B.** Limitar a delegação a um recurso restrito e a membros já autorizados a consultá-lo cujo papel permita gerir compartilhamentos. O delegado pode incluir ou remover outros membros elegíveis. Apenas o titular pode trocar a modalidade de visibilidade, conceder ou revogar delegações. Impedir que o delegado altere o próprio acesso ou o do titular.
 
 Revalidar a autorização no servidor a cada mudança e registrar autor, recurso e alteração sem copiar conteúdo privado. Revogar a delegação impede novas ações do delegado. Mostrar ao titular a lista atual para revisar acessos já concedidos.
+
+Na [UX-23](../ux/23-acesso.md), destacar quem ganha e perde acesso, identificar quem mantém a consulta e oferecer a lista final. Somente o titular altera a modalidade. O delegado pode gerir outros participantes elegíveis do recurso restrito, preservando o próprio acesso e o do titular. Revalidar a prévia conforme a [PB-23](../contracts/23-cadastros.md).
 
 ## ARQ-10.04 — A delegação volta a valer quando o membro recupera o papel anterior?
 
