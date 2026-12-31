@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.74 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.75 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -203,6 +203,8 @@ A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a
 - user_profiles
 - setup_drafts
 - memories
+- memory_deletion_previews
+- memory_discard_cutoffs
 - memory_sources
 - personalization_controls
 - learning_suspensions
@@ -224,6 +226,8 @@ A [UX-18](../ux/18-personalizacao.md) separa o estado atual de cada controle dos
 A [PB-36](../contracts/36-aprendizado.md) separa as prévias temporárias da escolha persistente por workspace, usuário e compra. Excluir um lote altera as mesmas escolhas individuais disponíveis em Minhas Memórias.
 
 Para a [PB-17](../contracts/17-configuracao.md), manter em intelligence.setup_drafts um rascunho privado ativo por (workspace_id UUID, user_id UUID, step_id text), com version bigint positiva, saved_at timestamptz e draft jsonb validado por etapa. Na [UX-04](../ux/04-objetivos.md), guardar apenas identificadores de objetivos. Revalidar titular e acesso ao espaço na leitura e na escrita.
+
+Na [UX-40](../ux/40-memorias.md), intelligence.memory_deletion_previews guarda a seleção temporária. intelligence.memory_discard_cutoffs impede reaprendizado a partir do histórico anterior. Os bloqueios opcionais permanecem independentes.
 
 A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
 

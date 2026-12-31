@@ -1,6 +1,8 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo funcional aprovado** · v1.31 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.32 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-40](../ux/40-memorias.md) permite excluir juntos apenas padrões pessoais inferidos do próprio usuário no espaço atual. Exigir seleção explícita e prévia do conjunto. Revalidar todas as fontes e versões antes de confirmar. Uma mudança invalida a revisão inteira. Bloquear novas sugestões somente por escolha explícita nos contextos mostrados. Preservar as ações individuais e as exclusões de compras da [PB-36](../contracts/36-aprendizado.md).
 
 A [UX-18](../ux/18-personalizacao.md) reúne sugestões proativas e aprendizado pessoal no mesmo painel. Mostrar o espaço atual e, para cada controle, estado, efeito e ação independente de pausa ou retomada. Explicar que as atividades abrangidas pela suspensão do aprendizado permanecem excluídas após a retomada.
 

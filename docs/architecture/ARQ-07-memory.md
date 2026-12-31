@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Aprovada conceitualmente · 23 de 23 decisões** · v1.27 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 23 de 23 decisões** · v1.28 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -144,6 +144,8 @@ A [FEATURE 26](../features/FEATURE-26.md) já prevê corrigir e excluir memória
 ### Decisão aprovada · [ADR-098](../adr/ADR-098.md)
 
 **Opção B.** Criar a central Minhas Memórias com busca, consulta, correção e exclusão, mantendo os controles na conversa e nas telas de origem. Permitir filtrar por tipo, estado e escopo, distinguindo preferências pessoais globais das vinculadas ao workspace atual. Mostrar o que foi salvo ou inferido, o motivo, a última validação, a validade quando aplicável e as ações disponíveis. Exibir a origem apenas se o acesso continuar autorizado, conforme a [REV-04](REVIEW.md).
+
+A [UX-40](../ux/40-memorias.md) permite excluir juntos apenas padrões pessoais inferidos do próprio usuário no espaço atual. Exigir seleção explícita e prévia do conjunto. Revalidar todas as fontes e versões antes de confirmar. Uma mudança invalida a revisão inteira. Bloquear novas sugestões somente por escolha explícita nos contextos mostrados. Manter fora do lote preferências globais, memórias confirmadas e regras compartilhadas. Uma tarefa iniciada antes da exclusão deve conferir o estado atual antes de entregar sugestões e explicações.
 
 Por exemplo, o usuário poderia localizar e remover uma [preferência de classificação](../adr/ADR-097.md) sem procurar a conversa em que a salvou. Indicar o efeito antes da remoção. Preservar as regras originais, os lançamentos financeiros, os documentos e as preferências de outros membros. A apresentação das telas fica para a ARQ-11 e a política de retenção e exclusão para detalhamento com a ARQ-10.
 

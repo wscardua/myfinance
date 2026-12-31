@@ -1,6 +1,6 @@
 # PB-36 — Exclusão de compras do aprendizado em lote
 
-**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -48,3 +48,20 @@ Recuperar a intenção original conforme a [PB-01](01-gravacoes.md). Em caso de 
 Antes de liberar sugestões, revalidar a [pausa](../adr/ADR-104.md), inclusive para tarefas em andamento. Antes de aprender com uma atividade, verificar os [intervalos de suspensão](../adr/ADR-105.md) e as permissões das fontes. A retomada não reapresenta sugestões acumuladas nem reinclui atividades excluídas. Preservar alertas configurados, pedidos diretos e preferências explícitas.
 
 **Verificações previstas.** Conferir as quatro combinações no mesmo espaço, alterações simultâneas de controles diferentes, troca de espaço, repetição de intenção e tarefa iniciada antes da pausa. Reimportar uma compra ocorrida durante a suspensão e outra cujo primeiro registro ocorreu no intervalo. Ambas permanecem excluídas do aprendizado pessoal.
+
+### Minhas Memórias · [UX-40](../ux/40-memorias.md) aprovada em 31/12/2026
+
+Estas chamadas de Intelligence removem padrões inferidos. PreviewLearningExclusions e ConfirmLearningExclusions continuam tratando apenas das compras excluídas do aprendizado. Ações individuais permanecem disponíveis pelo [ADR-098](../adr/ADR-098.md).
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| ListPersonalMemories | 1 · workspace_id string UUID, 2 · category enum, 3 · state enum, 4 · scope enum e 5 · query string opcionais e 6 · page PageRequest opcional | Derivar usuário da sessão, filtrar antes de paginar conforme a [PB-03](03-paginacao.md). Retornar 1 · items lista de MemorySummary e 2 · page_info PageInfo. Validar cada origem antes de mostrar dados derivados. |
+| MemorySummary | 1 · memory_id string UUID, 2 · version int64 positiva, 3 · kind enum, 4 · scope enum, 5 · purpose string, 6 · authorized_origin string, 7 · batch_eligible bool, 8 · summary string | Diferenciar padrão inferido de preferência confirmada. Só habilitar o lote para padrões pessoais inferidos do espaço atual. |
+| PreviewMemoryDeletion | 1 · workspace_id string UUID, 2 · selected lista de pares com 1 · memory_id string UUID e 2 · expected_version int64 positiva, 3 · action enum | Exigir lista não vazia, sem repetições. Aceitar DELETE ou DELETE_AND_BLOCK. Recusar filtros como seleção. Retornar 1 · preview_id string UUID, 2 · expires_at Timestamp, 3 · selected lista de MemorySummary e 4 · block_scopes lista de finalidades e contextos autorizados. |
+| ConfirmMemoryDeletion | 1 · workspace_id e 2 · preview_id strings UUID, 3 · intent_key string | Vincular a prévia à sessão autorizada do titular, espaço, seleção, versões, fontes e ação. Retornar 1 · operation_id string UUID e 2 · deleted_count uint32. |
+
+- Não pré-selecionar memórias ou estender a seleção a resultados futuros. Mostrar cada item e a quantidade antes da confirmação. Ao trocar de espaço, limpar a seleção e descartar respostas antigas. Rever a prévia após qualquer mudança na seleção ou no tipo de ação.
+- Em DELETE, não criar bloqueios. Em DELETE_AND_BLOCK, mostrar previamente o alcance de cada bloqueio do [ADR-099](../adr/ADR-099.md). Não ampliar escopos ambíguos. Remover um bloqueio depois não recupera a memória.
+- Revalidar titularidade, autorização das fontes, versões, classificação e prazo. Se uma memória tiver sido confirmada, modificada ou se tornar inacessível, não aplicar parte alguma. Solicitar nova revisão sem expor referências restritas.
+- Usar a [MD-15](../data-model/15-memorias.md) e a [PB-01](01-gravacoes.md) para gravar o conjunto e recuperar um recibo autorizado sem repetir efeitos. Rejeitar reuso da chave para conteúdo diferente. Impedir imediatamente sugestões e explicações dependentes, inclusive em tarefas já iniciadas.
+- Conferir seleção de três entre quatro padrões, perda de acesso a uma fonte entre prévia e confirmação, repetição após desconexão, tentativa de incluir memória global, recriação por reimportação e remoção posterior do bloqueio. Preservar as decisões de outros membros.

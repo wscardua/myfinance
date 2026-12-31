@@ -1,6 +1,6 @@
 # MD-15 — Memórias da IA e suas fontes
 
-**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -45,3 +45,10 @@ A [PB-36](../contracts/36-aprendizado.md) mantém learning_exclusions com chave 
 Uma sugestão de categoria depende de três compras. Ao excluir uma delas do aprendizado, suspender o padrão e reavaliá-lo com as evidências restantes. Se não forem suficientes, omitir a sugestão e preservar a escolha manual. A explicação não revela a compra retirada e nenhum lançamento é modificado.
 
 Revogar o acesso a uma fonte enquanto uma tarefa prepara uma justificativa. Impedir a entrega do resultado dependente mesmo que a reavaliação ainda não tenha começado. Se o usuário excluir a memória, impedir a recriação pelo histórico anterior. Se também escolher bloquear sugestões, manter o bloqueio pessoal no contexto indicado, sem guardar cópia do conteúdo excluído.
+
+### Descarte de padrões em lote · [UX-40](../ux/40-memorias.md) aprovada em 31/12/2026
+
+- Em intelligence.memory_deletion_previews, manter id UUID primário, workspace_id e user_id UUID, seleção explícita de referências e versões, versões das dependências, ação e contextos de bloqueio revisados, expires_at TIMESTAMPTZ indexado. Não copiar conteúdo de memórias ou fontes. Invalidar após uso ou vencimento. O recibo da intenção é independente da prévia.
+- Em intelligence.memory_discard_cutoffs, identificar por espaço, usuário e chave opaca do padrão. Manter o último corte de descarte TIMESTAMPTZ de forma monotônica. Não armazenar o texto excluído. Uma nova inferência exige evidências independentes posteriores ao corte. Reimportar um dado antigo não o torna evidência nova. Conservar o controle mínimo enquanto necessário para impedir a reconstrução.
+- Na mesma transação, retirar as memórias selecionadas de uso, atualizar os cortes, registrar somente os bloqueios explicitamente confirmados em suggestion_blocks e gravar intenção e evento. Não remover bloqueios preexistentes. Respeitar a retenção por finalidade na eliminação de conteúdo e vínculos. O atraso da limpeza física não permite continuar usando o padrão.
+- Não alterar learning_exclusions, preferências confirmadas, regras compartilhadas ou dados financeiros. Antes de entregar resultados pendentes, verificar as dependências novamente. Impedir que reprocessamentos restaurem versões removidas.
