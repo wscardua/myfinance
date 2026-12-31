@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.71 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.72 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -637,6 +637,8 @@ O proprietário confirmou a exclusão. O acesso foi bloqueado e as automações 
 ### Decisão aprovada · [ADR-215](../adr/ADR-215.md)
 
 **Opção B.** Manter o bloqueio desde a confirmação. Acompanhar pelos contratos públicos dos domínios as etapas aplicáveis, incluindo arquivos, índices e memórias. Usar o [processamento assíncrono](ARQ-09-events.md) com tentativas idempotentes e autorização limitada à operação e ao workspace. Registrar os resultados por domínio e etapa sem copiar conteúdo privado. Repetir apenas as etapas pendentes elegíveis.
+
+A [UX-27](../ux/27-exclusao-espacos.md) estabelece a meta interna de 24 horas corridas a partir da confirmação para concluir e verificar a remoção dos dados ativos sem retenção aprovada. Bloquear imediatamente o acesso e encerrar automações. Tentativas não reiniciam o prazo. Alertar o administrador geral uma vez por operação atrasada. Tratar retenções e cópias recuperáveis separadamente.
 
 No exemplo, manter a exclusão pendente e repetir a limpeza do índice. Distinguir falhas técnicas das retenções previstas em política. Enquanto houver dados retidos, informar essa condição sem declarar remoção integral. Os prazos de retenção continuam em aberto na [L14](GAPS.md).
 

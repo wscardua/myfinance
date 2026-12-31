@@ -1,6 +1,6 @@
 # MD-02 — Vínculos e acesso a recursos restritos
 
-**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Regras já aprovadas
 
@@ -57,3 +57,12 @@ Cada tabela tem id UUID como chave primária, workspace_id UUID, membership_id U
 2. Suspender um membro, retirar sua seleção e reativar o vínculo. O documento permanece inacessível.
 3. Encerrar a participação e aceitar outro convite com o mesmo papel. A nova participação não herda a seleção anterior.
 4. Repetir uma concessão concorrente sem criar duas seleções vigentes. Revogar a consulta antes da execução de uma tarefa e impedir que ela devolva trechos do recurso.
+
+### Exclusão de espaços · [UX-27](../ux/27-exclusao-espacos.md) aprovada em 31/12/2026
+
+Detalhamento operacional da [PB-05](../contracts/05-sessoes.md) em Identity. Campos obrigatórios salvo indicação em contrário.
+
+- identity.workspace_deletions guarda operation_id UUID primário, workspace_id UUID único, versão confirmada BIGINT positiva, chave de idempotência TEXT, confirmed_at e due_at TIMESTAMPTZ. Fixar due_at em confirmed_at mais 86.400 segundos. active_verified_at TIMESTAMPTZ permanece nulo até a verificação das etapas ativas. Indexar por due_at enquanto houver pendência. A operação sobrevive à remoção do cadastro ativo do espaço.
+- identity.workspace_deletion_steps usa chave composta por operação, domínio e etapa. Registrar estado, revisão crescente BIGINT, updated_at TIMESTAMPTZ e código de falha opcional. Separar etapas de remoção e retenções por finalidade, permitindo que ambas coexistam. Nunca gravar cópias de documentos, mensagens ou valores. Cada domínio verifica seus próprios recursos e comunica o resultado autorizado.
+- No vencimento, verificar as etapas em transação e registrar o evento de atraso uma única vez por operação e tipo na caixa de saída. Usar a mesma identidade na entrega. Se a verificação executar tarde, comparar o instante efetivo de conclusão com a meta e identificar atrasos já resolvidos. Uma conclusão no instante exato atende à meta.
+- Limitar a guarda operacional ao acompanhamento e à reconciliação. Aplicar descarte por finalidade conforme o [ADR-216](../adr/ADR-216.md). A trilha da [MD-19](19-auditoria.md) e o [registro mínimo independente da restauração](../adr/ADR-218.md) têm ciclos próprios. A comprovação das dependências e os prazos por categoria permanecem na [L14](../architecture/GAPS.md).

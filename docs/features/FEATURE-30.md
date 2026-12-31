@@ -1,8 +1,10 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.178 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.179 · 31/12/2026 · [Índice](../INDEX.md)
 
 A [UX-04](../ux/04-objetivos.md) inicia a configuração com uma lista sem opções marcadas. Permitir escolher vários objetivos e pedir ajuda sem perder as seleções. A retomada manual independe da IA.
+
+A [UX-27](../ux/27-exclusao-espacos.md) estabelece a meta interna de 24 horas corridas a partir da confirmação para concluir e verificar a remoção dos dados ativos sem retenção aprovada. Bloquear imediatamente o acesso e encerrar automações. Tentativas não reiniciam o prazo. Alertar o administrador geral uma vez por operação atrasada. Tratar retenções e cópias recuperáveis separadamente.
 
 Na [UX-23](../ux/23-acesso.md), destacar quem ganha e perde acesso, identificar quem mantém a consulta e oferecer a lista final. Somente o titular altera a modalidade. O delegado pode gerir outros participantes elegíveis do recurso restrito, preservando o próprio acesso e o do titular. Revalidar a prévia conforme a [PB-23](../contracts/23-cadastros.md).
 

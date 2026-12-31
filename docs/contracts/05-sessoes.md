@@ -1,6 +1,6 @@
 # PB-05 — Sessões e abertura do workspace
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -50,3 +50,12 @@ Reutilizar os [vínculos da MD-02](../data-model/02-acesso.md). Mapear display_n
 1. Trocar do espaço A para B com uma leitura de A em trânsito. Verificar que nenhum dado de A aparece em B. Revogar o acesso a B entre a seleção e a resposta e conferir a tela neutra.
 2. Encerrar as demais sessões, perder a confirmação e abrir uma nova sessão. Repetir com a chave original e verificar que a nova sessão permanece ativa.
 3. Encerrar uma entre duas sessões do mesmo dispositivo durante o acompanhamento de uma tarefa. Conferir que apenas o fluxo da sessão encerrada é interrompido e que o worker revalida a autorização da tarefa.
+
+### Exclusão definitiva de espaço · [UX-27](../ux/27-exclusao-espacos.md) aprovada em 31/12/2026
+
+Especificação das chamadas de Identity. Campos obrigatórios. Autenticar pela sessão e verificar a titularidade conforme o [ADR-214](../adr/ADR-214.md) nas duas chamadas, mesmo com espaço desativado. O papel de administrador geral não concede esse direito.
+
+- PreviewWorkspaceDeletion recebe 1 · workspace_id string UUID. Retornar 1 · impact_version int64 positiva e 2 · impacts lista de códigos de impacto autorizados sobre membros, dados, automações e retenções. Mostrar a irreversibilidade e o bloqueio imediato. Não antecipar a exclusão.
+- ConfirmWorkspaceDeletion recebe 1 · workspace_id string UUID, 2 · impact_version int64 e 3 · idempotency_key string não vazia. Revalidar o impacto e a titularidade na confirmação. Exigir nova prévia se houver alteração relevante. Registrar a operação da [MD-02](../data-model/02-acesso.md), o bloqueio, a auditoria e o evento de encerramento das automações atomicamente. Retornar 1 · operation_id string UUID e 2 · confirmed_at Timestamp do servidor. A confirmação inicia o processamento. Não anunciar remoção integral.
+- Recusar GetWorkspaceContext, novas leituras, gravações e execuções do espaço bloqueado, inclusive na reconexão. Restringir os workers de exclusão à operação e aos recursos autorizados. Preservar a sessão nos demais espaços elegíveis. Uma repetição não cria nova operação nem renova o prazo. Jamais reabrir o acesso para recuperar uma resposta perdida.
+- Verificar perda de titularidade entre as chamadas, confirmação duplicada, sessão em outro dispositivo, falha parcial e retenção simultânea. A meta interna de 24 horas não é prazo de expiração de backups nem janela de cancelamento.
