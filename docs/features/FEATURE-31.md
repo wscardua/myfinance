@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.109 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.110 · 31/12/2026 · [Índice](../INDEX.md)
 
 **Painel adaptável · [UX-01](../ux/01-area-de-trabalho.md).** Ao responder a um chamado, preservar a posição na lista e separar a resposta pública das notas internas. O atendimento permanece direto pelo administrador geral. Em janela estreita ou por escolha do usuário, ocupar a área inteira.
 
@@ -84,6 +84,7 @@ A [UX-20](../ux/20-feedback-ia.md) abre o painel exclusivo do administrador gera
 - [Sinalização de falhas de coleta](../adr/ADR-173.md) após tolerância configurável, com horário da última leitura válida e preservação dos alertas de espera até nova avaliação.
 - [Gestão de guardrails](../adr/ADR-089.md) com histórico de versões, testes antes da ativação, estatísticas de bloqueios por motivo, revisão de falsos positivos, alertas de incidentes e auditoria. Registrar separadamente segurança e qualidade nos [pares de resumos com e sem instruções indevidas](../adr/ADR-142.md).
 - Logs.
+- Na [UX-28](../ux/28-recuperacao.md), mostrar ao administrador geral o ponto consistente mais antigo, as lacunas na janela de 30 dias e as pendências de expiração, sem conteúdo financeiro privado.
 - A [MD-19](../data-model/19-auditoria.md) centraliza a auditoria em `administration.audit_events`. Restringir consultas por finalidade, escopo e recurso. Aplicar retenção por registro sem copiar conteúdo privado ou credenciais.
 - Desempenho.
 - Integrações.

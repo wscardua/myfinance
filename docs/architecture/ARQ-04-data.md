@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.62 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.63 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -640,5 +640,9 @@ Não utilizar particionamento generalizado inicialmente.
 - Verificação de consistência entre S3 e PostgreSQL.
 - Capacidade de reconstruir embeddings.
 - Capacidade de reconstruir indicadores.
+
+A [UX-28](../ux/28-recuperacao.md) estabelece uma janela móvel de 30 dias para recuperação coordenada do banco e dos documentos. A expiração depende da verificação das cópias e restaurações em curso. Reaplicar exclusões e restrições antes de liberar acessos ou automações.
+
+Acompanhar a cobertura efetiva por intervalo. Um ponto só é consistente quando as versões de objetos necessárias estão disponíveis. Uma versão criada antes da janela pode continuar necessária dentro dela. Se faltar uma versão, marcar a lacuna, sem substituição pelo arquivo atual. Inventariar também snapshots manuais e restaurações em andamento. Verificar o descarte e conservar o [registro mínimo](../adr/ADR-218.md) enquanto faltar evidência de que as dependências terminaram.
 
 A [ARQ-12.01](../adr/ADR-386.md) definiu RPO de 15 minutos para dados financeiros confirmados e RTO de 4 horas para o serviço financeiro essencial. Validar ambas as metas em ensaio de recuperação antes da produção.

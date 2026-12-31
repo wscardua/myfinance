@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.498 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.499 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-28 · Janela de recuperação do banco e dos documentos](ux/28-recuperacao.md).
+**Próxima validação** — [UX-29 · Retenção dos registros de auditoria](ux/29-auditoria.md).
 
-**Última aprovação** — A [UX-27](ux/27-exclusao-espacos.md) fixa a meta interna de 24 horas corridas desde a confirmação para verificar a remoção de dados ativos sem retenção aprovada. O bloqueio é imediato. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-28](ux/28-recuperacao.md) estabelece uma janela móvel de 30 dias para recuperação coordenada do banco e dos documentos. Validar cobertura, custo e descarte antes de ativar. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -567,3 +567,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-25 aprovada com a opção B. Usar azul-marinho nos dois clientes e manter Sistema como padrão. [UX-26 · Limites para consultas adicionais de cotações](ux/26-consultas-cotacoes.md) em análise.
 - 31/12/2026 — UX-26 aprovada com a opção B. Sem teto configurado, conferir com dados existentes e encaminhar pendências ao administrador geral. [UX-27 · Prazo operacional para exclusão de espaços](ux/27-exclusao-espacos.md) em análise.
 - 31/12/2026 — UX-27 aprovada com a opção B. Alertar o administrador geral uma vez por operação atrasada. [UX-28 · Janela de recuperação do banco e dos documentos](ux/28-recuperacao.md) em análise.
+- 31/12/2026 — UX-28 aprovada com a opção B. Reaplicar exclusões antes da liberação e preservar o registro mínimo enquanto houver dependências. [UX-29 · Retenção dos registros de auditoria](ux/29-auditoria.md) em análise.

@@ -1,6 +1,6 @@
 # ARQ-12 — Infraestrutura e operações
 
-**Aprovada conceitualmente · 3 de 3** · v1.4 · 30/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Aprovada conceitualmente · 3 de 3** · v1.5 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 O proprietário aprovou o [encerramento da ARQ-11](ARQ-11-review.md) e a abertura desta arquitetura em 29/12/2026. A validação prioriza decisões que alterem custos, disponibilidade, proteção de dados ou contratos. Detalhes reversíveis de operação seguem para a especificação.
 
@@ -22,6 +22,7 @@ As duas opções mantêm o banco e os documentos fora das máquinas da aplicaç�
 ### Metas aprovadas e validação
 
 - **Recuperação.** Adotar backups automatizados e recuperação pontual. Em falha de infraestrutura, admitir perda máxima de 15 minutos de dados financeiros confirmados (RPO) e até 4 horas desde a interrupção para restabelecer o serviço financeiro essencial (RTO). São metas a medir em ensaio, sem garantia de cumprimento. Se forem inviáveis, rever o custo e o desenho antes da produção.
+- **Cobertura.** A [UX-28](../ux/28-recuperacao.md) estabelece uma janela móvel de 30 dias para recuperação coordenada do banco e dos documentos. A expiração depende da verificação das cópias e restaurações em curso. Reaplicar exclusões e restrições antes de liberar acessos ou automações. Medir custo e testar a restauração do ponto mais antigo anunciado.
 - **Retomada.** Restaurar em ambiente isolado, conferir registros financeiros e referências aos objetos, reaplicar exclusões e validar permissões. Medir o tempo até liberar o serviço essencial. Manter recursos inconsistentes indisponíveis. Reconstruir índices e indicadores a partir de fontes autorizadas e conferir operações de [resultado incerto](../adr/ADR-149.md) antes de retomar automações.
 - **Capacidade e custo.** Medir consultas financeiras durante importações, processamento de documentos e geração de embeddings. Observar latência, espera nas filas, CPU, memória e custo por volume. Comparar o custo mensal total das opções, incluindo banco, armazenamento, backups, tráfego, monitoramento e IA. Região, volume, orçamento e tamanho das máquinas permanecem em aberto. A aprovação conceitual não autoriza contratação nem provisionamento.
 

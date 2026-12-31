@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.72 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.73 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -672,7 +672,7 @@ Um backup de segunda-feira contém um workspace excluído na terça. Na quarta, 
 
 **Opção B.** Manter um registro mínimo de exclusões que não retroceda junto com o backup. Antes de liberar acessos, automações ou reconstruir índices e memórias, comparar automaticamente a cópia isolada com o registro atualizado, reaplicar exclusões e restrições posteriores e aplicar as políticas do [ADR-216](../adr/ADR-216.md). Verificar documentos, índices e memórias da IA e auditar a recuperação. Se houver divergência ou o registro estiver indisponível ou incompleto, manter o ambiente restaurado isolado para revisão autorizada.
 
-Preservar a recuperação coordenada da [ARQ-04](ARQ-04-data.md) e a proteção de índices do [ADR-121](../adr/ADR-121.md). A forma de armazenamento, o prazo do registro e o impacto no tempo de recuperação ficam para especificação.
+Preservar a recuperação coordenada da [ARQ-04](ARQ-04-data.md) e a proteção de índices do [ADR-121](../adr/ADR-121.md). A [UX-28](../ux/28-recuperacao.md) estabelece uma janela móvel de 30 dias para recuperação coordenada do banco e dos documentos. A expiração depende da verificação das cópias e restaurações em curso. Reaplicar exclusões e restrições antes de liberar acessos ou automações. Preservar o registro conforme o [ADR-218](../adr/ADR-218.md). Validar armazenamento e impacto no tempo de recuperação.
 
 ## ARQ-10.45 — Até quando manter cada entrada no registro de exclusões para recuperação?
 

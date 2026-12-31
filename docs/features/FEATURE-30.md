@@ -1,8 +1,10 @@
 # FEATURE 30 — USUÁRIOS E ESPAÇOS FINANCEIROS
 
-**V1.0 · escopo funcional aprovado** · v1.179 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.180 · 31/12/2026 · [Índice](../INDEX.md)
 
 A [UX-04](../ux/04-objetivos.md) inicia a configuração com uma lista sem opções marcadas. Permitir escolher vários objetivos e pedir ajuda sem perder as seleções. A retomada manual independe da IA.
+
+A [UX-28](../ux/28-recuperacao.md) exige explicar antes da exclusão que cópias isoladas podem persistir durante a janela de recuperação de 30 dias. Não prometer data de eliminação física nem oferecer desfazer a exclusão.
 
 A [UX-27](../ux/27-exclusao-espacos.md) estabelece a meta interna de 24 horas corridas a partir da confirmação para concluir e verificar a remoção dos dados ativos sem retenção aprovada. Bloquear imediatamente o acesso e encerrar automações. Tentativas não reiniciam o prazo. Alertar o administrador geral uma vez por operação atrasada. Tratar retenções e cópias recuperáveis separadamente.
 

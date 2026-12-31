@@ -1,17 +1,17 @@
 # UX-28 — Janela de recuperação do banco e dos documentos
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de privacidade, custo e recuperação
 
-Por quanto tempo manter pontos de recuperação do banco e as versões anteriores dos documentos necessárias para restaurar um conjunto consistente? As opções são propostas para a V1.0. A [UX-27](27-exclusao-espacos.md) mantém o bloqueio imediato do espaço excluído e a meta de 24 horas para a limpeza ativa.
+Por quanto tempo manter pontos de recuperação do banco e as versões anteriores dos documentos necessárias para restaurar um conjunto consistente? A comparação registra as alternativas avaliadas para a V1.0. A [UX-27](27-exclusao-espacos.md) mantém o bloqueio imediato do espaço excluído e a meta de 24 horas para a limpeza ativa.
 
-| Opção | Janela móvel proposta | Consequência |
+| Opção | Janela móvel | Consequência |
 |---|---|---|
 | A | 7 dias | Reduz o período de guarda de cópias. Uma inconsistência descoberta após duas semanas pode ficar sem ponto anterior ao erro. |
 | B | 30 dias | Amplia as opções para investigar uma divergência descoberta na conferência mensal. Pode elevar o custo de armazenamento e prolonga a presença de dados em cópias isoladas. |
 
-**Recomendação para validação · opção B.** Adotar 30 dias como janela operacional de recuperação coordenada. Antes de ativar, validar a configuração, as dependências entre banco e arquivos, o custo por volume e o descarte efetivo. A proposta não autoriza contratar capacidade adicional.
+**Opção B aprovada em 31/12/2026.** Adotar 30 dias como janela operacional de recuperação coordenada. Antes de ativar, validar a configuração, as dependências entre banco e arquivos, o custo por volume e o descarte efetivo. A decisão não autoriza contratar capacidade adicional.
 
 ## Experiência e controles
 
@@ -22,4 +22,4 @@ Por quanto tempo manter pontos de recuperação do banco e as versões anteriore
 
 ## Evidências necessárias
 
-Simular divergência detectada 14 dias depois, documento substituído durante a janela, espaço excluído após o ponto escolhido e restauração ainda em andamento na expiração. Conferir consistência dos arquivos, isolamento, registro de exclusões e custo medido. A [L14](../architecture/GAPS.md) permanece aberta até comprovar a remoção e as dependências. A janela proposta não define a retenção de auditoria nem a de dados ativos.
+Simular divergência detectada 14 dias depois, documento substituído durante a janela, espaço excluído após o ponto escolhido e restauração ainda em andamento na expiração. Conferir consistência dos arquivos, isolamento, registro de exclusões e custo medido. A [L14](../architecture/GAPS.md) permanece aberta até comprovar a remoção e as dependências. A janela aprovada não define a retenção de auditoria nem a de dados ativos.
