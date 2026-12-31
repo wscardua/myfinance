@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.52 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.53 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -86,6 +86,7 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - recurring_rules
 - recurrence_rule_versions
 - recurrence_previews
+- recurrence_schedule_changes
 - import_batches
 - import_row_versions
 - import_preview_items
@@ -105,7 +106,7 @@ A [PB-11](../contracts/11-movimentacoes.md) vincula cada confirmação posterior
 
 A proposta preliminar exchange_rates foi refinada na etapa 7. A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
 
-A [PB-27](../contracts/27-recorrencias.md) vincula as versões de valor fixo à série em recurring_rules pelo workspace e identificador. Buscar o próximo início vigente pela posição lógica, mesmo fora da janela de geração. O descarte da prévia preserva as versões confirmadas.
+A [PB-27](../contracts/27-recorrencias.md) vincula as versões de valor fixo à série em recurring_rules pelo workspace e identificador. Buscar o próximo início vigente pela posição lógica, mesmo fora da janela de geração. O descarte da prévia preserva as versões confirmadas. Na [UX-10](../ux/10-recorrencias.md), consultar as pausas e o encerramento em financial.recurrence_schedule_changes pela posição original da série.
 
 A [PB-31](../contracts/31-cotacoes.md) mantém as decisões sobre variações atípicas em financial.public_quote_reviews. Registrar versões da política e das observações, origem independente e instante da decisão. Tornar a revisão pública elegível uma única vez na mesma transação da aprovação.
 

@@ -1,6 +1,6 @@
 # Etapa 9 — Experiência do usuário e design system
 
-**UX-01 a UX-09 aprovadas · UX-10 em análise** · v1.9 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**UX-01 a UX-10 aprovadas · UX-11 em análise** · v1.10 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [revisão aprovada da etapa 8](../contracts/REVIEW.md) vinculou o detalhamento dos contratos e do modelo físico aos fluxos de uso. A [ARQ-11](../architecture/ARQ-11-clients.md) já define as decisões de arquitetura dos clientes. Esta etapa especifica o comportamento e a apresentação. O desenvolvimento permanece na etapa 11.
 
@@ -17,8 +17,8 @@ A [revisão aprovada da etapa 8](../contracts/REVIEW.md) vinculou o detalhamento
 |---|---|---|
 | Ações frequentes e componentes compartilhados | 03 e 31 | [UX-01 aprovada](01-area-de-trabalho.md) para despesa manual e resposta a chamado. [UX-02 aprovada](02-densidade.md) para listas e formulários. Completar depois receitas, suporte, sugestões, auditoria e gestão de configurações. |
 | Acesso e orientação | 01, 24, 27 e 30 | [UX-03 aprovada](03-dashboard.md) para o dashboard. [UX-04 aprovada](04-objetivos.md) para a configuração inicial. Entrada, espaços, alertas e detalhes da saúde financeira. |
-| Contas e movimentações | 02, 04, 05, 06, 07, 08, 09, 29 e 32 | [UX-05 aprovada](05-saldo-inicial.md) para a primeira conta. [UX-08 aprovada](08-diferenca.md) para diferenças em pagamentos e recebimentos. [UX-09 aprovada](09-fatura.md) para faturas revisadas. [UX-10 em análise](10-recorrencias.md) para pausa e encerramento de séries. Cadastros, transferências, compromissos, faturas, moedas e carteiras. |
-| Planejamento | 12, 13, 14, 15 e 16 | Orçamentos, projeções, reservas, metas, projetos e simulações salvas. |
+| Contas e movimentações | 02, 04, 05, 06, 07, 08, 09, 29 e 32 | [UX-05 aprovada](05-saldo-inicial.md) para a primeira conta. [UX-08 aprovada](08-diferenca.md) para diferenças em pagamentos e recebimentos. [UX-09 aprovada](09-fatura.md) para faturas revisadas. [UX-10 aprovada](10-recorrencias.md) para pausa e encerramento de séries. Cadastros, transferências, compromissos, faturas, moedas e carteiras. |
+| Planejamento | 12, 13, 14, 15 e 16 | [UX-11 em análise](11-simulacao.md) para simulação de compras. Orçamentos, projeções, reservas, metas, projetos e simulações salvas. |
 | Documentos | 17, 18, 19 e 28 | [UX-06 aprovada](06-revisao-importacao.md) para importações com pendências. [UX-07 aprovada](07-conciliacao.md) para pagamentos agrupados. Evidências, revisão e histórico por perfil documental. |
 | Assistente e personalização | 20, 21, 22, 23 e 26 | Propostas, classificação, análises, memórias, padrões e controles pessoais. |
 | Adiadas | 10, 11 e 25 | Preservar fora da V1.0 dívidas e financiamentos, investimentos e relatórios avançados. |
@@ -29,4 +29,4 @@ Vincular estados de tela, campos, ações e recuperação aos métodos, validaç
 
 **Histórico · 30/12/2026.** Etapa aberta após a aprovação da opção B na revisão dos contratos. A UX-01 aprovou o painel lateral adaptável nos dois fluxos de acessibilidade do ADR-350. A UX-02 aprovou o espaçamento por tarefa. A UX-03 aprovou o saldo livre em primeiro lugar na disposição padrão. A UX-04 aprovou a lista de objetivos com ajuda opcional. A UX-05 aprovou a prévia do saldo inicial na mesma tela. A UX-06 aprovou a revisão por motivo principal. A UX-07 trata da conciliação de pagamentos agrupados.
 
-**Histórico · 31/12/2026.** A UX-07 aprovou sugestões de conciliação com revisão explícita. A UX-08 aprovou informar o valor antes de esclarecer diferenças. A UX-09 aprovou destacar alterações da fatura. A UX-10 trata de pausa e encerramento de recorrências.
+**Histórico · 31/12/2026.** A UX-07 aprovou sugestões de conciliação com revisão explícita. A UX-08 aprovou informar o valor antes de esclarecer diferenças. A UX-09 aprovou destacar alterações da fatura. A UX-10 aprovou a pausa pela ocorrência de retorno. A UX-11 trata da simulação de compras.
