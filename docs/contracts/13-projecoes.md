@@ -1,6 +1,6 @@
 # PB-13 — Fluxo de caixa e comparação de cenários
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -35,6 +35,17 @@ Chamadas unárias de Planning. Usar os [tipos comuns](04-compatibilidade.md) e r
 - Em falha transitória ao adicionar um cenário, manter as séries ainda válidas e permitir nova consulta. Se a referência expirar, devolver FAILED_PRECONDITION com PROJECTION_EXPIRED. Em revogação, retirar os resultados afetados imediatamente, inclusive totais e composições.
 - Para [simulações salvas](../data-model/11-simulacoes.md), consultar a revisão escolhida com autorização atual. Recalcular somente a pedido e preservar a versão anterior. Não incorporar silenciosamente hipóteses ao fluxo principal. Uma [antecipação simulada](12-antecipacao.md) só altera o cronograma financeiro após confirmação própria.
 
+### Simulação de compra · [UX-11](../ux/11-simulacao.md) · 31/12/2026
+
+| Mensagem ou RPC | Campos numerados | Regra |
+|---|---|---|
+| ComparePurchaseOptions | 1 · workspace_id e 2 · projection_id strings UUID, 3 · scenario enum, 4 · upfront PurchasePayment, 5 · installments repeated PurchasePayment | Retornar PurchaseComparison. Exigir uma base autorizada, um cenário disponível e cronograma completo na moeda da projeção. |
+| PurchasePayment | 1 · due_on CivilDate, 2 · amount Money | Valor positivo, data de saída projetada e precisão da moeda. Admitir parcelas após o período. |
+| PurchaseComparison | 1 · baseline, 2 · upfront e 3 · financed do tipo PurchaseOutcome, 4 · cost_difference Money | Calcular a diferença como custo parcelado menos custo à vista. Manter sinal e identificar o cenário de referência. |
+| PurchaseOutcome | 1 · total_cost Money, 2 · monthly repeated BalancePoint, 3 · daily ScenarioSeries, 4 · outside_count int32, 5 · outside_amount Money | Informar custo completo e parcela do custo fora do período. Usar custo zero para a base sem compra. Identificar a data efetiva de cada fechamento, inclusive em mês parcial. |
+
+Planning aplica as saídas cumulativas de cada hipótese separadamente à série de referência no horizonte projetado. Exigir que a compra comece no intervalo projetado. Não alterar o realizado. Parcelas posteriores entram apenas no custo completo e nos indicadores fora do período. Apurar primeiro déficit e mínimo sobre todos os dias disponíveis de cada alternativa. Sinalizar cobertura incompleta e evitar concluir que não houve déficit quando faltarem dados. Se a referência expirar, renovar as três alternativas em conjunto. A consulta não cria movimentos, faturas ou versões salvas.
+
 ### Correspondência física aprovada
 
 Manter em planning.projection_contexts uma referência temporária à base consultada com id UUID primário, workspace_id e author_id UUID, período DATE, moeda TEXT, known_at e expires_at TIMESTAMPTZ e versão do método TEXT obrigatórios. Garantir unicidade de (workspace_id, id). Vincular filtros e identificadores das versões das fontes autorizadas. Indexar o vencimento para descarte. Não duplicar lançamentos nem criar uma simulação salva ao abrir o gráfico. Medir tempo de abertura, tempo para acrescentar cenários e custo de manter a referência conforme [L13](../architecture/GAPS.md).
@@ -48,3 +59,5 @@ Aplicar a [PB-30](30-parcelamentos.md) às estimativas aceitas de compras import
 Com despesas comparáveis de R$ 180, R$ 210 e R$ 270, conferir a estimativa provável de R$ 220. Registrar uma cobrança de R$ 230 após a consulta. Ao adicionar otimista e pessimista na base anterior, conferir R$ 180 e R$ 270 e identificar o instante de referência. Ao atualizar, substituir as três estimativas por R$ 230. Após uma baixa de R$ 80, verificar o residual de R$ 150 nos três cenários atualizados e a saída realizada de R$ 80 uma única vez.
 
 Ampliar visualmente uma semana e verificar que o indicador de déficit ainda cobre o período original. Aplicar a semana como filtro e conferir a atualização dos indicadores. Revogar o acesso a uma conta e bloquear os resultados que dependem dela, mesmo com a referência ainda válida.
+
+Na UX-11, conferir a base de R$ 1.000, R$ 1.500 e R$ 2.000 de janeiro a março. À vista por R$ 1.200 em janeiro, esperar −R$ 200, R$ 300 e R$ 800. Com três parcelas de R$ 420 a partir de janeiro, esperar R$ 580, R$ 660 e R$ 740. Encerrar o período em fevereiro e manter custo de R$ 1.260 com uma parcela de R$ 420 fora do período. Verificar um déficit intermediário mesmo com fechamento positivo.

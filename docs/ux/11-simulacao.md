@@ -1,6 +1,6 @@
 # UX-11 — Comparação de compras à vista e parceladas
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,11 +13,13 @@ Ao comparar formas de pagamento no [simulador](../features/FEATURE-16.md), como 
 
 ![Comparação de uma compra de notebook à vista e em três parcelas](11-simulacao.png)
 
-**Recomendação para validação · opção B.** No [exemplo fictício](11-simulacao.svg), pagar R$ 1.200 à vista deixa janeiro com saldo de −R$ 200. Três parcelas mensais de R$ 420 a partir de janeiro deixam R$ 580 no fim desse mês e custam R$ 60 a mais no total. Os saldos de fechamento não revelam eventuais déficits em outros dias.
+**Opção B aprovada em 31/12/2026.** No [exemplo fictício](11-simulacao.svg), pagar R$ 1.200 à vista deixa janeiro com saldo de −R$ 200. Três parcelas mensais de R$ 420 a partir de janeiro deixam R$ 580 no fim desse mês e custam R$ 60 a mais no total. Os saldos de fechamento não revelam eventuais déficits em outros dias.
 
-## Fluxo e contrato propostos
+## Fluxo e contrato aprovados
 
-- Na [PB-13](../contracts/13-projecoes.md), propor uma consulta de Planning que receba o espaço, a referência da projeção, o cenário, a data e o valor à vista e o cronograma de pagamentos. Usar a mesma base autorizada, moeda, filtros e período para as três colunas. As hipóteses são alternativas independentes.
+- Na [PB-13](../contracts/13-projecoes.md), usar ComparePurchaseOptions de Planning que receba o espaço, a referência da projeção, o cenário, a data e o valor à vista e o cronograma de pagamentos. Usar a mesma base autorizada, moeda, filtros e período para as três colunas. As hipóteses são alternativas independentes.
 - Calcular no servidor custos totais, diferença, saldos mensais e déficits com precisão decimal. Incluir no custo as parcelas além do período e indicar quantas ficam fora da tabela. Em caso de dados insuficientes, indicar a lacuna. Não substituir saldo ausente por zero.
 - Identificar a simulação em todas as visualizações. Com zoom, agrupar os três valores por mês com rótulos explícitos. Preservar a ocultação de valores e a leitura por teclado e leitor de tela.
 - Salvar apenas por escolha do usuário conforme a [MD-11](../data-model/11-simulacoes.md). Não criar compras, movimentações ou compromissos. Verificar vencimentos fora do período, déficit entre fechamentos, perda de acesso e expiração da base antes de comparar.
+
+**Histórico · 31/12/2026.** Aprovada a comparação direta das três alternativas. Usar indicadores diários mesmo quando a tabela exibir apenas fechamentos mensais.

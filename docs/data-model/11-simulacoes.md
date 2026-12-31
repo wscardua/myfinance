@@ -1,6 +1,6 @@
 # MD-11 — Histórico de simulações salvas
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -36,6 +36,8 @@ Gravar a versão e seus componentes atomicamente. Aplicar [REV-03, REV-04, REV-0
 A [PB-12](../contracts/12-antecipacao.md) permite usar a seleção de parcelas e o desconto simulado como rascunho. Preservar o registro manual independente. Exigir nova conferência das condições do emissor e confirmação explícita antes de alterar o cronograma.
 
 A [PB-13](../contracts/13-projecoes.md) mantém o contexto temporário da comparação separado das versões salvas. Selecionar um cenário no dashboard não salva nem recalcula uma simulação histórica.
+
+Na [UX-11](../ux/11-simulacao.md), ao salvar, registrar em simulation_inputs o cenário de referência e o cronograma completo de cada hipótese, inclusive parcelas além do horizonte. Em simulation_results, distinguir a base, a compra à vista e a parcelada. Preservar custos, saldos, cobertura, indicadores de déficit e valores fora do período na mesma versão. Não depender da referência temporária para reabrir resultados autorizados.
 
 ### Verificações previstas
 

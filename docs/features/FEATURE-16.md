@@ -1,10 +1,10 @@
 # FEATURE 16 — SIMULADOR DE DECISÕES
 
-**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 31/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
-- Compras à vista ou parceladas.
+- Compras à vista ou parceladas. Na [UX-11](../ux/11-simulacao.md), comparar sem compra, à vista e parcelado na mesma base. Mostrar o custo integral, as parcelas fora do período e os saldos mensais. Apurar déficits pela série diária. Manter as hipóteses independentes e salvar somente a pedido.
 - Novos compromissos.
 - Reduções ou aumentos de renda.
 - Despesas extraordinárias.

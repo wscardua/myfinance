@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.481 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.482 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-11 · Comparação de compras à vista e parceladas](ux/11-simulacao.md).
+**Próxima validação** — [UX-12 · Replanejamento do orçamento por categoria](ux/12-orcamento.md).
 
-**Última aprovação** — A [UX-10](ux/10-recorrencias.md) define a pausa pela primeira ocorrência de retorno e separa o encerramento sem retomada. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-11](ux/11-simulacao.md) compara a projeção sem compra com as opções à vista e parcelada na mesma base. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -550,3 +550,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-08 aprovada com a opção B. Separar valor em aberto, desconto e caixa. [UX-09 · Conferência de fatura revisada](ux/09-fatura.md) em análise.
 - 31/12/2026 — UX-09 aprovada com a opção B. Comparar revisões mesmo com total idêntico. [UX-10 · Pausa e encerramento de recorrências](ux/10-recorrencias.md) em análise.
 - 31/12/2026 — UX-10 aprovada com a opção B. Preservar compromissos, exceções e reajustes durante a pausa. [UX-11 · Comparação de compras à vista e parceladas](ux/11-simulacao.md) em análise.
+- 31/12/2026 — UX-11 aprovada com a opção B. Comparar custos integrais, saldos mensais e déficits diários sem criar lançamentos. [UX-12 · Replanejamento do orçamento por categoria](ux/12-orcamento.md) em análise.
