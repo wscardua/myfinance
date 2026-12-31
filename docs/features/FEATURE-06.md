@@ -1,6 +1,8 @@
 # FEATURE 06 — FORNECEDORES
 
-**V1.0 · escopo funcional aprovado** · v1.5 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.6 · 31/12/2026 · [Índice](../INDEX.md)
+
+Na [UX-38](../ux/38-cadastros.md), “Criar e selecionar” confirma o cadastro separadamente. Informar antes que ele permanece salvo mesmo se a operação principal for cancelada. Revalidar a seleção ao confirmar a operação. Aceitar nomes alternativos e categoria padrão opcional. Não mesclar fornecedores automaticamente. Ver [PB-23](../contracts/23-cadastros.md).
 
 **[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Editar nome ou categoria padrão preserva as classificações anteriores. Remover a categoria exige seleção explícita.
 

@@ -1,6 +1,8 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.14 · 31/12/2026 · [Índice](../INDEX.md)
+
+Na [UX-38](../ux/38-cadastros.md), “Criar e selecionar” confirma o cadastro separadamente. Informar antes que ele permanece salvo mesmo se a operação principal for cancelada. Revalidar a seleção ao confirmar a operação. Criar a instituição apenas no espaço atual, sem abrir conta nem registrar saldo. Ver [PB-23](../contracts/23-cadastros.md).
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Impedir o arquivamento com saldo positivo ou negativo, subconta ativa, transferência em trânsito ou operação futura dependente. A reativação exige autorização própria.
 

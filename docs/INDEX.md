@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Experiência do usuário e design system em andamento** · v1.131 · 31/12/2026 · [Índice](INDEX.md)
+**Experiência do usuário e design system em andamento** · v1.132 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -132,6 +132,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [UX-36 · Substituição de cotações manuais](ux/36-cotacoes-manuais.md)
 - [UX-37 · Cadastro de carteiras, ativos e fontes de preço](ux/37-cadastro-cripto.md)
 - [UX-38 · Criação de cadastros durante o preenchimento](ux/38-cadastros.md)
+- [UX-39 · Revisão de lembretes após mudança documental](ux/39-lembretes-documentais.md)
 
 ## Arquitetura
 

@@ -1,6 +1,8 @@
 # FEATURE 05 — CATEGORIAS E SUBCATEGORIAS
 
-**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.8 · 31/12/2026 · [Índice](../INDEX.md)
+
+Na [UX-38](../ux/38-cadastros.md), “Criar e selecionar” confirma o cadastro separadamente. Informar antes que ele permanece salvo mesmo se a operação principal for cancelada. Revalidar a seleção ao confirmar a operação. Validar direção e hierarquia sem reclassificar operações anteriores. Ver [PB-23](../contracts/23-cadastros.md).
 
 **Arquivamento · [PB-25](../contracts/25-arquivamento.md).** Impedir o arquivamento com subcategoria ativa, regra, orçamento ou padrão vigente dependente. Manter as classificações históricas.
 

@@ -1,6 +1,6 @@
 # PB-23 — Edição de cadastros por campo
 
-**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -82,3 +82,23 @@ Chamadas de Financial para o desktop. Derivar usuário da sessão. Campos obriga
 - Antes de confirmar, avisar que o vínculo vale para o ativo no espaço, sem expor outras carteiras. A capacidade de editar uma carteira não concede permissão para alterar o catálogo. Revalidar a fonte habilitada, identidade, rede, unidade, versão do catálogo e vínculo vigente. Não confiar na sugestão devolvida pelo cliente. Versão de vínculo ausente pressupõe ausência de vínculo. Se houver alteração, renovar a revisão. Reutilizar um vínculo idêntico autorizado.
 - Gravar vigência, intenção, auditoria e evento atomicamente conforme a [MD-08](../data-model/08-cotacoes.md). Uma falha não altera o vínculo anterior. Não disparar coleta extra. Preservar preços manuais elegíveis e avaliações anteriores da [PB-10](10-carteira.md). Sem preço, manter a quantidade confirmada e sinalizar cobertura incompleta.
 - Verificar símbolos iguais em redes distintas, contratos distintos na mesma rede, fonte desabilitada após consulta, tentativa sem permissão e cadastro sem fonte. Repetir a confirmação em duas carteiras do mesmo espaço e conferir a existência de um único vínculo vigente compatível.
+
+### Criação durante o preenchimento · [UX-38](../ux/38-cadastros.md) aprovada em 31/12/2026
+
+Financial expõe as chamadas abaixo ao desktop autenticado. A pesquisa e a criação têm permissões próprias. Derivar o usuário da sessão, validar o espaço e restringir o resultado aos itens autorizados e selecionáveis. Campos obrigatórios salvo indicação contrária.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| SearchFormCatalog | 1 · workspace_id string UUID, 2 · kind enum, 3 · query string, 4 · direction enum opcional, 5 · page PageRequest opcional | Buscar instituições, categorias ou fornecedores por nome e apelidos aplicáveis. Distinguir origem global e privada. Aplicar a [PB-03](03-paginacao.md). Retornar 1 · items lista de FormCatalogItem e 2 · page_info PageInfo. |
+| FormCatalogItem | 1 · id string UUID, 2 · version int64 positiva, 3 · name string, 4 · kind enum, 5 · origin enum, 6 · direction enum opcional, 7 · parent_id string UUID opcional | Usar identificador, tipo e origem na seleção. Impedir exposição de vínculos protegidos. |
+| CreateWorkspaceInstitution | 1 · context WriteContext, 2 · name string | Criar exclusivamente no espaço atual. Não publicar no catálogo global. |
+| CreateWorkspaceCategory | 1 · context WriteContext, 2 · name string, 3 · direction enum, 4 · parent_id string UUID opcional | Validar receita ou despesa. Exigir pai ativo, autorizado e compatível quando informado. |
+| CreateWorkspaceSupplier | 1 · context WriteContext, 2 · name string, 3 · kind enum de pessoa física ou jurídica, 4 · aliases lista de strings, 5 · default_category_id string UUID opcional | Validar nomes alternativos e categoria de despesa ativa e autorizada do mesmo espaço. Não reclassificar operações anteriores. |
+
+- Cada criação usa [WriteContext](06-operacoes.md) próprio e retorna FormCatalogItem. Exigir nome não vazio e confirmação explícita. Pesquisar ou cancelar antes do envio não grava dados. Semelhança de nomes permite sugerir reutilização. A [mesclagem](24-mesclagem.md) exige confirmação separada.
+- Gravar cadastro, dependências e recibo na mesma transação, sem lançamentos. Se faltar resposta, verificar a [intenção original](01-gravacoes.md) antes de repetir. Não enviar a conta ou lançamento enquanto a seleção estiver incerta. Selecionar o item apenas no formulário de origem ainda autorizado. Descartar respostas tardias após troca de espaço.
+- Validar novamente a seleção no envio principal. Se estiver arquivada, incompatível ou inacessível, bloquear esse envio, remover dados protegidos e permitir nova seleção. Nunca apagar o cadastro confirmado por falha ou cancelamento da operação principal.
+
+Em financial.workspace_institutions, manter id UUID primário, workspace_id UUID, name TEXT não vazio e version BIGINT positiva obrigatórios. Indexar por espaço, nome e id. Separar referências privadas por espaço das globais. Em financial.categories, validar direction TEXT e parent_id UUID opcional do mesmo espaço. Em financial.suppliers, registrar kind TEXT. Em financial.supplier_aliases, exigir workspace_id e supplier_id UUID, alias TEXT não vazio e chave composta pelos três campos. Referenciar o fornecedor no mesmo espaço e indexar a busca por espaço e apelido. Não impor unicidade de apelido entre pessoas distintas.
+
+Verificar o cancelamento antes e depois da criação, a repetição da mesma intenção, a criação recusada com formulário ainda autorizado, a troca de espaço durante a consulta e o arquivamento antes do envio principal. Confirmar que um fornecedor salvo continua disponível após cancelar a despesa e que o saldo não muda.

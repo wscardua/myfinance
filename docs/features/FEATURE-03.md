@@ -1,6 +1,8 @@
 # FEATURE 03 — RECEITAS E DESPESAS
 
-**V1.0 · escopo funcional aprovado** · v1.21 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.22 · 31/12/2026 · [Índice](../INDEX.md)
+
+Na [UX-38](../ux/38-cadastros.md), “Criar e selecionar” confirma o cadastro separadamente. Informar antes que ele permanece salvo mesmo se a operação principal for cancelada. Revalidar a seleção ao confirmar a operação. Permitir criar uma categoria ou, na despesa, um fornecedor. Manter disponível o nome livre sem cadastro. Ver [PB-23](../contracts/23-cadastros.md).
 
 **Painel adaptável · [UX-01](../ux/01-area-de-trabalho.md).** Ao registrar uma despesa manual, manter a lista protegida ao fundo. A revelação de valores fica restrita ao formulário quando a privacidade global estiver ativa. Em janela estreita ou por escolha do usuário, ocupar a área inteira.
 

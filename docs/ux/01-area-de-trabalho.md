@@ -1,6 +1,6 @@
 # UX-01 — Área de trabalho para ações frequentes
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -25,6 +25,8 @@ O painel preserva a lista quando houver espaço e ocupa a área inteira quando n
 - Ao abrir, anunciar o título e mover o foco para a tarefa. Manter a lista de fundo inativa durante a edição. Tab e Shift+Tab percorrem a tarefa. Esc e “Fechar” seguem a mesma regra de proteção contra descarte. Ao sair, restaurar o foco na origem autorizada e preservar filtros e posição. Se o acesso for revogado, retirar os dados protegidos e retornar à área permitida.
 
 ## Fluxo 1 · Registrar despesa no desktop
+
+Na [UX-38](38-cadastros.md), ao criar categoria ou fornecedor, manter os dados autorizados do formulário em memória. Anunciar a gravação independente. Ao cancelar a criação, retornar ao campo sem substituir a escolha anterior. Após sucesso, selecionar o novo item e restaurar o foco sem enviar a despesa.
 
 A partir de [Receitas e despesas](../features/FEATURE-03.md), selecionar “Registrar despesa”. A conta define a moeda. Preencher valor positivo e data de efeito. Categoria, descrição e fornecedor são opcionais. Sem categoria, indicar “A classificar”.
 

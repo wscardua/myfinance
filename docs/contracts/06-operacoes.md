@@ -1,6 +1,6 @@
 # PB-06 — Operações financeiras de escrita
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -33,6 +33,8 @@ O recorte cobre [receitas e despesas](../features/FEATURE-03.md) manuais simples
 ### Complemento de especificação · UX-01 · 30/12/2026
 
 Na [despesa manual](../ux/01-area-de-trabalho.md), detalhar a [questão 6 aprovada](../features/PENDING.md). Acrescentar a RecordExpense uma escolha opcional entre 7 · supplier_id string UUID e 8 · supplier_name string de texto livre. Admitir ambos ausentes. Recusar nome em branco e referência inválida ou fora do workspace. Não criar fornecedor a partir do texto. Preservar a descrição e incluir a escolha na comparação da intenção.
+
+Na [UX-38](../ux/38-cadastros.md), “Criar e selecionar” confirma o cadastro separadamente. Informar antes que ele permanece salvo mesmo se a operação principal for cancelada. Revalidar a seleção ao confirmar a operação. Usar o identificador salvo pela [PB-23](23-cadastros.md). Se a seleção ficar indisponível, solicitar revisão sem convertê-la em texto livre ou remover o vínculo silenciosamente. A chave de intenção da operação financeira é independente da criação cadastral.
 
 Em financial.operations, prever supplier_id UUID e supplier_name TEXT anuláveis, com no máximo um preenchido. Referenciar financial.suppliers por (workspace_id, supplier_id) e indexar o vínculo preenchido. Gravar junto com os efeitos da operação. Verificar ausência de fornecedor, texto livre e recusa de vínculo entre espaços. Numeração e limites seguem para validação técnica antes da publicação.
 

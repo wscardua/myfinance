@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.72 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.73 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -58,6 +58,8 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - classification_preview_items
 - categories
 - suppliers
+- supplier_aliases
+- workspace_institutions
 - category_merge_previews
 - supplier_merge_previews
 - category_merges
@@ -139,6 +141,8 @@ Na [UX-33](../ux/33-devolucoes.md), financial.transfer_returns vincula cada cré
 A [PB-28](../contracts/28-transferencias.md) vincula os lançamentos da transferência a financial.transfers. Derivar a pendência do residual da evidência de crédito. Preservar a linha original e evitar a duplicação de valores na importação da outra ponta.
 
 A [PB-29](../contracts/29-fechamento.md) mantém o corte vigente em financial.accounts.closed_through. Registrar cada mudança no histórico da conta na mesma transação. O descarte das prévias não afeta o histórico.
+
+Na [UX-38](../ux/38-cadastros.md), separar financial.workspace_institutions do catálogo global. Restringir financial.supplier_aliases ao fornecedor do mesmo espaço. A gravação cadastral não depende da confirmação de conta ou lançamento.
 
 A [PB-23](../contracts/23-cadastros.md) exige versão por cadastro e atualização atômica dos campos selecionados. Em financial.suppliers, restringir a categoria padrão opcional ao mesmo workspace. Remover o vínculo preserva as classificações históricas.
 
