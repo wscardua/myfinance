@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.78 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.79 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -168,6 +168,9 @@ A [MD-10](../data-model/10-faturas.md) mantém uma fatura por conta de crédito 
 
 - budgets
 - budget_periods
+- budget_limit_rules
+- budget_limit_exceptions
+- budget_limit_previews
 - budget_reallocation_previews
 - budget_reallocations
 - plans
@@ -199,6 +202,8 @@ A [PB-32](../contracts/32-rateios.md) registra em planning.fact_allocations a ve
 Na [UX-12](../ux/12-orcamento.md), Planning separa prévias temporárias de remanejamentos confirmados por período. Consultar a [PB-32](../contracts/32-rateios.md).
 
 Na [UX-43](../ux/43-encerramento-projetos.md), planning.project_completion_previews guarda a revisão temporária do titular. A conclusão fica em planning.projects. Derivar pendências atuais pelos contratos públicos, sem gravar uma cópia de saldos.
+
+A [UX-44](../ux/44-orcamentos-recorrentes.md) mantém regras por vigência e exceções por período em Planning. Conservar revisões anteriores e vincular cada prévia ao autor e à versão revisada.
 
 A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos independentes e usa uma estrutura comum para planos, itens e atribuições por valor. Cada fato entra uma vez no consolidado autorizado. O vínculo opcional da meta com um projeto preserva as permissões e não duplica reservas.
 

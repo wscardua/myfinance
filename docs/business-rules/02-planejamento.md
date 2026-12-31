@@ -1,12 +1,13 @@
 # Bloco 2 — Planejamento
 
-**Planejamento · RN-02.01 e RN-02.02 aprovadas** · v1.3 · 31/12/2026 · [Etapa 6](INDEX.md)
+**Planejamento · RN-02.01 e RN-02.02 aprovadas** · v1.4 · 31/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
 Conforme o [ADR-045](../adr/ADR-045.md), o motor financeiro fornece saldos, compromissos, baixas e reservas autorizados. Planning usa os contratos públicos e preserva as permissões de cada recurso nos resultados derivados.
 
 - Comparar orçamento e custos do projeto por competência. O [acúmulo por categoria](../features/FEATURE-12.md) é opcional e transfere apenas margem positiva. Essa margem não gera entrada prevista.
+- Na [UX-44](../ux/44-orcamentos-recorrentes.md), a exceção substitui a base do período. Somar ao valor aplicável a margem positiva transportada e o saldo líquido dos remanejamentos. Subtrair despesas reconhecidas para obter a margem restante. Recalcular o transporte opcional enquanto houver efeito, inclusive após o fim da mudança de base.
 - No [fluxo projetado](../features/FEATURE-13.md), o compromisso substitui a estimativa correspondente. Após baixa parcial, projetar apenas o residual. Contar parcelas incluídas em faturas uma vez.
 - Medir o avanço da [meta](../features/FEATURE-14.md) pelo seu alvo e a cobertura do [projeto](../features/FEATURE-15.md) pelo orçamento. O vínculo não duplica reservas.
 - Manter [simulações](../features/FEATURE-16.md) separadas dos fatos realizados. Comparar cenários sem somá-los. Preservar moeda, precisão decimal e histórico liquidado.

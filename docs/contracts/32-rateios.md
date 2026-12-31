@@ -1,6 +1,6 @@
 # PB-32 — Revisão de rateios em orçamentos e projetos
 
-**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -47,3 +47,19 @@ Complemento de Planning para a [FEATURE 12](../features/FEATURE-12.md). Manter a
 Registrar, na mesma transação, os dois efeitos do ajuste, a nova versão e a intenção conforme a [PB-01](01-gravacoes.md) e a [MD-12](../data-model/12-planejamento.md). Impedir segunda aplicação da prévia. Repetir a mesma intenção autorizada recupera o recibo. Não mudar rateios, compromissos, reservas ou lançamentos.
 
 **Verificações previstas.** Com limites de R$ 600 e R$ 300 e gastos de R$ 680 e R$ 150, transferir R$ 80 de margem da segunda categoria para a primeira. Conferir limites de R$ 680 e R$ 220 e margens de zero e R$ 70. Com acúmulo ativo apenas na segunda, o próximo limite disponível será R$ 370 sobre a base de R$ 300, mantidas as demais condições. Testar ajuste parcial, gasto concorrente, margem insuficiente, repetição e revogação de acesso.
+
+## Alteração do limite recorrente · [UX-44](../ux/44-orcamentos-recorrentes.md) · 31/12/2026
+
+Planning exige edição autorizada da categoria no orçamento do espaço. Recusar alcance indefinido. Na presença de exceção no período inicial, mostrar o conflito e exigir nova prévia com substituição explícita para prosseguir.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| PreviewBudgetLimitChange | 1 · workspace_id, 2 · budget_id, 3 · category_id e 4 · period_id strings UUID, 5 · plan_version int64 positiva, 6 · amount Money, 7 · scope LimitScope, 8 · replace_exception bool | Valor na moeda do orçamento. LimitScope admite 1 ONLY_PERIOD (exceção absoluta) e 2 FROM_PERIOD (nova base). Reservar zero para indefinido. |
+| BudgetLimitPreview | 1 · preview_id string UUID, 2 · effects repeated PeriodEffect, 3 · end_exclusive_period_id string UUID opcional, 4 · expires_at Timestamp, 5 · exception_conflict bool, 6 · can_confirm bool | Mostrar fim exclusivo da regra ou vigência até o fim do orçamento. Incluir efeitos indiretos nos períodos já calculados. Sinalizar transporte futuro estimado. |
+| PeriodEffect | 1 · period_id string UUID, 2 · before e 3 · after LimitComposition, 4 · estimated bool | Preservar exceções posteriores e reajustes agendados. |
+| LimitComposition | 1 · base Money, 2 · exception Money opcional, 3 · carried, 4 · net_reallocated, 5 · effective_limit, 6 · recognized e 7 · remaining Money | Usar exceção no lugar da base quando presente. Somar transporte e remanejamento líquido uma vez. Deduzir gastos para obter a margem restante. |
+| ConfirmBudgetLimitChange | 1 · context WriteContext da [PB-06](06-operacoes.md), 2 · preview_id string UUID | Conferir autor, espaço, permissões, validade, versão e dependências. Exigir nova revisão se o efeito mudar. Retornar 1 · plan_version int64 positiva. |
+
+Gravar regra ou exceção, eventual retirada de exceção, versão, auditoria, intenção e evento atomicamente. Impedir reutilização da prévia e devolver o recibo em repetição autorizada da intenção conforme a [PB-01](01-gravacoes.md). Reavaliar alertas afetados sem criar operações financeiras.
+
+**Verificação prevista.** Com acúmulo ativo, sem remanejamento e com R$ 450 reconhecidos em abril, elevar o limite apenas de abril de R$ 500 para R$ 600 aumenta o transporte de R$ 50 para R$ 150. A base de maio continua em R$ 500 e o limite efetivo passa a R$ 650. Testar também excesso, exceção concorrente, acesso revogado e confirmação repetida.

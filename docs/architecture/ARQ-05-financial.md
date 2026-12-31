@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.98 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.99 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -819,6 +819,8 @@ A [UX-12](../ux/12-orcamento.md) permite remanejar margem entre categorias do me
 Na [UX-43](../ux/43-encerramento-projetos.md), somente o titular vigente pode confirmar “Atividades concluídas” após revisar as pendências autorizadas. Preservar compromissos, reservas e metas. Mostrar a situação financeira separadamente, sem afirmar quitação quando a cobertura for insuficiente. O encerramento não altera o saldo livre. Continuar projetando o residual de cada obrigação uma vez e vincular as liquidações efetivas sem repetir a despesa.
 
 Na [UX-13](../ux/13-meta-projeto.md), exibir juntos o progresso da meta e a cobertura do projeto. Mostrar a referência, o percentual e o valor que falta em cada caso. Identificar a reserva comum sem somar as diferenças. Alterar o orçamento atualiza a cobertura e preserva o alvo da meta. Revalidar o acesso às fontes conforme a [PB-33](../contracts/33-reservas.md).
+
+Na [UX-44](../ux/44-orcamentos-recorrentes.md), Planning recalcula limites e transporte com despesas autorizadas do motor financeiro. Após confirmação, reavaliar os [alertas](../ux/32-alertas-planejamento.md) afetados. Preservar caixa, liquidações e reservas.
 
 A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos independentes e usa uma estrutura comum para planos, itens e atribuições por valor. Cada fato entra uma vez no consolidado autorizado. O vínculo opcional da meta com um projeto preserva as permissões e não duplica reservas.
 

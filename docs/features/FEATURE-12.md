@@ -1,6 +1,6 @@
 # FEATURE 12 — ORÇAMENTO FINANCEIRO
 
-**V1.0 · escopo funcional aprovado** · v1.9 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.10 · 31/12/2026 · [Índice](../INDEX.md)
 
 A [UX-32](../ux/32-alertas-planejamento.md) permite ativar separadamente avisos preventivos de orçamento, metas e projetos por usuário e espaço. Todos começam desligados. O desvio confirmado independe da preferência preventiva e atualiza a mesma ocorrência com nova revisão, mesmo se a previsão já tiver sido lida. Comparar a previsão provável e a despesa reconhecida separadamente com o limite efetivo da categoria no período. Alertar somente acima do limite.
 
@@ -25,3 +25,5 @@ Em orçamentos recorrentes, permitir ativar o acúmulo por categoria. A opção 
 Apurar o restante com as despesas reconhecidas por competência. Se o acúmulo estiver ativo, transportar somente a margem positiva. Mostrar excessos no período de origem. O acúmulo não cria reservas, movimentações ou previsões de caixa e não altera o limite base.
 
 **[MD-12 aprovada · 30/12/2026](../data-model/12-planejamento.md).** O limite de atribuição de cada despesa vale por plano. No consolidado, contar a despesa uma única vez, mesmo se também estiver vinculada a um projeto.
+
+**[UX-44](../ux/44-orcamentos-recorrentes.md) · 31/12/2026.** Ao editar o limite de uma categoria, escolher “Só este período” ou “A partir deste período”. Mostrar o alcance até o próximo reajuste ou fim do orçamento, as exceções preservadas e o efeito sobre a margem acumulada antes da confirmação.

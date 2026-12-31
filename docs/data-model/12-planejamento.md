@@ -1,6 +1,6 @@
 # MD-12 — Orçamentos, projetos e metas
 
-**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.7 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -62,3 +62,11 @@ Em planning.projects, manter version BIGINT positiva, activities_completed_at TI
 Em planning.project_completion_previews, registrar projeto, autor e espaço UUID, versão do projeto BIGINT positiva, referências versionadas das dependências autorizadas e expires_at TIMESTAMPTZ indexado para descarte. Referenciar o projeto no mesmo espaço. Conservar o recibo da intenção independentemente da prévia. Não copiar dados ou saldos de recursos restritos.
 
 Na confirmação da [PB-33](../contracts/33-reservas.md), gravar conclusão, versão, auditoria, intenção e evento atomicamente. Preservar vínculos existentes com metas, reservas, documentos, fatos e compromissos. A situação financeira é derivada na consulta pelos contratos autorizados conforme o corte de referência.
+
+## Limites recorrentes · [UX-44](../ux/44-orcamentos-recorrentes.md) · 31/12/2026
+
+Em Planning, vincular orçamento, categoria e período ao mesmo workspace por chaves compostas. Registrar IDs e autor UUID, revisão BIGINT positiva, valor NUMERIC na moeda do orçamento e instante de confirmação TIMESTAMPTZ. Preservar histórico.
+
+- budget_limit_rules guarda a base por período inicial. Indexar por espaço, orçamento, categoria e início. Manter uma revisão ativa por chave. A próxima vigência delimita a anterior.
+- budget_limit_exceptions guarda o limite absoluto exclusivo do período, com uma revisão ativa por chave de período e categoria no orçamento. Registrar a retirada explícita quando a nova base substituir a exceção.
+- budget_limit_previews guarda o pedido, autor, espaço, versão do orçamento, versões das dependências e composição revisada. Indexar expires_at TIMESTAMPTZ para descarte. Manter recibos independentes da expiração conforme a [PB-32](../contracts/32-rateios.md).

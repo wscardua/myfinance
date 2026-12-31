@@ -1,6 +1,6 @@
 # UX-12 — Replanejamento do orçamento por categoria
 
-**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -21,5 +21,7 @@ Uma categoria ultrapassou o limite e outra tem margem. Como redistribuir o orça
 - Em Planning, usar PreviewBudgetReallocation com espaço, orçamento, período, versões, categorias distintas e valor decimal positivo na moeda do orçamento. Exibir antes e depois, margem remanescente e eventual excesso não coberto. Destacar gastos a classificar e dados incompletos sem atribuição arbitrária.
 - ConfirmBudgetReallocation exige confirmação explícita e revalidação das permissões, versões e margem disponível. Aplicar os dois ajustes em uma única transação idempotente com histórico na [MD-12](../data-model/12-planejamento.md). Manter a [revisão de rateios](../contracts/32-rateios.md) independente.
 - Verificar cobertura parcial, margem insuficiente, alteração concorrente, repetição da confirmação, privacidade dos valores e acesso por teclado. Confirmar que gastos, reservas e caixa permanecem iguais.
+
+Para mudar a base de uma categoria, seguir a [UX-44](../ux/44-orcamentos-recorrentes.md). Exibir os remanejamentos existentes separadamente, sem repeti-los na nova regra.
 
 **Histórico · 31/12/2026.** Aprovada a opção B. O [contrato de remanejamento](../contracts/32-rateios.md) trata os limites separadamente dos rateios de fatos financeiros.

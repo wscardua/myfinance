@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.514 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.515 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-44 · Alterações em orçamentos recorrentes](ux/44-orcamentos-recorrentes.md).
+**Próxima validação** — [UX-45 · Alteração da moeda de referência](ux/45-moeda-referencia.md).
 
-**Última aprovação** — A [UX-43](ux/43-encerramento-projetos.md) permite ao titular concluir as atividades do projeto mantendo parcelas, reservas e metas nos controles financeiros. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-44](ux/44-orcamentos-recorrentes.md) exige escolher o alcance da alteração do limite e preserva reajustes posteriores e exceções. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -583,3 +583,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-41 aprovada com a opção B. Preservar o critério manual quando faltar histórico elegível. [UX-42 · Simulações salvas após perda de acesso](ux/42-simulacoes-salvas.md) em análise.
 - 31/12/2026 — UX-42 aprovada com a opção B. Não transportar saldos, resultados ou diferenças que revelem fontes restritas. [UX-43 · Encerramento de projetos com pendências](ux/43-encerramento-projetos.md) em análise.
 - 31/12/2026 — UX-43 aprovada com a opção B. Separar conclusão de atividades da quitação financeira. [UX-44 · Alterações em orçamentos recorrentes](ux/44-orcamentos-recorrentes.md) em análise.
+- 31/12/2026 — UX-44 aprovada com a opção B. Distinguir exceção e mudança recorrente na revisão. [UX-45 · Alteração da moeda de referência](ux/45-moeda-referencia.md) em análise.
