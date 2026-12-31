@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.74 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.75 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -232,6 +232,8 @@ Duas pessoas podem [consultar um projeto de reforma](../adr/ADR-174.md). O titul
 ### Decisão aprovada · [ADR-188](../adr/ADR-188.md)
 
 **Opção B.** Exigir vínculo ativo, permissão pelo papel, acesso de consulta e concessão explícita e revogável pelo titular para cada colaborador e projeto. Revalidar no servidor antes de salvar. Limitar a edição ao planejamento, como cronograma, marcos e orçamento previsto.
+
+Na [UX-43](../ux/43-encerramento-projetos.md), somente o titular vigente pode confirmar “Atividades concluídas” após revisar as pendências autorizadas. Preservar compromissos, reservas e metas. Mostrar a situação financeira separadamente, sem afirmar quitação quando a cobertura for insuficiente. Recusar encerramento por editor ou durante pendência de titularidade. Revalidar o estado ativo também nas gravações iniciadas antes da conclusão.
 
 A edição por si só não permite alterar lançamentos efetivos, administrar participantes, transferir a titularidade, excluir o projeto ou modificar recursos vinculados. Os cálculos continuam no [motor financeiro](ARQ-05-financial.md). Projetos com [titularidade pendente](../adr/ADR-185.md) permanecem somente para leitura.
 

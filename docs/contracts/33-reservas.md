@@ -1,6 +1,6 @@
 # PB-33 — Cobertura insuficiente de reservas
 
-**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -48,3 +48,22 @@ Consulta independente da realocação. Planning valida o vínculo da [MD-12](../
 Contar cada alocação uma única vez por indicador. Não somar a reserva compartilhada no consolidado. Em revogação, retirar a comparação e descartar respostas anteriores. Manter apenas as consultas independentes autorizadas, sem revelar a existência de um vínculo privado. A consulta não cria movimentos nem ajusta a meta.
 
 **Verificações previstas.** Com R$ 8.000 reservados, conferir 80% de R$ 10.000 e 64% de R$ 12.500. Com R$ 10.000 reservados, a meta está completa e ainda faltam R$ 2.500 para o projeto. Alterar o orçamento para R$ 20.000 e verificar que somente a cobertura muda para 50%. Conferir também desvinculação, revogação, referência zero e reserva com cobertura insuficiente.
+
+## Encerramento de projetos · [UX-43](../ux/43-encerramento-projetos.md) aprovada em 31/12/2026
+
+Chamadas de Planning no desktop autenticado. Campos obrigatórios salvo indicação contrária. Financial fornece os saldos e compromissos autorizados. Separar a conclusão das atividades de qualquer liberação ou realocação de reservas.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| PreviewProjectCompletion | 1 · workspace_id e 2 · project_id strings UUID, 3 · expected_version int64 positiva | Exigir projeto ativo, titular vigente e permissão atual. Retornar 1 · preview_id string UUID, 2 · expires_at Timestamp e 3 · status ProjectActivityStatus. |
+| ConfirmProjectCompletion | 1 · context [WriteContext](06-operacoes.md), 2 · preview_id string UUID | Exigir confirmação do titular que revisou. Retornar 1 · project_id string UUID, 2 · version int64 positiva e 3 · completed_at Timestamp. |
+| GetProjectActivityStatus | 1 · workspace_id e 2 · project_id strings UUID | Consultar o estado autorizado inclusive após novas liquidações. Não exigir permissão de encerramento para a consulta autorizada. |
+| ProjectActivityStatus | 1 · completed_at Timestamp opcional, 2 · coverage enum, 3 · financial_status enum, 4 · balances lista de ProjectAmounts, 5 · due_items lista de ProjectDueItem, 6 · goal_ids lista de UUID autorizados, 7 · known_at Timestamp | Exibir “Atividades concluídas” separadamente das pendências. Omitir recursos, contagens e diferenças que permitam inferir dados restritos. |
+| ProjectAmounts | 1 · budget, 2 · recognized, 3 · outstanding e 4 · reserved Money opcionais | Agrupar por moeda. Distinguir ausência de zero. Não deduzir a reserva da dívida. |
+| ProjectDueItem | 1 · due_on CivilDate, 2 · remaining Money | Mostrar apenas vencimentos autorizados com residual positivo. Não duplicar parcelas já representadas na fatura. |
+
+- Recusar encerramento por editor ou com [titularidade pendente](../adr/ADR-185.md). Revalidar identidade, vínculo, prazo, versões e impacto na confirmação. Se houver conflito, interromper e renovar a prévia sem revelar dados inacessíveis. Um recurso privado não deve ser identificado por mensagens de erro.
+- Usar a [MD-12](../data-model/12-planejamento.md) e a [PB-01](01-gravacoes.md). Uma repetição autorizada recupera o recibo sem emitir outro evento. Invalidar gravações de planejamento que dependam da versão ativa anterior.
+- Se houver obrigações autorizadas em aberto, indicar pendência. Se a cobertura não permitir concluir, indicar situação indisponível. Somente com cobertura completa e sem residual informar ausência de pendências. Revalidar o acesso na consulta e na entrega de [avisos](37-alertas.md).
+- Não executar pagamentos, movimentar reservas, encerrar metas ou apagar o histórico. Manter as parcelas na [projeção](13-projecoes.md) e reconhecer pagamentos posteriores como liquidações. A conclusão, isoladamente, não altera o saldo livre.
+- Verificar duas parcelas de R$ 300 e reserva de R$ 200. O encerramento mantém R$ 600 pendentes. Após uma liquidação de R$ 300, restam R$ 300 sem reabertura. Testar recebimento de evento repetido, troca de titular antes da confirmação, perda de acesso e prévia vencida.

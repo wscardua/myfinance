@@ -1,6 +1,6 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo funcional aprovado** · v1.21 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.22 · 31/12/2026 · [Índice](../INDEX.md)
 
 A [UX-32](../ux/32-alertas-planejamento.md) permite ativar separadamente avisos preventivos de orçamento, metas e projetos por usuário e espaço. Todos começam desligados. O desvio confirmado independe da preferência preventiva e atualiza a mesma ocorrência com nova revisão, mesmo se a previsão já tiver sido lida. Comparar o custo provável e o realizado separadamente com o orçamento aprovado. Alertar somente acima do orçamento.
 
@@ -50,7 +50,9 @@ Se faltar outro aprovador habilitado, o [sucessor indicado previamente](../adr/A
 - Acompanhamento proativo pela IA.
 - Propostas de replanejamento.
 
-O assistente deverá acompanhar o projeto após sua criação.
+O assistente deverá acompanhar o projeto após sua criação e interromper o acompanhamento proativo de atividades na conclusão.
+
+Na [UX-43](../ux/43-encerramento-projetos.md), somente o titular vigente pode confirmar “Atividades concluídas” após revisar as pendências autorizadas. Preservar compromissos, reservas e metas. Mostrar a situação financeira separadamente, sem afirmar quitação quando a cobertura for insuficiente. A [PB-33](../contracts/33-reservas.md) mantém as liquidações posteriores vinculadas, sem reabrir o projeto.
 
 [Integração com o motor financeiro · ADR-045](../adr/ADR-045.md)
 

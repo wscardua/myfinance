@@ -1,6 +1,6 @@
 # MD-12 — Orçamentos, projetos e metas
 
-**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -54,3 +54,11 @@ Uma hospedagem de R$ 600 aparece no orçamento mensal e no projeto de viagem. O 
 Uma reserva autorizada de R$ 18.000 atende a 90% de uma meta de R$ 20.000 e cobre 60% de um projeto de R$ 30.000. Restam R$ 12.000 sem cobertura no projeto. Vincular novamente a meta não altera esses resultados.
 
 Se um membro puder consultar o orçamento e a despesa, mas perder acesso ao projeto, manter o gasto autorizado no orçamento e ocultar o projeto, seus vínculos e totais. Uma meta vinculada não amplia esse acesso.
+
+### Conclusão de atividades · [UX-43](../ux/43-encerramento-projetos.md) aprovada em 31/12/2026
+
+Em planning.projects, manter version BIGINT positiva, activities_completed_at TIMESTAMPTZ e completed_by UUID opcionais, preenchidos juntos apenas após confirmação válida. Preservar a referência histórica do titular e indexar a listagem por espaço, estado de conclusão e projeto. A situação de titularidade é independente. Não armazenar quitação como consequência da conclusão.
+
+Em planning.project_completion_previews, registrar projeto, autor e espaço UUID, versão do projeto BIGINT positiva, referências versionadas das dependências autorizadas e expires_at TIMESTAMPTZ indexado para descarte. Referenciar o projeto no mesmo espaço. Conservar o recibo da intenção independentemente da prévia. Não copiar dados ou saldos de recursos restritos.
+
+Na confirmação da [PB-33](../contracts/33-reservas.md), gravar conclusão, versão, auditoria, intenção e evento atomicamente. Preservar vínculos existentes com metas, reservas, documentos, fatos e compromissos. A situação financeira é derivada na consulta pelos contratos autorizados conforme o corte de referência.

@@ -1,6 +1,6 @@
 # PB-37 — Leitura de alertas financeiros em vários dispositivos
 
-**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.7 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -54,6 +54,8 @@ Automation reavalia após alterações relevantes e passagem de prazo. Conferir 
 | Desvio confirmado após previsão | Manter alert_id e incrementar revision. Substituir a entrega pendente da previsão. A leitura anterior não cobre a nova revisão. |
 | Mesma condição persistente | Não duplicar a notificação. A confirmação prevalece quando coexistirem risco e desvio. |
 | Normalização comprovada | Encerrar a ocorrência e suprimir avisos pendentes. Uma nova ocorrência recebe outro alert_id. |
+
+Na [UX-43](../ux/43-encerramento-projetos.md), conferir o estado do projeto antes de entregar acompanhamentos de atividades, inclusive tarefas já enfileiradas. Suprimir esses acompanhamentos após a conclusão. Manter avisos financeiros ainda pertinentes e autorizados, inclusive vencimentos de parcelas. Não encerrar o alerta de uma meta independente apenas pela conclusão do projeto.
 
 ### Alertas de preço · [UX-31](../ux/31-alertas-cripto.md) aprovada em 31/12/2026
 

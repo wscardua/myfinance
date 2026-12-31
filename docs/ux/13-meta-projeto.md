@@ -1,6 +1,6 @@
 # UX-13 — Meta vinculada a um projeto
 
-**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -21,5 +21,7 @@ Quando o orçamento do [projeto](../features/FEATURE-15.md) difere do alvo da [m
 - Retornar valores de referência, montantes vinculados, percentuais e diferenças na mesma moeda e data. Tratar base zero ou indisponível sem inventar percentual. Identificar eventual insuficiência de cobertura das reservas conforme a [PB-33](../contracts/33-reservas.md).
 - Recalcular a cobertura ao alterar o orçamento. Preservar o alvo e as reservas. Oferecer valores em texto, ocultação, navegação por teclado e leitura independente das cores das barras.
 - Verificar meta atingida com projeto parcialmente coberto, orçamento alterado, perda de acesso e desvinculação sem movimentação financeira. Não duplicar reservas no consolidado.
+
+A [UX-43](43-encerramento-projetos.md) preserva esta consulta após a conclusão das atividades do projeto. Não somar ou compensar automaticamente reservas e parcelas pendentes.
 
 **Histórico · 31/12/2026.** Aprovada a opção B. Manter a consulta independente de cada recurso quando a comparação conjunta não estiver autorizada.
