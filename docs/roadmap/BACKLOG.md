@@ -1,16 +1,16 @@
-# Backlog por entrega — Proposta B
+# Backlog por entrega — Opção B
 
-**Em análise · nenhuma operação liberada para desenvolvimento** · v1.0 · 31/12/2026 · [Roadmap](INDEX.md)
+**Sequência aprovada · nenhuma operação liberada para desenvolvimento** · v1.1 · 31/12/2026 · [Roadmap](INDEX.md)
 
 ## Primeiro fluxo da V0.1
 
-Executar na ordem abaixo. As referências apontam decisões existentes. Antes de implementar, completar métodos, campos, restrições, recuperação de erro e evidências de teste no [mapa de cobertura](../contracts/COVERAGE.md). Se a opção A for escolhida, mover os itens 2 a 4 para a V0.2 e manter os controles transversais na V0.1.
+Executar na ordem abaixo. As referências apontam decisões existentes. Antes de implementar, completar métodos, campos, restrições, recuperação de erro e evidências de teste no [mapa de cobertura](../contracts/COVERAGE.md). A aprovação de 31/12/2026 mantém os quatro itens na [V0.1](V01.md).
 
 | Ordem e operação | Dependências e detalhamento pendente | Critério de aceite proposto |
 |---|---|---|
 | 1 · Autenticar, abrir espaço pessoal e administrar acesso | Identity e Administration. UX-23, PB-05, MD-01 a MD-03 e MD-19. Completar ciclo da sessão, papéis e revogação. | Usuário comum não acessa o portal administrativo. Revogar acesso impede reutilizar uma prévia e consultar o recurso por uma sessão anterior. Auditar a ação sem registrar credenciais. |
 | 2 · Cadastrar conta e confirmar abertura | Financial. UX-05, UX-38, PB-17, PB-23, MD-04 a MD-06. Especificar criação, seleção da instituição, moeda, data e consulta. | A prévia não muda o saldo. Ao confirmar R$ 1.200,00 de abertura, o saldo passa a R$ 1.200,00 e a receita do período permanece zero. |
-| 3 · Registrar despesa manual | Financial. UX-01, PB-01, PB-06 e MD-04. Definir categoria disponível, campos obrigatórios, erros por campo e recuperação do recibo. | Na mesma conta, confirmar R$ 50,00 de despesa paga. Simular perda da resposta e reenviar a mesma intenção. Recuperar o recibo com uma única despesa de R$ 50,00. |
+| 3 · Registrar despesa manual | Financial. UX-01, PB-01, PB-06 e MD-04. Definir categoria disponível, campos obrigatórios, erros por campo e recuperação do recibo. | Na mesma conta, confirmar R$ 50,00 de despesa paga. Simular perda da resposta e consultar a intenção antes de repetir o envio. Recuperar o recibo com uma única despesa de R$ 50,00. |
 | 4 · Consultar e conferir | Financial e Analytics. UX-03, PB-22, MD-05 e MD-17. Distinguir saldo da conta, resultado do período e escopo autorizado. | Sem outros movimentos, reabrir o cliente e observar saldo de R$ 1.150,00 e resultado de −R$ 50,00. Reconstruir o saldo pelo livro. Outra pessoa sem permissão não vê a conta nem seus efeitos nos totais. |
 
 O exemplo deriva da [UX-05](../ux/05-saldo-inicial.md). Aplicar a [ARQ-05](../architecture/ARQ-05-financial.md) ao balanceamento por moeda e à precisão. Conferir teclado, leitor de tela, zoom, temas, estado vazio, falha de rede e retomada em cada cliente aplicável. Preservar o caminho manual sem LLM.

@@ -1,6 +1,6 @@
 # Etapa 10 — Roadmap, backlog e critérios de aceite
 
-**Etapa aberta · sequência em análise** · v1.0 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Sequência aprovada · encerramento em análise** · v1.1 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [revisão da etapa 9](../ux/REVIEW.md) autoriza planejar entregas e completar a especificação antes de implementar cada operação. O [backlog](BACKLOG.md) distribui as 29 funcionalidades da V1.0, as dependências e as verificações propostas. As versões indicam ordem de trabalho. Datas, esforço e disponibilidade pública permanecem indefinidos.
 
@@ -13,9 +13,9 @@ A [REV-11](../architecture/REVIEW.md) aprovou entregas incrementais e deixou a s
 | A · Manter a sequência preliminar | Validar acesso, espaço pessoal e administração. Iniciar movimentações na V0.2. | Reduz o escopo inicial. Adia a validação conjunta do desktop, contratos, persistência e livro financeiro. |
 | B · Antecipar o primeiro saldo | Acrescentar uma conta em BRL, abertura, despesa manual e consulta do saldo. | Expõe cedo problemas de consistência e repetição de operações. Exige detalhar uma parte do motor e dos cadastros já na primeira entrega. |
 
-**Recomendação em análise · opção B.** Limitar a antecipação ao cenário descrito no [primeiro fluxo](BACKLOG.md). Usar moeda explícita e precisão decimal desde o início. Manter as conversões e os demais tipos de operação na V0.2. A conta em BRL é o cenário de aceite inicial, sem limitar o modelo multimoedas.
+**Opção B aprovada em 31/12/2026.** Limitar a antecipação ao cenário descrito no [primeiro fluxo](BACKLOG.md). Usar moeda explícita e precisão decimal desde o início. Manter as conversões e os demais tipos de operação na V0.2. A conta em BRL é o cenário de aceite inicial, sem limitar o modelo multimoedas.
 
-## Sequência proposta para validação conjunta
+## Sequência aprovada
 
 | Versão | Resultado observável | Dependência principal |
 |---|---|---|
@@ -34,4 +34,4 @@ A distribuição dos controles administrativos acompanha cada recurso. A V0.9 re
 
 ## Próximas decisões
 
-Após validar a sequência, detalhar o primeiro conjunto de operações e revisar os critérios de passagem à etapa 11 com o proprietário. Submeter em conjunto alterações relevantes de escopo, autorização, integridade, disponibilidade e custos. Esta proposta não libera desenvolvimento, publicação ou contratação de serviços.
+O [primeiro conjunto de operações](V01.md) detalha a V0.1. A [revisão de passagem à etapa 11](REVIEW.md) aguarda decisão do proprietário. Submeter em conjunto alterações relevantes de escopo, autorização, integridade, disponibilidade e custos. A aprovação do roadmap não libera desenvolvimento, publicação ou contratação de serviços.

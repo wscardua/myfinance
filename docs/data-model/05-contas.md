@@ -1,6 +1,6 @@
 # MD-05 — Contas financeiras, contas contábeis e saldos
 
-**Opção B aprovada** · v1.5 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.6 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -44,3 +44,11 @@ A [PB-29](../contracts/29-fechamento.md) complementa essas tabelas com account_c
 Duas subcontas em BRL com R$ 800 e R$ 200 somam R$ 1.000 para quem pode consultar ambas. Quem só pode consultar a primeira vê R$ 800 no consolidado autorizado. Uma transferência de R$ 100 entre elas sem tarifa produz saldos de R$ 700 e R$ 300. O total de ambas permanece R$ 1.000. Rejeitar lançamento direto na agrupadora ou partida em USD contra uma conta contábil em BRL.
 
 Uma conta com R$ 800 e US$ 200 mantém dois saldos independentes. Sem cotação elegível, exibir os valores nativos e marcar a consolidação em reais como parcial. Reprocessar a transferência do exemplo anterior deve manter R$ 700 e R$ 300.
+
+### Primeira conta de saldo · [V0.1](../roadmap/V01.md) · 31/12/2026
+
+Para a [PB-23](../contracts/23-cadastros.md), adicionar a financial.accounts global_institution_id e workspace_institution_id UUID opcionais e mutuamente exclusivos. Exigir uma referência para o cenário de conta corrente da V0.1. Validar a global pelo contrato do catálogo e a privada pela chave composta de workspace_institutions no mesmo espaço. Indexar a consulta de contas ativas por espaço, nome e id. Aplicar a [MD-02](02-acesso.md) antes de paginar.
+
+Na criação, iniciar as versões de cadastro e saldo em 1, com projeção de saldo zero e sem partidas. Derivar has_opening de account_openings. Manter o controle de versão de saldo independente do cadastro. Alterar o nome não modifica o livro.
+
+Em financial.account_creation_receipts, usar chave composta por workspace_id UUID, actor_id UUID e idempotency_key TEXT. Guardar a impressão do pedido normalizado, account_id UUID, versão original BIGINT positiva e confirmed_at TIMESTAMPTZ. Vincular a conta no mesmo espaço. Garantir que duas tentativas simultâneas da mesma intenção não criem duas contas.

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 10 de 11 · roadmap, backlog e critérios de aceite** · v1.517 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 10 de 11 · roadmap, backlog e critérios de aceite** · v1.518 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [Etapa 10 · Sequência de entregas e alcance da V0.1](roadmap/INDEX.md).
+**Próxima validação** — [Revisão da etapa 10 · Passagem ao desenvolvimento local](roadmap/REVIEW.md).
 
-**Última aprovação** — A [revisão da etapa 9](ux/REVIEW.md) aprovou a opção B. As 45 decisões de UX e os 39 contratos orientam o [backlog por entrega](roadmap/BACKLOG.md). Completar a especificação de cada operação antes de liberá-la para implementação. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — O [roadmap](roadmap/INDEX.md) foi aprovado com a opção B. A [V0.1](roadmap/V01.md) inclui conta em BRL, abertura, despesa manual e consulta do saldo. Desenvolvimento ainda não iniciado. Completar a especificação de cada operação antes de liberá-la para implementação. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -53,7 +53,7 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 
 ## Dependências
 
-As [15 lacunas](architecture/GAPS.md) continuam abertas. A [REV-11](architecture/REVIEW.md) orienta entregas incrementais. A ordem proposta ainda pode mudar. O benchmark do BGE-M3 e o dimensionamento de produção aguardam validação.
+As [15 lacunas](architecture/GAPS.md) continuam abertas. A [REV-11](architecture/REVIEW.md) orienta entregas incrementais. A [ordem aprovada](roadmap/INDEX.md) antecipa o primeiro saldo para a V0.1. O benchmark do BGE-M3 e o dimensionamento de produção aguardam validação.
 
 Etapa atual e próximas etapas, em ordem de trabalho.
 
@@ -586,3 +586,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-44 aprovada com a opção B. Distinguir exceção e mudança recorrente na revisão. [UX-45 · Alteração da moeda de referência](ux/45-moeda-referencia.md) em análise.
 - 31/12/2026 — UX-45 aprovada com a opção B. Sinalizar cobertura parcial ou total indisponível, preservando valores originais. [Revisão da etapa 9 · Cobertura e pendências](ux/REVIEW.md) em análise.
 - 31/12/2026 — Encerramento conceitual da etapa 9 aprovado com a opção B. Preservar as lacunas por entrega. [Etapa 10 · Sequência de entregas e alcance da V0.1](roadmap/INDEX.md) em análise. Desenvolvimento ainda não autorizado.
+- 31/12/2026 — Opção B aprovada para a sequência da V0.1 à V1.0 e o primeiro saldo. [Revisão da etapa 10 · Passagem ao desenvolvimento local](roadmap/REVIEW.md) em análise.

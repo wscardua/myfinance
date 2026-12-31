@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Roadmap, backlog e critérios de aceite em andamento** · v1.140 · 31/12/2026 · [Índice](INDEX.md)
+**Roadmap, backlog e critérios de aceite em andamento** · v1.141 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -145,6 +145,8 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 
 - [Etapa 10 · Sequência de entregas e alcance da V0.1](roadmap/INDEX.md)
 - [Backlog, dependências e critérios de aceite](roadmap/BACKLOG.md)
+- [V0.1 · Primeiro fluxo financeiro](roadmap/V01.md)
+- [Revisão da etapa 10 · Passagem ao desenvolvimento local](roadmap/REVIEW.md)
 
 ## Arquitetura
 
@@ -173,7 +175,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 ## Decisões e acompanhamento
 
 - [ADRs e alternativas](adr/INDEX.md)
-- [REV-01 a REV-12 e sequência de entregas preliminar](architecture/REVIEW.md)
+- [REV-01 a REV-12 e sequência original de entregas](architecture/REVIEW.md)
 - [L01 a L15 e critérios propostos de verificação](architecture/GAPS.md)
 - [Estratégia preliminar de IA](ai/STRATEGY.md)
 - [Perfis documentais por tipo](ai/PROFILES.md)

@@ -1,6 +1,6 @@
 # FEATURE 02 — CONTAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.14 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.15 · 31/12/2026 · [Índice](../INDEX.md)
 
 Na [UX-38](../ux/38-cadastros.md), “Criar e selecionar” confirma o cadastro separadamente. Informar antes que ele permanece salvo mesmo se a operação principal for cancelada. Revalidar a seleção ao confirmar a operação. Criar a instituição apenas no espaço atual, sem abrir conta nem registrar saldo. Ver [PB-23](../contracts/23-cadastros.md).
 
@@ -9,7 +9,7 @@ Na [UX-38](../ux/38-cadastros.md), “Criar e selecionar” confirma o cadastro 
 **[PB-23 · Edição por campo](../contracts/23-cadastros.md).** Renomear a conta preserva instituição, saldo e moeda.
 
 - [Instituições globais e privadas do workspace](PENDING.md). Permitir cadastrar uma instituição ausente do catálogo global e distinguir sua origem. Manter o cadastro privado restrito ao espaço e aos usuários autorizados, sem publicação automática.
-- Cadastro e alteração de contas.
+- Cadastro e alteração de contas. O [primeiro fluxo aprovado](../roadmap/V01.md) cobre o cadastro e a consulta de uma conta de saldo em BRL. A V0.2 amplia os tipos de conta e as moedas.
 - [Visibilidade por conta](../adr/ADR-174.md) independente da visibilidade dos documentos vinculados. Novas contas com titular identificado ficam [privadas por padrão](../adr/ADR-175.md).
 - No desktop, se o usuário perder acesso à conta aberta, [voltar à lista autorizada](../adr/ADR-258.md) sem abrir outro item automaticamente.
 - Contas correntes.

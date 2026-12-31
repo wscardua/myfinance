@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.80 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.81 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -45,6 +45,7 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 ### financial
 
 - accounts
+- account_creation_receipts
 - reserve_coverage_previews
 - account_closure_history
 - account_closure_previews
@@ -147,6 +148,8 @@ A [PB-28](../contracts/28-transferencias.md) vincula os lançamentos da transfer
 A [PB-29](../contracts/29-fechamento.md) mantém o corte vigente em financial.accounts.closed_through. Registrar cada mudança no histórico da conta na mesma transação. O descarte das prévias não afeta o histórico.
 
 Na [UX-38](../ux/38-cadastros.md), separar financial.workspace_institutions do catálogo global. Restringir financial.supplier_aliases ao fornecedor do mesmo espaço. A gravação cadastral não depende da confirmação de conta ou lançamento.
+
+Na [V0.1](../roadmap/V01.md), vincular a instituição global ou privada à conta conforme a [MD-05](../data-model/05-contas.md). Registrar o recibo de criação independentemente do saldo de abertura.
 
 A [PB-23](../contracts/23-cadastros.md) exige versão por cadastro e atualização atômica dos campos selecionados. Em financial.suppliers, restringir a categoria padrão opcional ao mesmo workspace. Remover o vínculo preserva as classificações históricas.
 

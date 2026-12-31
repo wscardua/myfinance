@@ -1,6 +1,6 @@
 # Revisão intermediária
 
-**REV-01 a REV-12 aprovadas** · v1.1 · 29/12/2026 · [Índice](../INDEX.md)
+**REV-01 a REV-12 aprovadas** · v1.2 · 31/12/2026 · [Índice](../INDEX.md)
 
 O proprietário aprovou os 12 ajustes com as ressalvas abaixo em 26/12/2026. O registro complementa as ARQ-01 a ARQ-04. A aprovação define diretrizes e conserva as [lacunas](GAPS.md) para detalhamento.
 
@@ -213,7 +213,7 @@ personalizações dos usuários.
 
 ## REV-11 — Versões intermediárias utilizáveis
 
-Aprovação da entrega incremental. Incluir segurança, auditoria, isolamento e testes desde a V0.1. A V0.9 reforça esses controles. A sequência permanece preliminar.
+Aprovação da entrega incremental. Incluir segurança, auditoria, isolamento e testes desde a V0.1. A V0.9 reforça esses controles. A sequência original está preservada abaixo.
 
 Não retirar funcionalidades adicionais neste momento.
 
@@ -230,7 +230,7 @@ Não retirar funcionalidades adicionais neste momento.
 - V0.9 — Integração, segurança e desempenho.
 - V1.0 — Primeira versão consolidada.
 
-A sequência permanece preliminar até a definição do roadmap.
+**Atualização de 31/12/2026.** O [roadmap aprovado](../roadmap/INDEX.md) substitui a sequência preliminar. A V0.1 inclui o primeiro fluxo financeiro em BRL. A V0.2 amplia o núcleo e inclui multimoedas e criptoativos. Preservar os controles desde a V0.1.
 
 A infraestrutura compartilhada de IA deverá começar antes
 da V0.4.

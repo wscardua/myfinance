@@ -1,6 +1,6 @@
 # PB-23 — Edição de cadastros por campo
 
-**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -102,3 +102,18 @@ Financial expõe as chamadas abaixo ao desktop autenticado. A pesquisa e a cria�
 Em financial.workspace_institutions, manter id UUID primário, workspace_id UUID, name TEXT não vazio e version BIGINT positiva obrigatórios. Indexar por espaço, nome e id. Separar referências privadas por espaço das globais. Em financial.categories, validar direction TEXT e parent_id UUID opcional do mesmo espaço. Em financial.suppliers, registrar kind TEXT. Em financial.supplier_aliases, exigir workspace_id e supplier_id UUID, alias TEXT não vazio e chave composta pelos três campos. Referenciar o fornecedor no mesmo espaço e indexar a busca por espaço e apelido. Não impor unicidade de apelido entre pessoas distintas.
 
 Verificar o cancelamento antes e depois da criação, a repetição da mesma intenção, a criação recusada com formulário ainda autorizado, a troca de espaço durante a consulta e o arquivamento antes do envio principal. Confirmar que um fornecedor salvo continua disponível após cancelar a despesa e que o saldo não muda.
+
+### Conta de saldo · detalhamento da [V0.1](../roadmap/V01.md) · 31/12/2026
+
+Financial deriva o usuário da sessão e valida o vínculo no espaço e as permissões em cada chamada. O primeiro cenário usa uma conta corrente individual em BRL. Exigir seleção de instituição nesse cenário. Não generalizar essa exigência para dinheiro em espécie ou outros tipos futuros.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| CreateAccount | 1 · context WriteContext, 2 · name string, 3 · kind enum, 4 · currency_code string, 5 · institution_id string UUID, 6 · institution_origin enum | Validar nome não vazio, tipo permitido, moeda habilitada e instituição global ou privada autorizada na origem indicada. Privada por padrão. Retornar 1 · account_id string UUID e 2 · version int64 positiva. |
+| ListAccounts | 1 · workspace_id string UUID, 2 · page PageRequest opcional | Retornar 1 · items repeated AccountSummary e 2 · page PageInfo. Filtrar contas ativas autorizadas antes de paginar por nome e UUID conforme a [PB-03](03-paginacao.md). |
+| AccountSummary | 1 · account_id string UUID, 2 · name string, 3 · kind enum, 4 · currency_codes repeated string, 5 · version int64 positiva | Mostrar moedas habilitadas da conta. Omitir contas técnicas. |
+| GetAccountBalance | 1 · workspace_id string UUID, 2 · account_id string UUID, 3 · currency_code string | Retornar 1 · balance Money, 2 · balance_version int64 positiva, 3 · known_at Timestamp e 4 · has_opening bool. Consultar somente a moeda autorizada da conta. Distinguir ausência de abertura de saldo zero. |
+
+Criar conta, acesso privado, conta contábil, projeção inicial de saldo zero, recibo cadastral e auditoria de forma atômica na [MD-05](../data-model/05-contas.md). Não criar operação de abertura. Repetir a mesma intenção com conteúdo idêntico recupera o identificador e versão originais após nova autorização. Rejeitar conteúdo divergente. O recibo cadastral é independente do recibo financeiro da [PB-01](01-gravacoes.md).
+
+Rejeitar campos inválidos com INVALID_ARGUMENT. Se a instituição selecionada deixou de estar disponível, pedir nova seleção sem divulgar dados restritos. Uma falha de leitura não produz saldo zero. A abertura posterior segue a [PB-17](17-configuracao.md).

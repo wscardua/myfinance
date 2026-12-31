@@ -1,6 +1,6 @@
 # PB-01 — Consulta de gravações após perda de conexão
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -55,3 +55,7 @@ Para a [PB-35](35-propostas.md), consultar o recibo do grupo em financial.propos
 1. A despesa foi confirmada e a resposta se perdeu. Duas consultas retornam o mesmo sucesso, com um único lançamento e um único efeito no saldo.
 2. A primeira consulta ocorre antes da confirmação. Exibir a pendência e consultar novamente sem gravar. A ausência de registro não autoriza uma nova despesa automática.
 3. Revogar acesso antes da consulta ou entrar com outra conta. Impedir a exposição do resultado. A revogação não comprova falha da gravação. [Remover apenas as referências afetadas](../adr/ADR-256.md). Ao sair, limpar as referências conforme o [ADR-253](../adr/ADR-253.md).
+
+### Recuperação cadastral · [V0.1](../roadmap/V01.md) · 31/12/2026
+
+Para CreateAccount na [PB-23](23-cadastros.md), usar GetWriteOutcome no serviço de contas. A operação identifica o recibo de criação da [MD-05](../data-model/05-contas.md). Nesse serviço, resource_id identifica a conta autorizada. Retornar SUCCEEDED com o identificador após confirmação e UNKNOWN na ausência de evidência conclusiva. Não inferir rejeição de uma consulta vazia. Preservar o contrato das operações financeiras e consultar a abertura separadamente pela [PB-17](17-configuracao.md).
