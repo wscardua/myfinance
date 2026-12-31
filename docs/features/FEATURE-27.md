@@ -1,6 +1,8 @@
 # FEATURE 27 — INDICADOR DE SAÚDE FINANCEIRA
 
-**V1.0 · escopo funcional aprovado** · v1.8 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.9 · 31/12/2026 · [Índice](../INDEX.md)
+
+Na [UX-22](../ux/22-saude-financeira.md), abrir os detalhes pela composição das seis dimensões, com período, método, notas, pesos, contribuições e lacunas. Manter acesso aos critérios e à evolução em tabela acessível, separando períodos não comparáveis. A apresentação independe da IA.
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 

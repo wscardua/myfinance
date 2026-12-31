@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.58 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.59 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -587,6 +587,8 @@ aplicável.
 Agregações não substituem a fonte oficial das movimentações.
 
 A [PB-22](../contracts/22-dashboard.md) permite exibir blocos independentes e repetir a consulta de uma seção no mesmo corte. Bloquear o painel se a sessão ou o acesso ao workspace não puderem ser validados. Remover resultados e totais dependentes de uma fonte revogada. A referência temporária em analytics.dashboard_contexts não duplica saldos.
+
+Na [UX-22](../ux/22-saude-financeira.md), abrir os detalhes pela composição das seis dimensões, com período, método, notas, pesos, contribuições e lacunas. Manter acesso aos critérios e à evolução em tabela acessível, separando períodos não comparáveis. A apresentação independe da IA.
 
 A [MD-17](../data-model/17-indicadores.md) prevê resumos diários reconstruíveis de receitas e despesas por recurso, moeda, categoria e regime. Revalidar o acesso antes de exibir cada resultado. Se o resumo incluir dados sem autorização, consultar apenas os fatos autorizados na origem.
 

@@ -1,6 +1,6 @@
 # PB-22 — Disponibilidade dos indicadores do dashboard
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -48,6 +48,17 @@ DueItem contém 1 · commitment_id string UUID, 2 · due_date CivilDate, 3 · di
 
 IndicatorChoice contém 1 · indicator_id string e 2 · visible bool. A ordem da lista define a posição. No pedido de disposição, usar 5 · layout com 1 · indicators repeated IndicatorChoice. O atalho admite mês atual, mês anterior ou ano atual. Rejeitar duplicatas e campos inválidos. Aplicar [PB-01](01-gravacoes.md) e [PB-02](02-conflitos.md) nas escritas. Não registrar valores ou intervalos de consulta nas preferências. Recuperar o estado vigente antes de mostrar novidades em outro dispositivo.
 
+### Composição e evolução · [UX-22](../ux/22-saude-financeira.md) · 31/12/2026
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| GetHealthDetails | 1 · workspace_id e 2 · context_id strings UUID, 3 · period_end CivilDate, 4 · page PageRequest opcional | Analytics valida a referência do dashboard, o período observado e as fontes em cada página. Usar o último dia do mês completo de referência. |
+| HealthDetails | 1 · summary HealthSummary, 2 · dimensions repeated HealthDimension, 3 · history repeated HealthPeriod, 4 · page PageInfo | Abrir pela composição. Vincular o histórico paginado ao mesmo corte e escopo. |
+| HealthDimension | 1 · kind enum, 2 · required bool, 3 · weight string decimal, 4 · score e 5 · contribution strings decimais opcionais, 6 · reason_code string opcional | Informar peso nominal e nota válida, inclusive zero. Se faltar dado, indicar a limitação sem revelar fontes privadas. |
+| HealthPeriod | 1 · summary HealthSummary, 2 · included_dimensions repeated enum, 3 · comparable bool, 4 · reason_code string opcional | Ordenar por mês de referência decrescente. Mostrar variações somente entre períodos equivalentes, com mesma composição, método e escopo autorizado. |
+
+Financial aplica as [RN-03.01 e RN-03.02](../business-rules/03-inteligencia-artificial.md) sobre três meses completos. A contribuição em pontos corresponde à nota da dimensão vezes seu peso dividido pelo peso total válido. Calcular antes de arredondar a apresentação. Sem nota elegível, omitir as contribuições à nota geral e manter os indicadores válidos. Na ausência de histórico, mostrar a composição atual. Preservar a ocultação inclusive nos textos acessíveis. Em revogação, retirar os resultados dependentes e renovar a consulta autorizada.
+
 ### Correspondência física
 
 Acrescentar free_balance_cutoff DATE anulável quando a seção não for solicitada. Em analytics.dashboard_contexts, manter id UUID primário, workspace_id e user_id UUID, início e fim DATE, moeda TEXT, known_at e expires_at TIMESTAMPTZ obrigatórios. Garantir unicidade de (workspace_id, id) e indexar o vencimento para descarte. Vincular filtros e referências às versões consultadas, sem copiar saldos. A referência não concede acesso. Revalidar todas as dependências da seção antes de combinar o retorno com os blocos já exibidos.
@@ -61,3 +72,5 @@ Alterar a ordem em um dispositivo, ler no segundo e rejeitar uma edição com ve
 Indisponibilizar a consulta de metas e verificar que o saldo autorizado continua visível quando o usuário optar por revelar valores. Recuperar somente as metas na mesma referência. Alterar o período durante a recuperação e descartar a resposta antiga. Revogar a permissão sobre uma conta e conferir a retirada de todos os totais dependentes. Com 85% de cobertura e sem regularidade dos pagamentos, manter a nota geral indisponível.
 
 Expirar a referência durante a repetição de uma seção. Conferir que o cliente solicita uma nova visão completa sem aproveitar totais do corte anterior. Se a sessão for revogada, ocultar também os blocos já carregados.
+
+Na UX-22, conferir a soma ponderada de 7.500 dividida pelo peso válido de 90, exibida como 83,33. Testar cobertura de 75%, ausência de dimensão obrigatória com 85%, mudança de método, período sem obrigações vencidas e histórico com escopo alterado. Verificar que simulações não substituem observações.

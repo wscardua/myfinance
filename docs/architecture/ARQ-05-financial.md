@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.90 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.91 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -279,6 +279,8 @@ O [ADR-021](../adr/ADR-021.md) distingue a data de efeito do momento de registro
 Uma conta em BRL tinha R$ 1.000 no encerramento de janeiro e recebeu R$ 500 em fevereiro. Em 05/02, o usuário confirma uma tarifa ainda ausente de R$ 20 com efeito em 28/01. Admitindo período aberto e nenhuma outra movimentação, o saldo atual passa de R$ 1.500 para R$ 1.480. O encerramento de janeiro recalculado fica em R$ 980. A posição conhecida em 31/01 permanece em R$ 1.000.
 
 ### Decisão aprovada · [ADR-023](../adr/ADR-023.md)
+
+Na [UX-22](../ux/22-saude-financeira.md), abrir os detalhes pela composição das seis dimensões, com período, método, notas, pesos, contribuições e lacunas. Manter acesso aos critérios e à evolução em tabela acessível, separando períodos não comparáveis. A apresentação independe da IA.
 
 A [MD-17](../data-model/17-indicadores.md) prevê resumos diários reconstruíveis de receitas e despesas por recurso, moeda, categoria e regime. Revalidar o acesso antes de exibir cada resultado. Se o resumo incluir dados sem autorização, consultar apenas os fatos autorizados na origem.
 

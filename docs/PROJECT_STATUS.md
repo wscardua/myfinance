@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.492 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.493 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-22 · Detalhes da saúde financeira](ux/22-saude-financeira.md).
+**Próxima validação** — [UX-23 · Revisão de acesso a recursos compartilhados](ux/23-acesso.md).
 
-**Última aprovação** — A [UX-21](ux/21-alertas.md) separa as preferências pessoais do espaço das notificações financeiras deste computador. Definir os limites de divulgação antes de habilitar os relatórios da [PB-21](contracts/21-feedback.md). As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-22](ux/22-saude-financeira.md) abre a saúde financeira pela composição da nota com acesso ao histórico comparável. Definir os limites de divulgação antes de habilitar os relatórios da [PB-21](contracts/21-feedback.md). As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -561,3 +561,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-19 aprovada com a opção B. Filtrar pela situação sem criar etapas de atribuição ou revisão. [UX-20 · Painel administrativo de feedback da IA](ux/20-feedback-ia.md) em análise.
 - 31/12/2026 — UX-20 aprovada com a opção B. Manter visão geral e comparação de versões, respeitando a privacidade entre relatórios. [UX-21 · Preferências de alertas e resumos](ux/21-alertas.md) em análise.
 - 31/12/2026 — UX-21 aprovada com a opção B. Tratar os resultados de gravação por grupo e distinguir permissão do sistema de preferência local. [UX-22 · Detalhes da saúde financeira](ux/22-saude-financeira.md) em análise.
+- 31/12/2026 — UX-22 aprovada com a opção B. Mostrar pesos, contribuições e lacunas das seis dimensões. [UX-23 · Revisão de acesso a recursos compartilhados](ux/23-acesso.md) em análise.

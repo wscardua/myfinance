@@ -1,6 +1,6 @@
 # MD-17 — Indicadores e agregações do dashboard
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -31,6 +31,8 @@ Analytics mantém as tabelas no schema analytics. Aplicar as [chaves por workspa
 - Recalcular somente os grupos afetados. Repetir o processamento não soma o mesmo fato duas vezes. Impedir que um resultado antigo substitua uma revisão mais recente. Sinalizar defasagem e consultar a fonte vigente quando a decisão exigir dados atuais.
 - Revalidar permissões antes de exibir, inclusive em respostas da IA e notificações. Revogação bloqueia imediatamente o resultado dependente. Uma indicação de defasagem não permite revelar conteúdo restrito.
 - Preservar a [metodologia da saúde financeira](../business-rules/03-inteligencia-artificial.md) e os [cenários de planejamento](../business-rules/02-planejamento.md). Não somar saldos diários, percentuais, cenários ou moedas diferentes. Medir custo de escrita, tempo de consulta e atraso de atualização conforme [L13](../architecture/GAPS.md).
+
+Para a [UX-22](../ux/22-saude-financeira.md), usar as métricas versionadas e suas dependências para reconstruir os períodos autorizados. Identificar em aggregations, para saúde financeira, início e fim da janela em DATE, versão do método, dimensão, peso e contribuição NUMERIC quando disponível, composição das dimensões válidas, cobertura e motivo de indisponibilidade. Preservar a referência do escopo autorizado e o corte de origem. Indexar por espaço, escopo, fim da janela e versão. Não combinar avaliações de composições distintas nem persistir zero para indicar ausência. Excluir simulações da série observada.
 
 A [PB-22](../contracts/22-dashboard.md) permite exibir blocos independentes e repetir a consulta de uma seção no mesmo corte. Bloquear o painel se a sessão ou o acesso ao workspace não puderem ser validados. Remover resultados e totais dependentes de uma fonte revogada.
 

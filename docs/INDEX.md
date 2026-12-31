@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Experiência do usuário e design system em andamento** · v1.115 · 31/12/2026 · [Índice](INDEX.md)
+**Experiência do usuário e design system em andamento** · v1.116 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -116,6 +116,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [UX-20 · Painel administrativo de feedback da IA](ux/20-feedback-ia.md)
 - [UX-21 · Preferências de alertas e resumos](ux/21-alertas.md)
 - [UX-22 · Detalhes da saúde financeira](ux/22-saude-financeira.md)
+- [UX-23 · Revisão de acesso a recursos compartilhados](ux/23-acesso.md)
 
 ## Arquitetura
 
