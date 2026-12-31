@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo funcional aprovado** · v1.63 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.64 · 31/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -104,5 +104,7 @@ Os [vínculos entre cláusulas](../adr/ADR-127.md) permitem recuperar condiçõe
 ## Melhoria futura fora da V1.0
 
 MFA para compartilhar documentos privados e ampliar o público autorizado. Ver [adiamento e desenho aprovado](../adr/ADR-192.md).
+
+Na [UX-39](../ux/39-lembretes-documentais.md), diante de evidências autorizadas de datas divergentes para o mesmo evento, suspender apenas o envio afetado e emitir um aviso privado de revisão. Oferecer manter a data, alterá-la ou cancelar o lembrete, sem pré-seleção. Preservar os demais eventos. Aplicar a [PB-34](../contracts/34-revisao-documental.md) às evidências e a [PB-37](../contracts/37-alertas.md) à agenda.
 
 [Catálogo](INDEX.md)

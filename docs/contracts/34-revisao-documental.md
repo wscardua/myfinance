@@ -1,6 +1,6 @@
 # PB-34 — Revisão conjunta de campos documentais
 
-**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -35,3 +35,12 @@ Reutilizar field_reviews da [MD-13](../data-model/13-metadados.md). Associar cad
 Salvar duas decisões e conferir a terceira pendente. Alterar apenas um campo selecionado em outra sessão e conferir que a tentativa desatualizada não grava nenhum deles. Após reprocessamento compatível, preservar a correção humana conforme o [ADR-124](../adr/ADR-124.md). Reprocessar a origem entre consulta e gravação e verificar a rejeição integral. Repetir uma confirmação após perda da resposta sem duplicar decisões. Revogar o acesso antes de abrir a evidência e antes de executar o reprocessamento.
 
 Conferir correção de R$ 128 para R$ 123 sem alterar a leitura original ou o lançamento. Verificar retorno tardio após troca de campo, recorte incerto, ocultação no leitor de tela e confirmação separada de abertura do original com privacidade ativa.
+
+### Divergência de prazo · [UX-39](../ux/39-lembretes-documentais.md) aprovada em 31/12/2026
+
+Documents distingue o evento confirmado da versão usada em pesquisa. Verificar identidade do evento, relação com o documento ou aditivo, vigência e evidência conforme o perfil. A simples inclusão de versão, alteração da referência de busca ou coincidência de datas não caracteriza conflito. Uma leitura incerta segue a conferência de OCR. Não usá-la como data confirmada.
+
+- GetReminderEvidence recebe 1 · workspace_id, 2 · document_id e 3 · event_id strings UUID e 4 · expected_revision int64 positiva opcional. Revalidar o destinatário e o acesso a cada versão e trecho, inclusive sob identidade restrita do worker.
+- Retornar 1 · revision int64 positiva, 2 · status enum e 3 · sources lista de referências autorizadas. Cada referência contém 1 · document_version_id e 2 · field_id strings UUID, 3 · field_revision int64 positiva e 4 · event_date CivilDate opcional. Distinguir fonte válida, leitura incerta e divergência comprovada do mesmo evento. A revisão muda somente quando mudar a base relevante. Versão superada exige nova conferência.
+- Recuperar trechos apenas a pedido pelos métodos da [PB-15](15-consulta-documental.md). Se o acesso falhar, não expor nem a existência da fonte. Uma falha temporária de validação adia o envio sem inventar divergência.
+- Informar a [PB-37](37-alertas.md) por referência ao evento e à revisão, sem transportar o texto privado. SaveFieldReviews não agenda nem reativa uma entrega.

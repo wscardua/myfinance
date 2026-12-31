@@ -1,6 +1,6 @@
 # PB-37 — Leitura de alertas financeiros em vários dispositivos
 
-**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -96,3 +96,20 @@ Verificar que abrir uma lista com valores ocultos mantém o alerta pendente. Ler
 Abrir a revisão 1 no notebook e reconectar o segundo computador. Conferir que ele mantém o histórico sem emitir novo aviso da revisão 1. Entregar uma leitura atrasada da revisão 1 após um agravamento na revisão 2 e verificar que a revisão 2 continua pendente. Revogar acesso antes da entrega e verificar a supressão do aviso.
 
 Na UX-21, salvar o resumo semanal com notificações bloqueadas em um computador. Conferir o mesmo resumo no segundo computador e a preferência local independente. Simular falha de gravação no servidor após alteração local, troca de espaço, revogação e conta de outro usuário no mesmo dispositivo.
+
+### Lembretes documentais · [UX-39](../ux/39-lembretes-documentais.md) aprovada em 31/12/2026
+
+Automation deriva o usuário da sessão e restringe cada operação ao espaço, destinatário e lembrete autorizados. Revalidar as evidências pela [PB-34](34-revisao-documental.md) ao avaliar, abrir, confirmar e entregar. Usar [WriteContext](06-operacoes.md) e [PB-01](01-gravacoes.md) para comandos repetidos. Campos obrigatórios salvo indicação contrária.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| CreateDocumentReminder | 1 · context WriteContext, 2 · document_id e 3 · event_id strings UUID, 4 · evidence_revision int64 positiva, 5 · event_date CivilDate, 6 · lead_days uint32 | Exigir escolha e confirmação explícitas do evento, data e antecedência. Devolver ReminderState. |
+| GetReminderReview | 1 · workspace_id e 2 · reminder_id strings UUID | Retornar 1 · state ReminderState, 2 · evidence_revision int64 e 3 · sources da PB-34. Não confirmar pela leitura. |
+| ReminderState | 1 · reminder_id string UUID, 2 · version int64 positiva, 3 · status enum, 4 · confirmed_date CivilDate, 5 · lead_days uint32, 6 · next_delivery Timestamp opcional | Distinguir ativo, em revisão, cancelado e entregue. Indicar a data anterior como questionada durante a revisão. |
+| ResolveReminderReview | 1 · context WriteContext, 2 · reminder_id string UUID, 3 · expected_version e 4 · evidence_revision int64 positivas, 5 · action enum, 6 · new_date CivilDate opcional, 7 · lead_days uint32 opcional, 8 · delivery_at Timestamp opcional | KEEP conserva a data, CHANGE exige nova data e CANCEL elimina a entrega futura. Retornar ReminderState. |
+
+- Ao detectar divergência, preservar a data confirmada, invalidar o envio antigo e gravar a revisão e o evento de aviso em uma transação. Manter uma revisão aberta por lembrete. Uma nova evidência relevante substitui a revisão aberta, encerrando a anterior. Uma repetição técnica não produz outro aviso. Não interferir em eventos independentes ou em lembretes manuais sem vínculo documental.
+- Usar aviso genérico e privado, respeitando os canais habilitados. Antes de enviar, validar novamente a versão do agendamento, as fontes e as permissões. Em caso de revogação, suprimir avisos e retirar detalhes protegidos. Não usar uma data de conflito como vencimento confirmado. A leitura do aviso não resolve a divergência.
+- Antes da confirmação, mostrar o resultado no fuso do espaço. Se a antecedência já passou, exigir escolha explícita de entrega ainda válida ou cancelamento. Não disparar aviso atrasado automaticamente. Revalidar versão e evidência no comando. Se mudarem, manter a suspensão e renovar a revisão. Confirmar decisão, nova versão, intenção e atualização das tarefas atomicamente. Não executar pagamentos ou renovações.
+- Em automation.document_reminders, manter id, workspace_id, user_id, document_id e event_id UUID, data confirmada DATE, antecedência INTEGER não negativa, fuso TEXT, versão BIGINT positiva, estado e próxima entrega TIMESTAMPTZ opcional. Em automation.reminder_reviews, registrar espaço, destinatário e lembrete UUID, revisão da evidência e versão do lembrete BIGINT positivas, abertura e encerramento opcional TIMESTAMPTZ e decisão opcional. Garantir unicidade por espaço, destinatário, lembrete e revisão da evidência. Indexar entregas ativas e restringir a uma revisão aberta por lembrete. Manter apenas referências às fontes, com descarte por finalidade.
+- Testar aditivo com renovação em 15 de junho, antecedência de dez dias e reajuste independente em setembro. Repetir o evento, entregar tarefa antiga, revogar acesso e simular mudança de evidência durante a confirmação. Verificar ausência de duplicação e preservação do reajuste.

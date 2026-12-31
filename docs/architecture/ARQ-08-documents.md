@@ -1,6 +1,6 @@
 # ARQ-08 — Arquitetura documental e RAG
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.39 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.40 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -301,6 +301,8 @@ Um contrato assinado já consta do cadastro. Depois, o usuário inclui uma [nova
 ### Decisão aprovada · [ADR-133](../adr/ADR-133.md)
 
 **Opção B.** Permitir que o usuário autorizado escolha explicitamente a versão de referência do cadastro. Preservar a escolha ao incluir novas versões. Usar a referência como preferência de consulta. Continuar permitindo pesquisas históricas e comparações de versões autorizadas. Quando a referência estiver indisponível ou não tiver sido escolhida e houver ambiguidade relevante, pedir esclarecimento sem revelar versões restritas. Identificar a [versão citada](../adr/ADR-079.md) e considerar o período solicitado, os [aditivos pertinentes](../adr/ADR-128.md) e as [divergências](../adr/ADR-080.md). A escolha da referência, por si só, não comprova vigência.
+
+Na [UX-39](../ux/39-lembretes-documentais.md), diante de evidências autorizadas de datas divergentes para o mesmo evento, suspender apenas o envio afetado e emitir um aviso privado de revisão. Oferecer manter a data, alterá-la ou cancelar o lembrete, sem pré-seleção. Preservar os demais eventos. Documents valida a relação entre evento, versões, trechos e aditivos. A preferência de busca não comprova vigência.
 
 ## ARQ-08.21 — Como priorizar os resultados da busca híbrida conforme a consulta?
 

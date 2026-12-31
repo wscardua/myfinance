@@ -1,6 +1,6 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo funcional aprovado** · v1.16 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.17 · 31/12/2026 · [Índice](../INDEX.md)
 
 A [UX-32](../ux/32-alertas-planejamento.md) permite ativar separadamente avisos preventivos de orçamento, metas e projetos por usuário e espaço. Todos começam desligados. O desvio confirmado independe da preferência preventiva e atualiza a mesma ocorrência com nova revisão, mesmo se a previsão já tiver sido lida. Manter o pré-alerta de saldo negativo independente.
 
@@ -34,5 +34,7 @@ A [UX-31](../ux/31-alertas-cripto.md) avalia a última referência válida ao at
 **[Questão 16 aprovada · 30/12/2026](PENDING.md).** Oferecer alertas opcionais por [criptoativo](FEATURE-32.md), moeda e limite superior ou inferior. Avaliar cada nova cotação válida, ignorar dados ausentes ou defasados e não repetir o aviso enquanto a condição persistir. Revalidar o acesso à carteira antes da entrega.
 
 **[Questão 17 aprovada · 30/12/2026](PENDING.md).** Aceitar cadastro manual e [sugestões de prazos documentais](FEATURE-28.md). Permitir escolher a antecedência por evento e agendar apenas os lembretes confirmados. Revalidar o acesso ao documento antes de notificar. Não executar pagamentos ou renovações.
+
+Na [UX-39](../ux/39-lembretes-documentais.md), diante de evidências autorizadas de datas divergentes para o mesmo evento, suspender apenas o envio afetado e emitir um aviso privado de revisão. Oferecer manter a data, alterá-la ou cancelar o lembrete, sem pré-seleção. Preservar os demais eventos. Aplicar a [PB-34](../contracts/34-revisao-documental.md) às evidências e a [PB-37](../contracts/37-alertas.md) à agenda.
 
 [Catálogo](INDEX.md)

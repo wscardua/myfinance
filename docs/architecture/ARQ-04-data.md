@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.73 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.74 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -284,7 +284,11 @@ A [MD-14](../data-model/14-geracoes.md) permite que gerações da mesma versão 
 - event_deliveries
 - notifications
 - financial_alert_reads
+- document_reminders
+- reminder_reviews
 - financial_alert_preferences
+
+Na [UX-39](../ux/39-lembretes-documentais.md), automation.document_reminders preserva a data confirmada. automation.reminder_reviews guarda referências versionadas ao conflito da [PB-34](../contracts/34-revisao-documental.md), sem duplicar trechos. A [PB-37](../contracts/37-alertas.md) detalha a entrega e a revisão.
 
 A [UX-26](../ux/26-consultas-cotacoes.md) vincula a política de fontes da [MD-20](../data-model/20-configuracoes.md) ao controle de consumo de Automation na [MD-18](../data-model/18-filas.md). Manter a identidade da cota entre versões e compartilhar o saldo entre rotinas do mesmo contrato.
 

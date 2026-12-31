@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.36 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.37 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -79,6 +79,8 @@ Um evento de estorno interessa a dois consumidores. O primeiro atualiza um indic
 ### Decisão aprovada · [ADR-147](../adr/ADR-147.md)
 
 **Opção B.** Manter uma identidade estável para cada combinação de evento e consumidor no escopo autorizado. Registrar as tentativas sem criar uma nova obrigação a cada reentrega. Preservar a [ordenação por recurso](../adr/ADR-144.md) e proteger as [pendências contra limpeza prematura](../adr/ADR-146.md). Uma falha no segundo consumidor mantém a entrega dele pendente sem reabrir a do primeiro.
+
+Na [UX-39](../ux/39-lembretes-documentais.md), diante de evidências autorizadas de datas divergentes para o mesmo evento, suspender apenas o envio afetado e emitir um aviso privado de revisão. Oferecer manter a data, alterá-la ou cancelar o lembrete, sem pré-seleção. Preservar os demais eventos. Consolidar repetições por destinatário, lembrete e revisão da divergência. A confirmação invalida tarefas da versão anterior. Revalidar a versão e o acesso antes de entregar.
 
 Na [UX-32](../ux/32-alertas-planejamento.md), serializar a atualização da ocorrência por destinatário, espaço, recurso, condição e período. Revalidar as versões de Planning e as permissões. Confirmar estado, revisão e evento de saída atomicamente. Uma leitura atrasada não suprime o desvio confirmado.
 
