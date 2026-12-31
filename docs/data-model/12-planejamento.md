@@ -1,6 +1,6 @@
 # MD-12 — Orçamentos, projetos e metas
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -26,6 +26,8 @@ Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplic
 | Tabelas | Dados e integridade |
 |---|---|
 | budgets, budget_periods | Guardar regras de recorrência e períodos com início e fim em DATE. Exigir fim igual ou posterior ao início. Indexar por workspace, orçamento e período. |
+| budget_reallocation_previews | id UUID, plan_id UUID, author_id UUID, plan_version BIGINT, expires_at TIMESTAMPTZ e composição revisada com itens, valores e versões de origem. Indexar o vencimento. Restringir ao autor e espaço autorizados. |
+| budget_reallocations | plan_id, source_item_id, target_item_id e author_id UUID, amount NUMERIC positivo, currency_code TEXT, revision BIGINT, confirmed_at TIMESTAMPTZ. Vincular os dois itens distintos ao mesmo plano orçamentário por workspace, plano e id. Exigir unicidade por workspace, plano e revisão. Preservar os limites anteriores e posteriores e a referência à intenção confirmada. |
 | projects, milestones | Preservar titularidade, [visibilidade](02-acesso.md), marcos e prazos. Revalidar a [permissão de edição](../adr/ADR-188.md) antes de salvar. |
 | plans | budget_period_id UUID ou project_id UUID. Exigir exatamente uma referência válida no mesmo workspace. |
 | plan_items | plan_id UUID, description TEXT, base_amount NUMERIC, currency_code TEXT. Indexar por workspace e plano. Nos orçamentos recorrentes, separar o limite base da margem positiva trazida por categoria conforme a [FEATURE 12](../features/FEATURE-12.md). |
@@ -35,6 +37,8 @@ Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplic
 - Validar o fato no contrato de Financial. Controlar a soma atribuída por fato dentro de cada plano na moeda de origem, inclusive em gravações concorrentes. A atribuição pode superar o orçamento de um item, evidenciando o excesso, sem ultrapassar o valor do fato no plano.
 - Reavaliar vínculos após correção, reversão ou cancelamento. Para o consolidado, usar a identidade do fato e o valor autorizado, evitando somar as duas visões. Não expor vínculos privados em totais derivados conforme [REV-03 e REV-04](../architecture/REVIEW.md).
 - Separar a evolução da meta da cobertura do [projeto](../features/FEATURE-15.md). Comparar na mesma moeda e data de referência. Uma [simulação](11-simulacoes.md) não altera os planos efetivos.
+
+Na [UX-12](../ux/12-orcamento.md), cada remanejamento confirmado reduz um limite e aumenta o outro em igual valor. Somar ao limite base a margem trazida e o ajuste líquido do período. Subtrair despesas reconhecidas por competência para calcular a margem restante. Se o acúmulo estiver ativo, transportar apenas o restante positivo, sem repetir o ajuste no limite base seguinte. Manter o histórico mesmo após o descarte da prévia.
 
 A [PB-32](../contracts/32-rateios.md) acrescenta a fact_allocations a versão do fato, a revisão positiva do rateio em BIGINT e o estado do vínculo. Identificar cada revisão por workspace, plano, fato, item e revisão. Aplicar unicidade parcial por workspace, plano, fato e item para vínculos vigentes. Preservar rateios suspensos no histórico. Gravar o novo conjunto confirmado em uma transação.
 

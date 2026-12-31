@@ -1,6 +1,6 @@
 # UX-12 — Replanejamento do orçamento por categoria
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -13,11 +13,13 @@ Uma categoria ultrapassou o limite e outra tem margem. Como redistribuir o orça
 
 ![Duas maneiras de ajustar os limites de Alimentação e Lazer](12-orcamento.png)
 
-**Recomendação para validação · opção B.** No [exemplo](12-orcamento.svg), Alimentação gastou R$ 680 de R$ 600. Lazer gastou R$ 150 de R$ 300. Ao remanejar R$ 80, os limites passam a R$ 680 e R$ 220. Sobram R$ 70 de margem em Lazer. O ajuste é opcional e o excesso original permanece no histórico.
+**Opção B aprovada em 31/12/2026.** No [exemplo](12-orcamento.svg), Alimentação gastou R$ 680 de R$ 600. Lazer gastou R$ 150 de R$ 300. Ao remanejar R$ 80, os limites passam a R$ 680 e R$ 220. Sobram R$ 70 de margem em Lazer. O ajuste é opcional e o excesso original permanece no histórico.
 
-## Fluxo e contrato propostos
+## Fluxo e contrato aprovados
 
 - Limitar o ajuste ao período escolhido. Preservar o limite base recorrente e discriminar a margem acumulada, o ajuste do período e a despesa por competência. Se houver acúmulo ativo, mostrar o impacto no valor a transportar. Não reclassificar gastos nem movimentar dinheiro.
-- Em Planning, propor PreviewBudgetReallocation com espaço, orçamento, período, versões, categorias distintas e valor decimal positivo na moeda do orçamento. Exibir antes e depois, margem remanescente e eventual excesso não coberto. Destacar gastos a classificar e dados incompletos sem atribuição arbitrária.
+- Em Planning, usar PreviewBudgetReallocation com espaço, orçamento, período, versões, categorias distintas e valor decimal positivo na moeda do orçamento. Exibir antes e depois, margem remanescente e eventual excesso não coberto. Destacar gastos a classificar e dados incompletos sem atribuição arbitrária.
 - ConfirmBudgetReallocation exige confirmação explícita e revalidação das permissões, versões e margem disponível. Aplicar os dois ajustes em uma única transação idempotente com histórico na [MD-12](../data-model/12-planejamento.md). Manter a [revisão de rateios](../contracts/32-rateios.md) independente.
 - Verificar cobertura parcial, margem insuficiente, alteração concorrente, repetição da confirmação, privacidade dos valores e acesso por teclado. Confirmar que gastos, reservas e caixa permanecem iguais.
+
+**Histórico · 31/12/2026.** Aprovada a opção B. O [contrato de remanejamento](../contracts/32-rateios.md) trata os limites separadamente dos rateios de fatos financeiros.

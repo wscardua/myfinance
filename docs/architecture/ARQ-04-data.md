@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.53 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.54 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -140,6 +140,8 @@ A [MD-10](../data-model/10-faturas.md) mantém uma fatura por conta de crédito 
 
 - budgets
 - budget_periods
+- budget_reallocation_previews
+- budget_reallocations
 - plans
 - plan_items
 - fact_allocations
@@ -161,6 +163,8 @@ A [PB-13](../contracts/13-projecoes.md) mantém em planning.projection_contexts 
 A [MD-11](../data-model/11-simulacoes.md) preserva hipóteses, fontes, datas, métodos e resultados de cada versão salva. Reabrir exige revalidar o acesso às fontes. Recalcular somente a pedido e salvar a atualização em nova versão, sem alterar os fatos observados.
 
 A [PB-32](../contracts/32-rateios.md) registra em planning.fact_allocations a versão do fato, a revisão do rateio e o estado de cada vínculo. Preservar revisões anteriores e restringir a uma atribuição vigente por espaço, plano, item e fato. A sugestão é transitória.
+
+Na [UX-12](../ux/12-orcamento.md), Planning separa prévias temporárias de remanejamentos confirmados por período. Consultar a [PB-32](../contracts/32-rateios.md).
 
 A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos independentes e usa uma estrutura comum para planos, itens e atribuições por valor. Cada fato entra uma vez no consolidado autorizado. O vínculo opcional da meta com um projeto preserva as permissões e não duplica reservas.
 

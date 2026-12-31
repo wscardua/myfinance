@@ -1,6 +1,6 @@
 # PB-32 — Revisão de rateios em orçamentos e projetos
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -32,3 +32,18 @@ Chamadas unárias de Planning para o desktop autenticado. Campos obrigatórios s
 Em planning.fact_allocations, registrar a versão do fato, a revisão do rateio em BIGINT positivo e o estado de cada vínculo. Identificar cada revisão por workspace, plano, fato, item e revisão. Preservar o histórico e impedir mais de um vínculo vigente por item e fato no mesmo plano. A sugestão é transitória.
 
 Conferir o exemplo em um projeto e manter intacta uma atribuição de R$ 100 da mesma despesa em um orçamento. Conferir R$ 450 no consolidado autorizado antes e depois da revisão, inclusive ao aceitar a alternativa manual de R$ 250 e R$ 200. Testar arredondamento, nova correção antes de confirmar, perda de acesso e repetição da confirmação. Verificar que a revisão não cria movimentações financeiras.
+
+## Remanejamento de limites · [UX-12](../ux/12-orcamento.md) · 31/12/2026
+
+Complemento de Planning para a [FEATURE 12](../features/FEATURE-12.md). Manter a revisão de rateios de despesas independente. Usar os [tipos comuns](04-compatibilidade.md) e valores decimais exatos.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| PreviewBudgetReallocation | 1 · workspace_id, 2 · budget_id, 3 · period_id, 4 · source_item_id e 5 · target_item_id strings UUID, 6 · plan_version int64 positiva, 7 · amount Money | Exigir itens distintos do mesmo período, acesso de edição e valor positivo na moeda do orçamento limitado à margem disponível na origem. |
+| BudgetReallocationPreview | 1 · preview_id string UUID, 2 · source e 3 · target BudgetLimitChange, 4 · expires_at Timestamp, 5 · warnings repeated string, 6 · can_confirm bool | Mostrar ambas as categorias, gastos a classificar e dados incompletos. Bloquear se não for possível apurar a margem com segurança. |
+| BudgetLimitChange | 1 · item_id string UUID, 2 · base, 3 · carried, 4 · recognized, 5 · before_limit, 6 · after_limit, 7 · remaining, 8 · carry_before e 9 · carry_after Money | Mostrar eventual excesso restante com sinal. Informar transporte estimado antes e depois apenas quando o acúmulo estiver ativo. |
+| ConfirmBudgetReallocation | 1 · context WriteContext da [PB-06](06-operacoes.md), 2 · preview_id string UUID | Revalidar autor, espaço, permissões, prazo, versão, itens, despesas e margem. Recusar prévia alterada e renovar a revisão. Retornar 1 · plan_version int64 positiva. |
+
+Registrar, na mesma transação, os dois efeitos do ajuste, a nova versão e a intenção conforme a [PB-01](01-gravacoes.md) e a [MD-12](../data-model/12-planejamento.md). Impedir segunda aplicação da prévia. Repetir a mesma intenção autorizada recupera o recibo. Não mudar rateios, compromissos, reservas ou lançamentos.
+
+**Verificações previstas.** Com limites de R$ 600 e R$ 300 e gastos de R$ 680 e R$ 150, transferir R$ 80 de margem da segunda categoria para a primeira. Conferir limites de R$ 680 e R$ 220 e margens de zero e R$ 70. Com acúmulo ativo apenas na segunda, o próximo limite disponível será R$ 370 sobre a base de R$ 300, mantidas as demais condições. Testar ajuste parcial, gasto concorrente, margem insuficiente, repetição e revogação de acesso.

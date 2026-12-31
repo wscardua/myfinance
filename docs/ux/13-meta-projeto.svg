@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Progresso da meta e cobertura da viagem</title>
+<desc id="desc">Uma reserva de oito mil reais cobre oitenta por cento da meta e sessenta e quatro por cento do orçamento.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<path d="M23 42V24L32 35L42 21V42" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">MyFinance</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">META  ·  VIAGEM</text>
+<text x="28" y="147" class="h">R$ 8.000 reservados</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Voltar</text>
+</g>
+<g id="base">
+<use href="#shell"/>
+<text x="28" y="182" class="muted">Projeto vinculado · Férias em família</text>
+<rect x="320" y="532" width="206" height="48" rx="8" fill="#164cb1"/>
+<text x="423" y="563" text-anchor="middle" class="white">Ver projeto</text>
+</g>
+<g id="goal">
+<text x="28" y="0" class="bold">Meta de R$ 10.000</text>
+<text x="526" y="0" class="blue" text-anchor="end">80% atingidos</text>
+<rect x="28" y="17" width="498" height="12" rx="6" fill="#e1eaf6"/>
+<rect x="28" y="17" width="398.4" height="12" rx="6" fill="#205fc9"/>
+<text x="28" y="60">Faltam R$ 2.000 para atingir a meta.</text>
+</g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Indicadores em abas</text>
+<text x="616" y="47" class="h">B　Meta e projeto juntos</text>
+<g transform="translate(30 75)">
+<use href="#base"/>
+<rect x="28" y="218" width="498" height="48" rx="8" class="card"/>
+<rect x="28" y="218" width="249" height="48" rx="8" class="selected"/>
+<text x="152" y="248" text-anchor="middle" class="blue">Progresso da meta</text>
+<text x="401" y="248" text-anchor="middle">Cobertura do projeto</text>
+<use href="#goal" y="322"/>
+</g>
+<g transform="translate(616 75)">
+<use href="#base"/>
+<use href="#goal" y="236"/>
+<path d="M28 320H526" stroke="#dbe4ee"/>
+<text x="28" y="356" class="bold">Orçamento de R$ 12.500</text>
+<text x="526" y="356" text-anchor="end" style="fill:#006e63;font-weight:bold">64% cobertos</text>
+<rect x="28" y="373" width="498" height="12" rx="6" fill="#dfefeb"/>
+<rect x="28" y="373" width="318.72" height="12" rx="6" fill="#087669"/>
+<text x="28" y="416">Faltam R$ 4.500 para cobrir o orçamento.</text>
+<text x="28" y="474" class="muted">Os dois cálculos usam a mesma reserva de R$ 8.000.</text>
+</g>
+<text x="30" y="720" class="muted">Exemplo fictício. Alterar o orçamento do projeto mantém o valor da meta e a reserva já existente.</text>
+</svg>
