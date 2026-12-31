@@ -1,0 +1,212 @@
+{
+  "dominios": [
+    "Financial",
+    "Planning",
+    "Intelligence",
+    "Document",
+    "Analytics",
+    "Automation",
+    "Identity",
+    "Administration"
+  ],
+  "clientes": [
+    "Desktop",
+    "Portal"
+  ],
+  "fontes": {
+    "PB-01": "01-gravacoes",
+    "PB-05": "05-sessoes",
+    "PB-06": "06-operacoes",
+    "PB-17": "17-configuracao",
+    "PB-22": "22-dashboard",
+    "PB-23": "23-cadastros",
+    "PB-20": "20-solicitacoes"
+  },
+  "relacoes": [
+    {
+      "id": "REL-001",
+      "origem": "Desktop",
+      "destino": "Identity",
+      "contrato": "PB-05",
+      "operacao": "GetWorkspaceContext",
+      "feature": "FEATURE-30",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-002",
+      "origem": "Desktop",
+      "destino": "Financial",
+      "contrato": "PB-23",
+      "operacao": "CreateAccount",
+      "feature": "FEATURE-02",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-003",
+      "origem": "Desktop",
+      "destino": "Financial",
+      "contrato": "PB-06",
+      "operacao": "RecordExpense",
+      "feature": "FEATURE-03",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-004",
+      "origem": "Desktop",
+      "destino": "Financial",
+      "contrato": "PB-01",
+      "operacao": "GetWriteOutcome",
+      "feature": "FEATURE-03",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-005",
+      "origem": "Desktop",
+      "destino": "Financial",
+      "contrato": "PB-23",
+      "operacao": "GetAccountBalance",
+      "feature": "FEATURE-02",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-006",
+      "origem": "Desktop",
+      "destino": "Analytics",
+      "contrato": "PB-22",
+      "operacao": "GetDashboard",
+      "feature": "FEATURE-01",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-007",
+      "origem": "Desktop",
+      "destino": "Identity",
+      "contrato": "PB-05",
+      "operacao": "ListWorkspaces",
+      "feature": "FEATURE-30",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-008",
+      "origem": "Desktop",
+      "destino": "Financial",
+      "contrato": "PB-23",
+      "operacao": "SearchFormCatalog",
+      "feature": "FEATURE-02",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-009",
+      "origem": "Desktop",
+      "destino": "Financial",
+      "contrato": "PB-23",
+      "operacao": "ListAccounts",
+      "feature": "FEATURE-02",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-010",
+      "origem": "Desktop",
+      "destino": "Financial",
+      "contrato": "PB-01",
+      "operacao": "GetWriteOutcome",
+      "feature": "FEATURE-02",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-011",
+      "origem": "Desktop",
+      "destino": "Administration",
+      "contrato": "PB-20",
+      "operacao": "OpenSupportTicket",
+      "feature": "FEATURE-30",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-012",
+      "origem": "Desktop",
+      "destino": "Administration",
+      "contrato": "PB-20",
+      "operacao": "SubmitSuggestion",
+      "feature": "FEATURE-30",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-013",
+      "origem": "Desktop",
+      "destino": "Administration",
+      "contrato": "PB-20",
+      "operacao": "ListMyRequests",
+      "feature": "FEATURE-30",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-014",
+      "origem": "Portal",
+      "destino": "Administration",
+      "contrato": "PB-20",
+      "operacao": "ListSupportTickets",
+      "feature": "FEATURE-31",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-015",
+      "origem": "Portal",
+      "destino": "Administration",
+      "contrato": "PB-20",
+      "operacao": "ReplyToTicket",
+      "feature": "FEATURE-31",
+      "estado": "planejada"
+    },
+    {
+      "id": "REL-016",
+      "origem": "Portal",
+      "destino": "Administration",
+      "contrato": "PB-20",
+      "operacao": "GetReplyOutcome",
+      "feature": "FEATURE-31",
+      "estado": "planejada"
+    }
+  ],
+  "fluxos": {
+    "FLOW-001": {
+      "titulo": "Despesa manual e recuperação se a resposta se perder",
+      "passos": [
+        "REL-001",
+        "REL-003",
+        "REL-004",
+        "REL-005",
+        "REL-006"
+      ]
+    },
+    "FLOW-002": {
+      "titulo": "Consultar catálogo, criar conta e recuperar intenção cadastral",
+      "passos": [
+        "REL-007",
+        "REL-001",
+        "REL-008",
+        "REL-002",
+        "REL-010",
+        "REL-009",
+        "REL-005"
+      ]
+    },
+    "FLOW-003": {
+      "titulo": "Responder a chamado e recuperar envio",
+      "passos": [
+        "REL-011",
+        "REL-014",
+        "REL-015",
+        "REL-016",
+        "REL-013"
+      ]
+    },
+    "FLOW-004": {
+      "titulo": "Enviar sugestão e localizar protocolo pessoal",
+      "passos": [
+        "REL-012",
+        "REL-013"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="175" viewBox="0 0 840 175" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Leia a memória global e a do módulo ativo. Compare a SPEC com o diff e a última evidência. Indique a pendência e o resultado esperado. Na SPEC-001 Proponha como iniciar, sinalizar prontidão e encerrar o servidor.</title>
+<rect x="0" y="0" width="840" height="175" rx="12" fill="#ffffff"/>
+<rect x="10" y="10" width="252" height="104" rx="12" fill="#edf4ff"/>
+<text x="136" y="41" font-size="19" font-weight="700" fill="#2053a0" text-anchor="middle">Retomar</text>
+<text x="136" y="70" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">Leia a memória global</text>
+<text x="136" y="92" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">e a do módulo ativo.</text>
+<path d="M267 62h21m-7 -7l7 7 -7 7" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="294" y="10" width="252" height="104" rx="12" fill="#edf4ff"/>
+<text x="420" y="41" font-size="19" font-weight="700" fill="#2053a0" text-anchor="middle">Conferir</text>
+<text x="420" y="70" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">Compare a SPEC com o</text>
+<text x="420" y="92" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">diff e a última evidência.</text>
+<path d="M551 62h21m-7 -7l7 7 -7 7" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="578" y="10" width="252" height="104" rx="12" fill="#e4f5ee"/>
+<text x="704" y="41" font-size="19" font-weight="700" fill="#086456" text-anchor="middle">Pedir a revisão</text>
+<text x="704" y="70" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">Indique a pendência e o</text>
+<text x="704" y="92" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">resultado esperado.</text>
+<rect x="10" y="122" width="820" height="43" rx="12" fill="#fff4df"/>
+<text x="28" y="149" font-size="16" font-weight="700" fill="#904700" text-anchor="start">Na SPEC-001</text>
+<text x="255" y="149" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Proponha como iniciar, sinalizar prontidão e encerrar o servidor.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="175" viewBox="0 0 840 175" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">É uma ideia, uma mudança ou uma falha? Busque a situação na tabela e abra o link. Adapte o exemplo com a skill e o ID da tarefa. Só quer entender? Peça uma análise sem editar arquivos nem gravar um checkpoint.</title>
+<rect x="0" y="0" width="840" height="175" rx="12" fill="#ffffff"/>
+<rect x="10" y="10" width="252" height="104" rx="12" fill="#edf4ff"/>
+<text x="136" y="41" font-size="19" font-weight="700" fill="#2053a0" text-anchor="middle">Identificar o pedido</text>
+<text x="136" y="70" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">É uma ideia, uma mudança</text>
+<text x="136" y="92" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">ou uma falha?</text>
+<path d="M267 62h21m-7 -7l7 7 -7 7" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="294" y="10" width="252" height="104" rx="12" fill="#edf4ff"/>
+<text x="420" y="41" font-size="19" font-weight="700" fill="#2053a0" text-anchor="middle">Localizar o roteiro</text>
+<text x="420" y="70" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">Busque a situação na</text>
+<text x="420" y="92" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">tabela e abra o link.</text>
+<path d="M551 62h21m-7 -7l7 7 -7 7" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="578" y="10" width="252" height="104" rx="12" fill="#e4f5ee"/>
+<text x="704" y="41" font-size="19" font-weight="700" fill="#086456" text-anchor="middle">Iniciar a conversa</text>
+<text x="704" y="70" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">Adapte o exemplo com</text>
+<text x="704" y="92" font-size="17" font-weight="400" fill="#162e49" text-anchor="middle">a skill e o ID da tarefa.</text>
+<rect x="10" y="122" width="820" height="43" rx="12" fill="#fff4df"/>
+<text x="28" y="149" font-size="16" font-weight="700" fill="#904700" text-anchor="start">Só quer entender?</text>
+<text x="255" y="149" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Peça uma análise sem editar arquivos nem gravar um checkpoint.</text>
+</svg>

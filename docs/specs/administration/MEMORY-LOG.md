@@ -1,0 +1,3 @@
+# Eventos de desenvolvimento
+
+    {"id": "EVT-001", "referencia": "Etapa 11 · administration · SPEC-010 v0.1.0", "feito": "Organizadas 6 SPECs e 32 cenários em docs/specs/administration. Escopo e referências registrados no catálogo.", "validacao": "Estrutura do harness e referências da matriz conferidas. Nenhum CT de aplicação executado.", "pendente": "Fechar contratos de notas e auditoria administrativa, limites de texto e matriz de ações por situação.", "proxima": "Conferir o índice do escopo e revisar SPEC-010 quando chegar a operação correspondente no backlog.", "anterior": "inicio", "hora": "2026-12-31T12:04:10-03:00"}

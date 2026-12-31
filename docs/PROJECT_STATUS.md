@@ -1,8 +1,8 @@
 # Estado do projeto · orgfin4u
 
-**Etapa 11 de 11 · desenvolvimento e testes locais** · v1.520 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 11 de 11 · desenvolvimento e testes locais** · v1.522 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próximo contexto** — [Etapa 11 · Retomada do desenvolvimento local da V0.1](development/INDEX.md). Começar pela fundação técnica. Aplicação ainda sem código e sem testes executados.
+**Próximo contexto** — [Etapa 11 · Retomada do desenvolvimento local da V0.1](development/INDEX.md). Revisar a [SPEC-001 v0.2.0](specs/foundation/SPEC-001.md) junto da integração à CI na [SPEC-004](specs/foundation/SPEC-004.md). Usar o [catálogo do harness](specs/INDEX.md), a [matriz de decisões](specs/COBERTURA.md) e o [mapa de diretórios](development/ESTRUTURA.md). Aplicação ainda sem código e sem testes executados.
 
 **Última aprovação** — A [revisão da etapa 10](roadmap/REVIEW.md) foi aprovada com a opção B. O proprietário autorizou o desenvolvimento e os testes locais da V0.1 no próximo contexto. A [V0.1](roadmap/V01.md) inclui conta em BRL, abertura, despesa manual e consulta do saldo. Completar a especificação de cada operação antes de liberá-la para implementação. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
@@ -65,6 +65,8 @@ Etapas de especificação e execução, em ordem de trabalho.
 11. [Desenvolvimento e testes locais](development/INDEX.md).
 
 ## Histórico
+
+- 31/12/2026 — v1.522 · Estruturadas 255 SPECs em 18 escopos. As quatro propostas da fundação estão em revisão. Nenhuma nova aprovação de implementação. As 15 lacunas continuam abertas.
 
 - 22/12/2026 — PDFs preliminares preservados como referências históricas.
 - 26/12/2026 — O Prompt Mestre v1.0 consolidou ARQ-01 a ARQ-04, já aprovadas.
@@ -589,3 +591,4 @@ Etapas de especificação e execução, em ordem de trabalho.
 - 31/12/2026 — Opção B aprovada para a sequência da V0.1 à V1.0 e o primeiro saldo. [Revisão da etapa 10 · Passagem ao desenvolvimento local](roadmap/REVIEW.md) em análise.
 - 31/12/2026 — Aprovada a opção B da revisão da etapa 10. Etapa 11 aberta. Preparada a [retomada da V0.1](development/INDEX.md) a pedido do proprietário. Implementação e testes da aplicação reservados ao próximo contexto.
 - 31/12/2026 — Nome aprovado pelo proprietário **orgfin4u** (Organization Finace for you). Repositório [wscardua/orgfin4u](https://github.com/wscardua/orgfin4u). O planejamento e as esteiras continuam locais.
+- 31/12/2026 — Criado o [harness local v0.1](harness/GUIA.md) a pedido do proprietário. Inclui 16 skills, memória por escopo, mapa parcial de integrações, validação SDD e piloto da fundação. O piloto ainda requer detalhamento. Escopo da aplicação preservado.

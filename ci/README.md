@@ -4,7 +4,7 @@ Os workflows estão em [.github/workflows](../.github/workflows). A configuraç�
 
 ## Validação
 
-- Executar `bash ci/validate.sh` na raiz com Bash e Python 3.11 ou superior. O script verifica os documentos quando presentes e exercita a publicação com um simulador temporário. Executar também `actionlint .github/workflows/*.yml`.
+- Executar `bash ci/validate.sh` na raiz com Bash e Python 3.11 ou superior. O script verifica os documentos, os vínculos do [harness](../docs/harness/GUIA.md) e seus testes isolados quando a documentação está presente e exercita a publicação com um simulador temporário. Executar também `actionlint .github/workflows/*.yml`.
 - A [CI](../.github/workflows/ci.yml) roda em push, pull request e execução manual em runner hospedado, sem credenciais de produção. Quando houver backend, portal ou contratos, exigir `ci/application.mk` com testes reais. Usar dados sintéticos.
 - O [teste de publicação](test-release.sh) cobre sucesso, reversão compatível, suspensão, erro de migração e divergência de hash. Não comprova restauração ou funcionamento na nuvem.
 

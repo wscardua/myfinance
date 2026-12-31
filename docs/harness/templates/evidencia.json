@@ -1,0 +1,11 @@
+{
+  "spec": "SPEC-000",
+  "versao": "0.0.0",
+  "data": "",
+  "comando": "",
+  "codigo": null,
+  "arquivos": {"caminho/do/teste": "", "caminho/da/implementacao": ""},
+  "resultados": {
+    "CT-001": {"rev": 1, "resultado": "nao_executado", "teste": "caminho/do/teste"}
+  }
+}

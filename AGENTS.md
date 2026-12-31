@@ -2,6 +2,13 @@
 
 Trabalhe em português brasileiro. Comece por [estado do projeto](docs/PROJECT_STATUS.md) e use o [índice](docs/INDEX.md) para selecionar os documentos da tarefa.
 
+## Harness local v0.1
+
+- Use o topo vigente do estado e o índice para carregar só o contexto necessário. Consulte o [guia rápido](docs/harness/GUIA.md) e escolha as [skills locais](.agents/skills/README.md) pelo impacto. Leia o SKILL.md pertinente mesmo quando o cliente não oferecer ativação automática.
+- Para retomar, execute `python3 tools/harness.py resume` e consulte o escopo ativo. Confira o diff, a SPEC e a última evidência. Priorize a solicitação atual. Consultas e planos sem edição dispensam checkpoints.
+- Siga o [roteiro SDD](docs/harness/SDD.md) por risco. Antes de mudar contratos ou atravessar domínios, consulte `python3 tools/harness.py impact PB-06` substituindo PB-06 pelo alvo e revise os consumidores reais.
+- Após avanço relevante, valide com `python3 tools/harness.py validate`, registre o checkpoint do escopo e confira a retomada. Atualize a coordenação global quando mudar a prioridade e a memória de integração quando afetar relações. Não inclua arquivos do modelo externo.
+
 ## Fluxo de decisão
 
 - Preserve os IDs FEATURE, ARQ, ADR, REV e L. Consulte a arquitetura relevante junto com a [revisão aprovada](docs/architecture/REVIEW.md).

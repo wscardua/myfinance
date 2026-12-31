@@ -4,7 +4,7 @@ import re
 from urllib.parse import unquote, urlsplit
 
 docs = Path("docs")
-files = [Path("README.md"), Path("AGENTS.md"), *docs.rglob("*.md")]
+files = [Path("README.md"), Path("AGENTS.md"), *docs.rglob("*.md"), *Path(".agents/skills").rglob("*.md")]
 count = 0
 errors = []
 for file in files:

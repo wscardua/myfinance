@@ -1,10 +1,14 @@
 # Etapa 11 — Retomada da V0.1
 
-**Desenvolvimento local autorizado · primeira tarefa pendente** · v1.1 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Desenvolvimento local autorizado · primeira tarefa pendente** · v1.3 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+
+## Retomada com o harness v0.1
+
+Consulte o [guia rápido](../harness/GUIA.md), o [roteiro da V0.1](../specs/INDEX.md) e a [estrutura de diretórios](ESTRUTURA.md). Execute `python3 tools/harness.py resume` e `python3 tools/harness.py resume foundation`. Confira a [SPEC-001](../specs/foundation/SPEC-001.md) antes de implementar. A [memória transversal](../integration/INDEX.md) cobre parte da V0.1.
 
 ## Mensagem para iniciar o próximo contexto
 
-> Retome o orgfin4u na etapa 11. Leia AGENTS.md, docs/PROJECT_STATUS.md, docs/INDEX.md e docs/development/INDEX.md. A opção B da revisão da etapa 10 está aprovada. Inicie agora a fundação técnica da V0.1 e execute os testes locais. Mantenha tudo local, use dados sintéticos e preserve os arquivos fora do escopo. Complete a especificação de cada operação antes de implementá-la. Registre as evidências, pendências e o próximo passo.
+> Retome o orgfin4u na etapa 11. Leia AGENTS.md, docs/PROJECT_STATUS.md, docs/INDEX.md e docs/development/INDEX.md. A opção B da revisão da etapa 10 está aprovada. Retome a memória de foundation. Revise as SPECs 001 a 004, em especial a entrada, o sinal READY, a parada e a CI. Confira a aprovação de cada versão antes de iniciar a fundação técnica e os testes locais. Mantenha tudo local, use dados sintéticos e preserve os arquivos fora do escopo. Complete a especificação de cada operação antes de implementá-la. Registre as evidências, pendências e o próximo passo.
 
 ## Ponto de partida
 
@@ -40,3 +44,5 @@ Em 31/12/2026, Python 3.14.5, uv 0.11.15, Docker 29.10.2 e Compose v5.8.1 estava
 Seguir o [primeiro fluxo e os cenários de aceite](../roadmap/V01.md). Conferir as pendências de cada operação no [mapa de contratos](../contracts/COVERAGE.md) antes da implementação. Começar por sessão e autorização, depois conta privada em BRL, abertura, despesa e consulta. Testar o portal administrativo separadamente. Abertura de R$ 1.200,00 e despesa de R$ 50,00 devem resultar em R$ 1.150,00, inclusive após perda de resposta e recuperação da intenção.
 
 Ao terminar a sessão, atualizar o estado do projeto com alterações, comandos, resultados reais, bloqueios e próxima tarefa. A aprovação do roadmap não comprova o aceite da V0.1.
+
+**Histórico · 31/12/2026** — v1.3 organiza o início pelas quatro SPECs da fundação. A v1.2 integra a retomada ao harness. A v1.1 preparou o início local da fundação.

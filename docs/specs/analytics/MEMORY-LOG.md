@@ -1,0 +1,3 @@
+# Eventos de desenvolvimento
+
+    {"id": "EVT-001", "referencia": "Etapa 11 · analytics · SPEC-009 v0.1.0", "feito": "Organizadas 4 SPECs e 11 cenários em docs/specs/analytics. Escopo e referências registrados no catálogo.", "validacao": "Estrutura do harness e referências da matriz conferidas. Nenhum CT de aplicação executado.", "pendente": "Conferir mensagens tipadas das seções de resultado e recuperação do corte entre os serviços.", "proxima": "Conferir o índice do escopo e revisar SPEC-009 quando chegar a operação correspondente no backlog.", "anterior": "inicio", "hora": "2026-12-31T12:04:10-03:00"}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="637" viewBox="0 0 840 637" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Localize a FEATURE e delimite a operação. O escopo muda? Peça a decisão do proprietário. Vincule a TASK e os CTs às regras. Já existe uma versão? Reutilize o ID e confira os impactos. Confira a versão aprovada e a autorização. Falta uma decisão? Registre o bloqueio antes de parar. Altere só o que a SPEC aprovada prevê. A regra precisa mudar? Volte à etapa 2 e revise a SPEC. Execute os CTs e confira as alterações. O código falhou? Volte à etapa 4 e repita os testes. Confira o aceite e salve a próxima ação. Falta evidência de algum CT? Mantenha a tarefa em aberto.</title>
+<rect x="0" y="0" width="840" height="637" rx="12" fill="#ffffff"/>
+<text x="30" y="33" font-size="15" font-weight="700" fill="#2053a0" text-anchor="start">ETAPAS DA ENTREGA</text>
+<text x="476" y="33" font-size="15" font-weight="700" fill="#904700" text-anchor="start">QUANDO REVER OU PAUSAR</text>
+<rect x="12" y="49" width="410" height="76" rx="12" fill="#edf4ff"/>
+<rect x="30" y="68" width="38" height="38" rx="19" fill="#2053a0"/>
+<text x="49" y="93" font-size="18" font-weight="700" fill="white" text-anchor="middle">1</text>
+<text x="82" y="80" font-size="20" font-weight="700" fill="#162e49" text-anchor="start">Definir o escopo</text>
+<text x="82" y="104" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Localize a FEATURE e delimite a operação.</text>
+<path d="M422 87h30m-6 -6l6 6 -6 6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="462" y="49" width="366" height="76" rx="12" fill="#fff4df"/>
+<text x="476" y="80" font-size="18" font-weight="700" fill="#904700" text-anchor="start">O escopo muda?</text>
+<text x="476" y="104" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Peça a decisão do proprietário.</text>
+<path d="M49 126v19m-6 -6l6 6 6 -6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="12" y="149" width="410" height="76" rx="12" fill="#edf4ff"/>
+<rect x="30" y="168" width="38" height="38" rx="19" fill="#2053a0"/>
+<text x="49" y="193" font-size="18" font-weight="700" fill="white" text-anchor="middle">2</text>
+<text x="82" y="180" font-size="20" font-weight="700" fill="#162e49" text-anchor="start">Preparar a SPEC</text>
+<text x="82" y="204" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Vincule a TASK e os CTs às regras.</text>
+<path d="M422 187h30m-6 -6l6 6 -6 6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="462" y="149" width="366" height="76" rx="12" fill="#fff4df"/>
+<text x="476" y="180" font-size="18" font-weight="700" fill="#904700" text-anchor="start">Já existe uma versão?</text>
+<text x="476" y="204" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Reutilize o ID e confira os impactos.</text>
+<path d="M49 226v19m-6 -6l6 6 6 -6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="12" y="249" width="410" height="76" rx="12" fill="#edf4ff"/>
+<rect x="30" y="268" width="38" height="38" rx="19" fill="#2053a0"/>
+<text x="49" y="293" font-size="18" font-weight="700" fill="white" text-anchor="middle">3</text>
+<text x="82" y="280" font-size="20" font-weight="700" fill="#162e49" text-anchor="start">Revisar e aprovar</text>
+<text x="82" y="304" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Confira a versão aprovada e a autorização.</text>
+<path d="M422 287h30m-6 -6l6 6 -6 6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="462" y="249" width="366" height="76" rx="12" fill="#fff4df"/>
+<text x="476" y="280" font-size="18" font-weight="700" fill="#904700" text-anchor="start">Falta uma decisão?</text>
+<text x="476" y="304" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Registre o bloqueio antes de parar.</text>
+<path d="M49 326v19m-6 -6l6 6 6 -6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="12" y="349" width="410" height="76" rx="12" fill="#edf4ff"/>
+<rect x="30" y="368" width="38" height="38" rx="19" fill="#2053a0"/>
+<text x="49" y="393" font-size="18" font-weight="700" fill="white" text-anchor="middle">4</text>
+<text x="82" y="380" font-size="20" font-weight="700" fill="#162e49" text-anchor="start">Implementar a TASK</text>
+<text x="82" y="404" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Altere só o que a SPEC aprovada prevê.</text>
+<path d="M422 387h30m-6 -6l6 6 -6 6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="462" y="349" width="366" height="76" rx="12" fill="#fff4df"/>
+<text x="476" y="380" font-size="18" font-weight="700" fill="#904700" text-anchor="start">A regra precisa mudar?</text>
+<text x="476" y="404" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Volte à etapa 2 e revise a SPEC.</text>
+<path d="M49 426v19m-6 -6l6 6 6 -6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="12" y="449" width="410" height="76" rx="12" fill="#edf4ff"/>
+<rect x="30" y="468" width="38" height="38" rx="19" fill="#2053a0"/>
+<text x="49" y="493" font-size="18" font-weight="700" fill="white" text-anchor="middle">5</text>
+<text x="82" y="480" font-size="20" font-weight="700" fill="#162e49" text-anchor="start">Testar e revisar</text>
+<text x="82" y="504" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Execute os CTs e confira as alterações.</text>
+<path d="M422 487h30m-6 -6l6 6 -6 6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="462" y="449" width="366" height="76" rx="12" fill="#fff4df"/>
+<text x="476" y="480" font-size="18" font-weight="700" fill="#904700" text-anchor="start">O código falhou?</text>
+<text x="476" y="504" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Volte à etapa 4 e repita os testes.</text>
+<path d="M49 526v19m-6 -6l6 6 6 -6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="12" y="549" width="410" height="76" rx="12" fill="#e4f5ee"/>
+<rect x="30" y="568" width="38" height="38" rx="19" fill="#086456"/>
+<text x="49" y="593" font-size="18" font-weight="700" fill="white" text-anchor="middle">6</text>
+<text x="82" y="580" font-size="20" font-weight="700" fill="#162e49" text-anchor="start">Fechar a entrega</text>
+<text x="82" y="604" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Confira o aceite e salve a próxima ação.</text>
+<path d="M422 587h30m-6 -6l6 6 -6 6" stroke="#496581" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="462" y="549" width="366" height="76" rx="12" fill="#fff4df"/>
+<text x="476" y="580" font-size="18" font-weight="700" fill="#904700" text-anchor="start">Falta evidência de algum CT?</text>
+<text x="476" y="604" font-size="16" font-weight="400" fill="#162e49" text-anchor="start">Mantenha a tarefa em aberto.</text>
+</svg>

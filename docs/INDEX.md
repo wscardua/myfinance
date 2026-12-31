@@ -1,10 +1,18 @@
 # orgfin4u · Guia do projeto
 
-**Etapa 11 aberta · desenvolvimento e testes locais** · v1.143 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 11 aberta · desenvolvimento e testes locais** · v1.145 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
 ## Desenvolvimento e testes
+
+- [Harness v0.1 · Guia rápido e exemplos](harness/GUIA.md)
+- [Roteiro SDD e checklist](harness/SDD.md)
+- [Especificações e sequência de implementação](specs/INDEX.md)
+- [Matriz de decisões, requisitos e testes](specs/COBERTURA.md)
+- [Estrutura de diretórios](development/ESTRUTURA.md)
+- [Integrações e recuperação da V0.1](integration/INDEX.md)
+- [Memória global de desenvolvimento](development/MEMORY.md)
 
 - [Etapa 11 · Retomada do desenvolvimento local da V0.1](development/INDEX.md)
 
