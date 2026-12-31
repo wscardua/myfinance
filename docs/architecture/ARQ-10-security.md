@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.70 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.71 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -885,6 +885,8 @@ O resumo está correto, mas o usuário considera que o [aviso](../adr/ADR-232.md
 ## ARQ-10.61 — Quem pode analisar o feedback das respostas e como o usuário solicita ajuda?
 
 ### Decisão aprovada · [ADR-234](../adr/ADR-234.md)
+
+A [UX-24](../ux/24-privacidade-feedback.md) exige ao menos 20 pessoas distintas com votos vigentes por grupo e período fechado, inclusive por motivo divulgado. Mesmo atingido o mínimo, omitir resultados identificáveis por concentração ou comparação com divulgações anteriores.
 
 A [UX-20](../ux/20-feedback-ia.md) abre o painel exclusivo do administrador geral por funcionalidade, com votos, participação e satisfação para o período encerrado. Manter acesso à visão geral e à comparação de versões. Proteger também as combinações entre relatórios e distinguir indicador indisponível de zero.
 

@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.494 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.495 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-24 · Limites de divulgação do feedback da IA](ux/24-privacidade-feedback.md).
+**Próxima validação** — [UX-25 · Paleta compartilhada nos temas claro e escuro](ux/25-paleta.md).
 
-**Última aprovação** — A [UX-23](ux/23-acesso.md) destaca inclusões e remoções antes da confirmação de acesso. Definir os limites de divulgação antes de habilitar os relatórios da [PB-21](contracts/21-feedback.md). As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-24](ux/24-privacidade-feedback.md) exige pelo menos 20 pessoas distintas com votos vigentes por grupo e período fechado. Validar a proteção entre relatórios antes de habilitar a [PB-21](contracts/21-feedback.md) para consulta administrativa. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -563,3 +563,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-21 aprovada com a opção B. Tratar os resultados de gravação por grupo e distinguir permissão do sistema de preferência local. [UX-22 · Detalhes da saúde financeira](ux/22-saude-financeira.md) em análise.
 - 31/12/2026 — UX-22 aprovada com a opção B. Mostrar pesos, contribuições e lacunas das seis dimensões. [UX-23 · Revisão de acesso a recursos compartilhados](ux/23-acesso.md) em análise.
 - 31/12/2026 — UX-23 aprovada com a opção B. Revalidar público e autoridade antes de aplicar a alteração. [UX-24 · Limites de divulgação do feedback da IA](ux/24-privacidade-feedback.md) em análise.
+- 31/12/2026 — UX-24 aprovada com a opção B. Aplicar o mínimo de 20 participantes distintos também a cada motivo divulgado. [UX-25 · Paleta compartilhada nos temas claro e escuro](ux/25-paleta.md) em análise.

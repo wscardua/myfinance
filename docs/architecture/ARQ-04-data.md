@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.59 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.60 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -201,6 +201,8 @@ A [PB-36](../contracts/36-aprendizado.md) separa as prévias temporárias da esc
 Para a [PB-17](../contracts/17-configuracao.md), manter em intelligence.setup_drafts um rascunho privado ativo por (workspace_id UUID, user_id UUID, step_id text), com version bigint positiva, saved_at timestamptz e draft jsonb validado por etapa. Na [UX-04](../ux/04-objetivos.md), guardar apenas identificadores de objetivos. Revalidar titular e acesso ao espaço na leitura e na escrita.
 
 A [MD-15](../data-model/15-memorias.md) registra os vínculos entre cada versão da memória e suas fontes em intelligence.memory_sources. Revalidar a autorização antes de usar ou explicar o padrão. A perda de acesso bloqueia imediatamente o uso das inferências dependentes, mesmo antes da reavaliação em segundo plano.
+
+A [UX-24](../ux/24-privacidade-feedback.md) exige ao menos 20 pessoas distintas com votos vigentes por grupo e período fechado, inclusive por motivo divulgado. Mesmo atingido o mínimo, omitir resultados identificáveis por concentração ou comparação com divulgações anteriores. Contar cada usuário uma vez no grupo, mesmo entre espaços diferentes. Reavaliar após alterações e retiradas. Manter a contagem de pessoas interna ao servidor.
 
 A [PB-21](../contracts/21-feedback.md) separa o voto vigente da cópia do trecho compartilhado com autorização explícita. A revogação do compartilhamento preserva o voto.
 

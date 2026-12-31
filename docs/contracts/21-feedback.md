@@ -1,6 +1,6 @@
 # PB-21 — Indicadores e privacidade do feedback de IA
 
-**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -13,7 +13,7 @@ O [ADR-090](../adr/ADR-090.md) permite ao autor avaliar uma resposta, alterar ou
 
 ## Decisão aprovada · 30/12/2026
 
-**Opção B.** Usar relatórios predefinidos. Começar com visão geral por período, qualidade por funcionalidade e comparação de versões de modelos e prompts. Usar períodos fechados e dimensões previstas por relatório. Omitir grupos pequenos ou identificáveis, inclusive totais ou comparações que permitam deduzir o grupo oculto. Se a proteção não puder ser verificada, não publicar o recorte. Definir os limites de divulgação antes de habilitar os relatórios.
+**Opção B.** Usar relatórios predefinidos. Começar com visão geral por período, qualidade por funcionalidade e comparação de versões de modelos e prompts. Usar períodos fechados e dimensões previstas por relatório. Omitir grupos pequenos ou identificáveis, inclusive totais ou comparações que permitam deduzir o grupo oculto. Se a proteção não puder ser verificada, não publicar o recorte. A [UX-24](../ux/24-privacidade-feedback.md) exige ao menos 20 pessoas distintas com votos vigentes por grupo e período fechado, inclusive por motivo divulgado. Mesmo atingido o mínimo, omitir resultados identificáveis por concentração ou comparação com divulgações anteriores.
 
 ### Contratos aprovados
 
@@ -37,7 +37,13 @@ Chamadas unárias. A identidade e o papel vêm da sessão. Campos obrigatórios 
 
 Consultar BY_FEATURE ao abrir o painel. Oferecer OVERVIEW e BY_VERSION no mesmo período. Cada consulta exige nova verificação do papel de administrador geral. Ao trocar o relatório ou período, descartar respostas anteriores. Em revogação, retirar indicadores, comparações e conteúdo derivado. Não fornecer filtros livres ou acesso individual a partir das linhas.
 
-Exibir os valores calculados no servidor. Sem votos, a satisfação fica indisponível. Sem respostas, a participação fica indisponível. Quando a existência de um grupo for sensível, não revelar sequer seu nome ou a razão específica da omissão. Não reconstruir totais no cliente. Os limites de divulgação e a verificação de inferências entre relatórios permanecem pendentes antes da habilitação. Até lá, manter os relatórios indisponíveis.
+Exibir os valores calculados no servidor. Sem votos, a satisfação fica indisponível. Sem respostas, a participação fica indisponível. Quando a existência de um grupo for sensível, não revelar sequer seu nome ou a razão específica da omissão. Não reconstruir totais no cliente. Manter os relatórios indisponíveis até implementar e validar o limite e a proteção contra inferências entre relatórios.
+
+### Divulgação por grupo · UX-24 aprovada em 31/12/2026
+
+A cada divulgação, contar cada pessoa uma vez no grupo e período, mesmo entre respostas e espaços diferentes. Considerar somente votos vigentes após correções e retiradas. Preservar as taxas por votos. Jamais retornar a contagem de pessoas ou quanto falta para atingir o mínimo. Suprimir também totais e comparações que revelem grupos protegidos. Se a proteção impedir a divulgação de todos os grupos, retornar UNAVAILABLE com mensagem genérica. Reservar NO_DATA para ausência de dados que possa ser informada com segurança.
+
+Verificar 19, 20 e 21 pessoas com as demais proteções satisfeitas. Omitir o primeiro grupo. Retirar o único voto de uma das 20 pessoas e confirmar a nova omissão. Testar também 60 votos de 15 pessoas e um grupo de 20 com concentração identificável. Omitir ambos.
 
 ### Correspondência física aprovada
 
