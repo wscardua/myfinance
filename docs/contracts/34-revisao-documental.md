@@ -1,6 +1,6 @@
 # PB-34 — Revisão conjunta de campos documentais
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -24,8 +24,14 @@ Chamadas unárias de Documents para o desktop autenticado. Aplicar os [tipos com
 - Revalidar acesso ao espaço, documento e derivados. Conferir a versão de origem, a extração e cada revisão selecionada na gravação. Em conflito, recusar o conjunto inteiro e aplicar a [PB-02](02-conflitos.md). Após revogação, ocultar o conteúdo protegido. Recuperar o recibo após desconexão pela [PB-01](01-gravacoes.md).
 - Retornar 1 · review_id string UUID e 2 · saved_count uint32. Revalidar resultados dependentes antes de liberá-los. A gravação documental não altera lançamentos, confirma rateios ou agenda lembretes. Essas ações conservam as confirmações próprias.
 
+### Trecho do campo ativo · [UX-16](../ux/16-comprovantes.md)
+
+Usar [GetFieldEvidence](15-consulta-documental.md) para o recorte visual do campo ativo. GetDocumentExcerpt continua destinado ao texto. Com privacidade ativa, não antecipar a consulta. Revelar somente o campo escolhido e sua evidência. Ao trocar de campo, versão ou espaço, descartar a imagem e ignorar retornos antigos. Se o acesso for revogado, ocultar também os dados derivados. Se a extração mudar, renovar a revisão antes de salvar. Quando o recorte estiver indisponível, oferecer consulta autorizada ao original ou adiamento.
+
 ### Persistência e verificações previstas
 
 Reutilizar field_reviews da [MD-13](../data-model/13-metadados.md). Associar cada decisão ao grupo por review_id UUID e à evidência original. Exigir revision BIGINT positiva. Garantir unicidade de (workspace_id, document_version_id, extraction_id, field_id, revision) e impedir duplicação do campo no mesmo grupo. Preservar histórico, leitura automática e autoria. Excluir conteúdo privado dos registros administrativos.
 
 Salvar duas decisões e conferir a terceira pendente. Alterar apenas um campo selecionado em outra sessão e conferir que a tentativa desatualizada não grava nenhum deles. Após reprocessamento compatível, preservar a correção humana conforme o [ADR-124](../adr/ADR-124.md). Reprocessar a origem entre consulta e gravação e verificar a rejeição integral. Repetir uma confirmação após perda da resposta sem duplicar decisões. Revogar o acesso antes de abrir a evidência e antes de executar o reprocessamento.
+
+Conferir correção de R$ 128 para R$ 123 sem alterar a leitura original ou o lançamento. Verificar retorno tardio após troca de campo, recorte incerto, ocultação no leitor de tela e confirmação separada de abertura do original com privacidade ativa.

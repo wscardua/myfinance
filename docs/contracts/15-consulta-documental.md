@@ -1,6 +1,6 @@
 # PB-15 — Busca, trechos e abertura de documentos
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -24,12 +24,15 @@ Chamadas de Documents conforme a [ARQ-03](../architecture/ARQ-03-grpc.md). Campo
 | SearchDocuments | 1 · workspace_id string UUID, 2 · query string, 3 · type_ids repeated string UUID, 4 · page PageRequest opcional, 5 · version_id string UUID opcional | Retornar 1 · hits repeated DocumentHit e 2 · page PageInfo. Aplicar a [PB-03](03-paginacao.md) apenas aos resultados autorizados. |
 | DocumentHit | 1 · document_id e 2 · version_id strings UUID, 3 · type_id string UUID opcional, 4 · page_number int32 positivo opcional, 5 · excerpt_ref string opcional, 6 · provisional bool | Referência opaca quando houver trecho. Omitir conteúdo extraído e referências físicas de armazenamento. |
 | GetDocumentExcerpt | 1 · workspace_id, 2 · document_id e 3 · version_id strings UUID, 4 · excerpt_ref string | Devolver 1 · text string e 2 · pages repeated int32. Limitar o texto ao trecho autorizado e identificar as páginas conhecidas. |
+| GetFieldEvidence | 1 · workspace_id, 2 · document_version_id, 3 · extraction_id, 4 · field_id e 5 · evidence_id strings UUID, 6 · revision int64 positiva | Para a [UX-16](../ux/16-comprovantes.md), devolver 1 · page_number int32 positivo quando conhecido, 2 · crop_png bytes opcional e 3 · unavailable_reason código se o recorte autorizado não puder ser gerado. |
 | DownloadDocument | 1 · workspace_id, 2 · document_id e 3 · version_id strings UUID | Fluxo do servidor para a versão solicitada. Cada bloco traz 1 · offset int64 não negativo, 2 · data bytes e 3 · version_id string UUID. Revalidar o acesso antes de cada bloco e interromper em caso de revogação. |
 
 - Respeitar a [versão de referência](../adr/ADR-133.md), a seleção histórica e as ambiguidades. Para tipo pendente, limitar a consulta à [busca textual provisória](../adr/ADR-114.md) e identificar a limitação. Excluir pilotos e gerações inválidas.
 - Vincular a referência ao usuário, workspace, cadastro, versão, geração e trecho. Conferir o acesso atual antes de buscar conteúdo. Uma referência vencida ou vinculada a outro usuário não permite recuperar o texto. Se a geração tiver sido substituída, devolver FAILED_PRECONDITION com SEARCH_RESULT_EXPIRED e orientar nova consulta. Não substituir a fonte silenciosamente.
 - Com privacidade ativa, manter o texto oculto e exigir a [confirmação por abertura](../adr/ADR-271.md) do original. A seleção de um resultado não confirma a abertura nem concede permissão de exportação. O servidor coordena o acesso ao S3 e [revalida a sessão](../adr/ADR-194.md) antes de cada envio.
 - Não registrar a pesquisa, o conteúdo ou credenciais nos logs. Em perda de acesso, retirar os resultados afetados, inclusive totais, interromper o fluxo e descartar respostas tardias.
+
+Na [PB-34](34-revisao-documental.md), obter os identificadores em ListFieldReviews. Em GetFieldEvidence, validar sessão, autorização das fontes e derivados, versão, extração, revisão, perfil e vínculo da evidência ao campo. Documents delimita a região pela evidência original. Não aceitar coordenadas livres do cliente. Entregar apenas o recorte necessário e legível. Se não houver região confiável ou o recorte expuser outros campos protegidos, informar a limitação sem enviar a página inteira. Recusar acesso revogado sem revelar metadados. Não registrar o conteúdo nos logs.
 
 ### Correspondência física aprovada
 

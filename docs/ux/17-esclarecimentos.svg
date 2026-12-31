@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Esclarecimento de uma despesa no assistente</title>
+<desc id="desc">O usuário mencionou duas despesas. A conta da farmácia pode ser informada na conversa ou escolhida junto ao item.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<path d="M23 42V24L32 35L42 21V42" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">MyFinance</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">ASSISTENTE  ·  2 DESPESAS</text>
+<text x="28" y="147" class="h">Qual conta pagou a farmácia?</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Deixar pendente</text>
+</g>
+<g id="base">
+<use href="#shell"/>
+<rect x="28" y="175" width="498" height="85" rx="10" fill="#eef3fa"/>
+<text x="46" y="210">“Hoje paguei R$ 150 no mercado pela conta</text>
+<text x="46" y="238">pessoal e R$ 40 na farmácia.”</text>
+<text x="28" y="306" class="bold">Mercado · R$ 150</text><text x="526" y="306" class="muted" text-anchor="end">Conta pessoal</text>
+<path d="M28 325H526" stroke="#dbe4ee"/>
+<text x="28" y="361" class="bold">Farmácia · R$ 40</text><text x="526" y="361" text-anchor="end" style="fill:#865013">Conta pendente</text>
+</g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Resposta na conversa</text>
+<text x="616" y="47" class="h">B　Escolha junto à despesa</text>
+<g transform="translate(30 75)">
+<use href="#base"/>
+<rect x="28" y="390" width="498" height="58" rx="9" class="card"/>
+<text x="47" y="426" class="muted">Digite em qual conta pagou a farmácia</text>
+<rect x="304" y="532" width="222" height="48" rx="8" fill="#164cb1"/>
+<text x="415" y="563" text-anchor="middle" class="white">Enviar resposta</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#base"/>
+<rect x="28" y="390" width="240" height="50" rx="9" class="card"/>
+<rect x="282" y="390" width="244" height="50" rx="9" class="card"/>
+<circle cx="54" cy="415" r="9" fill="white" stroke="#506781"/><circle cx="308" cy="415" r="9" fill="white" stroke="#506781"/>
+<text x="78" y="421">Conta pessoal</text><text x="332" y="421">Conta conjunta</text>
+<text x="28" y="479" class="blue">Responder por texto</text>
+<rect x="304" y="532" width="222" height="48" rx="8" fill="#e2eaf2"/>
+<text x="415" y="563" text-anchor="middle" class="muted">Atualizar prévia</text>
+</g>
+<text x="30" y="720" class="muted">Exemplo fictício. Escolher uma conta esclarece a proposta. Registrar despesas exige revisão e confirmação.</text>
+</svg>

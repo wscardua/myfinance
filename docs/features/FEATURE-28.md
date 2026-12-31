@@ -1,6 +1,6 @@
 # FEATURE 28 — GESTÃO DOCUMENTAL INTELIGENTE COM RAG
 
-**V1.0 · escopo funcional aprovado** · v1.62 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.63 · 31/12/2026 · [Índice](../INDEX.md)
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 
@@ -9,6 +9,8 @@ organizados. A gestão documental tem valor próprio mesmo fora
 do contexto financeiro.
 
 A [visibilidade de cada documento](../adr/ADR-174.md) é independente da conta vinculada e se aplica também à busca e aos trechos recuperados pela IA. Com titular identificado, o documento começa [privado por padrão](../adr/ADR-175.md), inclusive quando importado para uma conta compartilhada.
+
+Na [UX-16](../ux/16-comprovantes.md), mostrar o trecho autorizado junto ao campo em revisão. Com privacidade ativa, ocultar inclusive do leitor de tela e aguardar revelação explícita antes de buscar o recorte. Ao sair do campo, remover o recorte e descartar respostas tardias. Abrir o [original](../adr/ADR-271.md) mantém confirmação própria quando a privacidade está ativa.
 
 Na [lista de anexos de lançamentos](../adr/ADR-270.md), contar e numerar apenas documentos autorizados. Com a privacidade ativa, ocultar nomes, miniaturas e trechos extraídos. Revelar o nome escolhido sem abrir o original.
 

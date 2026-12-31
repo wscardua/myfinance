@@ -1,6 +1,6 @@
 # MD-13 — Metadados por tipo de documento
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -33,6 +33,8 @@ No schema documents, usar id UUID e as [chaves compostas](01-chaves.md) para dad
 - Tratar campos incertos conforme o [ADR-123](../adr/ADR-123.md). Preservar a [correção humana](../adr/ADR-124.md) quando a origem e o significado continuarem comprovados. Suspender apenas os dados dependentes quando a correspondência for incerta.
 - Revalidar acesso ao workspace, documento, versão e derivados antes da leitura, revisão, indexação e recuperação pela IA. Restringir resultados à geração válida e autorizada. Avaliar índices para filtros frequentes por perfil, sem indexar indiscriminadamente todos os campos.
 - A revisão de um campo não confirma lembrete nem lançamento. Preservar as [confirmações específicas](../features/PENDING.md) e o [controle financeiro no servidor](../adr/ADR-046.md).
+
+Para a [UX-16](../ux/16-comprovantes.md), identificar cada evidência por UUID e vinculá-la ao workspace, versão documental, extração e campo. Para recortes confiáveis, preservar página original positiva, orientação e limites normalizados em NUMERIC entre zero e um, com largura e altura positivas e região contida na página. Gerar o recorte sob demanda sem duplicar o original.
 
 A [PB-34](../contracts/34-revisao-documental.md) exige review_id UUID por grupo e revision BIGINT positiva por campo em field_reviews. Garantir unicidade por workspace, versão documental, extração, campo e revisão. Impedir que um campo se repita no grupo. Registrar apenas decisões explícitas na mesma transação.
 

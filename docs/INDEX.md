@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Experiência do usuário e design system em andamento** · v1.109 · 31/12/2026 · [Índice](INDEX.md)
+**Experiência do usuário e design system em andamento** · v1.110 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -110,6 +110,7 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [UX-14 · Consulta de criptoativos em várias carteiras](ux/14-criptoativos.md)
 - [UX-15 · Registro de transferências entre carteiras](ux/15-transferencia-cripto.md)
 - [UX-16 · Conferência de comprovantes após leitura automática](ux/16-comprovantes.md)
+- [UX-17 · Esclarecimento de lançamentos no assistente](ux/17-esclarecimentos.md)
 
 ## Arquitetura
 
