@@ -1,12 +1,14 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.60 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.61 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
 A [ARQ-05](ARQ-05-review.md) foi aprovada conceitualmente. A aplicação controla a orquestração e o acesso aos dados. O domínio Intelligence interpreta e coordena chamadas aos contratos públicos dos oito domínios, respeitando as [REV-03 a REV-08](REVIEW.md). O LLM não acessa diretamente o banco, calcula valores financeiros ou executa alterações.
 
 Financial calcula saldos e efeitos financeiros. Planning calcula projeções e simulações. Analytics fornece indicadores. Na [FEATURE 27](../features/FEATURE-27.md), apresenta a pontuação calculada pelo motor financeiro e sua evolução. A IA explica os fatores e sugere melhorias sem atribuir notas. Identity participa da autorização. Documents fornece conteúdo autorizado conforme os [perfis documentais](../ai/PROFILES.md). Automation agenda tarefas e entrega notificações. Administration mantém configurações e governança. A autorização do workspace e de cada recurso se aplica também a dados derivados, memórias, documentos e workers.
+
+Na [UX-17](../ux/17-esclarecimentos.md), apresentar as contas elegíveis junto à despesa pendente quando houver poucas opções distinguíveis. Aceitar texto livre e adiamento. Não pré-selecionar uma conta nem copiar a escolha de outro item. Atualizar a proposta sem executar o lançamento.
 
 A [PB-35](../contracts/35-propostas.md) reserva a confirmação do conjunto ao usuário no desktop. O assistente apresenta a prévia e não pode acionar o método de gravação.
 

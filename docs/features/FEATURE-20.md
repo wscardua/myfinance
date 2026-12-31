@@ -1,6 +1,8 @@
 # FEATURE 20 — LANÇAMENTOS EM LINGUAGEM NATURAL
 
-**V1.0 · escopo funcional aprovado** · v1.4 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.5 · 31/12/2026 · [Índice](../INDEX.md)
+
+Na [UX-17](../ux/17-esclarecimentos.md), apresentar as contas elegíveis junto à despesa pendente quando houver poucas opções distinguíveis. Aceitar texto livre e adiamento. Não pré-selecionar uma conta nem copiar a escolha de outro item. Atualizar a proposta sem executar o lançamento.
 
 DIFERENCIAL INTELIGENTE CONFIRMADO.
 

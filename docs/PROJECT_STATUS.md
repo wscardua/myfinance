@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.487 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.488 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-17 · Esclarecimento de lançamentos no assistente](ux/17-esclarecimentos.md).
+**Próxima validação** — [UX-18 · Controles de personalização do assistente](ux/18-personalizacao.md).
 
-**Última aprovação** — A [UX-16](ux/16-comprovantes.md) exibe o trecho autorizado junto ao campo em revisão, respeitando a privacidade. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-17](ux/17-esclarecimentos.md) permite esclarecer a conta junto à despesa pendente ou responder por texto. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -556,3 +556,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-14 aprovada com a opção B. Preservar a mesma avaliação nas duas visões. [UX-15 · Registro de transferências entre carteiras](ux/15-transferencia-cripto.md) em análise.
 - 31/12/2026 — UX-15 aprovada com a opção B. Revisar os efeitos antes de gravar e manter confirmações posteriores na operação original. [UX-16 · Conferência de comprovantes após leitura automática](ux/16-comprovantes.md) em análise.
 - 31/12/2026 — UX-16 aprovada com a opção B. Preservar a leitura original e separar correção documental de confirmação financeira. [UX-17 · Esclarecimento de lançamentos no assistente](ux/17-esclarecimentos.md) em análise.
+- 31/12/2026 — UX-17 aprovada com a opção B. Vincular a escolha ao item e manter a confirmação financeira separada. [UX-18 · Controles de personalização do assistente](ux/18-personalizacao.md) em análise.

@@ -1,6 +1,6 @@
 # Etapa 9 — Experiência do usuário e design system
 
-**UX-01 a UX-16 aprovadas · UX-17 em análise** · v1.16 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**UX-01 a UX-17 aprovadas · UX-18 em análise** · v1.17 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [revisão aprovada da etapa 8](../contracts/REVIEW.md) vinculou o detalhamento dos contratos e do modelo físico aos fluxos de uso. A [ARQ-11](../architecture/ARQ-11-clients.md) já define as decisões de arquitetura dos clientes. Esta etapa especifica o comportamento e a apresentação. O desenvolvimento permanece na etapa 11.
 
@@ -20,7 +20,7 @@ A [revisão aprovada da etapa 8](../contracts/REVIEW.md) vinculou o detalhamento
 | Contas e movimentações | 02, 04, 05, 06, 07, 08, 09, 29 e 32 | [UX-05 aprovada](05-saldo-inicial.md) para a primeira conta. [UX-08 aprovada](08-diferenca.md) para diferenças em pagamentos e recebimentos. [UX-09 aprovada](09-fatura.md) para faturas revisadas. [UX-10 aprovada](10-recorrencias.md) para pausa e encerramento de séries. [UX-14 aprovada](14-criptoativos.md) para criptoativos. [UX-15 aprovada](15-transferencia-cripto.md) para transferências entre carteiras. Cadastros, transferências, compromissos, faturas, moedas e carteiras. |
 | Planejamento | 12, 13, 14, 15 e 16 | [UX-11 aprovada](11-simulacao.md) para simulação de compras. [UX-12 aprovada](12-orcamento.md) para replanejamento. [UX-13 aprovada](13-meta-projeto.md) para metas vinculadas. Projeções, reservas, metas, projetos e simulações salvas. |
 | Documentos | 17, 18, 19 e 28 | [UX-06 aprovada](06-revisao-importacao.md) para importações com pendências. [UX-07 aprovada](07-conciliacao.md) para pagamentos agrupados. [UX-16 aprovada](16-comprovantes.md) para conferência de comprovantes. Evidências, revisão e histórico por perfil documental. |
-| Assistente e personalização | 20, 21, 22, 23 e 26 | [UX-17 em análise](17-esclarecimentos.md) para lançamentos em linguagem natural. Propostas, classificação, análises, memórias, padrões e controles pessoais. |
+| Assistente e personalização | 20, 21, 22, 23 e 26 | [UX-17 aprovada](17-esclarecimentos.md) para lançamentos em linguagem natural. [UX-18 em análise](18-personalizacao.md) para controles pessoais. Propostas, classificação, análises, memórias, padrões e controles pessoais. |
 | Adiadas | 10, 11 e 25 | Preservar fora da V1.0 dívidas e financiamentos, investimentos e relatórios avançados. |
 
 ## Critérios para concluir cada fluxo
@@ -29,4 +29,4 @@ Vincular estados de tela, campos, ações e recuperação aos métodos, validaç
 
 **Histórico · 30/12/2026.** Etapa aberta após a aprovação da opção B na revisão dos contratos. A UX-01 aprovou o painel lateral adaptável nos dois fluxos de acessibilidade do ADR-350. A UX-02 aprovou o espaçamento por tarefa. A UX-03 aprovou o saldo livre em primeiro lugar na disposição padrão. A UX-04 aprovou a lista de objetivos com ajuda opcional. A UX-05 aprovou a prévia do saldo inicial na mesma tela. A UX-06 aprovou a revisão por motivo principal. A UX-07 trata da conciliação de pagamentos agrupados.
 
-**Histórico · 31/12/2026.** A UX-07 aprovou sugestões de conciliação com revisão explícita. A UX-08 aprovou informar o valor antes de esclarecer diferenças. A UX-09 aprovou destacar alterações da fatura. A UX-10 aprovou a pausa pela ocorrência de retorno. A UX-11 aprovou comparar compras na mesma tela. A UX-12 aprovou o remanejamento entre categorias. A UX-13 aprovou a apresentação conjunta de meta e projeto. A UX-14 aprovou a consulta inicial por ativo. A UX-15 aprovou o registro guiado de transferências. A UX-16 aprovou o trecho junto ao campo em revisão. A UX-17 trata de esclarecimentos no assistente.
+**Histórico · 31/12/2026.** A UX-07 aprovou sugestões de conciliação com revisão explícita. A UX-08 aprovou informar o valor antes de esclarecer diferenças. A UX-09 aprovou destacar alterações da fatura. A UX-10 aprovou a pausa pela ocorrência de retorno. A UX-11 aprovou comparar compras na mesma tela. A UX-12 aprovou o remanejamento entre categorias. A UX-13 aprovou a apresentação conjunta de meta e projeto. A UX-14 aprovou a consulta inicial por ativo. A UX-15 aprovou o registro guiado de transferências. A UX-16 aprovou o trecho junto ao campo em revisão. A UX-17 aprovou esclarecimentos junto à despesa. A UX-18 trata da personalização do assistente.
