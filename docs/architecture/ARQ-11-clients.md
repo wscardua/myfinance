@@ -1,6 +1,6 @@
 # ARQ-11 — Arquitetura dos clientes
 
-**Aprovada conceitualmente · 150 de 150** · v1.157 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 150 de 150** · v1.158 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -1503,6 +1503,8 @@ A proposta inicial comparava acompanhar sinalizações por chamado ou em uma fil
 ### Decisão aprovada · [ADR-345](../adr/ADR-345.md)
 
 **Diretriz do proprietário.** O usuário abre o chamado e acompanha a conversa em “Minhas solicitações”. O administrador geral é o único responsável pelo suporte. Abre o protocolo na lista de chamados e responde, pede informações ou apresenta a solução. Não há etapa de assumir, distribuir, transferir ou devolver chamados. Os alertas críticos destinam-se ao administrador geral.
+
+A [UX-19](../ux/19-suporte.md) abre “Suporte” em “Minha ação” com os chamados em Aberto, Em atendimento ou Aguardando suporte. A aba “Todos” reúne as seis situações. O filtro não atribui chamados nem cria uma etapa de revisão. Destacar críticos fora do filtro e manter as contagens autorizadas.
 
 Notas internas são opcionais. O administrador geral trata correções, remoções e liberações justificadas no próprio chamado, sem revisor ou fila separada. Preservar a autorização por protocolo, a privacidade das notas e a auditoria. Na ausência do administrador geral, o atendimento aguarda seu retorno.
 

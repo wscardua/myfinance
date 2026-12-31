@@ -1,6 +1,6 @@
 # PB-20 — Protocolos de suporte e sugestões
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -41,6 +41,19 @@ ReplyToTicket recusa texto vazio ou composto apenas por espaços. Retornar 1 · 
 
 Indexar administration.request_messages por (request_id, sent_at, id). Aplicar a unicidade da intenção já definida. Uma nota interna usa suporte de armazenamento separado e não entra na resposta pública, mesmo após reconexão.
 
+### Lista administrativa de suporte · [UX-19](../ux/19-suporte.md)
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| ListSupportTickets | 1 · view enum, 2 · page PageRequest opcional | Abrir com MY_ACTION. ALL inclui todas as situações. Revalidar o administrador geral e o acesso a cada protocolo. |
+| SupportTicketList | 1 · items repeated SupportTicketSummary, 2 · page PageInfo, 3 · counts repeated StateCount, 4 · critical_outside_view int64 | Contar protocolos distintos no conjunto autorizado completo, antes do filtro e da paginação. Indicar críticos fora do filtro com acesso à aba “Todos”. |
+| StateCount | 1 · state enum, 2 · count int64 não negativo | Uma contagem por [situação](../adr/ADR-326.md), inclusive zero. |
+| SupportTicketSummary | 1 · protocol string, 2 · state enum, 3 · reported_impact enum opcional, 4 · priority enum opcional, 5 · opened_at Timestamp, 6 · first_reply_wait_seconds int64 opcional | Preservar impacto original e prioridade administrativa separados. Mostrar espera desde a abertura apenas enquanto faltar a primeira resposta, sem prazo prometido. |
+
+MY_ACTION inclui Aberto, Em atendimento e Aguardando suporte. Aguardando usuário, Resolvido e Encerrado ficam disponíveis em ALL. Aplicar a [PB-03](03-paginacao.md) com cursor por visão e ordem estável de abertura e identificador. Não reordenar pela última mensagem. Destacar [prioridade crítica confirmada](../adr/ADR-334.md) independentemente da página e manter os alertas existentes. Não expor mensagens, notas internas, sugestões ou avaliações da IA na lista.
+
+Abrir GetSupportTicket diretamente e responder conforme a UX-01. Após resposta ou reabertura, renovar a consulta com o estado confirmado pelo servidor. Se o chamado sair do filtro, manter o histórico aberto enquanto autorizado. Não selecionar outro protocolo automaticamente. Em revogação, retirar lista, detalhes e contagens.
+
 ### Correspondência física aprovada
 
 No schema administration, identificar solicitações pelo autor autenticado, sem exigir vínculo a um workspace. Campos obrigatórios salvo indicação contrária.
@@ -53,8 +66,12 @@ No schema administration, identificar solicitações pelo autor autenticado, sem
 | request_reads | Chave por autor e mensagem, com instante de leitura TIMESTAMPTZ. Contar cada protocolo com novidades uma única vez por canal. |
 | support_notes | Referenciar exclusivamente support_tickets. Separar notas administrativas da conversa, da pesquisa do autor e das notificações. |
 
+Na UX-19, manter em support_tickets state TEXT obrigatório, reported_impact e priority TEXT opcionais e first_reply_at TIMESTAMPTZ opcional. Registrar a primeira resposta pública na mesma transação da mensagem. Notas internas não iniciam nem encerram a espera. Indexar por situação e request_id e consultar requests por opened_at e id. Derivar as contagens sem criar estado de atribuição.
+
 ### Verificações previstas
 
 Abrir um chamado e enviar uma sugestão sem avaliar a IA. Repetir o pedido de abertura depois de perder a resposta e conferir que existem apenas dois protocolos. Impedir o acesso de outro membro do mesmo workspace. Responder como administrador geral sem atribuir o chamado. Registrar nota interna e confirmar que a lista do autor não muda. Consultar a lista sem marcar a resposta como lida e verificar que nenhum dado de feedback aparece.
 
 Usar o protocolo de uma sugestão em ReplyToTicket e recusar a operação sem gravar mensagem. Confirmar que um administrador comum não pode consultar notas internas nem responder ao chamado. Verificar que a ausência de workspace ativo não impede o autor de acompanhar o próprio atendimento.
+
+Na UX-19, conferir os quatro protocolos da figura e dois em “Minha ação”. Simular resposta do autor e reabertura de um resolvido, ambos voltando a “Aguardando suporte” sem duplicação. Verificar crítico fora do filtro, lista vazia, resposta concorrente e revogação antes da próxima página.

@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.56 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.57 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -282,6 +282,8 @@ A [MD-18](../data-model/18-filas.md) consolidou as filas lógicas em `automation
 - request_messages
 - request_reads
 - support_notes
+
+Na [UX-19](../ux/19-suporte.md), derivar a lista “Minha ação” das situações de administration.support_tickets, sem gravar atribuições ou duplicar chamados.
 
 A [PB-20](../contracts/20-solicitacoes.md) compartilha protocolo, autoria, tipo e datas na lista pessoal. Manter detalhes, permissões e filas administrativas separados por canal. O feedback da IA permanece fora dos dois canais.
 

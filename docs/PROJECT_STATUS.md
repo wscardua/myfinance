@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.489 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.490 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-19 · Lista de suporte do administrador geral](ux/19-suporte.md).
+**Próxima validação** — [UX-20 · Painel administrativo de feedback da IA](ux/20-feedback-ia.md).
 
-**Última aprovação** — A [UX-18](ux/18-personalizacao.md) reúne os controles independentes de sugestões e aprendizado no mesmo painel pessoal por espaço. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-19](ux/19-suporte.md) abre o suporte em “Minha ação”, com acesso direto a todos os chamados pelo administrador geral. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -558,3 +558,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-16 aprovada com a opção B. Preservar a leitura original e separar correção documental de confirmação financeira. [UX-17 · Esclarecimento de lançamentos no assistente](ux/17-esclarecimentos.md) em análise.
 - 31/12/2026 — UX-17 aprovada com a opção B. Vincular a escolha ao item e manter a confirmação financeira separada. [UX-18 · Controles de personalização do assistente](ux/18-personalizacao.md) em análise.
 - 31/12/2026 — UX-18 aprovada com a opção B. Preservar as exclusões do período suspenso após a retomada. [UX-19 · Lista de suporte do administrador geral](ux/19-suporte.md) em análise.
+- 31/12/2026 — UX-19 aprovada com a opção B. Filtrar pela situação sem criar etapas de atribuição ou revisão. [UX-20 · Painel administrativo de feedback da IA](ux/20-feedback-ia.md) em análise.

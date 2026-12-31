@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.105 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.106 · 31/12/2026 · [Índice](../INDEX.md)
 
 **Painel adaptável · [UX-01](../ux/01-area-de-trabalho.md).** Ao responder a um chamado, preservar a posição na lista e separar a resposta pública das notas internas. O atendimento permanece direto pelo administrador geral. Em janela estreita ou por escolha do usuário, ocupar a área inteira.
 
@@ -14,6 +14,8 @@
 - [Painel inicial de pendências](../adr/ADR-347.md) com contagens que abrem diretamente as listas filtradas pelos mesmos critérios. Aplicar permissões antes da contagem e revalidar o acesso na abertura. Omitir áreas sem autorização, prévias de mensagens e dados privados.
 - [Atualizar as pendências](../adr/ADR-348.md) ao entrar no portal, voltar ao painel ou acionar “Atualizar”. Revalidar permissões em cada consulta, sem consultas periódicas. Permitir nova tentativa pelo mesmo botão.
 - [Tratar falhas parciais por indicador](../adr/ADR-349.md). Manter contagens confirmadas e atalhos disponíveis. Mostrar “Indisponível” quando a contagem falhar e o acesso estiver confirmado. Omitir o indicador se não for possível validar a autorização.
+A [UX-19](../ux/19-suporte.md) abre “Suporte” em “Minha ação” com os chamados em Aberto, Em atendimento ou Aguardando suporte. A aba “Todos” reúne as seis situações. O filtro não atribui chamados nem cria uma etapa de revisão. Destacar críticos fora do filtro e manter as contagens autorizadas.
+
 - [Menu lateral compacto e recolhível](../adr/ADR-346.md) com destinos autorizados. Para o administrador geral, abrir a lista de chamados diretamente em “Suporte” e manter “Sugestões” e “Feedback da IA” separados. Revalidar cada acesso no servidor.
 - [Internacionalização](../adr/ADR-281.md) com interface somente em português brasileiro na V1.0. Compartilhar catálogo de textos, erros, rótulos acessíveis e formatação de datas, números, moedas e criptoativos entre desktop e portal.
 - [Escolher o formato regional](../adr/ADR-282.md) entre Brasil (padrão) e Estados Unidos, com exemplos antes da alteração. Preservar idioma, moedas, precisão, fuso financeiro e formatos de exportação.

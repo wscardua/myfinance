@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Feedback da IA para o administrador geral</title>
+<desc id="desc">Visão geral com 88% de votos positivos ou comparação de três funcionalidades com participação e satisfação.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<path d="M23 42V24L32 35L42 21V42" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">MyFinance</text><text x="528" y="38" text-anchor="end" class="white">Administrador geral</text>
+<text x="28" y="112" class="h">Feedback da IA</text>
+<text x="28" y="150" class="muted">Novembro de 2026 · Período encerrado</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="562" class="blue">Comparar versões</text>
+</g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Visão geral</text>
+<text x="616" y="47" class="h">B　Por funcionalidade</text>
+<g transform="translate(30 75)">
+<use href="#shell"/>
+<rect x="28" y="185" width="498" height="140" rx="12" class="selected"/>
+<text x="50" y="223" class="label">SATISFAÇÃO GERAL</text>
+<text x="48" y="289" style="font:bold 53px Arial;fill:#164cb1">88%</text>
+<text x="198" y="282">880 de 1.000 votos positivos</text>
+<text x="28" y="372" class="bold">Participação · 25%</text>
+<text x="28" y="405">1.000 de 4.000 respostas avaliadas</text>
+<text x="28" y="462" class="muted">120 avaliações negativas</text>
+<text x="526" y="562" class="blue" text-anchor="end">Ver por funcionalidade</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#shell"/>
+<text x="28" y="211" class="bold">Função</text>
+<text x="276" y="211" text-anchor="end" class="bold">Votos</text>
+<text x="407" y="211" text-anchor="end" class="bold">Participação</text>
+<text x="526" y="211" text-anchor="end" class="bold">Satisfação</text>
+<rect x="20" y="231" width="514" height="56" rx="8" fill="#fff3dc"/>
+<text x="28" y="265">Comprovantes</text><text x="276" y="265" text-anchor="end">200</text><text x="407" y="265" text-anchor="end">20%</text><text x="526" y="265" text-anchor="end" class="bold">75%</text>
+<text x="28" y="324">Classificação</text><text x="276" y="324" text-anchor="end">300</text><text x="407" y="324" text-anchor="end">30%</text><text x="526" y="324" text-anchor="end" class="bold">90%</text>
+<path d="M28 349H526" stroke="#dbe4ee"/>
+<text x="28" y="385">Lançamentos</text><text x="276" y="385" text-anchor="end">500</text><text x="407" y="385" text-anchor="end">25%</text><text x="526" y="385" text-anchor="end" class="bold">92%</text>
+<text x="28" y="458" class="muted">Satisfação indica a proporção de votos positivos.</text>
+<text x="526" y="562" class="blue" text-anchor="end">Ver visão geral</text>
+</g>
+<text x="30" y="720" class="muted">Dados fictícios. Apenas o administrador geral pode consultar os relatórios. O painel não exibe conversas individuais.</text>
+</svg>
