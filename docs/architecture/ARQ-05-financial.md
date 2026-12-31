@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.87 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.88 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -807,6 +807,8 @@ Na [UX-11](../ux/11-simulacao.md), comparar sem compra, à vista e parcelado na 
 A [MD-11](../data-model/11-simulacoes.md) preserva hipóteses, fontes, datas, métodos e resultados de cada versão salva. Reabrir exige revalidar o acesso às fontes. Recalcular somente a pedido e salvar a atualização em nova versão, sem alterar os fatos observados.
 
 A [UX-12](../ux/12-orcamento.md) permite remanejar margem entre categorias do mesmo orçamento e período. Mostrar os dois limites antes e depois, a margem restante e o impacto no acúmulo opcional. Exigir confirmação e preservar o limite base recorrente, o total planejado, as despesas reconhecidas e o caixa.
+
+Na [UX-13](../ux/13-meta-projeto.md), exibir juntos o progresso da meta e a cobertura do projeto. Mostrar a referência, o percentual e o valor que falta em cada caso. Identificar a reserva comum sem somar as diferenças. Alterar o orçamento atualiza a cobertura e preserva o alvo da meta. Revalidar o acesso às fontes conforme a [PB-33](../contracts/33-reservas.md).
 
 A [MD-12](../data-model/12-planejamento.md) mantém orçamentos e projetos independentes e usa uma estrutura comum para planos, itens e atribuições por valor. Cada fato entra uma vez no consolidado autorizado. O vínculo opcional da meta com um projeto preserva as permissões e não duplica reservas.
 

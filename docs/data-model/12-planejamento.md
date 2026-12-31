@@ -1,6 +1,6 @@
 # MD-12 — Orçamentos, projetos e metas
 
-**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -32,10 +32,11 @@ Planning mantém as tabelas no schema planning. Exigir workspace_id UUID e aplic
 | plans | budget_period_id UUID ou project_id UUID. Exigir exatamente uma referência válida no mesmo workspace. |
 | plan_items | plan_id UUID, description TEXT, base_amount NUMERIC, currency_code TEXT. Indexar por workspace e plano. Nos orçamentos recorrentes, separar o limite base da margem positiva trazida por categoria conforme a [FEATURE 12](../features/FEATURE-12.md). |
 | fact_allocations | plan_id UUID, item_id UUID, fact_id UUID, amount NUMERIC e currency_code TEXT. Referenciar plan_items por (workspace_id, plan_id, item_id) contra a chave única (workspace_id, plan_id, id) para impedir vínculos com itens de outro plano. Indexar por workspace, plano e fato para conferir os valores atribuídos. |
-| goals, goal_reservations, goal_projects | Preservar o alvo, a moeda e o prazo da [meta](../features/FEATURE-14.md). Vincular reservas autorizadas e projetos sem copiar saldos ou gerar lançamentos. Impedir repetição do mesmo vínculo. |
+| goals, goal_reservations, goal_projects | Preservar o alvo, a moeda e o prazo da [meta](../features/FEATURE-14.md). Vincular reservas autorizadas e projetos sem copiar saldos ou gerar lançamentos. Impedir repetição do mesmo vínculo. Em goal_projects, usar referências compostas ao espaço e unicidade por (workspace_id, goal_id, project_id). Em goal_reservations, identificar a reserva uma vez por espaço e meta. |
 
 - Validar o fato no contrato de Financial. Controlar a soma atribuída por fato dentro de cada plano na moeda de origem, inclusive em gravações concorrentes. A atribuição pode superar o orçamento de um item, evidenciando o excesso, sem ultrapassar o valor do fato no plano.
 - Reavaliar vínculos após correção, reversão ou cancelamento. Para o consolidado, usar a identidade do fato e o valor autorizado, evitando somar as duas visões. Não expor vínculos privados em totais derivados conforme [REV-03 e REV-04](../architecture/REVIEW.md).
+- Para a [UX-13](../ux/13-meta-projeto.md), derivar os indicadores dos vínculos autorizados na mesma data e moeda. Revalidar a identidade da reserva pelo contrato de Financial. Desvincular um projeto não remove a reserva nem altera o alvo.
 - Separar a evolução da meta da cobertura do [projeto](../features/FEATURE-15.md). Comparar na mesma moeda e data de referência. Uma [simulação](11-simulacoes.md) não altera os planos efetivos.
 
 Na [UX-12](../ux/12-orcamento.md), cada remanejamento confirmado reduz um limite e aumenta o outro em igual valor. Somar ao limite base a margem trazida e o ajuste líquido do período. Subtrair despesas reconhecidas por competência para calcular a margem restante. Se o acúmulo estiver ativo, transportar apenas o restante positivo, sem repetir o ajuste no limite base seguinte. Manter o histórico mesmo após o descarte da prévia.

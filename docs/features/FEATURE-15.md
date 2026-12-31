@@ -1,6 +1,8 @@
 # FEATURE 15 — PLANEJAMENTO POR PROJETOS
 
-**V1.0 · escopo funcional aprovado** · v1.19 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.20 · 31/12/2026 · [Índice](../INDEX.md)
+
+Na [UX-13](../ux/13-meta-projeto.md), exibir juntos o progresso da meta e a cobertura do projeto. Mostrar a referência, o percentual e o valor que falta em cada caso. Identificar a reserva comum sem somar as diferenças. Alterar o orçamento atualiza a cobertura e preserva o alvo da meta. Revalidar o acesso às fontes conforme a [PB-33](../contracts/33-reservas.md).
 
 **Reservas · [PB-33](../contracts/33-reservas.md).** Preservar a cobertura vinculada ao projeto sem duplicar reservas ou expor outras contas aos participantes. Excluir da sugestão valores cuja realocação exigiria mudar um compromisso vinculado.
 

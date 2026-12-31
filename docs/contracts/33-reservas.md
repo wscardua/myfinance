@@ -1,6 +1,6 @@
 # PB-33 — Cobertura insuficiente de reservas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -34,3 +34,17 @@ Em financial.reserve_coverage_previews, usar id UUID primário, workspace_id, us
 Com R$ 300 disponíveis em B, R$ 100 reservados e R$ 120 comprometidos até o corte, dos quais R$ 40 já cobertos pela reserva em B, conferir o limite de R$ 120 livres. Para o déficit de R$ 200 em A, sugerir no máximo R$ 120. Se surgir um novo compromisso antes da confirmação, renovar a prévia.
 
 Verificar recusa sem alteração, cobertura parcial de R$ 120 com déficit restante de R$ 80, duas confirmações concorrentes sobre os mesmos recursos e revogação da conta B. Conferir que a reserva total e os saldos bancários permanecem iguais após a realocação.
+
+## Consulta conjunta de meta e projeto · [UX-13](../ux/13-meta-projeto.md) · 31/12/2026
+
+Consulta independente da realocação. Planning valida o vínculo da [MD-12](../data-model/12-planejamento.md) e consulta Financial pelos contratos públicos. Aplicar os [tipos comuns](04-compatibilidade.md) e conferir sessão, espaço, meta, projeto e fontes de reserva antes de responder.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| GetGoalProjectProgress | 1 · workspace_id, 2 · goal_id e 3 · project_id strings UUID, 4 · reference_date CivilDate | Retornar GoalProjectProgress para a mesma data e moeda de referência. |
+| GoalProjectProgress | 1 · goal e 2 · project ProgressIndicator, 3 · reference_date CivilDate, 4 · shared_reserve bool, 5 · coverage_warning string opcional | Identificar reserva comum pelo vínculo. Sinalizar separadamente insuficiência de cobertura bancária sem expor contas privadas. |
+| ProgressIndicator | 1 · reference Money, 2 · reserved Money, 3 · percentage string decimal opcional, 4 · missing Money, 5 · unavailable_reason string opcional | Referência igual ao alvo ou orçamento conforme o indicador. Calcular o percentual sobre referência positiva e limitar o valor faltante ao mínimo de zero. Se faltarem dados, omitir os valores indisponíveis e indicar o motivo. |
+
+Contar cada alocação uma única vez por indicador. Não somar a reserva compartilhada no consolidado. Em revogação, retirar a comparação e descartar respostas anteriores. Manter apenas as consultas independentes autorizadas, sem revelar a existência de um vínculo privado. A consulta não cria movimentos nem ajusta a meta.
+
+**Verificações previstas.** Com R$ 8.000 reservados, conferir 80% de R$ 10.000 e 64% de R$ 12.500. Com R$ 10.000 reservados, a meta está completa e ainda faltam R$ 2.500 para o projeto. Alterar o orçamento para R$ 20.000 e verificar que somente a cobertura muda para 50%. Conferir também desvinculação, revogação, referência zero e reserva com cobertura insuficiente.

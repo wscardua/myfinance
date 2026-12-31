@@ -1,6 +1,8 @@
 # FEATURE 14 — METAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.7 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.8 · 31/12/2026 · [Índice](../INDEX.md)
+
+Na [UX-13](../ux/13-meta-projeto.md), exibir juntos o progresso da meta e a cobertura do projeto. Mostrar a referência, o percentual e o valor que falta em cada caso. Identificar a reserva comum sem somar as diferenças. Alterar o orçamento atualiza a cobertura e preserva o alvo da meta. Revalidar o acesso às fontes conforme a [PB-33](../contracts/33-reservas.md).
 
 **Reservas · [PB-33](../contracts/33-reservas.md).** A realocação virtual preserva o total da reserva e o vínculo com a meta. Manter visível eventual insuficiência restante.
 
