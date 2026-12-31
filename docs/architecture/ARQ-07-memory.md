@@ -1,6 +1,6 @@
 # ARQ-07 — Memória e personalização
 
-**Aprovada conceitualmente · 23 de 23 decisões** · v1.26 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 23 de 23 decisões** · v1.27 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -239,6 +239,8 @@ A [pausa das sugestões](../adr/ADR-104.md) controla o que o assistente apresent
 ### Decisão aprovada · [ADR-105](../adr/ADR-105.md)
 
 **Opção B.** Permitir ao usuário suspender o uso de novas atividades para criar ou reforçar padrões pessoais no workspace atual. Excluir as atividades desse período das inferências pessoais futuras, inclusive após a retomada e em tarefas de segundo plano. Preservar os registros financeiros, os cálculos, as análises solicitadas e as preferências salvas explicitamente. Manter as [verificações de validade e acesso](../adr/ADR-093.md) dos padrões existentes. A escolha é independente da pausa das sugestões.
+
+A [UX-18](../ux/18-personalizacao.md) reúne sugestões proativas e aprendizado pessoal no mesmo painel. Mostrar o espaço atual e, para cada controle, estado, efeito e ação independente de pausa ou retomada. Explicar que as atividades abrangidas pela suspensão do aprendizado permanecem excluídas após a retomada.
 
 ## ARQ-07.16 — Como tratar compras registradas fora da data de ocorrência?
 

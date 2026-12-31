@@ -1,6 +1,6 @@
 # PB-36 — Exclusão de compras do aprendizado em lote
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -32,3 +32,19 @@ Registrar uma escolha por workspace, usuário e identidade estável da compra em
 Preparar uma sugestão antes da confirmação e tentar entregá-la depois. Recusar o resultado dependente mesmo se a reavaliação estiver na fila. Verificar que outro membro autorizado mantém suas escolhas sobre a compra compartilhada.
 
 Selecionar três compras e deixar uma quarta fora. Conferir que apenas as três deixam de influenciar o aprendizado do solicitante. Reimportar uma delas, revogar acesso antes de confirmar outro grupo e repetir uma confirmação após desconexão. Desfazer uma exclusão individual e conferir que as restrições de suspensão permanecem.
+
+## Painel de personalização · [UX-18](../ux/18-personalizacao.md) · 31/12/2026
+
+Chamadas de Intelligence. Derivar o usuário da sessão e revalidar o acesso ao espaço em cada leitura e alteração. Não permitir escolher outro titular.
+
+| Método ou mensagem | Campos numerados | Regra |
+|---|---|---|
+| GetPersonalizationControls | 1 · workspace_id string UUID | Retornar 1 · suggestions e 2 · learning do tipo ControlState. |
+| ControlState | 1 · control enum, 2 · enabled bool com presença obrigatória, 3 · version int64 positiva, 4 · changed_at Timestamp opcional | Distinguir PROACTIVE_SUGGESTIONS e PERSONAL_LEARNING. Não inferir um estado a partir do outro. |
+| SetPersonalizationControl | 1 · workspace_id string UUID, 2 · control enum, 3 · enabled bool com presença obrigatória, 4 · expected_version int64 positiva, 5 · intent_key string | Alterar somente o controle indicado e devolver seu ControlState confirmado. Rejeitar controle indefinido. |
+
+Recuperar a intenção original conforme a [PB-01](01-gravacoes.md). Em caso de conflito, renovar a consulta e preservar o outro controle. Em resposta perdida, consultar o resultado antes de repetir. Descartar respostas de outro espaço ou versão anterior. Não abrir novo intervalo para suspensão já ativa. Aplicar a persistência da [MD-15](../data-model/15-memorias.md).
+
+Antes de liberar sugestões, revalidar a [pausa](../adr/ADR-104.md), inclusive para tarefas em andamento. Antes de aprender com uma atividade, verificar os [intervalos de suspensão](../adr/ADR-105.md) e as permissões das fontes. A retomada não reapresenta sugestões acumuladas nem reinclui atividades excluídas. Preservar alertas configurados, pedidos diretos e preferências explícitas.
+
+**Verificações previstas.** Conferir as quatro combinações no mesmo espaço, alterações simultâneas de controles diferentes, troca de espaço, repetição de intenção e tarefa iniciada antes da pausa. Reimportar uma compra ocorrida durante a suspensão e outra cujo primeiro registro ocorreu no intervalo. Ambas permanecem excluídas do aprendizado pessoal.

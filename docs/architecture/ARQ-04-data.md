@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.55 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.56 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -179,6 +179,8 @@ A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a
 - setup_drafts
 - memories
 - memory_sources
+- personalization_controls
+- learning_suspensions
 - learning_exclusions
 - learning_exclusion_previews
 - suggestion_blocks
@@ -191,6 +193,8 @@ A [PB-16](../contracts/16-respostas.md) registra em interactions a intenção, a
 - quota_periods
 - usage_reservations
 - usage_adjustments
+
+A [UX-18](../ux/18-personalizacao.md) separa o estado atual de cada controle dos períodos de suspensão usados pela [MD-15](../data-model/15-memorias.md).
 
 A [PB-36](../contracts/36-aprendizado.md) separa as prévias temporárias da escolha persistente por workspace, usuário e compra. Excluir um lote altera as mesmas escolhas individuais disponíveis em Minhas Memórias.
 

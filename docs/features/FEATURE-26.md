@@ -1,6 +1,8 @@
 # FEATURE 26 — PERSONALIZAÇÃO E APRENDIZADO CONTÍNUO
 
-**V1.0 · escopo funcional aprovado** · v1.30 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.31 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-18](../ux/18-personalizacao.md) reúne sugestões proativas e aprendizado pessoal no mesmo painel. Mostrar o espaço atual e, para cada controle, estado, efeito e ação independente de pausa ou retomada. Explicar que as atividades abrangidas pela suspensão do aprendizado permanecem excluídas após a retomada.
 
 **Aprendizado pessoal · [PB-36](../contracts/36-aprendizado.md).** Exibir a seleção exata antes da confirmação conjunta. A escolha afeta somente o solicitante no espaço atual. Desfazer por compra, respeitando suspensões e a autorização pessoal para compras compartilhadas.
 

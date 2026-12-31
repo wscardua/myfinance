@@ -1,6 +1,6 @@
 # MD-15 — Memórias da IA e suas fontes
 
-**Opção B aprovada** · v1.2 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -33,6 +33,10 @@ No schema intelligence, aplicar a [MD-01](01-chaves.md) às referências locais.
 - Conforme o [ADR-093](../adr/ADR-093.md), impedir imediatamente o uso de fontes revogadas e das inferências e explicações dependentes. O índice auxilia a reavaliação em lote. A autorização atual é obrigatória mesmo antes do processamento dessa fila. Uma tarefa atrasada não pode restaurar uma memória descartada.
 - Excluir a memória pessoal preserva os fatos financeiros e as regras compartilhadas. Aplicar a política de retenção aos vínculos. Preservar apenas o controle mínimo necessário para impedir que evidências antigas recriem o padrão. Distinguir esse controle da escolha explícita de bloquear novas sugestões.
 - Revalidar o acesso antes de explicar a origem. Uma sugestão de alteração financeira continua sujeita à [prévia e confirmação](../adr/ADR-046.md).
+
+Na [UX-18](../ux/18-personalizacao.md), manter em intelligence.personalization_controls a chave (workspace_id UUID, user_id UUID, control TEXT), enabled BOOLEAN, version BIGINT positiva e changed_at TIMESTAMPTZ. Versionar cada controle separadamente. Em intelligence.learning_suspensions, identificar cada intervalo por espaço, usuário e início TIMESTAMPTZ, com fim TIMESTAMPTZ opcional posterior ao início. Impedir sobreposição e mais de um intervalo aberto por usuário e espaço. Gravar a transição, a abertura ou fechamento do intervalo de aprendizado e o recibo na mesma transação. Pausar sugestões não cria intervalo de aprendizado.
+
+Preservar intervalos encerrados para reprocessamentos. Aplicar a [regra das duas datas](../adr/ADR-106.md) à ocorrência e ao primeiro registro efetivo da compra. Se faltar informação para determinar a elegibilidade, manter a compra fora das inferências até esclarecer a origem.
 
 A [PB-36](../contracts/36-aprendizado.md) mantém learning_exclusions com chave composta pelos UUID do workspace, usuário e compra identificada, versão BIGINT positiva e instante TIMESTAMPTZ. Em learning_exclusion_previews, indexar o vencimento para descarte. Exigir a escolha atual antes de usar qualquer fonte direta ou indireta, inclusive em tarefas iniciadas antes da confirmação.
 
