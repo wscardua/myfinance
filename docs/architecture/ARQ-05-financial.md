@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.82 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.83 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -436,6 +436,8 @@ O usuário confirma que um débito de R$ 750 paga R$ 500 da obrigação A e R$ 2
 ### Decisão aprovada · [ADR-029](../adr/ADR-029.md)
 
 **Opção B.** Preservar a identidade do movimento. Em uma mesma moeda, o valor liquidado deve igualar a soma alocada mais o valor ainda sem destinação. Limitar cada alocação ao saldo ajustado do compromisso. Registrar descontos, juros e multas separadamente. Uma dívida de R$ 500 com desconto confirmado de R$ 20 pode ser quitada com R$ 480 de caixa.
+
+Na [UX-08](../ux/08-diferenca.md), pedir primeiro o valor pago ou recebido. Se for inferior ao saldo em aberto, exigir escolha entre manter o restante pendente, aplicar desconto ou detalhar outra composição. Não pré-selecionar a resposta. Alterar o valor exige nova avaliação.
 
 - Usar a destinação comprovada ou confirmada pelo usuário. Em uma fatura de cartão, alocar à fatura sem presumir a ordem de quitação de cada compra.
 - Para um pagamento real de R$ 520 diante de R$ 500 devidos, preservar a saída integral. Tratar os R$ 20 como crédito quando comprovado ou como diferença a esclarecer. Não quitar outro compromisso automaticamente.

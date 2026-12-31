@@ -1,6 +1,6 @@
 # PB-09 — Prévia de pagamentos, recebimentos e faturas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -35,6 +35,12 @@ Usar chamadas unárias de Financial com [tipos comuns](04-compatibilidade.md). O
 - Validar permissões, direção, moeda, saldo em aberto e [fechamento](../adr/ADR-042.md) dentro da transação. Verificar a [intenção original](01-gravacoes.md) em repetições. Não manter bloqueios durante a revisão. Para nova intenção, rejeitar prévia vencida ou substituída e exigir nova revisão. Repetir uma intenção já efetivada recupera o recibo após revalidar o acesso, mesmo se a prévia tiver expirado.
 - Registrar um único efeito de caixa por movimento. O pagamento de fatura reduz a obrigação sem repetir as despesas das compras. A [conciliação](08-conciliacao.md) posterior vincula evidências. Uma realocação de pagamento existente deve referenciar a liquidação original e preservar o caixa.
 
+### Diferença na baixa manual · [UX-08](../ux/08-diferenca.md)
+
+O motor calcula o restante na moeda do compromisso. Para apresentar a diferença antes da escolha, usar GetSettlementDifference com 1 · workspace_id e 2 · commitment_id strings UUID, 3 · expected_version int64 positiva e 4 · cash_amount Money positivo na mesma moeda. Revalidar acesso e versão. Devolver 1 · outstanding Money e 2 · difference Money com sinal, igual ao valor em aberto menos o caixa informado. A consulta não grava, não autoriza confirmação e não cria prévia persistente. Descartar retornos para valores, versões ou espaços anteriores.
+
+Se a diferença for positiva, perguntar como tratá-la. Em baixa parcial simples, informar apenas a parcela paga ou recebida em SettlementTarget.amount. Em caso de desconto, usar PreviewSettlement com o total da redução do compromisso em SettlementTarget.amount e o desconto discriminado em SettlementComponent de tipo DISCOUNT. Mostrar applied, cash_share e remaining. A diferença mantida em aberto pertence ao compromisso e não representa caixa sem destinação. Exigir ConfirmSettlement para efetivar a composição revisada.
+
 ### Correspondência física aprovada
 
 Reutilizar commitments, settlements e settlement_allocations da MD-09. Para faturas, conferir a referência à versão vigente da MD-10. Manter prévias em financial.settlement_previews com chave primária id UUID, workspace_id UUID obrigatório, unicidade de (workspace_id, id), versão BIGINT positiva, autor UUID e vencimento TIMESTAMPTZ obrigatórios. Vincular a composição revisada, as versões de origem e as referências de conversão à prévia. Indexar o vencimento para descarte. Impedir uma segunda efetivação da mesma versão, preservando o recibo mesmo após o descarte da prévia.
@@ -45,3 +51,4 @@ Reutilizar commitments, settlements e settlement_allocations da MD-09. Para fatu
 2. Revisar um pagamento de R$ 400 distribuído entre compromissos de R$ 300 e R$ 200. Aplicar R$ 300 e R$ 100, deixando R$ 100 em aberto no segundo. Uma alteração concorrente impede toda a confirmação.
 3. Para US$ 40 a R$ 5,20 por dólar e tarifa de R$ 2, mostrar R$ 210 de saída. A tarifa não reduz o principal. Os valores são ilustrativos.
 4. Alterar a composição da fatura mantendo o mesmo total. Recusar a revisão anterior mesmo com o valor inalterado. Repetir a confirmação de uma baixa já efetivada após expirar a prévia e verificar que o recibo original foi preservado sem nova saída.
+5. Na UX-08, para R$ 1.000 em aberto e R$ 950 de caixa, verificar nos dois sentidos que a baixa simples deixa R$ 50, um desconto de R$ 20 deixa R$ 30 e um desconto de R$ 50 quita o compromisso. Alterar o valor e conferir o descarte da escolha anterior. Verificar um único movimento mesmo após repetição.

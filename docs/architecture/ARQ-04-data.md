@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.51 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.52 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -70,6 +70,7 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - commitments
 - settlements
 - settlement_allocations
+- settlement_components
 - settlement_previews
 - credit_accounts
 - cards
@@ -124,7 +125,7 @@ A [PB-25](../contracts/25-arquivamento.md) mantém archived_at TIMESTAMPTZ opcio
 
 A [PB-24](../contracts/24-mesclagem.md) separa as prévias temporárias dos vínculos definitivos de mesclagem. Preservar a origem das movimentações e aplicar as permissões por recurso também nas consultas consolidadas.
 
-A [PB-09](../contracts/09-liquidacoes.md) mantém prévias temporárias em financial.settlement_previews. Preservar o recibo confirmado independentemente do descarte da prévia.
+A [PB-09](../contracts/09-liquidacoes.md) mantém prévias temporárias em financial.settlement_previews. Preservar o recibo confirmado independentemente do descarte da prévia. Na [UX-08](../ux/08-diferenca.md), conservar o desconto por alocação em financial.settlement_components.
 
 A [PB-30](../contracts/30-parcelamentos.md) mantém prévias temporárias em financial.installment_projection_previews. Permitir total desconhecido em planos incompletos. Preservar a origem e a revisão de cada estimativa mesmo após o descarte da prévia.
 

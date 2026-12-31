@@ -1,10 +1,10 @@
 # FEATURE 08 — CONTAS A PAGAR E RECEBER
 
-**V1.0 · escopo funcional aprovado** · v1.6 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.7 · 31/12/2026 · [Índice](../INDEX.md)
 
 - Gestão de compromissos futuros.
 - Calendário de vencimentos. Aplicar a [RN-01.01](../business-rules/01-nucleo-financeiro.md) somente às previsões recorrentes. Respeitar exceções manuais e priorizar o vencimento confirmado pelo emissor sem gerar nova ocorrência, baixa ou alteração automática de competência.
-- Baixa total e parcial.
+- Baixa total e parcial. Na [UX-08](../ux/08-diferenca.md), pedir primeiro o valor pago ou recebido. Se for inferior ao saldo em aberto, exigir escolha entre manter o restante pendente, aplicar desconto ou detalhar outra composição. Não pré-selecionar a resposta. Alterar o valor exige nova avaliação.
 - Controle de atrasos.
 - Juros, multas e descontos.
 - Previsão de recebimentos.

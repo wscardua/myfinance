@@ -1,6 +1,6 @@
 # MD-09 — Contas a pagar e a receber
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -26,11 +26,14 @@ Financial mantém as tabelas no schema financial. Cada linha tem id UUID como ch
 | commitments | operation_id UUID, direction TEXT, currency_code TEXT, original_amount NUMERIC, due_date DATE opcional, version BIGINT | Referenciar a operação. Preservar o valor original e registrar o histórico de renegociações. Indexar por workspace, vencimento e direção para o calendário. |
 | settlements | operation_id UUID, direction TEXT, currency_code TEXT, cash_amount NUMERIC, settled_on DATE | Identificar cada pagamento ou recebimento confirmado e sua [operação](04-lancamentos.md). Preservar o efeito de caixa uma única vez. |
 | settlement_allocations | commitment_id UUID, settlement_id UUID, direction TEXT, commitment_amount NUMERIC, cash_amount NUMERIC | Referenciar ambas as tabelas por workspace, id e direção, com unicidade da tripla em cada destino. Indexar por workspace e compromisso e por workspace e liquidação. |
+| settlement_components | allocation_id UUID, kind TEXT, amount NUMERIC, currency_code TEXT | Na [UX-08](../ux/08-diferenca.md), vincular o desconto confirmado à alocação por workspace e id. Indexar por workspace e alocação. Exigir valor positivo na moeda do compromisso. |
 
-- Restringir direction aos mesmos dois valores nas três tabelas. Para pagamentos, exigir a direção a pagar. Para recebimentos, exigir a direção a receber. Uma realocação auditável preserva o movimento bancário original.
+- Restringir direction aos mesmos dois valores em commitments, settlements e settlement_allocations. Para pagamentos, exigir a direção a pagar. Para recebimentos, exigir a direção a receber. Uma realocação auditável preserva o movimento bancário original.
 - Validar o saldo disponível nos dois lados na mesma transação, com [controle de concorrência e idempotência](../adr/ADR-044.md). Manter resíduos sem destinação identificados. Preservar a [conversão por alocação](../adr/ADR-032.md) e discriminar [encargos e descontos](../adr/ADR-038.md).
 - Conservar a identidade das [parcelas](../adr/ADR-027.md) e das [faturas](../adr/ADR-028.md). Uma parcela incorporada à fatura não gera uma segunda saída prevista. As [revisões da composição](10-faturas.md) preservam o vínculo com o compromisso da fatura. Projetar apenas o residual em aberto conforme a [RN-02.01](../business-rules/02-planejamento.md).
 - Aplicar [reversões vinculadas](../adr/ADR-024.md) e revalidar permissões de cada recurso antes de gravar ou apresentar totais. Não inferir autorização a partir de um pagamento agrupado.
+
+Na baixa com desconto, commitment_amount registra a redução total e cash_amount o valor efetivo. O desconto explica a diferença e não volta a reduzir o compromisso. Preservar a composição após o descarte da prévia.
 
 A [PB-09](../contracts/09-liquidacoes.md) permite confirmação direta de baixas manuais simples. Exigir prévia do servidor para grupos, conversões, componentes adicionais, diferenças sem destinação, realocações e propostas da IA. Ambos os fluxos exigem confirmação explícita. A tabela financial.settlement_previews preserva a composição revisada até o descarte, sem efeito de caixa.
 
