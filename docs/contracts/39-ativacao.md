@@ -1,6 +1,6 @@
 # PB-39 — Ativação conjunta de rotas de IA e cotas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -25,6 +25,12 @@ Chamadas unárias de Administration no portal administrativo. Exigir permissão 
 - Retornar 1 · preview_id string UUID, 2 · expires_at Timestamp, 3 · impacts lista por configuração com versões, tarefas afetadas e avisos de capacidade e 4 · eligible bool. Verificar dependências além da seleção. Exigir aprovação específica de cada rota, compatibilidade e autorização de custos aplicável. Sinalizar estimativas indisponíveis.
 - ConfirmActivationSet recebe 1 · preview_id string UUID e 2 · intent_key string e 3 · justification string não vazia para a trilha administrativa do [ADR-060](../adr/ADR-060.md). Derivar o responsável da sessão. Revalidar identidade, versões, aprovações e dependências. Se o impacto relevante mudar, exigir nova prévia. Encerrar as vigências substituídas, iniciar as novas no mesmo instante e registrar a [auditoria](../data-model/19-auditoria.md) em uma transação. Retornar 1 · activation_set_id string UUID e 2 · activated_at Timestamp. Recuperar o recibo autorizado pela mesma intenção após desconexão. Recusar reutilização da chave com conteúdo diferente. Uma suspensão concorrente prevalece sobre a prévia anterior e impede sua confirmação.
 - Intelligence resolve o conjunto vigente de forma consistente antes de cada tentativa e verifica a margem efetiva conforme a [MD-16](../data-model/16-consumo-ia.md). Preservar as versões já usadas. Uma reversão requer nova validação das versões anteriores.
+
+### Impacto sobre o assistente · [UX-30](../ux/30-cotas-ia.md) aprovada em 31/12/2026
+
+Para cotas compartilhadas, incluir na prévia os limites diário e mensal vigentes e propostos, unidade, consumo, reservas e margem automática de cada período conforme a [MD-16](../data-model/16-consumo-ia.md). Identificar ausência de teto, suspensão e redução abaixo do comprometido. Separar indisponibilidade de estimativa de saldo zero. Exigir nova prévia se o impacto relevante mudar antes da confirmação.
+
+Intelligence revalida os limites a cada chamada. Se faltar margem, informar ao solicitante o motivo aplicável e a próxima renovação conhecida sem revelar o consumo de terceiros. Preservar etapas confirmadas e oferecer continuidade manual. Não reenviar ao renovar. Manter ativas as operações determinísticas, inclusive a coleta de preços sem inferência.
 
 ### Persistência e verificações previstas
 

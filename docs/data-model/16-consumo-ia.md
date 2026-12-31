@@ -1,6 +1,6 @@
 # MD-16 — Consumo e saldo das cotas de IA
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -34,6 +34,16 @@ Administration mantém as políticas de cotas. Intelligence registra tentativas 
 - Reconciliar os totais com o histórico sem perder atualizações concorrentes. Medir tempos de espera e vazão conforme [L13](../architecture/GAPS.md). Os valores das cotas permanecem sujeitos a [L15](../architecture/GAPS.md).
 
 **Ativação conjunta · [PB-39](../contracts/39-ativacao.md).** Cada nova tentativa usa um conjunto coerente de rota e cotas vigentes. Preservar o consumo e as reservas do período também em reversões. Se faltar margem, bloquear novas reservas.
+
+### Margem para pedidos diretos · [UX-30](../ux/30-cotas-ia.md) aprovada em 31/12/2026
+
+Em intelligence.llm_usage, gravar a origem validada pelo servidor por tentativa. Distinguir pedido direto e automação opcional nas cotas compartilhadas. Manter a origem da intenção autorizada quando o processamento passar a um worker. Não aceitar prioridade indicada pelo modelo ou cliente. Uma rotina agendada pelo usuário continua automática. Impedir admissão com origem indeterminada.
+
+Em intelligence.quota_periods, manter automatic_spent e automatic_reserved NUMERIC obrigatórios não negativos, na mesma moeda e precisão dos totais. Cada parcela está incluída no respectivo total. Reconstruir pelos registros das tentativas. Não somar subtotais ao gasto geral.
+
+1. Em cada período UTC aplicável, calcular o saldo geral descontando consumo e reservas pendentes. Para automação opcional, descontar do teto automático o consumo e as reservas dessa origem e usar o menor dos dois saldos. Aplicar piso zero. Uma suspensão impede a chamada mesmo se a estimativa for zero.
+2. Verificar a estimativa em todos os períodos e escopos na mesma transação. Revalidar as versões e reservar em todos ou em nenhum. Uma disputa pela última margem admite apenas as tentativas que couberem. Preservar consumo anterior quando o teto diminuir.
+3. Substituir a reserva pelo custo apurado nos períodos de origem, ajustando simultaneamente o subtotal se a tentativa for automática. Repetir a conciliação não duplica o gasto. Com resposta incerta, manter a reserva. Nova tentativa cobrável requer outra admissão.
 
 ### Verificações previstas
 

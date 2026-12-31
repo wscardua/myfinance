@@ -1,6 +1,6 @@
 # MD-20 — Configurações administrativas e cotas
 
-**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -32,6 +32,10 @@ A [FEATURE 31](../features/FEATURE-31.md) reúne configurações administrativas
 A [PB-04](../contracts/04-compatibilidade.md) consulta as configurações vigentes e as permissões para compor as capacidades do cliente. A revisão da resposta é transitória e não concede acesso.
 
 **Ativação conjunta · [PB-39](../contracts/39-ativacao.md).** Indexar setting_activations por activation_set_id UUID. Em activation_previews, manter id UUID primário, autor UUID, ambiente TEXT, referências às versões e dependências e expires_at TIMESTAMPTZ indexado. Aplicar a mesma data e hora de transição a todas as vigências confirmadas. Registrar a auditoria na mesma transação.
+
+### Cotas compartilhadas de IA · [UX-30](../ux/30-cotas-ia.md)
+
+Na versão de cada cota compartilhada diária ou mensal de administration.quotas, registrar automatic_limit NUMERIC opcional na mesma unidade e precisão do limite geral. Validar valor não negativo e inferior ao limite geral positivo para preservar margem. Com limite geral zero, só aceitar zero ou ausência. Ausência e zero suspendem as automações opcionais nessa cota. Não aplicar esse campo ao orçamento separado de avaliações. Preservar identidade da cota e os compromissos do período na alteração ou reversão.
 
 ### Cotações públicas · [UX-26](../ux/26-consultas-cotacoes.md)
 

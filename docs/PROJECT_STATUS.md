@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.500 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.501 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-30 · Disponibilidade do assistente e cotas de IA](ux/30-cotas-ia.md).
+**Próxima validação** — [UX-31 · Ativação de alertas de preço de criptoativos](ux/31-alertas-cripto.md).
 
-**Última aprovação** — A [UX-29](ux/29-auditoria.md) define retenção de 90, 180 e 365 dias por categoria de auditoria. Validar finalidade, conformidade, volume e custo antes da ativação. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-30](ux/30-cotas-ia.md) limita as automações opcionais dentro das cotas de IA compartilhadas para preservar margem para pedidos diretos. Os valores dependem de medição. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -569,3 +569,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-27 aprovada com a opção B. Alertar o administrador geral uma vez por operação atrasada. [UX-28 · Janela de recuperação do banco e dos documentos](ux/28-recuperacao.md) em análise.
 - 31/12/2026 — UX-28 aprovada com a opção B. Reaplicar exclusões antes da liberação e preservar o registro mínimo enquanto houver dependências. [UX-29 · Retenção dos registros de auditoria](ux/29-auditoria.md) em análise.
 - 31/12/2026 — UX-29 aprovada com a opção B. Contar os prazos desde o evento e reaplicar os vencimentos nas restaurações. [UX-30 · Disponibilidade do assistente e cotas de IA](ux/30-cotas-ia.md) em análise.
+- 31/12/2026 — UX-30 aprovada com a opção B. Sem teto automático configurado na cota compartilhada, suspender as chamadas automáticas opcionais. [UX-31 · Ativação de alertas de preço de criptoativos](ux/31-alertas-cripto.md) em análise.

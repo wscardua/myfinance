@@ -1,6 +1,6 @@
 # UX-30 — Disponibilidade do assistente e cotas de IA
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de disponibilidade
 
@@ -11,9 +11,9 @@ Quando uma automação opcional e um pedido direto do usuário disputam a mesma 
 | A · Ordem de chegada | Admitir qualquer pedido autorizado com margem suficiente. | Aproveita a cota com flexibilidade. Uma rotina pode esgotar o saldo antes de o usuário abrir o assistente. |
 | B · Margem para o usuário | Limitar o consumo conjunto das automações opcionais a uma parte da cota. Pedidos diretos podem usar todo o saldo disponível. | Preserva margem para a conversa e a configuração inicial assistida. Algumas rotinas podem ficar pendentes e parte da cota pode expirar sem uso. |
 
-**Recomendação para validação · opção B.** O administrador geral define o teto das automações dentro das cotas existentes. A proposta não aumenta orçamento ou garante atendimento se outro limite for atingido. Medir o uso antes de fixar valores conforme a [L15](../architecture/GAPS.md).
+**Opção B aprovada em 31/12/2026.** O administrador geral define o teto das automações dentro das cotas existentes. A decisão não aumenta orçamento ou garante atendimento se outro limite for atingido. Medir o uso antes de fixar valores conforme a [L15](../architecture/GAPS.md).
 
-## Aplicação proposta
+## Aplicação aprovada
 
 - Classificar a origem no servidor pela intenção autorizada. Uma ação direta mantém a origem ao passar por um worker ou retomar uma tarefa. Uma execução agendada continua automática mesmo se a rotina tiver sido criada pelo usuário. Rejeitar classificação fornecida pelo modelo ou cliente como prova de prioridade.
 - No portal, exibir limites diário e mensal, consumo, reservas pendentes e margem para automações. Versionar a configuração na [MD-20](../data-model/20-configuracoes.md) e mostrar o impacto antes da [ativação](../contracts/39-ativacao.md). Sem teto automático definido para uma cota compartilhada, manter as chamadas opcionais automáticas suspensas nessa cota.

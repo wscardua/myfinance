@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.111 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.112 · 31/12/2026 · [Índice](../INDEX.md)
 
 **Painel adaptável · [UX-01](../ux/01-area-de-trabalho.md).** Ao responder a um chamado, preservar a posição na lista e separar a resposta pública das notas internas. O atendimento permanece direto pelo administrador geral. Em janela estreita ou por escolha do usuário, ocupar a área inteira.
 
@@ -60,6 +60,7 @@ A [UX-20](../ux/20-feedback-ia.md) abre o painel exclusivo do administrador gera
 - [Interface MCP administrativa](../adr/ADR-086.md) com acesso restrito por rotina, identidades próprias para agentes e auditoria. Sem acesso implícito a dados privados. A [PB-18](../contracts/18-ferramentas.md) separa consulta de coletas, preparação de nova coleta, consumo agregado e consulta de falhas operacionais.
 - Usuários.
 - Papéis e permissões.
+- A [UX-30](../ux/30-cotas-ia.md) limita as chamadas automáticas opcionais dentro de cada cota compartilhada de IA. Sem teto automático definido, suspendê-las nessa cota. Pedidos diretos podem usar o saldo geral disponível, respeitando todos os demais limites. O teto adicional não amplia o orçamento.
 - A [PB-39](../contracts/39-ativacao.md) permite ao administrador geral revisar e ativar juntas as rotas e cotas relacionadas. Uma falha impede toda a publicação. Preservar alterações independentes e a suspensão emergencial imediata.
 - Configurações globais. A [MD-20](../data-model/20-configuracoes.md) compartilha o histórico de versões e ativações em Administration. Rotas e cotas mantêm campos próprios. Vincular cada tentativa às versões aplicadas e preservar o consumo e as reservas ao trocar a política.
 - [Retomada após pausa administrativa](../adr/ADR-167.md) com período suspenso, ocorrências afetadas e próximo horário. Retomar apenas os próximos agendamentos por padrão. Registrar a escolha explícita do administrador autorizado para recuperar também as ocorrências históricas elegíveis.
