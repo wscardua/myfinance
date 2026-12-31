@@ -1,6 +1,8 @@
 # FEATURE 12 — ORÇAMENTO FINANCEIRO
 
-**V1.0 · escopo funcional aprovado** · v1.8 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.9 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-32](../ux/32-alertas-planejamento.md) permite ativar separadamente avisos preventivos de orçamento, metas e projetos por usuário e espaço. Todos começam desligados. O desvio confirmado independe da preferência preventiva e atualiza a mesma ocorrência com nova revisão, mesmo se a previsão já tiver sido lida. Comparar a previsão provável e a despesa reconhecida separadamente com o limite efetivo da categoria no período. Alertar somente acima do limite.
 
 **Revisão de rateios · [PB-32](../contracts/32-rateios.md).** Se a despesa corrigida ficar abaixo da soma atribuída, suspender o rateio incompatível e oferecer uma sugestão proporcional editável. Aplicar somente após confirmação.
 

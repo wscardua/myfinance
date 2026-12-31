@@ -1,6 +1,8 @@
 # FEATURE 14 — METAS FINANCEIRAS
 
-**V1.0 · escopo funcional aprovado** · v1.8 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.9 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-32](../ux/32-alertas-planejamento.md) permite ativar separadamente avisos preventivos de orçamento, metas e projetos por usuário e espaço. Todos começam desligados. O desvio confirmado independe da preferência preventiva e atualiza a mesma ocorrência com nova revisão, mesmo se a previsão já tiver sido lida. Comparar a previsão provável na data da meta com o alvo. Confirmar o desvio somente ao fim do prazo com valor efetivo inferior ao alvo.
 
 Na [UX-13](../ux/13-meta-projeto.md), exibir juntos o progresso da meta e a cobertura do projeto. Mostrar a referência, o percentual e o valor que falta em cada caso. Identificar a reserva comum sem somar as diferenças. Alterar o orçamento atualiza a cobertura e preserva o alvo da meta. Revalidar o acesso às fontes conforme a [PB-33](../contracts/33-reservas.md).
 

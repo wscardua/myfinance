@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.66 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.67 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -266,6 +266,8 @@ A [MD-14](../data-model/14-geracoes.md) permite que gerações da mesma versão 
 A [UX-26](../ux/26-consultas-cotacoes.md) vincula a política de fontes da [MD-20](../data-model/20-configuracoes.md) ao controle de consumo de Automation na [MD-18](../data-model/18-filas.md). Manter a identidade da cota entre versões e compartilhar o saldo entre rotinas do mesmo contrato.
 
 Na [UX-21](../ux/21-alertas.md), automation.financial_alert_preferences guarda a configuração pessoal do espaço. A preferência por avisos nativos permanece local por usuário e dispositivo.
+
+Na [UX-32](../ux/32-alertas-planejamento.md), guardar três preferências preventivas independentes em automation.financial_alert_preferences. Manter a ocorrência e sua revisão em automation.planning_alert_occurrences conforme a [PB-37](../contracts/37-alertas.md). Preservar a separação entre previsões e fatos.
 
 Na [UX-31](../ux/31-alertas-cripto.md), automation.crypto_price_rules guarda a condição e a última avaliação válida por regra. automation.crypto_price_occurrences identifica cada entrada na condição. A leitura e a entrega não alteram o estado da comparação.
 

@@ -1,6 +1,6 @@
 # UX-32 — Alertas de orçamento, metas e projetos
 
-**Pendente de aprovação** · v1.0 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de produto
 
@@ -11,9 +11,9 @@ Quando avisar que o planejamento pode sair do previsto? A [FEATURE 24](../featur
 | A · Desvio confirmado | Avisar quando os fatos registrados indicarem o desvio. Manter a previsão na consulta do planejamento. | Menos notificações. Pode haver pouco tempo para reagir. |
 | B · Previsão e confirmação | Oferecer aviso antecipado opcional por tipo, inicialmente desligado. Se o desvio se confirmar, atualizar o mesmo alerta com a mudança de situação. | Permite agir antes do prazo. Uma previsão pode mudar sem que o desvio se concretize. |
 
-**Recomendação para validação · opção B.** Separar “Risco previsto” de “Desvio confirmado” no texto e nos valores. A preferência do usuário vale por espaço. Manter os canais e a privacidade da [UX-21](21-alertas.md). O aviso não altera limites, reservas ou compromissos.
+**Opção B aprovada em 31/12/2026.** Separar “Risco previsto” de “Desvio confirmado” no texto e nos valores. A preferência do usuário vale por espaço. Manter os canais e a privacidade da [UX-21](21-alertas.md). O aviso não altera limites, reservas ou compromissos.
 
-## Condições propostas
+## Condições aprovadas
 
 | Fluxo | Risco previsto, se habilitado | Desvio confirmado |
 |---|---|---|

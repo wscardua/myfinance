@@ -1,6 +1,6 @@
 # PB-37 — Leitura de alertas financeiros em vários dispositivos
 
-**Opção B aprovada** · v1.3 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -32,12 +32,28 @@ Chamadas unárias de Automation para o desktop autenticado. Derivar a identidade
 | Método ou mensagem | Campos numerados | Regra |
 |---|---|---|
 | GetFinancialAlertPreferences | 1 · workspace_id string UUID | Automation deriva o usuário da sessão, revalida o espaço e devolve FinancialAlertPreferences. |
-| FinancialAlertPreferences | 1 · version int64 positiva, 2 · risk_enabled bool, 3 · preventive_enabled bool, 4 · digest enum | Informar o estado efetivo. Resumo OFF, WEEKLY ou MONTHLY. Pré-alerta desativado inicialmente. |
-| UpdateFinancialAlertPreferences | 1 · workspace_id string UUID, 2 · expected_version int64 positiva, 3 · intent_key string, 4 · risk_enabled bool, 5 · preventive_enabled bool e 6 · digest enum opcionais | Exigir ao menos uma alteração explícita. Distinguir falso de campo omitido. Retornar a configuração confirmada. |
+| FinancialAlertPreferences | 1 · version int64 positiva, 2 · risk_enabled bool, 3 · preventive_enabled bool, 4 · digest enum, 5 · budget_warning bool, 6 · goal_warning bool e 7 · project_warning bool | Informar o estado efetivo. Resumo OFF, WEEKLY ou MONTHLY. Pré-alerta desativado inicialmente. |
+| UpdateFinancialAlertPreferences | 1 · workspace_id string UUID, 2 · expected_version int64 positiva, 3 · intent_key string, 4 · risk_enabled bool, 5 · preventive_enabled bool, 6 · digest enum, 7 · budget_warning bool, 8 · goal_warning bool e 9 · project_warning bool opcionais | Exigir ao menos uma alteração explícita. Distinguir falso de campo omitido. Retornar a configuração confirmada. |
 
 Revalidar permissões ao gravar, avaliar, entregar e exibir. Aplicar a [RN-04.01](../business-rules/04-documentos-automacoes.md) com horizonte diário de 30 dias. O pré-alerta só se aplica com o alerta de risco habilitado e déficit exclusivo do pessimista em projeções válidas. Preservar os avisos urgentes independentemente do resumo. Repetições seguem a [PB-01](01-gravacoes.md). Em conflito, renovar a consulta sem sobrescrever alterações concorrentes.
 
 No desktop, manter a escolha de notificações financeiras por usuário e dispositivo, inicialmente desativada. Distinguir preferência salva de permissão efetiva. Se o sistema bloquear a entrega, informar “Notificações bloqueadas neste computador” e oferecer orientação para as configurações locais. Não reenviar a alteração do espaço nem marcar alertas como lidos. Em falha parcial, repetir somente o grupo que falhou. Se a resposta do servidor se perder, verificar a intenção antes de repetir. Descartar respostas tardias ao trocar de espaço.
+
+### Planejamento · [UX-32](../ux/32-alertas-planejamento.md) aprovada em 31/12/2026
+
+Os três controles preventivos são independentes por usuário e espaço. Ausência na atualização preserva o valor anterior. Desligar um controle suprime entregas preventivas pendentes daquele tipo. Preservar desvios confirmados, o resumo e o pré-alerta de saldo negativo.
+
+Planning calcula as comparações do cenário provável e dos fatos separadamente com dados autorizados do motor financeiro. Usar a moeda, a versão e o período do plano. Orçamento de categoria e projeto exigem excesso estrito. Meta exige valor abaixo do alvo, confirmado somente ao término do prazo no fuso financeiro do espaço. Sem limite ou alvo, não inferir desvio. Excluir simulações e impedir dupla contagem de compromissos liquidados.
+
+Automation reavalia após alterações relevantes e passagem de prazo. Conferir as permissões de espaço e recurso ao avaliar, entregar e abrir. Recarregar a base vigente em caso de evento atrasado. Processar fatos disponíveis mesmo sem previsão. Uma ausência de dados não encerra a ocorrência. Adiar entregas cuja relevância não possa ser verificada.
+
+| Situação | Resultado |
+|---|---|
+| Risco provável com preferência ativa e sem desvio confirmado | Abrir “Risco previsto” com o valor projetado. |
+| Desvio confirmado sem aviso anterior | Abrir “Desvio confirmado” com o valor efetivo, inclusive com os três controles desligados. |
+| Desvio confirmado após previsão | Manter alert_id e incrementar revision. Substituir a entrega pendente da previsão. A leitura anterior não cobre a nova revisão. |
+| Mesma condição persistente | Não duplicar a notificação. A confirmação prevalece quando coexistirem risco e desvio. |
+| Normalização comprovada | Encerrar a ocorrência e suprimir avisos pendentes. Uma nova ocorrência recebe outro alert_id. |
 
 ### Alertas de preço · [UX-31](../ux/31-alertas-cripto.md) aprovada em 31/12/2026
 
@@ -67,7 +83,11 @@ Em automation.crypto_price_rules, chave por workspace_id e rule_id UUID. Exigir 
 
 Em automation.crypto_price_occurrences, usar chave única por espaço, regra, versão da condição e sequência de entrada BIGINT positiva. Vincular alert_id UUID único, referências da avaliação e instante de criação TIMESTAMPTZ. Atualizar comparação, sequência, ocorrência e evento de saída na mesma transação. Vincular retenção à finalidade do alerta e descartar entregas obsoletas. Verificar ativação e coleta concorrentes, igualdade em ambas as direções, leitura em dois dispositivos, perda de acesso e atualização fora de ordem.
 
-Em automation.financial_alert_preferences, usar chave composta por workspace_id e user_id UUID, version BIGINT positiva, risk_enabled e preventive_enabled BOOLEAN, digest TEXT restrito às três opções e updated_at TIMESTAMPTZ. Gravar a versão e a intenção atomicamente. A preferência local e a permissão do sistema não integram esta tabela.
+Em automation.financial_alert_preferences, usar chave composta por workspace_id e user_id UUID, version BIGINT positiva, risk_enabled e preventive_enabled BOOLEAN, digest TEXT restrito às três opções, budget_warning, goal_warning e project_warning BOOLEAN obrigatórios com padrão falso e updated_at TIMESTAMPTZ. Gravar a versão e a intenção atomicamente. A preferência local e a permissão do sistema não integram esta tabela.
+
+Em automation.planning_alert_occurrences, usar alert_id UUID primário, workspace_id, user_id e resource_id UUID obrigatórios, condição e período de referência obrigatórios, estado previsto ou confirmado, revisão e versão do plano BIGINT positivas, abertura TIMESTAMPTZ obrigatória e encerramento TIMESTAMPTZ opcional. Identificar a categoria no recurso orçamentário. Manter chave única parcial por espaço, usuário, recurso, condição e período enquanto aberta. O estado previsto ou confirmado não faz parte dessa chave. Vincular o descarte à retenção do alerta. Registrar a revisão e a saída atomicamente.
+
+Verificar previsão lida na revisão 1, confirmação na revisão 2 e leitura tardia da revisão 1. Repetir o evento de confirmação sem gerar revisão 3. Conferir limites iguais, término de prazo, normalização, perda de acesso e ativação de apenas um controle em outro espaço.
 
 Em automation.financial_alert_reads, usar chave composta por workspace_id, user_id e alert_id UUID, read_revision BIGINT positiva e read_at TIMESTAMPTZ obrigatório. Atualizar a revisão de forma monotônica e vincular a retenção ao alerta. Não copiar valores ou descrições para o registro de leitura.
 

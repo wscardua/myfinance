@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.502 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.503 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-32 · Alertas de orçamento, metas e projetos](ux/32-alertas-planejamento.md).
+**Próxima validação** — [UX-33 · Devoluções de transferências em trânsito](ux/33-devolucoes.md).
 
-**Última aprovação** — A [UX-31](ux/31-alertas-cripto.md) avalia a última cotação válida na ativação do alerta e informa o limite já atingido. Só repetir após saída e retorno à condição. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-32](ux/32-alertas-planejamento.md) mantém os avisos preventivos de orçamento, metas e projetos desligados por padrão. O desvio confirmado atualiza a mesma ocorrência, mesmo após leitura. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -571,3 +571,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-29 aprovada com a opção B. Contar os prazos desde o evento e reaplicar os vencimentos nas restaurações. [UX-30 · Disponibilidade do assistente e cotas de IA](ux/30-cotas-ia.md) em análise.
 - 31/12/2026 — UX-30 aprovada com a opção B. Sem teto automático configurado na cota compartilhada, suspender as chamadas automáticas opcionais. [UX-31 · Ativação de alertas de preço de criptoativos](ux/31-alertas-cripto.md) em análise.
 - 31/12/2026 — UX-31 aprovada com a opção B. Sem consulta adicional ao provedor. Revalidar a carteira e preservar a privacidade. [UX-32 · Alertas de orçamento, metas e projetos](ux/32-alertas-planejamento.md) em análise.
+- 31/12/2026 — UX-32 aprovada com a opção B. Preferências independentes por usuário, espaço e tipo de planejamento. [UX-33 · Devoluções de transferências em trânsito](ux/33-devolucoes.md) em análise.
