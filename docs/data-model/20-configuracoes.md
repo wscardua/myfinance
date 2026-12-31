@@ -1,6 +1,6 @@
 # MD-20 — Configurações administrativas e cotas
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -32,6 +32,10 @@ A [FEATURE 31](../features/FEATURE-31.md) reúne configurações administrativas
 A [PB-04](../contracts/04-compatibilidade.md) consulta as configurações vigentes e as permissões para compor as capacidades do cliente. A revisão da resposta é transitória e não concede acesso.
 
 **Ativação conjunta · [PB-39](../contracts/39-ativacao.md).** Indexar setting_activations por activation_set_id UUID. Em activation_previews, manter id UUID primário, autor UUID, ambiente TEXT, referências às versões e dependências e expires_at TIMESTAMPTZ indexado. Aplicar a mesma data e hora de transição a todas as vigências confirmadas. Registrar a auditoria na mesma transação.
+
+### Cotações públicas · [UX-26](../ux/26-consultas-cotacoes.md)
+
+Em administration.quote_quota_policies, usar chave composta pela configuração e versão de setting_versions, com fonte, contrato e identidade estável da cota em UUID, unidade e regra de renovação em TEXT, limite geral, capacidade protegida e teto extra em NUMERIC não negativos. Exigir todos os campos na publicação, com zero para teto extra omitido. Cada parcela deve caber no limite geral. A disponibilidade efetiva respeita simultaneamente as restrições da fonte e do contrato. As fontes que compartilham um limite contratual devem referenciar a mesma cota global. Validar compatibilidade de unidade e período. Não transferir consumo entre períodos nem reiniciá-lo ao mudar a versão. Manter credenciais fora da política.
 
 ### Verificações previstas
 

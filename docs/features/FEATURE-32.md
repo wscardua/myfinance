@@ -1,6 +1,8 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.29 · 31/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.30 · 31/12/2026 · [Catálogo](INDEX.md)
+
+A [UX-26](../ux/26-consultas-cotacoes.md) reserva capacidade para a coleta programada e limita conferências adicionais dentro da cota geral. Sem teto configurado ou sem saldo, reutilizar apenas dados elegíveis já disponíveis e encaminhar casos inconclusivos ao administrador geral.
 
 **Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** Exigir o mesmo ativo, rede aplicável e moeda na validação independente. Sem referência elegível, preservar as quantidades e indicar avaliação parcial.
 

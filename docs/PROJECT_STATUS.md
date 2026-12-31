@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.496 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.497 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-26 · Limites para consultas adicionais de cotações](ux/26-consultas-cotacoes.md).
+**Próxima validação** — [UX-27 · Prazo operacional para exclusão de espaços](ux/27-exclusao-espacos.md).
 
-**Última aprovação** — A [UX-25](ux/25-paleta.md) definiu a paleta azul-marinho para o desktop e o portal nos temas claro e escuro. Conferir legibilidade nos componentes implementados. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-26](ux/26-consultas-cotacoes.md) protege a coleta programada com reserva de capacidade e teto separado para consultas extras de câmbio e criptoativos. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -565,3 +565,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-23 aprovada com a opção B. Revalidar público e autoridade antes de aplicar a alteração. [UX-24 · Limites de divulgação do feedback da IA](ux/24-privacidade-feedback.md) em análise.
 - 31/12/2026 — UX-24 aprovada com a opção B. Aplicar o mínimo de 20 participantes distintos também a cada motivo divulgado. [UX-25 · Paleta compartilhada nos temas claro e escuro](ux/25-paleta.md) em análise.
 - 31/12/2026 — UX-25 aprovada com a opção B. Usar azul-marinho nos dois clientes e manter Sistema como padrão. [UX-26 · Limites para consultas adicionais de cotações](ux/26-consultas-cotacoes.md) em análise.
+- 31/12/2026 — UX-26 aprovada com a opção B. Sem teto configurado, conferir com dados existentes e encaminhar pendências ao administrador geral. [UX-27 · Prazo operacional para exclusão de espaços](ux/27-exclusao-espacos.md) em análise.

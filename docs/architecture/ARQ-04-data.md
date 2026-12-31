@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.60 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.61 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -260,6 +260,8 @@ A [MD-14](../data-model/14-geracoes.md) permite que gerações da mesma versão 
 - notifications
 - financial_alert_reads
 - financial_alert_preferences
+
+A [UX-26](../ux/26-consultas-cotacoes.md) vincula a política de fontes da [MD-20](../data-model/20-configuracoes.md) ao controle de consumo de Automation na [MD-18](../data-model/18-filas.md). Manter a identidade da cota entre versões e compartilhar o saldo entre rotinas do mesmo contrato.
 
 Na [UX-21](../ux/21-alertas.md), automation.financial_alert_preferences guarda a configuração pessoal do espaço. A preferência por avisos nativos permanece local por usuário e dispositivo.
 

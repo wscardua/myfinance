@@ -1,6 +1,6 @@
 # ARQ-09 — Eventos e processamento assíncrono
 
-**Aprovada conceitualmente · 30 de 30 decisões** · v1.33 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 30 de 30 decisões** · v1.34 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -336,6 +336,8 @@ A conferência de pendências ainda está em andamento quando chega o próximo h
 ### Decisão aprovada · [ADR-164](../adr/ADR-164.md)
 
 **Opção B.** Na dúvida, executar em sequência dentro do escopo afetado. Aplicar a [identidade de cada ocorrência](../adr/ADR-163.md) e os [limites de capacidade](../adr/ADR-157.md). Para verificações equivalentes, se a execução atual já passou pelos dados que precisam ser revistos, manter uma nova conferência pendente que cubra os horários acumulados.
+
+A [UX-26](../ux/26-consultas-cotacoes.md) reserva capacidade para a coleta programada e limita conferências adicionais dentro da cota geral. Sem teto configurado ou sem saldo, reutilizar apenas dados elegíveis já disponíveis e encaminhar casos inconclusivos ao administrador geral. Aplicar a reserva da [MD-18](../data-model/18-filas.md) também na recuperação e nas novas tentativas.
 
 Para cotações, preservar cada data de referência. Admitir processamento paralelo somente quando as operações forem independentes e respeitarem os limites do provedor. Uma execução lenta não deve ser cancelada apenas porque chegou o horário seguinte.
 

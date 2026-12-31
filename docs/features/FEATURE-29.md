@@ -1,6 +1,8 @@
 # FEATURE 29 — GESTÃO MULTIMOEDAS
 
-**V1.0 · escopo funcional aprovado** · v1.10 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.11 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-26](../ux/26-consultas-cotacoes.md) reserva capacidade para a coleta programada e limita conferências adicionais dentro da cota geral. Sem teto configurado ou sem saldo, reutilizar apenas dados elegíveis já disponíveis e encaminhar casos inconclusivos ao administrador geral.
 
 **Cotações públicas · [PB-31](../contracts/31-cotacoes.md).** Validar variações atípicas com referência independente do mesmo par, sentido, finalidade e período. Preservar taxas manuais elegíveis e valores liquidados.
 

@@ -1,6 +1,6 @@
 # ARQ-06 — Arquitetura de inteligência artificial
 
-**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.63 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-06.01 a ARQ-06.35** · v1.64 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -577,6 +577,7 @@ O [ADR-031](../adr/ADR-031.md) já permite câmbio automático. A [FEATURE 32](.
 **Opção B.** Incluir cotações automáticas de moedas e criptoativos na V1.0, com frequência inicial diária configurável. Administration habilita fontes e políticas. Automation agenda as coletas nos workers previstos, conforme calendário, horário e fuso da fonte. O agente administrativo pode acompanhar falhas, explicar exceções e solicitar nova tentativa dentro dos limites autorizados. Para a rotina diária, consultar a fonte diretamente, sem exigir inferência. O modelo não inventa preços nem publica valores livres.
 
 - A [MD-08](../data-model/08-cotacoes.md) separa as referências públicas com compartilhamento autorizado das cotações privadas por workspace, inclusive as automáticas de uso exclusivo. Preservar cada revisão e as versões usadas nas avaliações.
+- A [UX-26](../ux/26-consultas-cotacoes.md) reserva capacidade para a coleta programada e limita conferências adicionais dentro da cota geral. Sem teto configurado ou sem saldo, reutilizar apenas dados elegíveis já disponíveis e encaminhar casos inconclusivos ao administrador geral.
 - Para variação atípica de cotação pública, Financial aplica a [PB-31](../contracts/31-cotacoes.md). Exigir comparação independente autorizada, compatibilidade e concordância dentro da política vigente. Encaminhar casos inconclusivos ao administrador geral. O MCP administrativo não aprova preços.
 - Financial valida fonte, par e sentido, ativo, unidade, precisão decimal, instante de referência e de coleta. Preservar histórico e impedir duplicação em repetições. Para câmbio, respeitar a prioridade e a contingência do [ADR-036](../adr/ADR-036.md).
 - Para criptoativos, mapear identificadores inequívocos conforme o [ADR-049](../adr/ADR-049.md). Não enviar posições privadas ao provedor. Preservar preços manuais válidos com prioridade sobre os automáticos. Avaliar stablecoins por preço próprio. Submeter mapeamentos ambíguos ou dados inconsistentes a revisão.

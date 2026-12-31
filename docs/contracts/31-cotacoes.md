@@ -1,6 +1,6 @@
 # PB-31 — Validação de cotações públicas atípicas
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -26,6 +26,19 @@ Chamadas unárias internas de Financial. Campos obrigatórios salvo indicação 
 - CheckPublicQuote recebe 1 · observation_id string UUID, 2 · policy_version int64 positiva e 3 · comparison_id string UUID opcional. Automation fornece referências públicas versionadas. Financial verifica a política vigente e as observações originais, sem aceitar preço livre. Retornar 1 · review_id string UUID, 2 · status enum, 3 · reason enum e 4 · version int64 positiva. Distinguir elegível, pendente e rejeitada.
 - ResolvePublicQuoteReview recebe 1 · review_id string UUID, 2 · version int64 positiva, 3 · decision enum de aprovação ou rejeição, 4 · reason string não vazia e 5 · idempotency_key string. Reservar ao administrador geral no portal. Impedir a chamada pelos agentes e pelo MCP de usuário. Revalidar política e observação. Uma correção da fonte exige nova revisão da versão correspondente. Impedir aprovação de referência inválida. Retornar o mesmo formato de CheckPublicQuote.
 - Revalidar a autorização antes de recuperar o resultado de uma tentativa. Recusar versão superada e impedir publicação duplicada na disputa entre rotina automática e revisão manual.
+
+### Capacidade para conferência · opção B da [UX-26](../ux/26-consultas-cotacoes.md) aprovada em 31/12/2026
+
+Administration publica a [política versionada](../data-model/20-configuracoes.md) após confirmação do administrador geral. Exibir a vigência, unidade, período, limite, consumo, reservas, capacidade protegida restante, teto adicional e saldo efetivo. Conferir a versão esperada e auditar alterações. Dados indisponíveis impedem nova consulta extra. Não usar o orçamento de IA como cota da fonte.
+
+Automation controla as [reservas](../data-model/18-filas.md) antes da chamada externa. Para cada limite aplicável calcular, na unidade contratada, o menor dos dois saldos abaixo, com piso zero.
+
+- Limite geral menos consumo total, reservas abertas e parcela da coleta programada ainda protegida sem reserva.
+- Teto adicional menos consumo extra e reservas extras abertas.
+
+Exigir saldo suficiente para o custo máximo da tentativa em cada limite, licença e orçamento autorizados. Reutilizar dados elegíveis antes de gastar. Negar consultas extras se o custo não puder ser limitado. Encerrar a transação antes de chamar o provedor. Revalidar vigência, autorização e capacidade nas retomadas. Não duplicar uma reserva ao repetir o pedido. Se uma nova tentativa puder ser cobrada separadamente, exigir nova capacidade. Em caso de dúvida sobre cobrança, manter a reserva até conciliação conforme o [ADR-149](../adr/ADR-149.md).
+
+Financial mantém CheckPublicQuote e ResolvePublicQuoteReview. Sem comparação suficiente, preservar a revisão pendente com motivo e horário no portal. Nenhum limite autoriza o agente a publicar ou aprovar a cotação. As chamadas de coleta diária continuam sujeitas à cota geral.
 
 ### Persistência e verificações previstas
 

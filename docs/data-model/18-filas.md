@@ -1,6 +1,6 @@
 # MD-18 — Filas e histórico de execução
 
-**Opção B aprovada** · v1.3 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -35,6 +35,12 @@ Automation mantém os registros de execução. Aplicar [chaves por workspace](01
 A [PB-19](../contracts/19-reconexao.md) recupera o estado atual das tarefas e os avisos relevantes individualmente. Reconectar não repete comandos nem marca mensagens como lidas. O resumo do cliente preserva o histórico de tentativas e as obrigações de entrega no servidor.
 
 A [PB-37](../contracts/37-alertas.md) mantém a leitura em automation.financial_alert_reads. Usar chave primária (workspace_id, user_id, alert_id), todos UUID. Atualizar read_revision BIGINT positiva e read_at TIMESTAMPTZ apenas ao avançar a revisão. Não copiar conteúdo financeiro.
+
+### Reservas para coleta pública · [UX-26](../ux/26-consultas-cotacoes.md)
+
+- Em automation.quote_quota_periods, chave por cota UUID e início TIMESTAMPTZ. Manter fim exclusivo TIMESTAMPTZ posterior ao início, unidade TEXT, consumo e reservas totais e extras em NUMERIC não negativos, obrigatórios. Os extras já integram os totais. Impedir períodos sobrepostos por cota.
+- Em automation.quote_quota_reservations, chave por operação externa UUID, tentativa faturável e cota. Registrar período por chave estrangeira, versão da política, finalidade, unidades positivas NUMERIC, estado, criação e atualização TIMESTAMPTZ obrigatórios. Permitir referência de conciliação opcional sem credencial ou conteúdo privado. Indexar pendências por estado e atualização. Vincular a mesma tentativa a todas as cotas aplicáveis.
+- Bloquear os períodos em ordem estável na mesma transação. Reservar em todos ou em nenhum. Reservas da coleta programada substituem a parcela protegida correspondente, sem descontá-la duas vezes. Confirmar consumo ou liberar reserva uma vez por evidência no período de origem, inclusive após renovação. Manter pendências incertas para [reconciliação](../adr/ADR-149.md). Definir retenção do histórico conforme a finalidade de conciliação e auditoria.
 
 ### Verificação prevista
 
