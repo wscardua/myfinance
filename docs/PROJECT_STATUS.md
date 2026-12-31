@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 10 de 11 · roadmap, backlog e critérios de aceite** · v1.518 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 11 de 11 · desenvolvimento e testes locais** · v1.519 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [Revisão da etapa 10 · Passagem ao desenvolvimento local](roadmap/REVIEW.md).
+**Próximo contexto** — [Etapa 11 · Retomada do desenvolvimento local da V0.1](development/INDEX.md). Começar pela fundação técnica. Aplicação ainda sem código e sem testes executados.
 
-**Última aprovação** — O [roadmap](roadmap/INDEX.md) foi aprovado com a opção B. A [V0.1](roadmap/V01.md) inclui conta em BRL, abertura, despesa manual e consulta do saldo. Desenvolvimento ainda não iniciado. Completar a especificação de cada operação antes de liberá-la para implementação. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [revisão da etapa 10](roadmap/REVIEW.md) foi aprovada com a opção B. O proprietário autorizou o desenvolvimento e os testes locais da V0.1 no próximo contexto. A [V0.1](roadmap/V01.md) inclui conta em BRL, abertura, despesa manual e consulta do saldo. Completar a especificação de cada operação antes de liberá-la para implementação. As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -55,14 +55,14 @@ O catálogo original tinha 31 funcionalidades. Das 32 agora mapeadas, 29 estão 
 
 As [15 lacunas](architecture/GAPS.md) continuam abertas. A [REV-11](architecture/REVIEW.md) orienta entregas incrementais. A [ordem aprovada](roadmap/INDEX.md) antecipa o primeiro saldo para a V0.1. O benchmark do BGE-M3 e o dimensionamento de produção aguardam validação.
 
-Etapa atual e próximas etapas, em ordem de trabalho.
+Etapas de especificação e execução, em ordem de trabalho.
 
 6. [Regras de negócio](business-rules/INDEX.md).
 7. [Modelagem física](data-model/INDEX.md).
 8. [Contratos Protobuf detalhados](contracts/INDEX.md).
 9. [Experiência do usuário e design system](ux/INDEX.md).
 10. [Roadmap, backlog e critérios de aceite](roadmap/INDEX.md).
-11. Desenvolvimento e testes.
+11. [Desenvolvimento e testes locais](development/INDEX.md).
 
 ## Histórico
 
@@ -587,3 +587,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-45 aprovada com a opção B. Sinalizar cobertura parcial ou total indisponível, preservando valores originais. [Revisão da etapa 9 · Cobertura e pendências](ux/REVIEW.md) em análise.
 - 31/12/2026 — Encerramento conceitual da etapa 9 aprovado com a opção B. Preservar as lacunas por entrega. [Etapa 10 · Sequência de entregas e alcance da V0.1](roadmap/INDEX.md) em análise. Desenvolvimento ainda não autorizado.
 - 31/12/2026 — Opção B aprovada para a sequência da V0.1 à V1.0 e o primeiro saldo. [Revisão da etapa 10 · Passagem ao desenvolvimento local](roadmap/REVIEW.md) em análise.
+- 31/12/2026 — Aprovada a opção B da revisão da etapa 10. Etapa 11 aberta. Preparada a [retomada da V0.1](development/INDEX.md) a pedido do proprietário. Implementação e testes da aplicação reservados ao próximo contexto.

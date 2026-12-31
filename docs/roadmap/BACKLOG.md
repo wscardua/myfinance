@@ -1,12 +1,14 @@
 # Backlog por entrega — Opção B
 
-**Sequência aprovada · nenhuma operação liberada para desenvolvimento** · v1.1 · 31/12/2026 · [Roadmap](INDEX.md)
+**Sequência e critérios aprovados · execução local por operação** · v1.2 · 31/12/2026 · [Roadmap](INDEX.md)
+
+A [revisão aprovada em 31/12/2026](REVIEW.md) autoriza começar pela [fundação técnica](../development/INDEX.md) no próximo contexto. Cada operação depende da conclusão da própria especificação.
 
 ## Primeiro fluxo da V0.1
 
 Executar na ordem abaixo. As referências apontam decisões existentes. Antes de implementar, completar métodos, campos, restrições, recuperação de erro e evidências de teste no [mapa de cobertura](../contracts/COVERAGE.md). A aprovação de 31/12/2026 mantém os quatro itens na [V0.1](V01.md).
 
-| Ordem e operação | Dependências e detalhamento pendente | Critério de aceite proposto |
+| Ordem e operação | Dependências e detalhamento pendente | Critério de aceite aprovado |
 |---|---|---|
 | 1 · Autenticar, abrir espaço pessoal e administrar acesso | Identity e Administration. UX-23, PB-05, MD-01 a MD-03 e MD-19. Completar ciclo da sessão, papéis e revogação. | Usuário comum não acessa o portal administrativo. Revogar acesso impede reutilizar uma prévia e consultar o recurso por uma sessão anterior. Auditar a ação sem registrar credenciais. |
 | 2 · Cadastrar conta e confirmar abertura | Financial. UX-05, UX-38, PB-17, PB-23, MD-04 a MD-06. Especificar criação, seleção da instituição, moeda, data e consulta. | A prévia não muda o saldo. Ao confirmar R$ 1.200,00 de abertura, o saldo passa a R$ 1.200,00 e a receita do período permanece zero. |
@@ -19,7 +21,7 @@ O exemplo deriva da [UX-05](../ux/05-saldo-inicial.md). Aplicar a [ARQ-05](../ar
 
 A coluna FEATURE identifica a versão responsável pela cobertura principal de cada item do [catálogo](../features/INDEX.md). Um recurso parcial pode aparecer antes ou receber complementos depois. Os IDs L remetem às [15 lacunas abertas](../architecture/GAPS.md). A versão indica um ponto de verificação e não comprova encerramento.
 
-| Versão | FEATURE | Evidência de aceite proposta e pendências | Lacunas |
+| Versão | FEATURE | Evidência de aceite e pendências | Lacunas |
 |---|---|---|---|
 | V0.1 | 30, 31 | Executar o primeiro fluxo. Rastrear permissões, versões e auditoria. Planejar exportação, desativação e exclusão do espaço. Validar suporte e sugestões com atendimento direto pelo administrador geral. | L03, L04, L07, L08, L09, L14 |
 | V0.2 | 01, 02, 03, 04, 05, 06, 29, 32 | Corrigir lançamentos sem perder histórico. Conferir cadastros, transferências próprias, subtotais sem cotação e trânsito de criptoativos contado uma vez. Isolar a coleta administrativa das ferramentas do usuário. | L03, L07, L12 |

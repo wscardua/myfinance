@@ -1,6 +1,6 @@
 # Etapa 8 — Cobertura dos contratos por fluxo
 
-**Acompanhamento na etapa 10** · v1.66 · 31/12/2026 · [Índice da etapa](INDEX.md)
+**Acompanhamento por entrega na etapa 11** · v1.67 · 31/12/2026 · [Índice da etapa](INDEX.md)
 
 A revisão relaciona as 32 funcionalidades do [catálogo](../features/INDEX.md) aos contratos disponíveis. São 29 na V1.0 e três adiadas. Uma referência indica cobertura parcial ou regra compartilhada. A lista não certifica que todas as operações estejam especificadas. PB-01 a PB-39 estão aprovadas. A [revisão transversal](REVIEW.md) registra a aprovação da opção B. Completar as operações pendentes nos [fluxos da etapa 9](../ux/INDEX.md).
 

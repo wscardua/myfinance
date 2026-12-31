@@ -1,8 +1,12 @@
 # MyFinance · Guia do projeto
 
-**Roadmap, backlog e critérios de aceite em andamento** · v1.141 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 11 aberta · desenvolvimento e testes locais** · v1.142 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
+
+## Desenvolvimento e testes
+
+- [Etapa 11 · Retomada do desenvolvimento local da V0.1](development/INDEX.md)
 
 ## Produto
 

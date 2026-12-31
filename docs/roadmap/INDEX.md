@@ -1,6 +1,6 @@
 # Etapa 10 — Roadmap, backlog e critérios de aceite
 
-**Sequência aprovada · encerramento em análise** · v1.1 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**Sequência aprovada · encerramento aprovado** · v1.2 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [revisão da etapa 9](../ux/REVIEW.md) autoriza planejar entregas e completar a especificação antes de implementar cada operação. O [backlog](BACKLOG.md) distribui as 29 funcionalidades da V1.0, as dependências e as verificações propostas. As versões indicam ordem de trabalho. Datas, esforço e disponibilidade pública permanecem indefinidos.
 
@@ -32,6 +32,6 @@ A [REV-11](../architecture/REVIEW.md) aprovou entregas incrementais e deixou a s
 
 A distribuição dos controles administrativos acompanha cada recurso. A V0.9 reforça verificações iniciadas na V0.1. Permanecem adiadas as FEATURES 10, 11 e 25 e o [MFA](../adr/ADR-192.md). Manter as esteiras locais e o histórico privado conforme a [ARQ-12](../architecture/ARQ-12-review.md).
 
-## Próximas decisões
+## Passagem à etapa 11
 
-O [primeiro conjunto de operações](V01.md) detalha a V0.1. A [revisão de passagem à etapa 11](REVIEW.md) aguarda decisão do proprietário. Submeter em conjunto alterações relevantes de escopo, autorização, integridade, disponibilidade e custos. A aprovação do roadmap não libera desenvolvimento, publicação ou contratação de serviços.
+O [primeiro conjunto de operações](V01.md) detalha a V0.1. A [revisão de passagem à etapa 11](REVIEW.md) foi aprovada em 31/12/2026. Seguir a [retomada da V0.1](../development/INDEX.md). Submeter em conjunto alterações relevantes de escopo, autorização, integridade, disponibilidade e custos. O desenvolvimento e os testes da V0.1 estão autorizados localmente no próximo contexto. Publicação e contratação de serviços permanecem fora dessa autorização.
