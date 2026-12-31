@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.67 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.68 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -53,6 +53,7 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - proposal_confirmations
 - confirmed_proposal_items
 - transfers
+- transfer_returns
 - classification_previews
 - classification_preview_items
 - categories
@@ -118,6 +119,8 @@ A [PB-31](../contracts/31-cotacoes.md) mantém as decisões sobre variações at
 A [PB-33](../contracts/33-reservas.md) mantém em financial.reserve_coverage_previews o escopo autorizado, o corte do saldo livre e as versões consultadas. Vincular as duas alterações virtuais à mesma operação e preservar o histórico após o descarte da prévia.
 
 A [PB-35](../contracts/35-propostas.md) separa a prévia temporária do recibo em financial.proposal_confirmations. Em financial.confirmed_proposal_items, vincular cada versão selecionada à operação correspondente e impedir reutilização. Gravar o grupo, efeitos e eventos em uma transação.
+
+Na [UX-33](../ux/33-devolucoes.md), financial.transfer_returns vincula cada crédito de devolução à transferência e ao lançamento único da [MD-04](../data-model/04-lancamentos.md). Derivar o residual dos efeitos confirmados.
 
 A [PB-28](../contracts/28-transferencias.md) vincula os lançamentos da transferência a financial.transfers. Derivar a pendência do residual da evidência de crédito. Preservar a linha original e evitar a duplicação de valores na importação da outra ponta.
 

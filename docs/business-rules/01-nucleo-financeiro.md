@@ -1,6 +1,6 @@
 # Bloco 1 — Núcleo financeiro
 
-**Núcleo financeiro · RN-01.01 a RN-01.03 aprovadas** · v1.3 · 30/12/2026 · [Etapa 6](INDEX.md)
+**Núcleo financeiro · RN-01.01 a RN-01.03 aprovadas** · v1.4 · 31/12/2026 · [Etapa 6](INDEX.md)
 
 ## Regras vigentes
 
@@ -54,6 +54,8 @@ O [ADR-034](../adr/ADR-034.md) definiu a média ponderada móvel para fins geren
 **Opção B.** Calcular o custo médio ponderado móvel por conta e moeda. Preservar o histórico de cada aquisição. Para consolidar posições autorizadas da mesma moeda e base de avaliação, dividir a soma dos custos remanescentes pela quantidade total positiva. Contar cada parcela em trânsito uma única vez.
 
 Em [transferências próprias](../adr/ADR-039.md) na mesma moeda, transportar o custo proporcional pela média da origem, inclusive durante o trânsito. Incorporar o custo à média do destino no recebimento. Registrar encargos separadamente. O principal transferido não realiza ganho ou perda cambial. Conversões entre moedas continuam sujeitas às [regras cambiais](../adr/ADR-033.md).
+
+A [UX-33](../ux/33-devolucoes.md) permite confirmar manualmente o crédito integral ou parcial que voltou à origem após débito confirmado, na moeda original e sem nova conversão. Baixar apenas o valor devolvido contra o trânsito na data efetiva. Conciliar o extrato posterior com o crédito existente, sem gerar receita ou repetir o lançamento. Reincorporar o custo proporcional transportado com a parte devolvida. Não recalcular esse custo pela média atual da origem. O restante conserva seu custo em trânsito.
 
 Quando faltar histórico, preservar quantidade e saldo, identificar a base incompleta e não atribuir custo zero. Sinalizar como indisponíveis os resultados que dependam da base ausente. Preservar permissões por recurso, [precisão decimal](../adr/ADR-037.md) e valores liquidados. O tratamento fiscal permanece fora do escopo.
 

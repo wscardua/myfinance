@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.91 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.92 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -682,6 +682,7 @@ Até o crédito, o disponível nas contas diminui R$ 1.010 e há R$ 1.000 em tr�
 - Aplicar o [ADR-025](../adr/ADR-025.md) à conciliação independente das pontas. Reimportar evidências não pode repetir a transferência.
 - Preservar moedas, [conversões](../adr/ADR-032.md) e [encargos](../adr/ADR-038.md). Investigar diferenças antes de classificar tarifas ou dar baixa no saldo em trânsito.
 - Respeitar o [escopo de consolidação](../adr/ADR-035.md) e as permissões. O principal não constitui receita ou despesa.
+- A [UX-33](../ux/33-devolucoes.md) permite confirmar manualmente o crédito integral ou parcial que voltou à origem após débito confirmado, na moeda original e sem nova conversão. Baixar apenas o valor devolvido contra o trânsito na data efetiva. Conciliar o extrato posterior com o crédito existente, sem gerar receita ou repetir o lançamento.
 - Tratar devolução real na data efetiva e corrigir erros conforme o [ADR-024](../adr/ADR-024.md). Se o valor voltar à origem antes de chegar ao destino, baixar o trânsito contra o crédito comprovado na origem. Reverter tarifas somente quando houver evidência.
 
 ## ARQ-05.21 — Como separar recursos para finalidades específicas?

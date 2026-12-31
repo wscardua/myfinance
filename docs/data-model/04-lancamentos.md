@@ -1,6 +1,6 @@
 # MD-04 — Integridade dos lançamentos financeiros
 
-**Opção B aprovada** · v1.7 · 30/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.8 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -27,6 +27,8 @@ No schema financial, cada tabela possui id UUID como chave primária e workspace
 | operations | kind TEXT, created_at TIMESTAMPTZ, version BIGINT | Unicidade de (workspace_id, id). Versão positiva. A [PB-02](../contracts/02-conflitos.md) exige conferir a versão na transação de edição e avançá-la apenas ao confirmar a alteração. A [idempotência](../adr/ADR-044.md) distingue uma nova intenção de uma repetição. |
 | journal_entries | operation_id UUID, effective_date DATE, recorded_at TIMESTAMPTZ, reversal_of_id UUID opcional | Referenciar a operação e o lançamento original de eventual [reversão](../adr/ADR-024.md). Unicidade de (workspace_id, id). Indexar por workspace e operação para reconstruir o histórico. |
 | postings | entry_id UUID, ledger_account_id UUID, currency_code TEXT, side TEXT, amount NUMERIC | Referenciar o lançamento e a conta contábil na moeda correspondente. Aceitar débito ou crédito e valor finito positivo conforme a [MD-06](06-precisao.md). Indexar (workspace_id, entry_id, currency_code) para conferir as partidas. |
+
+Na [UX-33](../ux/33-devolucoes.md), financial.transfer_returns contém id e workspace_id UUID, transfer_id e entry_id UUID e transfer_version BIGINT positiva, todos obrigatórios. Usar referências compostas por espaço a transfers e journal_entries. Garantir unicidade por espaço e lançamento e por espaço, transferência e versão resultante. Indexar a consulta pela transferência. Derivar data e montante do lançamento e das partidas. Preservar os vínculos em correções, sem exclusão em cascata. Usar as alocações de [conciliação](../contracts/08-conciliacao.md) para vincular o extrato, inclusive quando chegar depois.
 
 As contas contábeis incluem contrapartidas técnicas. Conforme a [MD-05](05-contas.md), (workspace_id, ledger_account_id, currency_code) referencia financial.ledger_accounts (workspace_id, id, currency_code). A [MD-07](07-criptoativos.md) detalha as partidas auxiliares de criptoativos vinculadas à operação. Preservar [precisão decimal](../adr/ADR-037.md), datas de efeito e valores liquidados. Previsões e simulações não criam partidas efetivas.
 
