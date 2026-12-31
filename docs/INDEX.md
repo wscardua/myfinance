@@ -1,6 +1,6 @@
 # MyFinance · Guia do projeto
 
-**Experiência do usuário e design system em andamento** · v1.139 · 31/12/2026 · [Índice](INDEX.md)
+**Roadmap, backlog e critérios de aceite em andamento** · v1.140 · 31/12/2026 · [Índice](INDEX.md)
 
 Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão atual. A [visão do produto](PROJECT_OVERVIEW.md) delimita os objetivos e o escopo.
 
@@ -140,6 +140,11 @@ Comece pelo [estado do projeto](PROJECT_STATUS.md) para identificar a decisão a
 - [UX-44 · Alterações em orçamentos recorrentes](ux/44-orcamentos-recorrentes.md)
 - [UX-45 · Alteração da moeda de referência](ux/45-moeda-referencia.md)
 - [Revisão da etapa 9 · Cobertura e pendências](ux/REVIEW.md)
+
+## Roadmap
+
+- [Etapa 10 · Sequência de entregas e alcance da V0.1](roadmap/INDEX.md)
+- [Backlog, dependências e critérios de aceite](roadmap/BACKLOG.md)
 
 ## Arquitetura
 

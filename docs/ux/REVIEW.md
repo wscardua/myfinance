@@ -1,19 +1,19 @@
 # Etapa 9 — Revisão da experiência e do design system
 
-**45 decisões aprovadas · encerramento em análise** · v1.0 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**45 decisões aprovadas · encerramento conceitual aprovado** · v1.1 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 A [sequência de UX](INDEX.md) e o [mapa de contratos](../contracts/COVERAGE.md) incluem as 29 funcionalidades da V1.0. As funcionalidades 10, 11 e 25 permanecem adiadas. Há operações sem especificação completa. A presença de uma funcionalidade no mapa indica cobertura temática.
 
 ## Decisão do proprietário
 
-A [revisão da etapa 8](../contracts/REVIEW.md) prevê documentar cada operação antes de encerrar a etapa 9. A opção B altera esse prazo e mantém o escopo aprovado.
+A [revisão da etapa 8](../contracts/REVIEW.md) previa documentar cada operação antes de encerrar a etapa 9. A opção B altera esse prazo e mantém o escopo aprovado.
 
 | Opção | Sequência | Risco |
 |---|---|---|
 | A · Completar a especificação agora | Manter a etapa 9 aberta até conferir todos os campos, estados de tela, métodos e vínculos físicos por operação. Agrupar revisões por domínio. | Adiar a priorização do roadmap e detalhar cedo fluxos de menor prioridade. |
 | B · Concluir a revisão conceitual e detalhar por entrega | Abrir a etapa 10 de roadmap, backlog e critérios de aceite. Vincular as lacunas abaixo às entregas correspondentes e completar a especificação de cada operação antes de liberá-la para implementação. | Uma dependência descoberta tarde pode alterar a ordem das entregas. Mapear primeiro as dependências entre domínios e bloquear itens incompletos. |
 
-**Recomendação para validação · opção B.** Priorizar contratos compartilhados, autorização e integridade financeira no planejamento. A etapa 9 permanece aberta até decisão do proprietário. Nenhuma opção autoriza iniciar o desenvolvimento.
+**Opção B aprovada em 31/12/2026.** Encerrada conceitualmente a etapa 9 e aberta a [etapa 10](../roadmap/INDEX.md). Priorizar contratos compartilhados, autorização e integridade financeira. O [backlog](../roadmap/BACKLOG.md) acompanha as pendências por entrega. Esta aprovação não autoriza iniciar o desenvolvimento.
 
 ## Conferência por domínio
 

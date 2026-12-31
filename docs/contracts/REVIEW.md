@@ -1,6 +1,6 @@
 # Etapa 8 — Revisão transversal dos contratos Protobuf e gRPC
 
-**39 decisões aprovadas · encerramento aprovado** · v1.2 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
+**39 decisões aprovadas · encerramento aprovado** · v1.3 · 31/12/2026 · [Estado do projeto](../PROJECT_STATUS.md)
 
 As [39 decisões](INDEX.md) estabelecem contratos comuns e fluxos específicos nos oito domínios da [ARQ-02](../architecture/ARQ-02-backend.md). O [mapa de cobertura](COVERAGE.md) relaciona os 29 recursos da V1.0 e as três funcionalidades adiadas. Apenas as decisões registradas estão aprovadas. A especificação de todas as operações, mensagens e tabelas ainda está incompleta.
 
@@ -12,6 +12,8 @@ As [39 decisões](INDEX.md) estabelecem contratos comuns e fluxos específicos n
 | B · Completar por fluxo na etapa 9 | Encerrar a etapa 8 com as 39 decisões e completar as pendências junto à especificação de cada fluxo de experiência e design system. | Reduz rodadas isoladas de validação. Exige rastrear pendências para que telas e contratos permaneçam compatíveis. |
 
 **Opção B aprovada em 30/12/2026.** Vincular cada fluxo a uma funcionalidade, a seus contratos e aos registros físicos que utiliza. Antes de encerrar a etapa 9, conferir as pendências do mapa e documentar a cobertura de cada operação da V1.0. Detalhes técnicos reversíveis seguem diretamente para a especificação. Submeter ao proprietário mudanças de escopo, autorização, integridade, retenção, disponibilidade ou custo. A [etapa 9](../ux/INDEX.md) foi aberta com a UX-01.
+
+**Atualização de prazo · 31/12/2026.** A [revisão aprovada da etapa 9](../ux/REVIEW.md) substitui o prazo acima. Concluir os detalhes de cada operação antes da respectiva implementação, conforme o [backlog](../roadmap/BACKLOG.md). Manter as 39 decisões e as exigências de cobertura.
 
 ## Matriz dos oito domínios
 
