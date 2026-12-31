@@ -1,6 +1,8 @@
 # FEATURE 24 — ALERTAS PROATIVOS
 
-**V1.0 · escopo funcional aprovado** · v1.13 · 30/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.14 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-21](../ux/21-alertas.md) separa “Para mim neste espaço” de “Só neste computador”. Mostrar o estado da permissão do sistema junto à preferência local. Informar o resultado de cada grupo sem desfazer alterações confirmadas no outro. Preservar a leitura e os demais canais.
 
 **Leitura sincronizada · [PB-37](../contracts/37-alertas.md).** Abrir os detalhes autorizados registra a leitura nos dispositivos do destinatário. Um aviso genérico mantém a pendência. Preservar novos agravamentos e o estado dos demais usuários.
 
