@@ -1,6 +1,8 @@
 # FEATURE 09 — CARTÕES DE CRÉDITO
 
-**V1.0 · escopo funcional aprovado** · v1.9 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.10 · 31/12/2026 · [Índice](../INDEX.md)
+
+A [UX-34](../ux/34-primeira-fatura.md) prevê a primeira fatura pelo calendário do cartão, priorizando a data de processamento disponível. Permitir ajustar o ciclo e mostrar o cronograma completo antes de confirmar. Sem calendário suficiente, pedir a primeira fatura. Preservar condições comprovadas pelo emissor e parcelas liquidadas. Aplicar a [PB-30](../contracts/30-parcelamentos.md) para rever previsões posteriores.
 
 A [UX-09](../ux/09-fatura.md) destaca inclusões, remoções, alterações de itens e vencimento mesmo com total idêntico. Manter acesso à composição completa e distinguir total vigente, pagamentos e saldo restante. Se outra revisão surgir durante o registro, interromper a confirmação e pedir nova conferência.
 

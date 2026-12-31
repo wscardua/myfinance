@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.92 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.93 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -416,6 +416,7 @@ Um pagamento parcial de R$ 500 reduz a obrigação total para R$ 1.000. Restam R
 
 **Opção B.** Separar a conta de crédito da conta bancária usada para pagar a fatura. Preservar a identidade dos instrumentos e os vínculos históricos. Consolidar o limite compartilhado uma única vez e aplicar as permissões por recurso da [REV-04](REVIEW.md).
 
+- A [UX-34](../ux/34-primeira-fatura.md) prevê a primeira fatura pelo calendário do cartão, priorizando a data de processamento disponível. Permitir ajustar o ciclo e mostrar o cronograma completo antes de confirmar. Sem calendário suficiente, pedir a primeira fatura. Preservar condições comprovadas pelo emissor e parcelas liquidadas.
 - Projetar o ciclo por fechamento e vencimento. Manter a data da compra separada da data de processamento. Conciliar a fatura prevista com a efetiva e revisar divergências, especialmente perto do fechamento.
 - Vincular os itens às compras, [parcelas](../adr/ADR-027.md), encargos e créditos. Fechar a fatura não reconhece novamente despesas. Registrar pagamentos como liquidações da obrigação, com conciliação independente dos itens.
 - Distinguir total fechado, pagamentos, créditos aplicados, saldo em aberto e parcelas futuras. Evitar duplicação na projeção de caixa. Preservar a evidência de estornos e a destinação dos créditos.

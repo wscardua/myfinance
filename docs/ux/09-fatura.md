@@ -1,6 +1,6 @@
 # UX-09 — Conferência de fatura revisada
 
-**Opção B aprovada** · v1.1 · 31/12/2026 · [Etapa 9](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 9](INDEX.md)
 
 ## Decisão de experiência
 
@@ -21,5 +21,7 @@ Quando o emissor altera uma fatura já confirmada, qual informação deve aparec
 - Usar na [PB-09](../contracts/09-liquidacoes.md) uma consulta de diferenças por espaço, fatura e revisões. Usar a identidade de origem dos itens na [MD-10](../data-model/10-faturas.md). Revalidar acesso a ambas as versões e aos recursos derivados. O motor financeiro devolve totais e saldo atual. Não deduzir correspondências apenas por data e valor.
 - Identificar também mudanças de vencimento e trocas de itens com total idêntico. Usar texto além da cor, permitir navegação por teclado e preservar a ocultação de valores na comparação.
 - Se a versão mudar durante o registro, interromper a confirmação e solicitar nova conferência. Preservar pagamentos liquidados e não aplicar automaticamente eventual crédito excedente. Conferir esses casos e a reimportação sem alterações antes da entrega.
+
+Na [UX-34](34-primeira-fatura.md), comparar ciclos previstos e informados pelo emissor. Exibir os efeitos em cada fatura envolvida antes de confirmar. Preservar parcelas pagas e evitar uma segunda compra.
 
 **Histórico · 31/12/2026.** Aprovada a opção B. A composição completa permanece acessível e a comparação não altera a fatura.

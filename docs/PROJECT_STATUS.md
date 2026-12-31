@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.504 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.505 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-34 · Primeira fatura de uma compra parcelada](ux/34-primeira-fatura.md).
+**Próxima validação** — [UX-35 · Cadastro de recorrências já existentes](ux/35-criacao-recorrencias.md).
 
-**Última aprovação** — A [UX-33](ux/33-devolucoes.md) permite confirmar manualmente o crédito devolvido à origem, integral ou parcial, sem nova conversão. Conciliar o extrato posterior com o crédito existente. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-34](ux/34-primeira-fatura.md) prevê a primeira fatura da compra parcelada pelo calendário do cartão. Permitir ajuste antes da confirmação e revisão das previsões sem alterar liquidações. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -573,3 +573,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-31 aprovada com a opção B. Sem consulta adicional ao provedor. Revalidar a carteira e preservar a privacidade. [UX-32 · Alertas de orçamento, metas e projetos](ux/32-alertas-planejamento.md) em análise.
 - 31/12/2026 — UX-32 aprovada com a opção B. Preferências independentes por usuário, espaço e tipo de planejamento. [UX-33 · Devoluções de transferências em trânsito](ux/33-devolucoes.md) em análise.
 - 31/12/2026 — UX-33 aprovada com a opção B. Baixar apenas o valor efetivamente devolvido e preservar o residual em trânsito. [UX-34 · Primeira fatura de uma compra parcelada](ux/34-primeira-fatura.md) em análise.
+- 31/12/2026 — UX-34 aprovada com a opção B. Mostrar o cronograma completo e preservar a identidade das parcelas nas revisões. [UX-35 · Cadastro de recorrências já existentes](ux/35-criacao-recorrencias.md) em análise.

@@ -1,6 +1,6 @@
 # PB-13 — Fluxo de caixa e comparação de cenários
 
-**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -51,6 +51,8 @@ Planning aplica as saídas cumulativas de cada hipótese separadamente à série
 Manter em planning.projection_contexts uma referência temporária à base consultada com id UUID primário, workspace_id e author_id UUID, período DATE, moeda TEXT, known_at e expires_at TIMESTAMPTZ e versão do método TEXT obrigatórios. Garantir unicidade de (workspace_id, id). Vincular filtros e identificadores das versões das fontes autorizadas. Indexar o vencimento para descarte. Não duplicar lançamentos nem criar uma simulação salva ao abrir o gráfico. Medir tempo de abertura, tempo para acrescentar cenários e custo de manter a referência conforme [L13](../architecture/GAPS.md).
 
 Conforme a [PB-27](27-recorrencias.md), usar a próxima versão programada para delimitar cada valor fixo, mesmo além da janela materializada. Preservar exceções e a posição original quando o vencimento mudar.
+
+Na [UX-34](../ux/34-primeira-fatura.md), mostrar o impacto hipotético por vencimento antes da confirmação. Em revisão, substituir a previsão anterior pela proposta apenas na comparação. Usar a diferença por ciclo sem somar o total da compra às parcelas. Não incluir hipóteses na projeção vigente. Indicar vencimentos desconhecidos sem preencher lacunas com zero.
 
 Aplicar a [PB-30](30-parcelamentos.md) às estimativas aceitas de compras importadas em andamento. Contar cada posição uma vez. Na atualização da projeção, substituir a previsão pela cobrança vinculada, já considerada no residual da fatura. Preservar o corte de consultas anteriores.
 
