@@ -1,6 +1,6 @@
 # ARQ-10 — Segurança e privacidade
 
-**Aprovada conceitualmente · 62 de 62 decisões** · v1.68 · 30/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · 62 de 62 decisões** · v1.69 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Ponto de partida aprovado
 
@@ -883,6 +883,8 @@ O resumo está correto, mas o usuário considera que o [aviso](../adr/ADR-232.md
 ## ARQ-10.61 — Quem pode analisar o feedback das respostas e como o usuário solicita ajuda?
 
 ### Decisão aprovada · [ADR-234](../adr/ADR-234.md)
+
+A [UX-20](../ux/20-feedback-ia.md) abre o painel exclusivo do administrador geral por funcionalidade, com votos, participação e satisfação para o período encerrado. Manter acesso à visão geral e à comparação de versões. Proteger também as combinações entre relatórios e distinguir indicador indisponível de zero.
 
 A [PB-21](../contracts/21-feedback.md) limita o painel do administrador geral a relatórios predefinidos por período, funcionalidade e versão. Omitir grupos e combinações de resultados que permitam identificar pessoas, inclusive por diferença entre totais.
 

@@ -1,6 +1,6 @@
 # FEATURE 31 — ADMINISTRAÇÃO DA PLATAFORMA
 
-**V1.0 · escopo funcional aprovado** · v1.106 · 31/12/2026 · [Índice](../INDEX.md)
+**V1.0 · escopo funcional aprovado** · v1.107 · 31/12/2026 · [Índice](../INDEX.md)
 
 **Painel adaptável · [UX-01](../ux/01-area-de-trabalho.md).** Ao responder a um chamado, preservar a posição na lista e separar a resposta pública das notas internas. O atendimento permanece direto pelo administrador geral. Em janela estreita ou por escolha do usuário, ocupar a área inteira.
 
@@ -25,6 +25,8 @@ A [UX-19](../ux/19-suporte.md) abre “Suporte” em “Minha ação” com os c
 - [Fila restrita de revisão de falhas](../adr/ADR-168.md) para tarefas com tentativas esgotadas. Acompanhar execução, rotina, categoria do erro, tentativas, última falha, responsável, situação e justificativa da resolução. Preservar o histórico original e exigir autorização específica para reprocessar.
 - [Reprocessamento seletivo](../adr/ADR-169.md) com prévia das unidades reutilizáveis, pendências e dependências. Vincular a nova execução à revisão e à falha original. Exigir nova autorização antes de ampliar o escopo.
 - [Reprocessamento em lote](../adr/ADR-170.md) restrito à seleção autorizada de tarefas da mesma rotina, causa confirmada e escopo de permissão. Revalidar cada item, registrar seu resultado e submeter novas falhas a outra revisão.
+A [UX-20](../ux/20-feedback-ia.md) abre o painel exclusivo do administrador geral por funcionalidade, com votos, participação e satisfação para o período encerrado. Manter acesso à visão geral e à comparação de versões. Proteger também as combinações entre relatórios e distinguir indicador indisponível de zero.
+
 - [Análise do feedback exclusiva do administrador geral](../adr/ADR-234.md), incluindo painel, indicadores, fila, avaliações e avisos sinalizados. Aplicar no servidor. Usar os resultados para orientar ajustes testados e versionados nas respostas. Preservar as restrições adicionais de acesso aos trechos.
 - Na [Central de Ajuda e Sugestões](../adr/ADR-235.md), separar as filas e permissões. O administrador geral [avalia sugestões e atualiza sua situação](../adr/ADR-310.md). Pode enviar ao autor uma mensagem sobre a decisão. Manter as notas internas de sugestões separadas e acessíveis apenas ao administrador geral. Somente o administrador geral responde no aplicativo com acesso limitado ao chamado. Em [solicitações sobre versões retiradas](../adr/ADR-307.md), exibir somente os dados enviados pelo usuário, sem recompor campos removidos. Revalidar a permissão em cada consulta ou resposta. Não conceder acesso ao feedback ou ao workspace pelo atendimento.
 - Usar na fila e nos detalhes as [seis situações dos chamados](../adr/ADR-326.md) exibidas ao autor. Indicar quem deve responder, preservar o histórico por protocolo e distinguir solução apresentada de atendimento encerrado.

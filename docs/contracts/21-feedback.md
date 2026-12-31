@@ -1,6 +1,6 @@
 # PB-21 — Indicadores e privacidade do feedback de IA
 
-**Opção B aprovada** · v1.1 · 30/12/2026 · [Etapa 8](INDEX.md)
+**Opção B aprovada** · v1.2 · 31/12/2026 · [Etapa 8](INDEX.md)
 
 ## Base aprovada
 
@@ -24,13 +24,20 @@ Chamadas unárias. A identidade e o papel vêm da sessão. Campos obrigatórios 
 | SetResponseVote | 1 · workspace_id e 2 · response_id strings UUID, 3 · vote enum, 4 · intent_key string, 5 · expected_version int64 condicional, 6 · reason string opcional, 7 · comment string opcional | Revalidar acesso à resposta. Aceitar positivo, negativo ou retirada. Exigir versão ao alterar. Motivo e comentário são opcionais após voto negativo. Retornar a versão confirmada. |
 | ShareFeedbackExcerpt | 1 · response_id string UUID, 2 · vote_version int64, 3 · reviewed_excerpt string, 4 · intent_key string | Conferir autoria, autorização explícita, versão e trecho selecionado. Informar prazo antes do envio. Retornar a referência do compartilhamento e o vencimento. |
 | RevokeFeedbackShare | 1 · share_id string UUID, 2 · intent_key string | Bloquear novas leituras e iniciar a eliminação, preservando o voto. Retirar o voto também revoga o compartilhamento. |
-| GetFeedbackReport | 1 · report enum, 2 · period_id string | Verificar o papel de administrador geral em cada consulta. Recusar filtros livres, identificadores pessoais ou de workspace. Retornar apenas grupos permitidos. |
+| GetFeedbackReport | 1 · report enum, 2 · period_id string | Verificar o papel de administrador geral em cada consulta. Recusar filtros livres, identificadores pessoais ou de workspace. Retornar FeedbackReport com apenas os grupos permitidos. |
+| FeedbackReport | 1 · report enum, 2 · period_id string, 3 · groups repeated FeedbackGroup, 4 · availability enum | Identificar relatório e período fechado. Distinguir AVAILABLE, NO_DATA e UNAVAILABLE sem revelar grupos protegidos. |
 | FeedbackGroup | 1 · group_code string, 2 · responses, 3 · votes e 4 · positive_votes int64, 5 · participation e 6 · satisfaction strings decimais opcionais, 7 · reasons repeated ReasonCount | Medir participação por votos vigentes sobre respostas e satisfação por positivos sobre votos vigentes no mesmo conjunto. Calcular a proporção negativa pelos votos negativos sobre os vigentes. Omitir taxas sem denominador. |
 | ReasonCount | 1 · reason_code string, 2 · count int64 | Incluir somente motivos agregados permitidos, sem comentários ou trechos. |
 | GetSharedExcerpt | 1 · case_id string UUID | Verificar o administrador geral responsável pelo caso, a autorização e o prazo a cada leitura. Auditar sem copiar o conteúdo. Não incluir prévia na fila. |
 
 - Aplicar o [ADR-224](../adr/ADR-224.md) à leitura de trechos. A autorização termina na [revogação](../adr/ADR-225.md), no encerramento do caso ou após [30 dias corridos](../adr/ADR-227.md), o que ocorrer primeiro. Bloquear a leitura mesmo se a [eliminação](../adr/ADR-226.md) ainda estiver pendente. Não reativar o acesso ao reabrir o caso.
 - Manter separadas as denúncias de segurança, a [sinalização de avisos documentais](../adr/ADR-233.md) e a avaliação de alertas. Um voto não gera chamado, treinamento ou mudança automática de prompt. Validar ajustes com [avaliações versionadas](../adr/ADR-058.md) e aprovação administrativa.
+
+### Abertura por funcionalidade · [UX-20](../ux/20-feedback-ia.md)
+
+Consultar BY_FEATURE ao abrir o painel. Oferecer OVERVIEW e BY_VERSION no mesmo período. Cada consulta exige nova verificação do papel de administrador geral. Ao trocar o relatório ou período, descartar respostas anteriores. Em revogação, retirar indicadores, comparações e conteúdo derivado. Não fornecer filtros livres ou acesso individual a partir das linhas.
+
+Exibir os valores calculados no servidor. Sem votos, a satisfação fica indisponível. Sem respostas, a participação fica indisponível. Quando a existência de um grupo for sensível, não revelar sequer seu nome ou a razão específica da omissão. Não reconstruir totais no cliente. Os limites de divulgação e a verificação de inferências entre relatórios permanecem pendentes antes da habilitação. Até lá, manter os relatórios indisponíveis.
 
 ### Correspondência física aprovada
 
@@ -41,3 +48,5 @@ Separar as cópias autorizadas em intelligence.feedback_shares. Vincular o voto 
 ### Verificações previstas
 
 Em um grupo ilustrativo autorizado de 100 respostas com 40 votos vigentes e 30 positivos, conferir participação de 40% e satisfação de 75%. Com 10 votos negativos, conferir 25% de avaliações negativas. Sem votos, mostrar satisfação indisponível. Impedir a identificação de um grupo oculto por diferença entre relatórios. Recusar o acesso de um administrador comum. Revogar o compartilhamento e conferir que o voto permanece válido e o trecho fica inacessível inclusive ao administrador geral.
+
+No exemplo fictício da UX-20, verificar 150, 270 e 460 positivos entre 200, 300 e 500 votos. A visão geral autorizada agrega 880 positivos em 1.000 votos sobre 4.000 respostas. Se um grupo for protegido, verificar que alternar entre relatórios não permite deduzir seus valores.
