@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="482" viewBox="0 0 1200 482" role="img" aria-labelledby="title desc">
+<title id="title">Duas formas de registrar uma despesa</title>
+<desc id="desc">À esquerda a página dedicada. À direita a lista protegida continua ao lado do formulário. Os valores do formulário foram revelados localmente.</desc>
+<style>
+text{font-family:Arial,sans-serif;fill:#162f4c;font-size:15px}.strong{font-weight:700}.heading{font-size:22px;font-weight:700}.sm{font-size:13px;fill:#435b73}.blue{fill:#144ab6;font-weight:700}.white{fill:white;font-weight:700}.line{fill:white;stroke:#bac9db}.nav{fill:#173151}.hint{font-size:14px;fill:#435b73}
+</style>
+<defs>
+<g id="shell">
+<rect width="560" height="350" rx="10" fill="#fff" stroke="#c6d2e2"/>
+<path d="M10 0H550Q560 0 560 10V46H0V10Q0 0 10 0" class="nav"/>
+<text x="18" y="29" class="white">orgfin4u</text><text x="122" y="29" fill="white" style="fill:#d3e3ff">/　Pessoal</text>
+<text x="418" y="29" class="white">Mostrar valores</text>
+</g>
+<g id="form">
+<text y="0" class="heading">Registrar despesa</text>
+<text y="33" class="sm">Conta</text>
+<rect y="42" width="260" height="36" rx="5" class="line"/><text x="12" y="65">Conta principal · BRL</text>
+<text y="103" class="sm">Valor</text><text x="128" y="103" class="sm">Data</text>
+<rect y="112" width="117" height="36" rx="5" class="line"/><rect x="128" y="112" width="132" height="36" rx="5" class="line"/>
+<text x="12" y="135" class="strong">R$ 85,00</text><text x="140" y="135">30/12/2026</text>
+<text y="176" class="blue">+ Dados opcionais</text>
+<path d="M0 197H260" stroke="#d7e0e9"/>
+<text y="228" class="strong">Cancelar</text><rect x="105" y="206" width="155" height="36" rx="6" fill="#144fbe"/>
+<text x="120" y="229" class="white">Revisar despesa</text>
+</g>
+</defs>
+<rect width="1200" height="482" rx="14" fill="#eef3f9"/>
+<text x="28" y="42" class="heading">A　Página dedicada</text>
+<text x="612" y="42" class="heading">B　Painel lateral adaptável</text>
+<g transform="translate(28 66)"><use href="#shell"/><text x="18" y="79" class="blue">‹ Voltar</text><use href="#form" x="150" y="85"/></g>
+<g transform="translate(612 66)"><use href="#shell"/>
+<rect y="46" width="252" height="302" fill="#f5f8fc"/>
+<text x="18" y="84" class="strong">Lançamentos</text><text x="18" y="115" class="sm">Dezembro de 2026</text>
+<path d="M18 132H232M18 180H232M18 228H232M18 276H232" stroke="#d4deea"/>
+<text x="18" y="162">30 dez</text><text x="168" y="162">••••••</text><text x="18" y="210">29 dez</text><text x="168" y="210">••••••</text><text x="18" y="258">27 dez</text><text x="168" y="258">••••••</text>
+<path d="M252 46V350" stroke="#bac9db"/><use href="#form" x="276" y="85"/><text x="518" y="84" class="heading">×</text>
+</g>
+<text x="28" y="453" class="hint">A tarefa substitui a lista até o retorno.</text>
+<text x="612" y="453" class="hint">A lista permanece protegida. Em janela estreita, o painel ocupa a tela.</text>
+</svg>

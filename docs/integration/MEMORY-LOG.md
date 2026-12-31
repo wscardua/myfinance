@@ -1,0 +1,5 @@
+# Eventos de desenvolvimento
+
+    {"id": "EVT-001", "referencia": "V0.1 · FLOW-001", "feito": "Mapeadas chamadas previstas para sessão, conta, despesa, recuperação e consultas.", "validacao": "Referências documentais. Sem integração executada.", "pendente": "Orquestração de abertura PB-17 e acesso administrativo separado ainda fora do mapa.", "proxima": "Conferir contratos e consumidores ao detalhar as operações da V0.1.", "anterior": "inicio", "hora": "2026-12-31T11:26:55-03:00"}
+
+    {"id": "EVT-002", "referencia": "V0.1 · FLOW-001 a FLOW-004", "feito": "Ampliado o mapa para 16 relações planejadas, incluindo recuperação de cadastro, resposta do portal e sugestões.", "validacao": "Contratos, nomes de operações e vínculos REL conferidos pelo harness. Integração ainda não executada.", "pendente": "Confirmar o domínio responsável pela orquestração da PB-17, separado do cálculo em Financial.", "proxima": "Revisar a sessão em SPEC-005 e dependências da abertura em SPEC-007 antes da integração.", "anterior": "EVT-001", "hora": "2026-12-31T12:04:10-03:00"}

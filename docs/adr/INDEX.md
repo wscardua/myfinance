@@ -1,0 +1,394 @@
+# Registro de decisões arquiteturais
+
+**388 ADRs consolidados** · v1.381 · 29/12/2026 · [Índice](../INDEX.md)
+
+Registros das decisões conceituais aprovadas nas ARQ-01 a ARQ-12. As alternativas sintetizam a justificativa técnica. Nenhum registro implica benchmark executado.
+
+- [ADR-001 — Client-server online-only](ADR-001.md) · ARQ-01
+- [ADR-002 — Monólito modular Python](ADR-002.md) · ARQ-02
+- [ADR-003 — Comunicação gRPC e Protobuf](ADR-003.md) · ARQ-03
+- [ADR-004 — Multitenancy por workspace](ADR-004.md) · ARQ-04
+- [ADR-005 — AWS com infraestrutura enxuta](ADR-005.md) · ARQ-01
+- [ADR-006 — RDS PostgreSQL e pgvector](ADR-006.md) · ARQ-04
+- [ADR-007 — S3 em produção e emulação local](ADR-007.md) · ARQ-04
+- [ADR-008 — Fila persistente PostgreSQL](ADR-008.md) · ARQ-04
+- [ADR-009 — Arquitetura orientada a eventos](ADR-009.md) · ARQ-04
+- [ADR-010 — Abstração de provedores de IA](ADR-010.md) · ARQ-02
+- [ADR-011 — Amazon Bedrock como provedor prioritário](ADR-011.md) · ARQ-01
+- [ADR-012 — BAAI/bge-m3 self-hosted](ADR-012.md) · ARQ-01
+- [ADR-013 — Partidas dobradas internas](ADR-013.md) · ARQ-05.01
+- [ADR-014 — Ledger lógico unificado por workspace](ADR-014.md) · ARQ-05.02
+- [ADR-015 — Operação, lançamento e partida](ADR-015.md) · ARQ-05.03
+- [ADR-016 — Ledger como fonte oficial dos saldos](ADR-016.md) · ARQ-05.04
+- [ADR-017 — Materialização síncrona dos saldos atuais](ADR-017.md) · ARQ-05.05
+- [ADR-018 — Saldos históricos sob demanda](ADR-018.md) · ARQ-05.06.1
+- [ADR-019 — Rastreabilidade temporal dos saldos](ADR-019.md) · ARQ-05.06.2
+- [ADR-020 — Competência e caixa no mesmo ledger](ADR-020.md) · ARQ-05.07
+- [ADR-021 — Data de efeito explícita por lançamento](ADR-021.md) · ARQ-05.08
+- [ADR-022 — Estados financeiros por responsabilidade](ADR-022.md) · ARQ-05.09
+- [ADR-023 — Operações retroativas e atualização seletiva](ADR-023.md) · ARQ-05.10
+- [ADR-024 — Correções, estornos e reversões vinculadas](ADR-024.md) · ARQ-05.11
+- [ADR-025 — Conciliação por alocação de valores](ADR-025.md) · ARQ-05.12
+- [ADR-026 — Recorrências com janela móvel e projeção complementar](ADR-026.md) · ARQ-05.13
+- [ADR-027 — Materialização completa dos parcelamentos conhecidos](ADR-027.md) · ARQ-05.14
+- [ADR-028 — Contas de crédito, cartões, limites e faturas](ADR-028.md) · ARQ-05.15
+- [ADR-029 — Liquidações independentes e alocações N:M](ADR-029.md) · ARQ-05.16
+- [ADR-030 — Balanceamento independente por moeda](ADR-030.md) · ARQ-05.17.1
+- [ADR-031 — Gestão cambial global e por workspace](ADR-031.md) · ARQ-05.17.2
+- [ADR-032 — Conversões vinculadas às alocações](ADR-032.md) · ARQ-05.17.3
+- [ADR-033 — Indicadores cambiais derivados](ADR-033.md) · ARQ-05.17.4.1
+- [ADR-034 — Custo médio ponderado móvel](ADR-034.md) · ARQ-05.17.4.2
+- [ADR-035 — Consolidação multimoedas por indicador](ADR-035.md) · ARQ-05.17.5
+- [ADR-036 — Histórico de cotações e contingência cambial](ADR-036.md) · ARQ-05.17.6
+- [ADR-037 — Precisão monetária e arredondamento](ADR-037.md) · ARQ-05.18
+- [ADR-038 — Componentes financeiros e agrupamento contábil](ADR-038.md) · ARQ-05.19
+- [ADR-039 — Transferências próprias com trânsito seletivo](ADR-039.md) · ARQ-05.20
+- [ADR-040 — Reservas virtuais por conta e moeda](ADR-040.md) · ARQ-05.21
+- [ADR-041 — Saldo livre por horizonte configurável](ADR-041.md) · ARQ-05.22
+- [ADR-042 — Fechamento opcional de períodos por conta](ADR-042.md) · ARQ-05.23
+- [ADR-043 — Exclusão conforme a natureza e o estado do registro](ADR-043.md) · ARQ-05.24
+- [ADR-044 — Idempotência e controle híbrido de concorrência](ADR-044.md) · ARQ-05.25
+- [ADR-045 — Vínculos por valor entre planos e fatos financeiros](ADR-045.md) · ARQ-05.26
+- [ADR-046 — Propostas de IA com prévia versionada e confirmação](ADR-046.md) · ARQ-05.27
+- [ADR-047 — Integração futura de financiamentos e investimentos](ADR-047.md) · ARQ-05.28
+- [ADR-048 — Datas civis e fusos financeiros por contexto](ADR-048.md) · ARQ-05.29
+- [ADR-049 — Catálogo de criptoativos compartilhado no workspace](ADR-049.md) · ARQ-05.30
+- [ADR-050 — Carteiras por local de guarda com múltiplos ativos e redes](ADR-050.md) · ARQ-05.31
+- [ADR-051 — Escala decimal por criptoativo](ADR-051.md) · ARQ-05.32
+- [ADR-052 — Compras, vendas e trocas de criptoativos como operações compostas](ADR-052.md) · ARQ-05.33
+- [ADR-053 — Transferências de criptoativos com taxas discriminadas](ADR-053.md) · ARQ-05.34
+- [ADR-054 — Cotações manuais multimoedas para criptoativos](ADR-054.md) · ARQ-05.35 · escopo ampliado pelo [ADR-087](ADR-087.md)
+- [ADR-055 — Partidas auxiliares de quantidade e consolidação patrimonial](ADR-055.md) · ARQ-05.36
+- [ADR-056 — Orquestração híbrida de pedidos de IA](ADR-056.md) · ARQ-06.01
+- [ADR-057 — Roteamento de modelos generativos por tarefa](ADR-057.md) · ARQ-06.02
+- [ADR-058 — Avaliação de modelos com casos versionados por tarefa](ADR-058.md) · ARQ-06.03
+- [ADR-059 — Critérios mínimos independentes por tarefa](ADR-059.md) · ARQ-06.04
+- [ADR-060 — Ativação administrativa de rotas de IA por tarefa e ambiente](ADR-060.md) · ARQ-06.05
+- [ADR-061 — Reserva prévia do orçamento de inferência por tentativa](ADR-061.md) · ARQ-06.06
+- [ADR-062 — Conciliação automática do consumo de IA com revisão de exceções](ADR-062.md) · ARQ-06.07
+- [ADR-063 — Limites de execução de IA por tarefa](ADR-063.md) · ARQ-06.08
+- [ADR-064 — Catálogo de ferramentas de IA com seleção por etapa](ADR-064.md) · ARQ-06.09
+- [ADR-065 — Validação comum dos contratos de ferramentas e regras por domínio](ADR-065.md) · ARQ-06.10
+- [ADR-066 — Esclarecimento guiado de pedidos ambíguos](ADR-066.md) · ARQ-06.11
+- [ADR-067 — Matriz de privacidade por tarefa, ferramenta e provedor](ADR-067.md) · ARQ-06.12
+- [ADR-068 — Referências temporárias por pedido](ADR-068.md) · ARQ-06.13
+- [ADR-069 — Continuidade manual de pedidos incompletos](ADR-069.md) · ARQ-06.14
+- [ADR-070 — Descarte de respostas tardias após a transição manual](ADR-070.md) · ARQ-06.15
+- [ADR-071 — Exceções por tarefa para modelos sem revisão identificável](ADR-071.md) · ARQ-06.16
+- [ADR-072 — Expiração automática das exceções de revisão de modelo](ADR-072.md) · ARQ-06.17
+- [ADR-073 — Avaliação inicial no Amazon Bedrock e expansão por necessidade](ADR-073.md) · ARQ-06.18
+- [ADR-074 — Triagem e avaliação completa de modelos por tarefa](ADR-074.md) · ARQ-06.19
+- [ADR-075 — Casos reservados para validação final](ADR-075.md) · ARQ-06.20
+- [ADR-076 — Repetições por risco na avaliação de estabilidade](ADR-076.md) · ARQ-06.21
+- [ADR-077 — Prioridade da escolha explícita no pedido atual](ADR-077.md) · ARQ-06.22
+- [ADR-078 — Destaque do cartão preferido sem pré-seleção](ADR-078.md) · ARQ-06.23
+- [ADR-079 — Referências junto às afirmações documentais](ADR-079.md) · ARQ-06.24
+- [ADR-080 — Apresentação de divergências entre fontes documentais](ADR-080.md) · ARQ-06.25
+- [ADR-081 — Conferência guiada de comprovantes e lançamentos](ADR-081.md) · ARQ-06.26
+- [ADR-082 — Análises extensas do assistente em segundo plano](ADR-082.md) · ARQ-06.27
+- [ADR-083 — Instante de referência das análises em segundo plano](ADR-083.md) · ARQ-06.28
+- [ADR-084 — Reaproveitamento seletivo na atualização de análises](ADR-084.md) · ARQ-06.29
+- [ADR-085 — Resumo das mudanças entre análises](ADR-085.md) · ARQ-06.30
+- [ADR-086 — Interfaces MCP segregadas para administração e usuários](ADR-086.md) · ARQ-06.31
+- [ADR-087 — Cotações diárias de moedas e criptoativos](ADR-087.md) · ARQ-06.32
+- [ADR-088 — Configuração inicial adaptativa do espaço pessoal](ADR-088.md) · ARQ-06.33
+- [ADR-089 — Guardrails comuns e versionados por finalidade](ADR-089.md) · ARQ-06.34
+- [ADR-090 — Avaliação estruturada das respostas do assistente](ADR-090.md) · ARQ-06.35
+- [ADR-091 — Sugestões de baixo impacto com base em padrões inferidos](ADR-091.md) · ARQ-07.01
+- [ADR-092 — Critérios de confiança por tipo de sugestão](ADR-092.md) · ARQ-07.02
+- [ADR-093 — Reavaliação de padrões por eventos e validade temporal](ADR-093.md) · ARQ-07.03
+- [ADR-094 — Orientações temporárias de apresentação por pedido ou conversa](ADR-094.md) · ARQ-07.04
+- [ADR-095 — Preferências pessoais de apresentação por workspace](ADR-095.md) · ARQ-07.05
+- [ADR-096 — Compartilhamento explícito de regras de classificação](ADR-096.md) · ARQ-07.06
+- [ADR-097 — Preferência pessoal para conflitos recorrentes de classificação](ADR-097.md) · ARQ-07.07
+- [ADR-098 — Central Minhas Memórias e controles na conversa](ADR-098.md) · ARQ-07.08
+- [ADR-099 — Bloqueio pessoal de sugestões após excluir uma memória](ADR-099.md) · ARQ-07.09
+- [ADR-100 — Sugestão pontual durante um bloqueio pessoal](ADR-100.md) · ARQ-07.10
+- [ADR-101 — Prioridade das memórias opcionais por tarefa](ADR-101.md) · ARQ-07.11
+- [ADR-102 — Intervalo por tipo para repetir sugestões ignoradas](ADR-102.md) · ARQ-07.12
+- [ADR-103 — No máximo uma sugestão proativa opcional por interação](ADR-103.md) · ARQ-07.13
+- [ADR-104 — Pausa pessoal das sugestões proativas por workspace](ADR-104.md) · ARQ-07.14
+- [ADR-105 — Suspensão do aprendizado de padrões pessoais por workspace](ADR-105.md) · ARQ-07.15
+- [ADR-106 — Data da compra e primeiro registro no aprendizado pessoal](ADR-106.md) · ARQ-07.16
+- [ADR-107 — Primeiro registro efetivo de uma compra importada](ADR-107.md) · ARQ-07.17
+- [ADR-108 — Exclusão individual de uma compra do aprendizado pessoal](ADR-108.md) · ARQ-07.18
+- [ADR-109 — Revisão das exclusões individuais em Minhas Memórias](ADR-109.md) · ARQ-07.19
+- [ADR-110 — Participação explícita de compras compartilhadas no aprendizado pessoal](ADR-110.md) · ARQ-07.20
+- [ADR-111 — Parte individual confirmada nas inferências sobre compras compartilhadas](ADR-111.md) · ARQ-07.21
+- [ADR-112 — Cobertura das médias pessoais de compras compartilhadas](ADR-112.md) · ARQ-07.22
+- [ADR-113 — Comparação de médias pessoais entre períodos com coberturas diferentes](ADR-113.md) · ARQ-07.23
+- [ADR-114 — Busca textual provisória para documentos de tipo incerto](ADR-114.md) · ARQ-08.01
+- [ADR-115 — Classificação documental por confiança e evidências](ADR-115.md) · ARQ-08.02
+- [ADR-116 — Divisão sugerida de PDFs com revisão humana](ADR-116.md) · ARQ-08.03
+- [ADR-117 — Reprocessamento seletivo após correção do tipo documental](ADR-117.md) · ARQ-08.04
+- [ADR-118 — Plano de atualização do acervo por impacto](ADR-118.md) · ARQ-08.05
+- [ADR-119 — Lote piloto para atualizações documentais de grande impacto](ADR-119.md) · ARQ-08.06
+- [ADR-120 — Isolamento dos resultados do piloto documental](ADR-120.md) · ARQ-08.07
+- [ADR-121 — Reversão documental com retenção temporária da geração anterior](ADR-121.md) · ARQ-08.08
+- [ADR-122 — OCR seletivo por página em PDFs mistos](ADR-122.md) · ARQ-08.09
+- [ADR-123 — Revisão por campo após leitura incerta no OCR](ADR-123.md) · ARQ-08.10
+- [ADR-124 — Preservação de correções humanas no reprocessamento documental](ADR-124.md) · ARQ-08.11
+- [ADR-125 — Reconstrução de tabelas por continuidade entre páginas](ADR-125.md) · ARQ-08.12
+- [ADR-126 — Blocos de linhas com acesso individual em tabelas extensas](ADR-126.md) · ARQ-08.13
+- [ADR-127 — Referências explícitas entre cláusulas da mesma versão](ADR-127.md) · ARQ-08.14
+- [ADR-128 — Vínculos sugeridos entre contratos e aditivos com confirmação humana](ADR-128.md) · ARQ-08.15
+- [ADR-129 — Histórico de alterações contratuais por cláusula e assunto](ADR-129.md) · ARQ-08.16
+- [ADR-130 — Escolha do usuário ao reenviar um arquivo idêntico](ADR-130.md) · ARQ-08.17
+- [ADR-131 — Reutilização física de originais idênticos no mesmo workspace](ADR-131.md) · ARQ-08.18
+- [ADR-132 — Sugestão de nova versão documental com confirmação humana](ADR-132.md) · ARQ-08.19
+- [ADR-133 — Escolha explícita da versão de referência para busca e RAG](ADR-133.md) · ARQ-08.20
+- [ADR-134 — Prioridades da busca híbrida por perfil e consulta](ADR-134.md) · ARQ-08.21
+- [ADR-135 — Consolidação de trechos sobrepostos no contexto da IA](ADR-135.md) · ARQ-08.22
+- [ADR-136 — Recuperação seletiva de trechos vizinhos por perfil](ADR-136.md) · ARQ-08.23
+- [ADR-137 — Cobertura por fonte e critério em comparações documentais](ADR-137.md) · ARQ-08.24
+- [ADR-138 — Busca complementar direcionada a lacunas em comparações](ADR-138.md) · ARQ-08.25
+- [ADR-139 — Pares de cenários com trechos semelhantes por perfil documental](ADR-139.md) · ARQ-08.26
+- [ADR-140 — Resultados individuais e taxa de acerto por par de cenários](ADR-140.md) · ARQ-08.27
+- [ADR-141 — Comparação de configurações nos pares conclusivos comuns](ADR-141.md) · ARQ-08.28
+- [ADR-142 — Avaliação de resumos com e sem instruções indevidas](ADR-142.md) · ARQ-08.29
+- [ADR-143 — Verificação das versões na recuperação documental com mudança e reversão](ADR-143.md) · ARQ-08.30
+- [ADR-144 — Ordenação de eventos por recurso e consumidor](ADR-144.md) · ARQ-09.01
+- [ADR-145 — Recuperação direcionada de eventos anteriores obrigatórios](ADR-145.md) · ARQ-09.02
+- [ADR-146 — Retenção de eventos por categoria para recuperação](ADR-146.md) · ARQ-09.03
+- [ADR-147 — Registro individual de entrega por evento e consumidor](ADR-147.md) · ARQ-09.04
+- [ADR-148 — Confirmação atômica de efeitos locais no PostgreSQL](ADR-148.md) · ARQ-09.05
+- [ADR-149 — Verificação de resultados incertos conforme as garantias do provedor](ADR-149.md) · ARQ-09.06
+- [ADR-150 — Circuit breaker por operação da integração e escopo da falha](ADR-150.md) · ARQ-09.07
+- [ADR-151 — Estado compartilhado do circuit breaker no PostgreSQL](ADR-151.md) · ARQ-09.08
+- [ADR-152 — Reserva renovável para tarefas longas](ADR-152.md) · ARQ-09.09
+- [ADR-153 — Pontos de retomada validados para tarefas interrompidas](ADR-153.md) · ARQ-09.10
+- [ADR-154 — Cancelamento de tarefas com confirmação da parada local](ADR-154.md) · ARQ-09.11
+- [ADR-155 — Reaproveitamento de resultados de leitura após cancelamento](ADR-155.md) · ARQ-09.12
+- [ADR-156 — Aumento gradual de prioridade por tempo de espera elegível](ADR-156.md) · ARQ-09.13
+- [ADR-157 — Capacidade compartilhada entre filas com limites de concorrência](ADR-157.md) · ARQ-09.14
+- [ADR-158 — Estimativa de recursos por tipo e porte da etapa](ADR-158.md) · ARQ-09.15
+- [ADR-159 — Lotes adaptativos para etapas divisíveis](ADR-159.md) · ARQ-09.16
+- [ADR-160 — Isolamento de falhas por unidade em lotes divisíveis](ADR-160.md) · ARQ-09.17
+- [ADR-161 — Pendência de revisão humana vinculada à tarefa](ADR-161.md) · ARQ-09.18
+- [ADR-162 — Liberação após revisão humana por evento e reconciliação periódica](ADR-162.md) · ARQ-09.19
+- [ADR-163 — Recuperação de agendamentos perdidos por finalidade](ADR-163.md) · ARQ-09.20
+- [ADR-164 — Sobreposição de execuções agendadas por rotina e escopo](ADR-164.md) · ARQ-09.21
+- [ADR-165 — Registro atômico da ocorrência agendada e do vínculo com a tarefa](ADR-165.md) · ARQ-09.22
+- [ADR-166 — Vigência explícita das alterações de horário de rotinas agendadas](ADR-166.md) · ARQ-09.23
+- [ADR-167 — Retomada configurável após pausa administrativa de uma rotina](ADR-167.md) · ARQ-09.24
+- [ADR-168 — Fila administrativa de revisão para tarefas com tentativas esgotadas](ADR-168.md) · ARQ-09.25
+- [ADR-169 — Reprocessamento seletivo após revisão administrativa](ADR-169.md) · ARQ-09.26
+- [ADR-170 — Reprocessamento administrativo em lote com escopo explícito](ADR-170.md) · ARQ-09.27
+- [ADR-171 — Monitoramento das filas por estado e motivo da espera](ADR-171.md) · ARQ-09.28
+- [ADR-172 — Alertas de espera prolongada nas filas](ADR-172.md) · ARQ-09.29
+- [ADR-173 — Falhas na coleta dos indicadores de fila](ADR-173.md) · ARQ-09.30
+- [ADR-174 — Visibilidade de recursos em workspaces compartilhados](ADR-174.md) · ARQ-10.01
+- [ADR-175 — Privacidade por padrão na criação e importação de recursos](ADR-175.md) · ARQ-10.02
+- [ADR-176 — Delegação do compartilhamento por recurso](ADR-176.md) · ARQ-10.03
+- [ADR-177 — Encerramento de delegações por perda de permissão](ADR-177.md) · ARQ-10.04
+- [ADR-178 — Titularidade explícita de recursos criados por rotinas automáticas](ADR-178.md) · ARQ-10.05
+- [ADR-179 — Renovação da aceitação por mudança de escopo da rotina](ADR-179.md) · ARQ-10.06
+- [ADR-180 — Continuidade da rotina durante a espera por nova aceitação](ADR-180.md) · ARQ-10.07
+- [ADR-181 — Substituição de proposta pendente em uma única operação](ADR-181.md) · ARQ-10.08
+- [ADR-182 — Nova seleção de membros após retorno ao workspace](ADR-182.md) · ARQ-10.09
+- [ADR-183 — Revalidação da consulta após suspensão temporária](ADR-183.md) · ARQ-10.10
+- [ADR-184 — Transferência voluntária de projeto com aceite do destinatário](ADR-184.md) · ARQ-10.11
+- [ADR-185 — Consulta a projetos com titularidade pendente](ADR-185.md) · ARQ-10.12
+- [ADR-186 — Regularização da titularidade de projeto com aprovação de outro participante](ADR-186.md) · ARQ-10.13
+- [ADR-187 — Indicação prévia de sucessor para projeto sem outro aprovador](ADR-187.md) · ARQ-10.14
+- [ADR-188 — Permissão individual para editar o planejamento de um projeto](ADR-188.md) · ARQ-10.15
+- [ADR-189 — Confirmação individual dos editores pelo novo titular](ADR-189.md) · ARQ-10.16
+- [ADR-190 — Autenticação multifator por tipo de acesso e ação](ADR-190.md) · ARQ-10.17 · Melhoria futura
+- [ADR-191 — Ações sensíveis que exigem autenticação multifator](ADR-191.md) · ARQ-10.18 · Melhoria futura
+- [ADR-192 — MFA como melhoria futura e aproveitamento limitado da verificação](ADR-192.md) · ARQ-10.19 · Melhoria futura
+- [ADR-193 — Gestão individual e conjunta das sessões ativas](ADR-193.md) · ARQ-10.20
+- [ADR-194 — Interrupção dos fluxos de uma sessão encerrada](ADR-194.md) · ARQ-10.21
+- [ADR-195 — Encerramento das sessões após recuperação de senha](ADR-195.md) · ARQ-10.22
+- [ADR-196 — Nova sessão após troca voluntária de senha](ADR-196.md) · ARQ-10.23
+- [ADR-197 — Avisos privados após alteração ou recuperação de senha](ADR-197.md) · ARQ-10.24
+- [ADR-198 — Confirmação da troca nos dois endereços de e-mail](ADR-198.md) · ARQ-10.25
+- [ADR-199 — Código de recuperação para substituir a confirmação do e-mail anterior](ADR-199.md) · ARQ-10.26
+- [ADR-200 — E-mail alternativo pré-verificado para recuperação de acesso](ADR-200.md) · ARQ-10.27
+- [ADR-201 — Substituição e remoção do e-mail alternativo](ADR-201.md) · ARQ-10.28
+- [ADR-202 — Exportação integral ou seletiva por workspace](ADR-202.md) · ARQ-10.29
+- [ADR-203 — Autorização específica para exportar recursos de terceiros](ADR-203.md) · ARQ-10.30
+- [ADR-204 — Permissões separadas para exportar recursos próprios e de terceiros](ADR-204.md) · ARQ-10.31
+- [ADR-205 — Revisão da exportação após revogação de acesso](ADR-205.md) · ARQ-10.32
+- [ADR-206 — Exportação de dados estruturados em CSV e JSON](ADR-206.md) · ARQ-10.33
+- [ADR-207 — Pacote ZIP com índice e inventário de exportação](ADR-207.md) · ARQ-10.34
+- [ADR-208 — Entrega da exportação no aplicativo com aviso por e-mail](ADR-208.md) · ARQ-10.35
+- [ADR-209 — Disponibilidade do ZIP por 24 horas e exclusão automática](ADR-209.md) · ARQ-10.36
+- [ADR-210 — Tolerância para download em andamento no vencimento do ZIP](ADR-210.md) · ARQ-10.37
+- [ADR-211 — Desativação e exclusão independentes de workspaces](ADR-211.md) · ARQ-10.38
+- [ADR-212 — Delegação para desativar e reativar workspaces compartilhados](ADR-212.md) · ARQ-10.39
+- [ADR-213 — Retomada de automações após revisão](ADR-213.md) · ARQ-10.40
+- [ADR-214 — Exclusão de workspace compartilhado exclusiva do proprietário](ADR-214.md) · ARQ-10.41
+- [ADR-215 — Verificação da exclusão por domínio e etapa](ADR-215.md) · ARQ-10.42
+- [ADR-216 — Retenção por categoria e finalidade após exclusão](ADR-216.md) · ARQ-10.43
+- [ADR-217 — Verificação automática de exclusões ao restaurar backups](ADR-217.md) · ARQ-10.44
+- [ADR-218 — Retenção do registro de exclusões vinculada às cópias recuperáveis](ADR-218.md) · ARQ-10.45
+- [ADR-219 — Exclusão guiada da conta do proprietário de workspaces compartilhados](ADR-219.md) · ARQ-10.46
+- [ADR-220 — Cancelamento de transferências pendentes vinculadas à exclusão da conta](ADR-220.md) · ARQ-10.47
+- [ADR-221 — Confirmação final da exclusão da conta](ADR-221.md) · ARQ-10.48
+- [ADR-222 — Vencimento do pedido de exclusão da conta na confirmação final](ADR-222.md) · ARQ-10.49
+- [ADR-223 — Sete dias para confirmar a exclusão da conta](ADR-223.md) · ARQ-10.50
+- [ADR-224 — Revisão de feedback pelo administrador geral responsável pelo caso](ADR-224.md) · ARQ-10.51
+- [ADR-225 — Revogação do compartilhamento de feedback sem retirar o voto](ADR-225.md) · ARQ-10.52
+- [ADR-226 — Eliminação da cópia de feedback após revogação](ADR-226.md) · ARQ-10.53
+- [ADR-227 — Limite de retenção da cópia de feedback](ADR-227.md) · ARQ-10.54
+- [ADR-228 — Contexto mínimo para explicar a próxima etapa da configuração inicial](ADR-228.md) · ARQ-10.55
+- [ADR-229 — Explicação de variações de gastos sem enviar valores à IA externa](ADR-229.md) · ARQ-10.56
+- [ADR-230 — Explicação de totais parciais da carteira por motivo](ADR-230.md) · ARQ-10.57
+- [ADR-231 — Geração de resumos documentais sem ferramentas](ADR-231.md) · ARQ-10.58
+- [ADR-232 — Aviso de instrução indevida identificada em documento](ADR-232.md) · ARQ-10.59
+- [ADR-233 — Sinalização de possível engano no aviso documental](ADR-233.md) · ARQ-10.60
+- [ADR-234 — Feedback exclusivo do administrador geral e canais de atendimento separados](ADR-234.md) · ARQ-10.61
+- [ADR-235 — Central de Ajuda e Sugestões integrada](ADR-235.md) · ARQ-10.62
+- [ADR-236 — Biblioteca interna de componentes React compartilhados](ADR-236.md) · ARQ-11.01
+- [ADR-237 — Tailwind CSS e shadcn/ui na biblioteca compartilhada](ADR-237.md) · ARQ-11.02
+- [ADR-238 — Modos Claro, Escuro e Sistema no desktop e no portal administrativo](ADR-238.md) · ARQ-11.03
+- [ADR-239 — Sincronização da aparência por usuário e aplicativo](ADR-239.md) · ARQ-11.04
+- [ADR-240 — Cores por finalidade no desktop e no portal administrativo](ADR-240.md) · ARQ-11.05
+- [ADR-241 — Gráfico integrado de fluxo de caixa realizado e projetado](ADR-241.md) · ARQ-11.06
+- [ADR-242 — Comparação opcional de cenários no fluxo de caixa](ADR-242.md) · ARQ-11.07
+- [ADR-243 — Destaque e resumo de déficits projetados por cenário](ADR-243.md) · ARQ-11.08
+- [ADR-244 — Painel lateral de composição do saldo projetado](ADR-244.md) · ARQ-11.09
+- [ADR-245 — Barra lateral esquerda recolhível no desktop](ADR-245.md) · ARQ-11.10
+- [ADR-246 — Navegação do desktop organizada por tarefa](ADR-246.md) · ARQ-11.11
+- [ADR-247 — Expansão independente dos grupos da barra lateral](ADR-247.md) · ARQ-11.12
+- [ADR-248 — Preferências locais da barra lateral por usuário e workspace](ADR-248.md) · ARQ-11.13
+- [ADR-249 — Continuidade da seção autorizada ao trocar de workspace](ADR-249.md) · ARQ-11.14
+- [ADR-250 — Alterações não salvas ao trocar de workspace](ADR-250.md) · ARQ-11.15
+- [ADR-251 — Verificação automática de salvamento após reconexão](ADR-251.md) · ARQ-11.16
+- [ADR-252 — Verificação de salvamentos pendentes ao reabrir o desktop](ADR-252.md) · ARQ-11.17
+- [ADR-253 — Remoção de referências pendentes ao sair da conta](ADR-253.md) · ARQ-11.18
+- [ADR-254 — Referências pendentes quando a sessão expira por tempo](ADR-254.md) · ARQ-11.19
+- [ADR-255 — Remoção de referências após encerramento remoto da sessão](ADR-255.md) · ARQ-11.20
+- [ADR-256 — Remoção seletiva de referências após revogação de acesso](ADR-256.md) · ARQ-11.21
+- [ADR-257 — Escolha explícita após perda de acesso ao workspace ativo](ADR-257.md) · ARQ-11.22
+- [ADR-258 — Retorno à lista autorizada após perda de acesso ao recurso aberto](ADR-258.md) · ARQ-11.23
+- [ADR-259 — Atualização automática da tela de consulta após reconexão](ADR-259.md) · ARQ-11.24
+- [ADR-260 — Preservação em memória de formulário ainda não enviado](ADR-260.md) · ARQ-11.25
+- [ADR-261 — Comparação de edições concorrentes após reconexão](ADR-261.md) · ARQ-11.26
+- [ADR-262 — Comparação de três valores em conflitos no mesmo campo](ADR-262.md) · ARQ-11.27
+- [ADR-263 — Escolha explícita por campo conflitante](ADR-263.md) · ARQ-11.28
+- [ADR-264 — Preservação de escolhas válidas ao renovar a comparação](ADR-264.md) · ARQ-11.29
+- [ADR-265 — Ocultação de valores nas consultas do desktop](ADR-265.md) · ARQ-11.30
+- [ADR-266 — Valores ocultos a cada abertura do desktop](ADR-266.md) · ARQ-11.31
+- [ADR-267 — Valores ocultos a cada troca de workspace](ADR-267.md) · ARQ-11.32
+- [ADR-268 — Exibição de valores restrita ao formulário financeiro](ADR-268.md) · ARQ-11.33
+- [ADR-269 — Ocultação individual de descrições e observações](ADR-269.md) · ARQ-11.34
+- [ADR-270 — Privacidade na lista de anexos de lançamentos](ADR-270.md) · ARQ-11.35
+- [ADR-271 — Confirmação por abertura de documento original](ADR-271.md) · ARQ-11.36
+- [ADR-272 — Confirmação de exportação com privacidade ativa](ADR-272.md) · ARQ-11.37
+- [ADR-273 — Lembrete de privacidade junto ao download do ZIP](ADR-273.md) · ARQ-11.38
+- [ADR-274 — Exibição individual de mensagens do assistente financeiro](ADR-274.md) · ARQ-11.39
+- [ADR-275 — Revisão de proposta financeira com privacidade ativa](ADR-275.md) · ARQ-11.40
+- [ADR-276 — Privacidade dos alertas financeiros dentro do desktop](ADR-276.md) · ARQ-11.41
+- [ADR-277 — Notificações financeiras nativas opcionais no desktop](ADR-277.md) · ARQ-11.42
+- [ADR-278 — Execução opcional em segundo plano ao fechar a janela](ADR-278.md) · ARQ-11.43
+- [ADR-279 — Privacidade ao reabrir a janela pela bandeja ou barra de menus](ADR-279.md) · ARQ-11.44
+- [ADR-280 — Privacidade ao restaurar uma janela minimizada](ADR-280.md) · ARQ-11.45
+- [ADR-281 — Internacionalização do desktop e do portal administrativo](ADR-281.md) · ARQ-11.46
+- [ADR-282 — Formato regional selecionável na V1.0](ADR-282.md) · ARQ-11.47
+- [ADR-283 — Escolha explícita para números com separadores ambíguos](ADR-283.md) · ARQ-11.48
+- [ADR-284 — Escolha explícita para datas ambíguas digitadas ou coladas](ADR-284.md) · ARQ-11.49
+- [ADR-285 — Formatos regionais por coluna na importação de CSV e XLSX](ADR-285.md) · ARQ-11.50
+- [ADR-286 — Reutilização de formatos regionais nos modelos de importação](ADR-286.md) · ARQ-11.51
+- [ADR-287 — Correções locais e novas versões de modelos de importação](ADR-287.md) · ARQ-11.52
+- [ADR-288 — Sugestão de versão compatível na importação manual](ADR-288.md) · ARQ-11.53
+- [ADR-289 — Importação manual parcial com confirmação explícita](ADR-289.md) · ARQ-11.54
+- [ADR-290 — Correção de linhas pendentes no aplicativo ou por reenvio](ADR-290.md) · ARQ-11.55
+- [ADR-291 — Lote independente para linhas novas no reenvio](ADR-291.md) · ARQ-11.56
+- [ADR-292 — Comparação de divergências em lançamentos já efetivados](ADR-292.md) · ARQ-11.57
+- [ADR-293 — Reutilização da decisão de manter o registro atual](ADR-293.md) · ARQ-11.58
+- [ADR-294 — Verificação automática e manual de atualizações do desktop](ADR-294.md) · ARQ-11.59
+- [ADR-295 — Download manual ou automático de atualizações do desktop](ADR-295.md) · ARQ-11.60
+- [ADR-296 — Instalação de atualizações opcionais do desktop](ADR-296.md) · ARQ-11.61
+- [ADR-297 — Revisão guiada de pendências antes da instalação no desktop](ADR-297.md) · ARQ-11.62
+- [ADR-298 — Atualizações obrigatórias do desktop conforme o risco](ADR-298.md) · ARQ-11.63
+- [ADR-299 — Recuperação assistida de falhas de atualização do desktop](ADR-299.md) · ARQ-11.64
+- [ADR-300 — Sugestão de instalador do desktop com escolha manual](ADR-300.md) · ARQ-11.65
+- [ADR-301 — Sistemas e arquiteturas do desktop na V1.0](ADR-301.md) · ARQ-11.66
+- [ADR-302 — Matriz de compatibilidade do desktop por lançamento](ADR-302.md) · ARQ-11.67
+- [ADR-303 — Avisos por etapas de fim de suporte no desktop](ADR-303.md) · ARQ-11.68
+- [ADR-304 — Distribuição gradual de atualizações opcionais do desktop](ADR-304.md) · ARQ-11.69
+- [ADR-305 — Confirmação da liberação antes de instalar atualizações do desktop](ADR-305.md) · ARQ-11.70
+- [ADR-306 — Aviso sobre versão retirada já instalada no desktop](ADR-306.md) · ARQ-11.71
+- [ADR-307 — Rascunho de suporte a partir do aviso de versão retirada](ADR-307.md) · ARQ-11.72
+- [ADR-308 — Indicador de respostas do suporte não lidas no desktop](ADR-308.md) · ARQ-11.73
+- [ADR-309 — Notificações nativas opcionais de respostas do suporte](ADR-309.md) · ARQ-11.74
+- [ADR-310 — Acompanhamento de sugestões de melhoria pelo autor](ADR-310.md) · ARQ-11.75
+- [ADR-311 — Agrupamento manual de sugestões semelhantes](ADR-311.md) · ARQ-11.76
+- [ADR-312 — Assistência da IA na triagem de sugestões](ADR-312.md) · ARQ-11.77
+- [ADR-313 — Atualização em lote da situação das sugestões](ADR-313.md) · ARQ-11.78
+- [ADR-314 — Mensagens em lote com entrega privada por sugestão](ADR-314.md) · ARQ-11.79
+- [ADR-315 — Indicadores de novidades nas sugestões](ADR-315.md) · ARQ-11.80
+- [ADR-316 — Notificações nativas opcionais sobre sugestões de melhoria](ADR-316.md) · ARQ-11.81
+- [ADR-317 — Agrupamento de notificações nativas por solicitação](ADR-317.md) · ARQ-11.82
+- [ADR-318 — Horários de silêncio a cargo do sistema operacional](ADR-318.md) · ARQ-11.83
+- [ADR-319 — Busca e filtros em Minhas solicitações](ADR-319.md) · ARQ-11.84
+- [ADR-320 — Data de referência do filtro de período em Minhas solicitações](ADR-320.md) · ARQ-11.85
+- [ADR-321 — Carregamento progressivo em Minhas solicitações](ADR-321.md) · ARQ-11.86
+- [ADR-322 — Novidades durante a consulta de solicitações](ADR-322.md) · ARQ-11.87
+- [ADR-323 — Painel lateral expansível para detalhes de solicitações](ADR-323.md) · ARQ-11.88
+- [ADR-324 — Rascunhos temporários de respostas em chamados de suporte](ADR-324.md) · ARQ-11.89
+- [ADR-325 — Confirmação de envio de respostas após falha de conexão](ADR-325.md) · ARQ-11.90
+- [ADR-326 — Seis situações dos chamados de suporte](ADR-326.md) · ARQ-11.91
+- [ADR-327 — Encerramento de chamados resolvidos por confirmação ou prazo](ADR-327.md) · ARQ-11.92
+- [ADR-328 — Prazo e lembrete para encerramento de chamados resolvidos](ADR-328.md) · ARQ-11.93
+- [ADR-329 — Reabertura de chamados encerrados](ADR-329.md) · ARQ-11.94
+- [ADR-330 — Navegação bidirecional entre chamados vinculados](ADR-330.md) · ARQ-11.95
+- [ADR-331 — Categoria opcional na abertura de chamados de suporte](ADR-331.md) · ARQ-11.96
+- [ADR-332 — Impacto informado pelo autor na triagem de chamados](ADR-332.md) · ARQ-11.97
+- [ADR-333 — Quatro níveis de prioridade dos chamados de suporte](ADR-333.md) · ARQ-11.98
+- [ADR-334 — Escalonamento automático de chamados críticos](ADR-334.md) · ARQ-11.99
+- [ADR-335 — Tempo de espera e prioridade sem metas de primeira resposta](ADR-335.md) · ARQ-11.100
+- [ADR-336 — Atendimento assumido voluntariamente na fila de suporte](ADR-336.md) · ARQ-11.101 · Substituída na V1.0 pelo ADR-345
+- [ADR-337 — Retorno automático à fila após revogação de acesso do atendente](ADR-337.md) · ARQ-11.102 · Substituída na V1.0 pelo ADR-345
+- [ADR-338 — Devolução individual ou em lote dos próprios chamados](ADR-338.md) · ARQ-11.103 · Substituída na V1.0 pelo ADR-345
+- [ADR-339 — Notas internas nos chamados de suporte](ADR-339.md) · ARQ-11.104 · Ajustada na V1.0 pelo ADR-345
+- [ADR-340 — Correções vinculadas a notas internas de suporte](ADR-340.md) · ARQ-11.105 · Ajustada na V1.0 pelo ADR-345
+- [ADR-341 — Remoção de conteúdo sensível em notas internas de suporte](ADR-341.md) · ARQ-11.106 · Ajustada na V1.0 pelo ADR-345
+- [ADR-342 — Delegação por chamado da revisão de notas sensíveis](ADR-342.md) · ARQ-11.107 · Substituída na V1.0 pelo ADR-345
+- [ADR-343 — Sinalização de conteúdo sensível por atendentes](ADR-343.md) · ARQ-11.108 · Ajustada na V1.0 pelo ADR-345
+- [ADR-344 — Liberação de notas após sinalização improcedente](ADR-344.md) · ARQ-11.109 · Ajustada na V1.0 pelo ADR-345
+- [ADR-345 — Atendimento direto pelo administrador geral na V1.0](ADR-345.md) · ARQ-11.110
+- [ADR-346 — Menu lateral compacto do portal administrativo](ADR-346.md) · ARQ-11.111
+- [ADR-347 — Painel administrativo de pendências com acesso direto](ADR-347.md) · ARQ-11.112
+- [ADR-348 — Atualização das pendências ao entrar e voltar ao painel](ADR-348.md) · ARQ-11.113
+- [ADR-349 — Falhas parciais por indicador no painel administrativo](ADR-349.md) · ARQ-11.114
+- [ADR-350 — Validação de acessibilidade por componente e fluxo essencial](ADR-350.md) · ARQ-11.115
+- [ADR-351 — Reorganização da interface ao ampliar ou redimensionar a janela](ADR-351.md) · ARQ-11.116
+- [ADR-352 — Controles de zoom pelo menu Exibir e pelo teclado](ADR-352.md) · ARQ-11.117
+- [ADR-353 — Preferência local de zoom por usuário e dispositivo](ADR-353.md) · ARQ-11.118
+- [ADR-354 — Escolha da tecnologia no planejamento da versão móvel](ADR-354.md) · ARQ-11.119
+- [ADR-355 — Separação entre estado da interface e dados do servidor](ADR-355.md) · ARQ-11.120
+- [ADR-356 — TanStack Query no desktop e no portal administrativo](ADR-356.md) · ARQ-11.121
+- [ADR-357 — React para estado local e Zustand para estado visual compartilhado](ADR-357.md) · ARQ-11.122
+- [ADR-358 — Recharts para gráficos financeiros](ADR-358.md) · ARQ-11.123
+- [ADR-359 — Visão resumida de séries extensas no fluxo de caixa](ADR-359.md) · ARQ-11.124
+- [ADR-360 — Seleção de intervalo por datas ou arraste no gráfico de fluxo de caixa](ADR-360.md) · ARQ-11.125
+- [ADR-361 — Aplicação explícita do intervalo ampliado ao dashboard](ADR-361.md) · ARQ-11.126
+- [ADR-362 — Desfazer a última alteração de período pelo gráfico](ADR-362.md) · ARQ-11.127
+- [ADR-363 — Atalhos de período no dashboard financeiro](ADR-363.md) · ARQ-11.128
+- [ADR-364 — Período inicial do dashboard por usuário e workspace](ADR-364.md) · ARQ-11.129
+- [ADR-365 — Sincronização do período inicial do dashboard entre dispositivos](ADR-365.md) · ARQ-11.130
+- [ADR-366 — Visibilidade e ordem dos indicadores do dashboard](ADR-366.md) · ARQ-11.131
+- [ADR-367 — Sincronização da disposição dos indicadores entre dispositivos](ADR-367.md) · ARQ-11.132
+- [ADR-368 — Novos indicadores opcionais em dashboards personalizados](ADR-368.md) · ARQ-11.133
+- [ADR-369 — Retirada do selo “Novo” por indicador do dashboard](ADR-369.md) · ARQ-11.134
+- [ADR-370 — Sincronização das marcações de novidades entre dispositivos](ADR-370.md) · ARQ-11.135
+- [ADR-371 — Retomada da configuração inicial pelo dashboard](ADR-371.md) · ARQ-11.136
+- [ADR-372 — Dispensa do lembrete de configuração entre sessões e dispositivos](ADR-372.md) · ARQ-11.137
+- [ADR-373 — Resumo do progresso ao retomar a configuração inicial](ADR-373.md) · ARQ-11.138
+- [ADR-374 — Etapas opcionais puladas na configuração inicial](ADR-374.md) · ARQ-11.139
+- [ADR-375 — Acesso às etapas opcionais após concluir a configuração](ADR-375.md) · ARQ-11.140
+- [ADR-376 — Escolha entre retomar o rascunho e começar do zero](ADR-376.md) · ARQ-11.141
+- [ADR-377 — Substituição confirmada do rascunho de etapa opcional](ADR-377.md) · ARQ-11.142
+- [ADR-378 — Descarte manual de rascunho de etapa opcional](ADR-378.md) · ARQ-11.143
+- [ADR-379 — Data e hora do último salvamento do rascunho](ADR-379.md) · ARQ-11.144
+- [ADR-380 — Fuso de exibição do último salvamento do rascunho](ADR-380.md) · ARQ-11.145
+- [ADR-381 — Revisão final da configuração inicial por situação](ADR-381.md) · ARQ-11.146
+- [ADR-382 — Edição de propostas na etapa de origem](ADR-382.md) · ARQ-11.147
+- [ADR-383 — Comparação das propostas após uma correção](ADR-383.md) · ARQ-11.148
+- [ADR-384 — Comparação com a versão imediatamente anterior](ADR-384.md) · ARQ-11.149
+- [ADR-385 — Resumo de conclusão da configuração inicial](ADR-385.md) · ARQ-11.150
+- [ADR-386 — Uma EC2 com Docker Compose e metas de recuperação](ADR-386.md) · ARQ-12.01
+- [ADR-387 — Publicação controlada pelo GitHub Actions](ADR-387.md) · ARQ-12.02
+- [ADR-388 — Controle de custos e expansão autorizada](ADR-388.md) · ARQ-12.03

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Criptoativos em duas carteiras</title>
+<desc id="desc">Comparação por carteira ou por ativo. A posição de 0,05 BTC reúne 0,03 na corretora e 0,02 na carteira pessoal.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<circle cx="32" cy="31" r="10" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">orgfin4u</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">CRIPTOATIVOS  ·  2 CARTEIRAS SELECIONADAS</text>
+<text x="28" y="147" class="h">R$ 18.000 avaliados</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Selecionar carteiras</text>
+</g>
+<g id="base">
+<use href="#shell"/>
+<text x="28" y="181" class="muted">Avaliação fictícia · 31 dez 2026 às 10h</text>
+<rect x="318" y="531" width="208" height="48" rx="8" fill="#164cb1"/>
+<text x="422" y="562" text-anchor="middle" class="white">Atualizar avaliação</text>
+<path d="M28 258H526M28 310H526M28 362H526M28 414H526" stroke="#dbe4ee"/>
+</g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Por carteira</text>
+<text x="616" y="47" class="h">B　Por criptoativo</text>
+<g transform="translate(30 75)">
+<use href="#base"/>
+<text x="28" y="238" class="blue">Corretora</text><text x="526" y="238" text-anchor="end" class="bold">R$ 12.000</text>
+<text x="46" y="292">0,0300 BTC</text><text x="526" y="292" text-anchor="end">R$ 9.000</text>
+<text x="46" y="344">1,0000 ETH</text><text x="526" y="344" text-anchor="end">R$ 3.000</text>
+<text x="28" y="396" class="blue">Carteira pessoal</text><text x="526" y="396" text-anchor="end" class="bold">R$ 6.000</text>
+<text x="46" y="448">0,0200 BTC</text><text x="526" y="448" text-anchor="end">R$ 6.000</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#base"/>
+<text x="28" y="238" class="blue">Bitcoin · 0,0500 BTC</text><text x="526" y="238" text-anchor="end" class="bold">R$ 15.000</text>
+<text x="46" y="292">Corretora</text><text x="526" y="292" text-anchor="end">0,0300 BTC</text>
+<text x="46" y="344">Carteira pessoal</text><text x="526" y="344" text-anchor="end">0,0200 BTC</text>
+<text x="28" y="396" class="blue">Ethereum · 1,0000 ETH</text><text x="526" y="396" text-anchor="end" class="bold">R$ 3.000</text>
+<text x="46" y="448">Corretora</text><text x="526" y="448" text-anchor="end">1,0000 ETH</text>
+</g>
+<text x="30" y="720" class="muted">Quantidades e cotações fictícias. As duas visualizações usam as mesmas carteiras e o mesmo instante de avaliação.</text>
+</svg>

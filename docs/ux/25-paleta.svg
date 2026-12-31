@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750"><title>orgfin4u · Comparação dos temas</title>
+<rect x="0" y="0" width="1200" height="750" rx="0" fill="#FFFFFF"/>
+<text x="32" y="48" font-family="Arial" font-size="31" font-weight="700" text-anchor="start" fill="#162943">A   Grafite</text>
+<rect x="20" y="74" width="570" height="317" rx="18" fill="#EFEFEF"/>
+<text x="46" y="116" font-family="Arial" font-size="25" font-weight="700" text-anchor="start" fill="#1855C5">orgfin4u</text>
+<text x="562" y="115" font-family="Arial" font-size="20" font-weight="400" text-anchor="end" fill="#555555">Tema claro</text>
+<rect x="40" y="136" width="530" height="233" rx="13" fill="#FFFFFF"/>
+<text x="62" y="180" font-family="Arial" font-size="22" font-weight="700" text-anchor="start" fill="#222222">Saldo livre</text>
+<text x="62" y="228" font-family="Arial" font-size="38" font-weight="700" text-anchor="start" fill="#08724F">+R$ 1.250,00</text>
+<rect x="62" y="252" width="486" height="1" rx="0" fill="#DDDDDD"/>
+<text x="62" y="292" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#555555">Última despesa</text>
+<text x="62" y="333" font-family="Arial" font-size="23" font-weight="700" text-anchor="start" fill="#222222">Mercado</text>
+<text x="548" y="333" font-family="Arial" font-size="24" font-weight="700" text-anchor="end" fill="#B42336">−R$ 85,40</text>
+<rect x="344" y="176" width="204" height="54" rx="10" fill="#1855C5"/>
+<text x="446" y="210" font-family="Arial" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">Registrar despesa</text>
+<rect x="20" y="409" width="570" height="317" rx="18" fill="#171717"/>
+<text x="46" y="451" font-family="Arial" font-size="25" font-weight="700" text-anchor="start" fill="#8CBAFF">orgfin4u</text>
+<text x="562" y="450" font-family="Arial" font-size="20" font-weight="400" text-anchor="end" fill="#CCCCCC">Tema escuro</text>
+<rect x="40" y="471" width="530" height="233" rx="13" fill="#292929"/>
+<text x="62" y="515" font-family="Arial" font-size="22" font-weight="700" text-anchor="start" fill="#FAFAFA">Saldo livre</text>
+<text x="62" y="563" font-family="Arial" font-size="38" font-weight="700" text-anchor="start" fill="#62E3B4">+R$ 1.250,00</text>
+<rect x="62" y="587" width="486" height="1" rx="0" fill="#484848"/>
+<text x="62" y="627" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#CCCCCC">Última despesa</text>
+<text x="62" y="668" font-family="Arial" font-size="23" font-weight="700" text-anchor="start" fill="#FAFAFA">Mercado</text>
+<text x="548" y="668" font-family="Arial" font-size="24" font-weight="700" text-anchor="end" fill="#FF9AA9">−R$ 85,40</text>
+<rect x="344" y="511" width="204" height="54" rx="10" fill="#8CBAFF"/>
+<text x="446" y="545" font-family="Arial" font-size="20" font-weight="700" text-anchor="middle" fill="#09182F">Registrar despesa</text>
+<text x="622" y="48" font-family="Arial" font-size="31" font-weight="700" text-anchor="start" fill="#162943">B   Azul-marinho</text>
+<rect x="610" y="74" width="570" height="317" rx="18" fill="#EAF1FA"/>
+<text x="636" y="116" font-family="Arial" font-size="25" font-weight="700" text-anchor="start" fill="#1855C5">orgfin4u</text>
+<text x="1152" y="115" font-family="Arial" font-size="20" font-weight="400" text-anchor="end" fill="#455C78">Tema claro</text>
+<rect x="630" y="136" width="530" height="233" rx="13" fill="#FFFFFF"/>
+<text x="652" y="180" font-family="Arial" font-size="22" font-weight="700" text-anchor="start" fill="#122949">Saldo livre</text>
+<text x="652" y="228" font-family="Arial" font-size="38" font-weight="700" text-anchor="start" fill="#08724F">+R$ 1.250,00</text>
+<rect x="652" y="252" width="486" height="1" rx="0" fill="#D6E2F3"/>
+<text x="652" y="292" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#455C78">Última despesa</text>
+<text x="652" y="333" font-family="Arial" font-size="23" font-weight="700" text-anchor="start" fill="#122949">Mercado</text>
+<text x="1138" y="333" font-family="Arial" font-size="24" font-weight="700" text-anchor="end" fill="#B42336">−R$ 85,40</text>
+<rect x="934" y="176" width="204" height="54" rx="10" fill="#1855C5"/>
+<text x="1036" y="210" font-family="Arial" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">Registrar despesa</text>
+<rect x="610" y="409" width="570" height="317" rx="18" fill="#09182F"/>
+<text x="636" y="451" font-family="Arial" font-size="25" font-weight="700" text-anchor="start" fill="#8CBAFF">orgfin4u</text>
+<text x="1152" y="450" font-family="Arial" font-size="20" font-weight="400" text-anchor="end" fill="#BCCDE6">Tema escuro</text>
+<rect x="630" y="471" width="530" height="233" rx="13" fill="#112849"/>
+<text x="652" y="515" font-family="Arial" font-size="22" font-weight="700" text-anchor="start" fill="#F4F8FF">Saldo livre</text>
+<text x="652" y="563" font-family="Arial" font-size="38" font-weight="700" text-anchor="start" fill="#62E3B4">+R$ 1.250,00</text>
+<rect x="652" y="587" width="486" height="1" rx="0" fill="#354D6F"/>
+<text x="652" y="627" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#BCCDE6">Última despesa</text>
+<text x="652" y="668" font-family="Arial" font-size="23" font-weight="700" text-anchor="start" fill="#F4F8FF">Mercado</text>
+<text x="1138" y="668" font-family="Arial" font-size="24" font-weight="700" text-anchor="end" fill="#FF9AA9">−R$ 85,40</text>
+<rect x="934" y="511" width="204" height="54" rx="10" fill="#8CBAFF"/>
+<text x="1036" y="545" font-family="Arial" font-size="20" font-weight="700" text-anchor="middle" fill="#09182F">Registrar despesa</text>
+</svg>

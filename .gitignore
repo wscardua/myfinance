@@ -1,0 +1,9 @@
+# Referências locais de outros projetos, inclusive configurações e massas privadas.
+/modelo-hardness/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ruff_cache/
+
+# Cópias locais completas, incluindo histórico Git e arquivos privados.
+/backup/

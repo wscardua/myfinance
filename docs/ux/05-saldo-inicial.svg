@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Saldo inicial da primeira conta</title>
+<desc id="desc">A opção B mostra o saldo de abertura e como lidar com o histórico anterior.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<circle cx="32" cy="31" r="10" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">orgfin4u</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">CONFIGURAÇÃO INICIAL</text>
+<text x="28" y="147" class="h">Qual era o saldo da conta?</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Configurar depois</text>
+</g>
+<g id="form">
+<use href="#shell"/>
+<text x="28" y="182" class="muted">Conta corrente pessoal · BRL</text>
+<text x="28" y="238" class="bold">Primeiro dia de controle</text>
+<text x="300" y="238" class="bold">Saldo no início do dia</text>
+<rect x="28" y="253" width="244" height="54" rx="8" class="card"/>
+<text x="46" y="287">01/12/2026</text>
+<rect x="300" y="253" width="226" height="54" rx="8" class="card"/>
+<text x="318" y="287">R$ 1.200,00</text>
+<rect x="353" y="532" width="173" height="48" rx="8" fill="#164cb1"/>
+<text x="439" y="563" class="white" text-anchor="middle">Revisar saldo</text>
+</g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Preenchimento direto</text>
+<text x="616" y="47" class="h">B　Prévia na mesma tela</text>
+<g transform="translate(30 75)">
+<use href="#form"/>
+<text x="28" y="351" class="blue">Como escolher a data?</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#form"/>
+<rect x="28" y="334" width="498" height="151" rx="10" class="selected"/>
+<text x="48" y="368" class="blue">Seu controle começa em 1º de dezembro</text>
+<text x="48" y="400">Os R$ 1.200,00 já estavam na conta antes da</text>
+<text x="48" y="425">primeira movimentação do dia e ficam fora da receita.</text>
+<text x="48" y="462" class="blue">Quero incluir movimentos de novembro</text>
+</g>
+<text x="30" y="720" class="muted">Exemplo com valores fictícios revelados. O saldo só será aplicado após a confirmação.</text>
+</svg>

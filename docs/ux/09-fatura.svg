@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Conferência de fatura revisada</title>
+<desc id="desc">A lista completa ou a comparação entre versões explicam uma fatura de mil reais com crédito de cem e quatrocentos já pagos.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<circle cx="32" cy="31" r="10" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">orgfin4u</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">FATURA DE DEZEMBRO  ·  VERSÃO 2</text>
+<text x="28" y="147" class="h">Restam R$ 500,00 a pagar</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Voltar</text>
+</g>
+<g id="base">
+<use href="#shell"/>
+<text x="28" y="184" class="muted">Total atual R$ 900,00  ·  Já pago R$ 400,00</text>
+<path d="M28 258H526M28 311H526M28 364H526M28 417H526" stroke="#dbe4ee"/>
+<rect x="273" y="532" width="253" height="48" rx="8" fill="#164cb1"/>
+<text x="399" y="563" text-anchor="middle" class="white">Revisar pagamento</text>
+</g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Fatura completa</text>
+<text x="616" y="47" class="h">B　Alterações em destaque</text>
+<g transform="translate(30 75)">
+<use href="#base"/>
+<text x="28" y="238" class="label">LANÇAMENTOS DA FATURA</text>
+<text x="28" y="292">02 dez · Oficina</text><text x="526" y="292" text-anchor="end">R$ 600,00</text>
+<text x="28" y="345">07 dez · Mercado</text><text x="526" y="345" text-anchor="end">R$ 400,00</text>
+<text x="28" y="398" class="blue">12 dez · Estorno da oficina</text><text x="526" y="398" text-anchor="end" class="blue">− R$ 100,00</text>
+<text x="28" y="474" class="blue">Ver versão anterior</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#base"/>
+<text x="28" y="238" class="label">O QUE MUDOU DESDE A VERSÃO 1</text>
+<text x="28" y="292">Total anterior</text><text x="526" y="292" text-anchor="end">R$ 1.000,00</text>
+<text x="28" y="345" class="blue">Novo estorno da oficina</text><text x="526" y="345" text-anchor="end" class="blue">− R$ 100,00</text>
+<text x="28" y="398" class="bold">Total atualizado</text><text x="526" y="398" text-anchor="end" class="bold">R$ 900,00</text>
+<text x="28" y="474" class="blue">Ver fatura completa</text>
+</g>
+<text x="30" y="720" class="muted">Exemplo fictício. O estorno reduziu a fatura. O pagamento de R$ 400,00 continua registrado uma única vez.</text>
+</svg>

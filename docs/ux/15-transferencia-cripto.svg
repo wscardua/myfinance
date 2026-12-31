@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Registro de transferência entre carteiras</title>
+<desc id="desc">Formulário único ou registro guiado da saída de bitcoin com taxa incluída e recebimento pendente.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<circle cx="32" cy="31" r="10" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">orgfin4u</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">REGISTRAR TRANSFERÊNCIA  ·  BITCOIN</text>
+<text x="28" y="147" class="h">Corretora para carteira pessoal</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Cancelar</text>
+</g>
+<g id="base">
+<use href="#shell"/>
+<text x="28" y="185" class="muted">Saída confirmada em 31 dez 2026</text>
+<rect x="316" y="532" width="210" height="48" rx="8" fill="#164cb1"/>
+<text x="421" y="563" text-anchor="middle" class="white">Revisar registro</text>
+</g>
+<g id="fields">
+<text x="28" y="0" class="bold">Débito total</text>
+<text x="290" y="0" class="bold">Taxa incluída no débito</text>
+<rect x="28" y="15" width="236" height="53" rx="8" class="card"/><text x="46" y="49">0,0200 BTC</text>
+<rect x="290" y="15" width="236" height="53" rx="8" class="card"/><text x="308" y="49">0,0001 BTC</text>
+</g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Formulário único</text>
+<text x="616" y="47" class="h">B　Registro guiado</text>
+<g transform="translate(30 75)">
+<use href="#base"/><use href="#fields" y="237"/>
+<text x="28" y="350" class="bold">Recebimento no destino</text>
+<rect x="28" y="365" width="498" height="50" rx="8" class="card"/>
+<text x="46" y="397">Pendente</text><path d="M487 385l7 7 7-7" stroke="#164cb1" stroke-width="2" fill="none"/>
+<text x="28" y="464" class="muted">Em trânsito · 0,0199 BTC</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#base"/>
+<text x="28" y="231" class="bold">O que já foi confirmado?</text>
+<rect x="28" y="249" width="211" height="45" rx="8" class="selected"/><text x="133" y="278" text-anchor="middle" class="blue">Só a saída</text>
+<rect x="250" y="249" width="276" height="45" rx="8" class="card"/><text x="388" y="278" text-anchor="middle">Saída e recebimento</text>
+<use href="#fields" y="336"/>
+<text x="28" y="444" class="blue">0,0199 BTC ficarão em trânsito.</text>
+<text x="28" y="474" class="muted">Registre a chegada quando o destino confirmar.</text>
+</g>
+<text x="30" y="720" class="muted">Exemplo fictício. O orgfin4u registra uma transferência feita fora do aplicativo. A taxa já faz parte do débito.</text>
+</svg>

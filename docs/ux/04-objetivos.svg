@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="480" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">orgfin4u — Configuração inicial do espaço pessoal</title>
+<desc id="desc">A pessoa quer organizar gastos e acompanhar criptomoedas. À esquerda, explica em texto. À direita, escolhe os dois objetivos e pode pedir ajuda.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#1b344e}.h{font-size:26px;font-weight:700}.label{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#335e99}.muted{fill:#506781;font-size:16px}.blue{fill:#164cb1;font-weight:700}.bold{font-weight:700}.white{fill:white;font-weight:700}.card{fill:white;stroke:#ccd9e7}.selected{fill:#eef5ff;stroke:#235ccc;stroke-width:1.5}
+</style>
+<defs>
+<g id="shell">
+<rect width="554" height="604" rx="18" class="card"/>
+<path d="M0 18Q0 0 18 0H536Q554 0 554 18V64H0Z" fill="#122f50"/>
+<circle cx="32" cy="31" r="10" fill="none" stroke="#8bc4ff" stroke-width="4"/>
+<text x="54" y="38" class="white">orgfin4u</text><text x="528" y="38" text-anchor="end" class="white">Espaço pessoal</text>
+<text x="28" y="106" class="label">CONFIGURAÇÃO INICIAL</text>
+<text x="28" y="147" class="h">O que você quer organizar?</text>
+<path d="M28 505H526" stroke="#dbe4ee"/>
+<text x="28" y="563" class="blue">Configurar depois</text>
+</g>
+<g id="yes"><rect width="498" height="53" rx="9" class="selected"/><rect x="16" y="16" width="21" height="21" rx="5" fill="#164cb1"/><path d="M21 26l4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/></g>
+<g id="no"><rect width="498" height="53" rx="9" class="card"/><rect x="16" y="16" width="21" height="21" rx="5" fill="white" stroke="#6a8099" stroke-width="1.5"/></g>
+</defs>
+<rect width="1200" height="750" rx="16" fill="#edf3f9"/>
+<text x="30" y="47" class="h">A　Conversa primeiro</text>
+<text x="616" y="47" class="h">B　Seleção de objetivos</text>
+<g transform="translate(30 75)">
+<use href="#shell"/>
+<text x="28" y="181" class="muted">Conte ao assistente o que você quer acompanhar.</text>
+<rect x="28" y="211" width="498" height="156" rx="10" fill="#f8fbff" stroke="#2763ca" stroke-width="1.5"/>
+<text x="48" y="248">Quero controlar meus gastos e acompanhar</text>
+<text x="48" y="276">minhas criptomoedas.</text>
+<path d="M215 259V280" stroke="#164cb1" stroke-width="2"/>
+<text x="28" y="401" class="muted">Você poderá revisar os objetivos sugeridos.</text>
+<text x="28" y="469" class="blue">Prefiro escolher na lista</text>
+<rect x="353" y="532" width="173" height="48" rx="8" fill="#164cb1"/>
+<text x="439" y="563" class="white" text-anchor="middle">Ver sugestões</text>
+</g>
+<g transform="translate(616 75)">
+<use href="#shell"/>
+<text x="28" y="181" class="muted">Selecione uma ou mais opções para montar seu roteiro.</text>
+<use href="#yes" x="28" y="204"/><text x="82" y="237" class="bold">Controlar meus gastos</text>
+<use href="#no" x="28" y="267"/><text x="82" y="300">Planejar meu orçamento</text>
+<use href="#no" x="28" y="330"/><text x="82" y="363">Poupar para uma meta</text>
+<use href="#yes" x="28" y="393"/><text x="82" y="426" class="bold">Acompanhar minhas criptomoedas</text>
+<text x="28" y="482" class="blue">Quero ajuda do assistente</text>
+<rect x="353" y="532" width="173" height="48" rx="8" fill="#164cb1"/>
+<text x="439" y="563" class="white" text-anchor="middle">Continuar</text>
+</g>
+<text x="30" y="720" class="muted">Exemplo de primeira entrada. As escolhas orientam as próximas etapas. Nenhuma conta ou carteira é criada aqui.</text>
+</svg>
