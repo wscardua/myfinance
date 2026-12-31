@@ -1,6 +1,6 @@
 # FEATURE 32 — CARTEIRA DE CRIPTOATIVOS
 
-**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.32 · 31/12/2026 · [Catálogo](INDEX.md)
+**V1.0 · opção B aprovada · escopo funcional aprovado** · v1.33 · 31/12/2026 · [Catálogo](INDEX.md)
 
 A [UX-26](../ux/26-consultas-cotacoes.md) reserva capacidade para a coleta programada e limita conferências adicionais dentro da cota geral. Sem teto configurado ou sem saldo, reutilizar apenas dados elegíveis já disponíveis e encaminhar casos inconclusivos ao administrador geral.
 
@@ -47,6 +47,8 @@ O usuário tem 0,0500 BTC na corretora e saldo zero na carteira pessoal. A corre
 Somente a taxa reduz a quantidade consolidada. A transferência não gera receita nem despesa pelo principal. Se a chegada ainda não foi confirmada, identificar o valor em trânsito conforme o [ADR-039](../adr/ADR-039.md).
 
 ## Identificação aprovada · ARQ-05.30
+
+Na [UX-37](../ux/37-cadastro-cripto.md), sugerir fontes habilitadas pelo catálogo autorizado e exigir confirmação específica do vínculo com o ativo do espaço. Verificar rede, identidade do protocolo e unidade. Permitir concluir sem fonte automática. Não revelar outras carteiras nem inferir identidade pelo símbolo. A [PB-23](../contracts/23-cadastros.md) mantém o cadastro separado da posição inicial e dos movimentos.
 
 Usar o [catálogo compartilhado no workspace](../adr/ADR-049.md), separado das moedas da [FEATURE 29](FEATURE-29.md). Referenciar o mesmo ativo confirmado em diferentes carteiras. Distinguir rede e identificador do protocolo, preservar o histórico por carteira e manter símbolos ambíguos em revisão sem consolidação automática.
 

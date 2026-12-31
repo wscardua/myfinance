@@ -1,6 +1,6 @@
 # MD-08 — Cotações públicas e privadas
 
-**Opção B aprovada** · v1.4 · 31/12/2026 · [Etapa 7](INDEX.md)
+**Opção B aprovada** · v1.5 · 31/12/2026 · [Etapa 7](INDEX.md)
 
 ## Base aprovada
 
@@ -36,6 +36,10 @@ A [PB-31](../contracts/31-cotacoes.md) acrescenta financial.public_quote_reviews
 - Em financial.manual_quote_intervals, manter id, workspace_id e quote_id UUID, chave de escopo normalizada, início de vigência e de conhecimento TIMESTAMPTZ, fins exclusivos opcionais TIMESTAMPTZ, revisão BIGINT positiva e autor UUID. Referenciar a revisão manual de workspace_quotes no mesmo espaço. O escopo inclui instrumento inequívoco, rede aplicável, sentido, moeda, unidade e finalidade. Uma fonte diferente não elimina o conflito entre duas referências manuais para o mesmo uso.
 - Impedir intervalos vazios ou invertidos e sobreposição simultânea em vigência e conhecimento no mesmo espaço e escopo. Indexar por espaço, escopo e intervalos. Ao confirmar, encerrar o conhecimento dos segmentos afetados e publicar os novos segmentos no mesmo instante do servidor. Para as partes preservadas, reutilizar a observação original com a mesma fonte, autoria e instante de referência. Não copiar o preço como nova observação de mercado.
 - Em financial.manual_quote_previews, manter id, workspace_id e user_id UUID, escopo, proposta, limites, versões afetadas e expires_at TIMESTAMPTZ indexado. Aplicar isolamento por espaço e autorização por recurso às duas tabelas. Descartar prévias vencidas sem apagar revisões históricas.
+
+### Vínculo com a fonte · [UX-37](../ux/37-cadastro-cripto.md) aprovada em 31/12/2026
+
+Em financial.crypto_quote_mappings, guardar também unidade, versão do catálogo e autor da confirmação. Exigir versões positivas, início de vigência e instante de conhecimento TIMESTAMPTZ, fim exclusivo opcional e referência composta ao ativo no espaço. Impedir vigências conflitantes para o mesmo espaço, ativo, fonte e unidade. Registrar nova versão sem apagar a anterior. Reutilizar o vínculo vigente compatível entre carteiras sem armazenar seus saldos ou identificadores no mapeamento. As sugestões são transitórias e não selecionam preços por si mesmas.
 
 ### Seleção e verificações previstas
 

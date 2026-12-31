@@ -1,6 +1,6 @@
 # ARQ-05 — Motor financeiro
 
-**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.95 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente · ARQ-05.01 a ARQ-05.36** · v1.96 · 31/12/2026 · [Índice](../INDEX.md)
 
 ## Revisão de encerramento
 
@@ -893,6 +893,8 @@ A [FEATURE 32](../features/FEATURE-32.md) exige distinguir o ativo do local onde
 ### Decisão aprovada · [ADR-049](../adr/ADR-049.md)
 
 **Opção B.** Usar o símbolo para exibição. Identificar o ativo nativo pela rede e os tokens pela rede e pelo identificador próprio do protocolo. Manter separados ativos de redes diferentes até avaliar um agrupamento explícito para apresentação. Se a corretora fornecer apenas um símbolo ambíguo, manter a posição identificada como pendente de revisão e evitar consolidação automática. Aplicar as permissões de cada carteira também aos totais conforme a [REV-04](REVIEW.md).
+
+Na [UX-37](../ux/37-cadastro-cripto.md), sugerir fontes habilitadas pelo catálogo autorizado e exigir confirmação específica do vínculo com o ativo do espaço. Verificar rede, identidade do protocolo e unidade. Permitir concluir sem fonte automática. Não revelar outras carteiras nem inferir identidade pelo símbolo.
 
 Por exemplo, 0,03 BTC na corretora e 0,02 BTC na carteira pessoal somam 0,05 BTC quando ambos representam o mesmo ativo confirmado e as duas carteiras estão autorizadas. Dois tokens com símbolo igual e contratos diferentes mantêm posições independentes.
 

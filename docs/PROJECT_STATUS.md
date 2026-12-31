@@ -1,10 +1,10 @@
 # Estado do projeto
 
-**Etapa 9 de 11 · experiência do usuário e design system** · v1.507 · 31/12/2026 · [Índice](INDEX.md)
+**Etapa 9 de 11 · experiência do usuário e design system** · v1.508 · 31/12/2026 · [Índice](INDEX.md)
 
-**Próxima validação** — [UX-37 · Cadastro de carteiras, ativos e fontes de preço](ux/37-cadastro-cripto.md).
+**Próxima validação** — [UX-38 · Criação de cadastros durante o preenchimento](ux/38-cadastros.md).
 
-**Última aprovação** — A [UX-36](ux/36-cotacoes-manuais.md) exige revisão e confirmação para substituir cotações manuais no intervalo selecionado, preservando períodos vizinhos e liquidações. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
+**Última aprovação** — A [UX-37](ux/37-cadastro-cripto.md) reúne carteira, ativo e fonte de preço opcional. Exigir confirmação explícita do vínculo e identidade inequívoca do ativo. As [39 decisões da etapa 8](contracts/REVIEW.md) permanecem vigentes. Completar [contratos e campos físicos pendentes](contracts/COVERAGE.md) junto aos fluxos da [etapa 9](ux/INDEX.md). As 12 arquiteturas estão [concluídas conceitualmente](architecture/ARQ-12-review.md). As esteiras de CI/CD permanecem apenas locais.
 
 **Fluxo de validação** — Agrupar decisões relacionadas e priorizar as que alteram escopo, custo, risco, disponibilidade ou contratos. Registrar detalhes operacionais reversíveis na especificação. Preservar a validação do proprietário antes de avançar de arquitetura.
 
@@ -576,3 +576,4 @@ Etapa atual e próximas etapas, em ordem de trabalho.
 - 31/12/2026 — UX-34 aprovada com a opção B. Mostrar o cronograma completo e preservar a identidade das parcelas nas revisões. [UX-35 · Cadastro de recorrências já existentes](ux/35-criacao-recorrencias.md) em análise.
 - 31/12/2026 — UX-35 aprovada com a opção B. Preservar o histórico sem gerar movimentações ou pendências retroativas. [UX-36 · Substituição de cotações manuais](ux/36-cotacoes-manuais.md) em análise.
 - 31/12/2026 — UX-36 aprovada com a opção B. Alterar vigências sem renovar o instante de referência nem reescrever o histórico. [UX-37 · Cadastro de carteiras, ativos e fontes de preço](ux/37-cadastro-cripto.md) em análise.
+- 31/12/2026 — UX-37 aprovada com a opção B. Permitir cadastro sem fonte automática e manter a posição inicial separada. [UX-38 · Criação de cadastros durante o preenchimento](ux/38-cadastros.md) em análise.

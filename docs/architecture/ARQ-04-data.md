@@ -1,6 +1,6 @@
 # ARQ-04 — Arquitetura de dados
 
-**Aprovada conceitualmente** · v1.71 · 31/12/2026 · [Índice](../INDEX.md)
+**Aprovada conceitualmente** · v1.72 · 31/12/2026 · [Índice](../INDEX.md)
 
 Aplicar com a [revisão aprovada](REVIEW.md) e os [ADRs](../adr/INDEX.md). Exemplos, candidatos e valores preliminares continuam sujeitos a validação.
 
@@ -68,6 +68,8 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 - workspace_quotes
 - manual_quote_intervals
 - manual_quote_previews
+- crypto_wallets
+- crypto_assets
 - crypto_quote_mappings
 - crypto_facts
 - crypto_transfer_previews
@@ -109,6 +111,8 @@ A [MD-03](../data-model/03-papeis-sessoes.md) define um papel por vínculo vigen
 A [PB-08](../contracts/08-conciliacao.md) confirma em uma única transação as alocações de cada grupo revisado. Um conflito impede a gravação do grupo inteiro. Desfazer um vínculo libera apenas o valor correspondente nos dois lados e preserva o saldo bancário.
 
 A [PB-07](../contracts/07-importacoes.md) vincula a confirmação ao lote, à versão da prévia, ao escopo e à quantidade revisada. Exigir nova revisão se a composição mudar, mesmo com quantidade idêntica. Registrar a aceitação da tarefa separadamente dos efeitos financeiros por linha. Na [UX-06](../ux/06-revisao-importacao.md), derivar os totais por motivo de import_preview_items na versão autorizada da prévia.
+
+A [UX-37](../ux/37-cadastro-cripto.md) mantém carteiras e ativos do espaço na [MD-07](../data-model/07-criptoativos.md) e mapeamentos de preços na [MD-08](../data-model/08-cotacoes.md). Nenhum cadastro cria partidas de quantidade.
 
 A [PB-38](../contracts/38-abertura-cripto.md) mantém uma abertura vigente por workspace, carteira e ativo em financial.crypto_openings. O descarte da prévia não elimina as referências às operações originais e às reversões.
 
